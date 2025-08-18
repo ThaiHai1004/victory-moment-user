@@ -2,9 +2,9 @@
 
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { Box, FormControlLabel, FormGroup, Switch } from "@mui/material";
+import { styled } from "@mui/material/styles";
 import { useLocale } from "next-intl";
 import Image from "next/image";
-import { styled } from "@mui/material/styles";
 import { useRef } from "react";
 
 const MaterialUISwitch = styled(Switch)(({ theme }) => ({
@@ -114,6 +114,8 @@ export default function LanguageSwitcher({ value, setValue, isChange = true, loa
   };
 
   const current = locales.find((l) => l.code === currentLocale);
+
+  console.log("currentLocale", currentLocale);
 
   if (!current) return null;
 
