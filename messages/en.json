@@ -1,0 +1,45 @@
+{
+  "common": {
+    "upload_avatar": "Tải ảnh đại diện"
+  },
+  "HomePage": {
+    "title": "Hello world!",
+    "about": "Go to the about page"
+  },
+  "AboutPage": {
+    "title": "About Page!",
+    "des": "Welcome to about page"
+  },
+  "PersonalSetting": {
+    "title": "Personal Setting Page",
+    "label": {
+      "firstName": "First name",
+      "lastName": "Last name",
+      "name": "Name",
+      "displayName": "Display name",
+      "email": "Email",
+      "phoneNumber": "Phone number"
+    },
+    "placeholder": {
+      "firstName": "Enter first name",
+      "lastName": "Enter last name",
+      "name": "Enter name",
+      "displayName": "Enter display name",
+      "email": "Enter email",
+      "phoneNumber": "Enter phone number"
+    }
+  },
+  "LanguageSetting": {
+    "title": "Language",
+    "desc": "Default language"
+  },
+  "PolicySetting": {
+    "title": "Term & Policies",
+    "term": "Term of use",
+    "policy": "Privacy policy"
+  },
+  "NotificationSetting": {
+    "title": "Notification",
+    "desc": "Default notification"
+  }
+}

@@ -1,0 +1,214 @@
+"use client";
+
+import { SocialIcons } from "@/components/common/IconSocial";
+import { Button, ButtonProps, styled } from "@mui/material";
+import React from "react";
+
+export interface NxButtonProps extends Omit<ButtonProps, "variant"> {
+  variant?: "primary" | "secondary" | "social" | "outlined" | "text";
+  socialProvider?: "facebook" | "google" | "linkedin" | "github";
+  loading?: boolean;
+  fullWidth?: boolean;
+  startIcon?: React.ReactNode;
+  endIcon?: React.ReactNode;
+  iconColor?: string;
+}
+
+const IconWrapper = styled("span")<{ iconColor?: string }>(({ iconColor }) => ({
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  "& svg": {
+    color: iconColor || "inherit",
+  },
+}));
+
+// Styled Button with custom variants
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const StyledNxButton: any = styled(Button, {
+  shouldForwardProp: (prop) =>
+    !["variant", "fullWidth", "loading", "iconColor"].includes(prop as string),
+})<NxButtonProps>(({ theme, variant = "primary", fullWidth }) => {
+  const baseStyles = {
+    borderRadius: theme.spacing(6),
+    textTransform: "none" as const,
+    fontWeight: 500,
+    padding: theme.spacing(1.5, 3),
+    transition: theme.transitions.create(
+      ["background-color", "transform", "box-shadow"],
+      {
+        duration: theme.transitions.duration.standard,
+      }
+    ),
+    ...(fullWidth && { width: "100%" }),
+  };
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const variantStyles: any = {
+    primary: {
+      ...baseStyles,
+      backgroundColor: theme.palette.common.black,
+      color: theme.palette.common.white,
+      "&:hover": {
+        backgroundColor: theme.palette.grey[800],
+        transform: "translateY(-1px)",
+        boxShadow: theme.shadows[4],
+      },
+      "&:active": {
+        transform: "translateY(0)",
+        boxShadow: theme.shadows[2],
+      },
+      "&:disabled": {
+        backgroundColor: theme.palette.grey[400],
+        color: theme.palette.grey[600],
+      },
+    },
+    secondary: {
+      ...baseStyles,
+      backgroundColor: "transparent",
+      color: theme.palette.primary.main,
+      border: `1px solid ${theme.palette.primary.main}`,
+      "&:hover": {
+        backgroundColor: theme.palette.primary.light,
+        color: theme.palette.primary.contrastText,
+        borderColor: theme.palette.primary.dark,
+      },
+      "&:disabled": {
+        borderColor: theme.palette.grey[400],
+        color: theme.palette.grey[600],
+      },
+    },
+    social: {
+      ...baseStyles,
+      backgroundColor: theme.palette.common.white,
+      color: theme.palette.text.primary,
+      border: `1px solid ${theme.palette.grey[300]}`,
+      boxShadow: "none",
+      "&:hover": {
+        backgroundColor: theme.palette.grey[50],
+        borderColor: theme.palette.grey[400],
+        transform: "translateY(-1px)",
+        boxShadow: theme.shadows[1],
+      },
+      "&:active": {
+        transform: "translateY(0)",
+      },
+      "&:disabled": {
+        borderColor: theme.palette.grey[300],
+        color: theme.palette.grey[600],
+      },
+    },
+    outlined: {
+      ...baseStyles,
+      backgroundColor: "transparent",
+      color: theme.palette.text.primary,
+      border: `1px solid ${theme.palette.grey[300]}`,
+      "&:hover": {
+        backgroundColor: theme.palette.grey[50],
+        borderColor: theme.palette.grey[400],
+      },
+      "&:disabled": {
+        borderColor: theme.palette.grey[400],
+        color: theme.palette.grey[600],
+      },
+    },
+    text: {
+      ...baseStyles,
+      backgroundColor: "transparent",
+      color: theme.palette.text.primary,
+      "&:hover": {
+        backgroundColor: theme.palette.grey[100],
+      },
+      "&:disabled": {
+        color: theme.palette.grey[600],
+      },
+    },
+  };
+
+  return variantStyles[variant] || baseStyles;
+});
+
+// Loading spinner component
+// const LoadingSpinner = () => (
+//   <svg
+//     width="16"
+//     height="16"
+//     viewBox="0 0 24 24"
+//     fill="none"
+//     style={{ animation: "spin 1s linear infinite" }}
+//     aria-label="Loading spinner"
+//   >
+//     <circle
+//       cx="12"
+//       cy="12"
+//       r="10"
+//       stroke="currentColor"
+//       strokeWidth="4"
+//       strokeDasharray="32"
+//       strokeDashoffset="32"
+//     >
+//       <animate
+//         attributeName="stroke-dasharray"
+//         dur="2s"
+//         values="0 32;16 16;0 32;0 32"
+//         repeatCount="indefinite"
+//       />
+//       <animate
+//         attributeName="stroke-dashoffset"
+//         dur="2s"
+//         values="0;-16;-32;-32"
+//         repeatCount="indefinite"
+//       />
+//     </circle>
+//   </svg>
+// );
+
+// Memoized NxButton component
+const NxButton: React.FC<NxButtonProps> = ({
+  children,
+  variant = "primary",
+  socialProvider,
+  loading = false,
+  startIcon,
+  endIcon,
+  iconColor,
+  disabled,
+  // sx,
+  ...props
+}) => {
+  // Determine the icon to display based on socialProvider or custom icons
+  const buttonStartIcon = socialProvider ? (
+    <IconWrapper iconColor={iconColor}>
+      {SocialIcons[socialProvider]}
+    </IconWrapper>
+  ) : startIcon ? (
+    <IconWrapper iconColor={iconColor}>{startIcon}</IconWrapper>
+  ) : undefined;
+
+  const buttonEndIcon = endIcon ? (
+    <IconWrapper iconColor={iconColor}>{endIcon}</IconWrapper>
+  ) : undefined;
+
+  return (
+    <StyledNxButton
+      variant={variant}
+      disabled={disabled || loading}
+      startIcon={buttonStartIcon}
+      endIcon={buttonEndIcon}
+      // sx={{
+      //   ...sx,
+      //   "@keyframes spin": {
+      //     "0%": { transform: "rotate(0deg)" },
+      //     "100%": { transform: "rotate(360deg)" },
+      //   },
+      // }}
+      // aria-busy={loading ? "true" : undefined}
+      {...props}
+    >
+      {/* {loading ? "Loading..." : children} */}
+      {children}
+    </StyledNxButton>
+  );
+};
+
+export default NxButton;

@@ -1,0 +1,9 @@
+.avatar-img {
+  border-radius: 50%;
+  position: absolute;
+  background-color: red;
+  border: 3px solid #fff;
+  top: 145px;
+  left: 38%;
+  cursor: pointer;
+}

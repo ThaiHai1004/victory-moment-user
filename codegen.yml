@@ -1,0 +1,134 @@
+overwrite: true
+schema:
+  - ${NEXT_PUBLIC_CONTROLLER_URL:"https://controller-a3-dev.nexlab.tech/v1/graphql"}:
+      headers:
+        x-hasura-admin-secret: ${NEXT_PUBLIC_CONTROLLER_ADMIN_SECRET:"hasura"}
+hasura:
+  silent: true
+  outputPath: ./libs/feature/<module>/src/graphql/model
+  role: user
+  enableSubfieldArgs: false
+  disableFragments: false
+  templatePath: _templates/model/with-prompt
+  disableFieldPrefixes: []
+  disableFieldSuffixes: []
+  headFields:
+    - id
+    - avatar
+    - avatar_url
+    - thumbnail
+    - thumbnail_url
+    - name
+    - code
+  tailFields:
+    - created_at
+    - created_by
+    - updated_at
+    - updated_by
+    - disabled
+  disableArgSuffixes:
+    - on_conflict
+    - append_input
+    - append_input
+    - delete_at_path_input
+    - delete_elem_input
+    - delete_key_input
+    - inc_input
+    - prepend_input
+
+definitions:
+  scalars: &scalars
+    smallint: number
+    bigint: number
+    numeric: number
+    float8: number
+    uuid: string
+    _uuid: string
+    _text: string
+    bpchar: string
+    inet: string
+    ltree: string
+    date: string
+    time: string
+    timestamp: string
+    timestamptz: string
+
+  maybeValue: &maybe-value 'T | null | undefined'
+  content: &add-import
+    - /* eslint-disable */
+    - import * as gqlTypes from './controller-types';
+
+generates:
+  src/data-access/generated/controller-types.ts:
+    schema:
+      - ${NEXT_PUBLIC_CONTROLLER_URL:"http://localhost:8080/v1/graphql"}:
+          headers:
+            x-hasura-admin-secret: ${NEXT_PUBLIC_CONTROLLER_ADMIN_SECRET:hasura}
+            # x-hasura-role: moderator
+    documents:
+      - 'src/features/**/graphql/fragment/*.graphql'
+      - 'src/features/**/graphql/model/*.graphql'
+      # - 'src/graphql-query/**/graphql/custom/*.graphql'
+    plugins:
+      - 'typescript'
+      - 'typescript-operations'
+    config:
+      enumsAsTypes: true
+      immutableTypes: false
+      dedupeFragments: true
+      mergeFragmentTypes: true
+      maybeValue: *maybe-value
+      scalars: *scalars
+      content:
+        - /* eslint-disable */
+
+  src/data-access/generated/controller-model-operations.ts:
+    schema:
+      - ${NEXT_PUBLIC_CONTROLLER_URL:"http://localhost:8080/v1/graphql"}:
+          headers:
+            x-hasura-admin-secret: ${NEXT_PUBLIC_CONTROLLER_ADMIN_SECRET:hasura}
+            # x-hasura-role: moderator
+    documents:
+      - 'src/features/**/graphql/fragment/*.graphql'
+      - 'src/features/**/graphql/model/*.graphql'
+    plugins:
+      - 'typescript-react-apollo'
+      - add
+    config:
+      enumsAsTypes: true
+      immutableTypes: false
+      dedupeFragments: true
+      mergeFragmentTypes: true
+      withHooks: false
+      withComponent: false
+      withHOC: false
+      importOperationTypesFrom: gqlTypes
+      maybeValue: *maybe-value
+      scalars: *scalars
+      content: *add-import
+
+  src/data-access/generated/controller-custom-operations.ts:
+    schema:
+      - ${NEXT_PUBLIC_CONTROLLER_URL:"http://localhost:8080/v1/graphql"}:
+          headers:
+            x-hasura-admin-secret: ${NEXT_PUBLIC_CONTROLLER_ADMIN_SECRET:hasura}
+            # x-hasura-role: moderator
+    documents:
+      - 'src/features/**/graphql/fragment/*.graphql'
+      # - 'src/features/**/graphql/custom/*.graphql'
+    plugins:
+      - 'typescript-react-apollo'
+      - add
+    config:
+      enumsAsTypes: true
+      immutableTypes: false
+      dedupeFragments: true
+      mergeFragmentTypes: true
+      withHooks: true
+      withComponent: false
+      withHOC: false
+      fragmentVariableSuffix: FragmentCustomDoc
+      importOperationTypesFrom: gqlTypes
+      maybeValue: *maybe-value
+      scalars: *scalars
+      content: *add-import

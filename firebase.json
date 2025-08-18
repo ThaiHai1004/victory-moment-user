@@ -1,0 +1,48 @@
+{
+  "hosting": {
+    "public": "public",
+    "site": "victory-moments-dev",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "rewrites": [
+      {
+        "source": "**",
+        "function": "nextJsServer"
+      }
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          },
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "https://victory-moments-dev.web.app"
+          },
+          {
+            "key": "Access-Control-Expose-Headers",
+            "value": "Set-Cookie"
+          },
+          {
+            "key": "Access-Control-Allow-Credentials",
+            "value": "true"
+          },
+          {
+            "key": "Access-Control-Allow-Methods",
+            "value": "GET, HEAD, PUT, PATCH, POST, DELETE, OPTIONS"
+          },
+          {
+            "key": "Access-Control-Allow-Headers",
+            "value": "Content-Type, Authorization"
+          }
+        ]
+      }
+    ]
+  },
+  "functions": {
+    "source": ".",
+    "runtime": "nodejs22"
+  }
+}

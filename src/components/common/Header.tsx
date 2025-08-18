@@ -1,0 +1,67 @@
+'use client';
+
+import { deleteProfileCookie } from '@/app/actions';
+import authSlice from '@/features/auth/authSlice';
+import { AccountCircle, Notifications as NotificationsIcon } from '@mui/icons-material';
+import LogoutIcon from '@mui/icons-material/Logout';
+import { AppBar, Badge, IconButton, Toolbar } from '@mui/material';
+import { useRouter } from 'next/navigation';
+import React from 'react';
+import { useDispatch } from 'react-redux';
+
+const Header: React.FC = () => {
+  const dispatch = useDispatch();
+  const router = useRouter();
+
+  return (
+    <AppBar position="static" color="default" elevation={0}>
+      <Toolbar>
+        {/* <Search>
+          <SearchIconWrapper>
+            <SearchIcon />
+          </SearchIconWrapper>
+          <StyledInputBase
+            placeholder="Input keyword"
+            inputProps={{ "aria-label": "search" }}
+          />
+        </Search>
+        <IconButton
+          color="inherit"
+          sx={{ ml: 2 }}
+          onClick={() => console.log("Menu clicked")}
+        >
+          <div style={{ width: "24px", height: "24px", background: "#000" }} />{" "}
+        </IconButton> */}
+        <div style={{ flexGrow: 1 }} /> {/* Đẩy các phần tử sang phải */}
+        <IconButton color="inherit">
+          <Badge badgeContent={9} color="error">
+            <NotificationsIcon />
+          </Badge>
+        </IconButton>
+        <IconButton
+          color="inherit"
+          sx={{ ml: 1 }}
+          // Thêm hành động cho avatar (ví dụ: mở profile)
+          onClick={() => console.log('Profile clicked')}
+        >
+          <AccountCircle />
+        </IconButton>
+        <IconButton
+          color="inherit"
+          sx={{ ml: 1 }}
+          onClick={() => {
+            dispatch(authSlice.actions.logout());
+            deleteProfileCookie();
+            setTimeout(() => {
+              router.push(`/login`);
+            }, 300);
+          }}
+        >
+          <LogoutIcon />
+        </IconButton>
+      </Toolbar>
+    </AppBar>
+  );
+};
+
+export default Header;

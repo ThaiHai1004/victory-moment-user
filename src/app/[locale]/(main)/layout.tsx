@@ -1,0 +1,134 @@
+"use client";
+
+import Header from "@/components/common/Header";
+import Panel from "@/components/common/Panel";
+import Sidebar from "@/components/common/SideBar";
+import { Box } from "@mui/material";
+import { styled } from "@mui/material/styles";
+import { ReactNode, useRef, useState } from "react";
+import {
+  Notifications as NotificationsIcon,
+  Policy as PolicyIcon,
+  Translate as TranslateIcon,
+  PersonalInjury as PersonalIcon,
+} from "@mui/icons-material";
+import { COLOR_ICON_LAYOUT, WIDTH_LAYOUT_PANEL } from "@/utils/theme";
+
+const LayoutContainer = styled("div")(({}) => ({
+  display: "flex",
+  minHeight: "100vh",
+  backgroundColor: "#f5f5f5",
+}));
+
+const LayoutContent = styled("div")(({}) => ({
+  display: "flex",
+  height: "calc(100vh - 64px)",
+  backgroundColor: "#f5f5f5",
+  "& > div": {
+    width: "100%",
+    boxSizing: "border-box",
+  },
+}));
+
+interface MainContentProps {
+  sidebarOpen: boolean;
+  open: boolean;
+  selectedItem?: string;
+}
+
+const MainContent = styled("main")<MainContentProps>(({ theme, sidebarOpen, open, selectedItem }) => ({
+  flexGrow: 1,
+  marginLeft: sidebarOpen ? 240 : selectedItem && !open ? 2 : 60,
+  transition: theme.transitions.create("margin", {
+    easing: theme.transitions.easing.sharp,
+    duration: theme.transitions.duration.leavingScreen,
+  }),
+  [theme.breakpoints.down("sm")]: {
+    marginLeft: 0,
+  },
+}));
+
+export default function MainLayout({ children }: { children: ReactNode }) {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const [selectedItem, setSelectedItem] = useState<string | undefined>();
+  const [selectedSubItem, setSelectedSubItem] = useState<string | undefined>();
+  const [open, setOpen] = useState(false);
+
+  const menuItems = [
+    {
+      id: "settings",
+      label: "Setting",
+      subItems: [
+        {
+          id: "personal",
+          label: "Personal Information",
+          icon: <PersonalIcon sx={{ fontSize: 20, color: COLOR_ICON_LAYOUT }} />,
+          link: "/settings/personal",
+        },
+        {
+          id: "language",
+          label: "Language",
+          icon: <TranslateIcon sx={{ fontSize: 20, color: COLOR_ICON_LAYOUT }} />,
+          link: "/settings/language",
+        },
+        {
+          id: "terms",
+          label: "Term & Policies",
+          icon: <PolicyIcon sx={{ fontSize: 20, color: COLOR_ICON_LAYOUT }} />,
+          link: "/settings/policies",
+        },
+        {
+          id: "notification",
+          label: "Notification",
+          icon: <NotificationsIcon sx={{ fontSize: 20, color: COLOR_ICON_LAYOUT }} />,
+          link: "/settings/notification",
+        },
+      ],
+    },
+    { id: "language", label: "Language" },
+    { id: "terms", label: "Term & Policies" },
+    { id: "notification", label: "Notification" },
+  ];
+
+  const handleSelect = (itemId: string, subItemId?: string) => {
+    if (subItemId) {
+      setSelectedSubItem(subItemId);
+      setOpen(true);
+    } else {
+      setSelectedItem(itemId === selectedItem ? undefined : itemId);
+      setSelectedSubItem(undefined);
+      setOpen(false);
+    }
+  };
+
+  const handleChangeOpen = (newValue: boolean) => {
+    setOpen(newValue);
+  };
+
+  const handleToggle = (newOpen: boolean) => {
+    handleChangeOpen(newOpen);
+    if (!newOpen && selectedItem) setSelectedSubItem(undefined);
+  };
+
+  return (
+    <LayoutContainer>
+      <Box sx={{ display: "flex" }}>
+        <Sidebar onSelect={handleSelect} open={open} onToggle={handleToggle} />
+        <Box>
+          <Panel
+            selectedItem={selectedItem}
+            menuItems={menuItems}
+            onSelect={handleSelect}
+            open={open}
+            onToggle={handleChangeOpen}
+          />
+        </Box>
+      </Box>
+      <MainContent sidebarOpen={sidebarOpen} open={open} selectedItem={selectedItem}>
+        <Header />
+        <LayoutContent>{children}</LayoutContent>
+      </MainContent>
+    </LayoutContainer>
+  );
+}

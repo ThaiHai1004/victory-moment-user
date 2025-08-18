@@ -1,0 +1,45 @@
+{
+  "common": {
+    "upload_avatar": "Tải ảnh đại diện"
+  },
+  "HomePage": {
+    "title": "Trang chủ",
+    "about": "Đi đến trang About"
+  },
+  "AboutPage": {
+    "title": "Trang About!",
+    "des": "Chào mừng bạn đến about page"
+  },
+  "PersonalSetting": {
+    "title": "Trang cài đặt thông tin cá nhân",
+    "label": {
+      "firstName": "Họ",
+      "lastName": "Tên",
+      "name": "Tên",
+      "displayName": "Tên hiển thị",
+      "email": "Email",
+      "phoneNumber": "Số điện thoại"
+    },
+    "placeholder": {
+      "firstName": "Nhập họ",
+      "lastName": "Nhập tên",
+      "name": "Nhập tên",
+      "displayName": "Nhập tên hiển thị",
+      "email": "Nhập email",
+      "phoneNumber": "Nhập số điện thoại"
+    }
+  },
+  "LanguageSetting": {
+    "title": "Ngôn ngữ",
+    "desc": "Ngôn ngữ mặc định"
+  },
+  "PolicySetting": {
+    "title": "Điều khoản & Chính sách",
+    "term": "Điều khoản sử dụng",
+    "policy": "Chính sách bảo mật"
+  },
+  "NotificationSetting": {
+    "title": "Thông báo",
+    "desc": "Thông báo mặc định"
+  }
+}

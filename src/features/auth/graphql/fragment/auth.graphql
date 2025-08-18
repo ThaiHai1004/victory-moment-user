@@ -1,0 +1,16 @@
+fragment Me on user_profile {
+  id
+  firstName
+  lastName
+  displayName
+  phoneNumber
+  email
+  avatarUrl
+  settings
+  status
+  createdAt
+  createdBy
+  updatedAt
+  updatedBy
+  settings
+}

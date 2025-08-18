@@ -1,0 +1,15 @@
+mutation UpdateMe($form: UpdateMeInput!) {
+  updateMe(form: $form) {
+    message
+  }
+}
+
+mutation GeneratedSignedUrl($data: SignedURLInput!) {
+  generateSignedUrl(form: $data) {
+    urls {
+      download
+      upload
+      object
+    }
+  }
+}

@@ -1,0 +1,22 @@
+.login-layout {
+  display: flex;
+  height: 100vh;
+  background-color: #141718;
+}
+
+.auth-left-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 30%;
+}
+
+.auth-right-panel {
+  background-color: "#141718";
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 70%;
+}
