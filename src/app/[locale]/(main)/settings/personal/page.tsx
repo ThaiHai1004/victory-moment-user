@@ -1,22 +1,23 @@
 "use client";
 
+import { setProfileCookieOnServer } from "@/app/actions";
 import UserForm from "@/features/settings/components/UserForm";
 import { useGeneratedSignedUrlMutation, useUpdateMeMutation } from "@/features/settings/hooks/model";
+import { setUserDataDefault } from "@/features/settings/utils";
 import { withMutation } from "@/graphql/graphql-utils";
 import useError from "@/hooks/useError";
+import useUploadFile from "@/hooks/useUploadFile";
+import { RootState } from "@/store/store";
 import { IAvatarData, IUserFormSubmit } from "@/types/models/user";
 import { Box } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { omit } from "radash";
+import { useMemo, useState } from "react";
+import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import avatarDefault from "../../../../../../public/images/avatar-default.png";
 import backgroundPersonal from "../../../../../../public/images/background-personal.svg";
 import "./styles.css";
-import { useSelector } from "react-redux";
-import { RootState } from "@/store/store";
-import { useMemo, useState } from "react";
-import { setUserDataDefault } from "@/features/settings/utils";
-import useUploadFile from "@/hooks/useUploadFile";
 
 const PersonalSettingContainer = styled("div")(({ theme }) => ({
   position: "relative",
@@ -95,9 +96,13 @@ export default function PersonalSetting() {
         form: dataSend,
       },
     })
-      .then((result) => {
+      .then(async (result) => {
         toast.success(result.updateMe.message);
         setAvatarData({ ...avatarData, file: null });
+        await setProfileCookieOnServer({
+          ...profile,
+          dataSend,
+        });
         setLoading(false);
       })
       .catch((err) => {

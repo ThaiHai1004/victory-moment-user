@@ -1,13 +1,13 @@
-import '@/app/globals.css'; // Ensure global styles are applied
-import { AuthProvider } from '@/components/common/Provider';
-import { ProviderStore } from '@/components/common/ProviderStore';
-import { createDynamicRouting } from '@/i18n/routing';
-import { CookiesKey } from '@/types/models';
-import { NextIntlClientProvider, hasLocale } from 'next-intl';
-import { cookies } from 'next/headers';
-import { notFound } from 'next/navigation';
-import { ToastContainer } from 'react-toastify';
-import { ProviderApollo } from '../../components/common/ProviderApollo';
+import "@/app/globals.css"; // Ensure global styles are applied
+import { AuthProvider } from "@/components/common/Provider";
+import { ProviderStore } from "@/components/common/ProviderStore";
+import { createDynamicRouting } from "@/i18n/routing";
+import { CookiesKey } from "@/types/models";
+import { NextIntlClientProvider, hasLocale } from "next-intl";
+import { cookies } from "next/headers";
+import { notFound } from "next/navigation";
+import { ToastContainer } from "react-toastify";
+import { ProviderApollo } from "../../components/common/ProviderApollo";
 
 export default async function LocaleLayout({
   children,
@@ -30,6 +30,8 @@ export default async function LocaleLayout({
       profile = JSON.parse(rawValue);
     } catch {}
   }
+
+  console.log("LocaleLayout profile =====>", profile);
 
   const preloadedState = {
     authUser: { current: profile },

@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import { deleteProfileCookie } from '@/app/actions';
-import authSlice from '@/features/auth/authSlice';
-import { AccountCircle, Notifications as NotificationsIcon } from '@mui/icons-material';
-import LogoutIcon from '@mui/icons-material/Logout';
-import { AppBar, Badge, IconButton, Toolbar } from '@mui/material';
-import { useRouter } from 'next/navigation';
-import React from 'react';
-import { useDispatch } from 'react-redux';
+import { deleteProfileCookie } from "@/app/actions";
+import authSlice from "@/features/auth/authSlice";
+import { AccountCircle, Notifications as NotificationsIcon } from "@mui/icons-material";
+import LogoutIcon from "@mui/icons-material/Logout";
+import { AppBar, Badge, IconButton, Toolbar } from "@mui/material";
+import { useRouter } from "next/navigation";
+import React from "react";
+import { useDispatch } from "react-redux";
 
 const Header: React.FC = () => {
   const dispatch = useDispatch();
@@ -42,16 +42,16 @@ const Header: React.FC = () => {
           color="inherit"
           sx={{ ml: 1 }}
           // Thêm hành động cho avatar (ví dụ: mở profile)
-          onClick={() => console.log('Profile clicked')}
+          onClick={() => console.log("Profile clicked")}
         >
           <AccountCircle />
         </IconButton>
         <IconButton
           color="inherit"
           sx={{ ml: 1 }}
-          onClick={() => {
+          onClick={async () => {
             dispatch(authSlice.actions.logout());
-            deleteProfileCookie();
+            await deleteProfileCookie();
             setTimeout(() => {
               router.push(`/login`);
             }, 300);

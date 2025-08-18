@@ -1,5 +1,6 @@
 "use client";
 
+import { setProfileCookieOnServer } from "@/app/actions";
 import LanguageSwitcher from "@/components/common/LanguageSwitcher";
 import { useUpdateMeMutation } from "@/features/settings/hooks/model";
 import { withMutation } from "@/graphql/graphql-utils";
@@ -27,6 +28,7 @@ export default function LanguageSetting() {
   const router = useRouter();
   const pathname = usePathname();
   const profile = useSelector((state: RootState) => state.authUser.current);
+  console.log("profile =====>", profile);
   const [value, setValue] = useState<boolean>(Boolean(profile?.settings.language === "vi"));
   const [loading, setLoading] = useState<boolean>(false);
 
@@ -39,9 +41,13 @@ export default function LanguageSetting() {
         form: { settings: { ...profile?.settings, language: data } },
       },
     })
-      .then((result) => {
+      .then(async (result) => {
         toast.success(result.updateMe.message);
         setLoading(false);
+        await setProfileCookieOnServer({
+          ...profile,
+          settings: { ...profile?.settings, language: data },
+        });
         router.replace(pathname, { locale: data });
       })
       .catch((err) => {

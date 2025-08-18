@@ -1,5 +1,6 @@
 "use client";
 
+import { setProfileCookieOnServer } from "@/app/actions";
 import { useUpdateMeMutation } from "@/features/settings/hooks/model";
 import { withMutation } from "@/graphql/graphql-utils";
 import useError from "@/hooks/useError";
@@ -36,9 +37,13 @@ export default function NotificationSetting() {
         form: { settings: { ...profile?.settings, notificationEnabled: data } },
       },
     })
-      .then((result) => {
+      .then(async (result) => {
         toast.success(result.updateMe.message);
         setLoading(false);
+        await setProfileCookieOnServer({
+          ...profile,
+          settings: { ...profile?.settings, notificationEnabled: data },
+        });
       })
       .catch((err) => {
         toast.error(getGraphQLErrorMessage(err));

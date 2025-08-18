@@ -1,7 +1,7 @@
-'use server';
+"use server";
 
-import { cookieExpires, CookiesKey } from '@/types/models';
-import { cookies } from 'next/headers';
+import { cookieExpires, CookiesKey } from "@/types/models";
+import { cookies } from "next/headers";
 
 export async function setProfileCookieOnServer(payload: any) {
   try {
@@ -23,7 +23,7 @@ export async function setProfileCookieOnServer(payload: any) {
     });
     return { success: true };
   } catch (err) {
-    console.log('err ========>', err);
+    console.log("err ========>", err);
   }
 }
 
@@ -53,7 +53,7 @@ export async function setCookieTokenOnServer(data: any) {
     //     expires: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
     //   },
     // );
-    console.log('start set cookie ====>');
+    console.log("start set cookie ====>");
     cookie.set({
       name: CookiesKey.AccessToken,
       value: JSON.stringify({
@@ -65,14 +65,14 @@ export async function setCookieTokenOnServer(data: any) {
       secure: true,
       expires: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
     });
-    console.log('end set cookie ====>');
+    console.log("end set cookie ====>");
     return { success: true };
   } catch (err) {
-    console.log('err setCookieTokenOnServer ========>', err);
+    console.log("err setCookieTokenOnServer ========>", err);
   }
 }
 
 export async function testCookies() {
   const cookie = await cookies();
-  cookie.set('test coookies', 'Hello worl');
+  cookie.set("test coookies", "Hello worl");
 }
