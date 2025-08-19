@@ -112,9 +112,9 @@ export default async function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL(`/${locale}`, request.url));
   }
 
-  if (!isAuthenticated && !isPublicRoute) {
-    return NextResponse.redirect(new URL(`/login`, request.url));
-  }
+  // if (!isAuthenticated && !isPublicRoute) {
+  //   return NextResponse.redirect(new URL(`/login`, request.url));
+  // }
 
   const language = user?.settings?.language;
   console.log(language);

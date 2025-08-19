@@ -1,17 +1,16 @@
-import NextAuth, { NextAuthOptions } from 'next-auth';
-import FacebookProvider from 'next-auth/providers/facebook';
-import GoogleProvider from 'next-auth/providers/google';
-import LinkedInProvider from 'next-auth/providers/linkedin';
+import NextAuth, { NextAuthOptions } from "next-auth";
+import FacebookProvider from "next-auth/providers/facebook";
+import GoogleProvider from "next-auth/providers/google";
+import LinkedInProvider from "next-auth/providers/linkedin";
 
-console.log('Check NextAuth Environment Status:', {
-  NEXTAUTH_URL: process.env.NEXTAUTH_URL || 'Not set',
-  FACEBOOK_CLIENT_ID: process.env.FACEBOOK_CLIENT_ID ? '✓' : '✗ Missing',
-  FACEBOOK_CLIENT_SECRET: process.env.FACEBOOK_CLIENT_SECRET ? '✓' : '✗ Missing',
-  GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID ? '✓' : '✗ Missing',
-  GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET ? '✓' : '✗ Missing',
-  LINKEDIN_CLIENT_ID: process.env.LINKEDIN_CLIENT_ID ? '✓' : '✗ Missing',
-  LINKEDIN_CLIENT_SECRET: process.env.LINKEDIN_CLIENT_SECRET ? '✓' : '✗ Missing',
-  SECRET: process.env.SECRET ? '✓' : '✗ Missing',
+console.log("Check NextAuth Environment Status:", {
+  NEXTAUTH_URL: process.env.NEXTAUTH_URL || "Not set",
+  FACEBOOK_CLIENT_ID: process.env.FACEBOOK_CLIENT_ID ? process.env.FACEBOOK_CLIENT_ID : "✗ Missing",
+  FACEBOOK_CLIENT_SECRET: process.env.FACEBOOK_CLIENT_SECRET ? process.env.FACEBOOK_CLIENT_SECRET : "✗ Missing",
+  GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID ? "✓" : "✗ Missing",
+  GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET ? "✓" : "✗ Missing",
+  LINKEDIN_CLIENT_ID: process.env.LINKEDIN_CLIENT_ID ? "✓" : "✗ Missing",
+  LINKEDIN_CLIENT_SECRET: process.env.LINKEDIN_CLIENT_SECRET ? "✓" : "✗ Missing",
 });
 
 const authOptions: NextAuthOptions = {
@@ -19,26 +18,27 @@ const authOptions: NextAuthOptions = {
     FacebookProvider({
       clientId: process.env.FACEBOOK_CLIENT_ID!,
       clientSecret: process.env.FACEBOOK_CLIENT_SECRET!,
-      authorization: {
-        params: {
-          scope: 'public_profile',
-          response_type: 'code',
-        },
-      },
-      profile(profile) {
-        return {
-          id: profile.id,
-          name: profile.name,
-          image: profile.picture?.data?.url ?? null,
-        };
-      },
+      // authorization: {
+      //   params: {
+      //     scope: "public_profile,email",
+      //     response_type: "code",
+      //   },
+      // },
+      // profile(profile) {
+      //   return {
+      //     id: profile.id,
+      //     name: profile.name,
+      //     image: profile.picture?.data?.url ?? null,
+      //     email: profile.email,
+      //   };
+      // },
     }),
     GoogleProvider({
       clientId: process.env.GOOGLE_CLIENT_ID!,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
       authorization: {
         params: {
-          response_type: 'code',
+          response_type: "code",
         },
       },
       profile(profile) {
@@ -50,18 +50,21 @@ const authOptions: NextAuthOptions = {
       },
     }),
     LinkedInProvider({
-      id: 'linkedin',
-      name: 'LinkedIn',
+      id: "linkedin",
+      name: "LinkedIn",
+      issuer: "https://www.linkedin.com",
+      wellKnown: "https://www.linkedin.com/oauth/.well-known/openid-configuration",
       clientId: process.env.LINKEDIN_CLIENT_ID!,
       clientSecret: process.env.LINKEDIN_CLIENT_SECRET!,
       authorization: {
-        url: 'https://www.linkedin.com/oauth/v2/authorization',
+        url: "https://www.linkedin.com/oauth/v2/authorization",
         params: {
-          scope: 'openid profile email',
-          response_type: 'code',
-          redirect_uri: `${process.env.NEXTAUTH_URL}/api/auth/callback/linkedin`,
+          scope: "openid profile email",
+          response_type: "code",
         },
       },
+      // issuer: "https://www.linkedin.com",
+      // jwks_endpoint: "https://www.linkedin.com/oauth/openid/jwks",
       profile(profile) {
         return {
           id: profile.sub,
@@ -72,48 +75,48 @@ const authOptions: NextAuthOptions = {
       },
     }),
   ],
-  secret: process.env.SECRET,
-  session: { strategy: 'jwt' },
-  useSecureCookies: true,
-  cookies: {
-    sessionToken: {
-      name: '__Secure-next-auth.session-token',
-      options: { httpOnly: true, sameSite: 'lax', path: '/', secure: true },
-    },
-    callbackUrl: {
-      name: '__Secure-next-auth.callback-url',
-      options: { sameSite: 'lax', path: '/', secure: true },
-    },
-    csrfToken: {
-      name: '__Host-next-auth.csrf-token',
-      options: { httpOnly: true, sameSite: 'lax', path: '/', secure: true },
-    },
-  },
+  secret: process.env.NEXTAUTH_SECRET,
+  session: { strategy: "jwt" },
+  // useSecureCookies: true,
+  // cookies: {
+  //   sessionToken: {
+  //     name: "__Secure-next-auth.session-token",
+  //     options: { httpOnly: true, sameSite: "lax", path: "/", secure: true },
+  //   },
+  //   callbackUrl: {
+  //     name: "__Secure-next-auth.callback-url",
+  //     options: { sameSite: "lax", path: "/", secure: true },
+  //   },
+  //   csrfToken: {
+  //     name: "__Host-next-auth.csrf-token",
+  //     options: { httpOnly: true, sameSite: "lax", path: "/", secure: true },
+  //   },
+  // },
   callbacks: {
     async redirect({ url, baseUrl }) {
-      console.log('redirect -> url:', url, 'baseUrl:', baseUrl);
+      console.log("redirect -> url:", url, "baseUrl:", baseUrl);
       return url.startsWith(baseUrl) ? url : baseUrl;
     },
     async session({ session, token }) {
-      console.log('session:', session, 'token:', token);
+      console.log("session:", session, "token:", token);
       return session;
     },
     async jwt({ token, account }) {
       if (account) token.accessToken = account.access_token;
-      console.log('jwt token:', token);
+      console.log("jwt token:", token);
       return token;
     },
   },
   debug: true,
   logger: {
     error(code, metadata) {
-      console.error('AUTH ERROR', code, metadata);
+      console.error("AUTH ERROR", code, metadata);
     },
     warn(code) {
-      console.warn('AUTH WARN', code);
+      console.warn("AUTH WARN", code);
     },
     debug(code, metadata) {
-      console.log('AUTH DEBUG', code, metadata);
+      console.log("AUTH DEBUG", code, metadata);
     },
   },
 };
