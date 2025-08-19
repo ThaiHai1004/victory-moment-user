@@ -31,8 +31,6 @@ export default async function LocaleLayout({
     } catch {}
   }
 
-  console.log("LocaleLayout profile =====>", profile);
-
   const preloadedState = {
     authUser: { current: profile },
   };
