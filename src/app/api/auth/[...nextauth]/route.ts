@@ -18,20 +18,20 @@ const authOptions: NextAuthOptions = {
     FacebookProvider({
       clientId: process.env.FACEBOOK_CLIENT_ID!,
       clientSecret: process.env.FACEBOOK_CLIENT_SECRET!,
-      // authorization: {
-      //   params: {
-      //     scope: "public_profile,email",
-      //     response_type: "code",
-      //   },
-      // },
-      // profile(profile) {
-      //   return {
-      //     id: profile.id,
-      //     name: profile.name,
-      //     image: profile.picture?.data?.url ?? null,
-      //     email: profile.email,
-      //   };
-      // },
+      authorization: {
+        params: {
+          scope: "public_profile",
+          response_type: "code",
+        },
+      },
+      profile(profile) {
+        return {
+          id: profile.id,
+          name: profile.name,
+          image: profile.picture?.data?.url ?? null,
+          email: profile.email,
+        };
+      },
     }),
     GoogleProvider({
       clientId: process.env.GOOGLE_CLIENT_ID!,
