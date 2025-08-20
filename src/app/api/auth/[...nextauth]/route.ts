@@ -1,3 +1,7 @@
+import { setCookieTokenOnServer, setProfileCookieOnServer } from "@/app/actions";
+import { setAccessToken } from "@/graphql/jwt/storage";
+import { END_POINT_LOGIN_LINKEDIN } from "@/types/auth/api";
+import { fetchMe } from "@/utils/authApi";
 import NextAuth, { NextAuthOptions } from "next-auth";
 import FacebookProvider from "next-auth/providers/facebook";
 import GoogleProvider from "next-auth/providers/google";
@@ -28,7 +32,6 @@ const authOptions: NextAuthOptions = {
         return {
           id: profile.id,
           name: profile.name,
-          image: profile.picture?.data?.url ?? null,
           email: profile.email,
         };
       },
@@ -94,31 +97,51 @@ const authOptions: NextAuthOptions = {
   // },
   callbacks: {
     async redirect({ url, baseUrl }) {
-      console.log("redirect -> url:", url, "baseUrl:", baseUrl);
       return url.startsWith(baseUrl) ? url : baseUrl;
     },
     async session({ session, token }) {
-      console.log("session:", session, "token:", token);
       return session;
     },
     async jwt({ token, account }) {
       if (account) token.accessToken = account.access_token;
-      console.log("jwt token:", token);
+      if (account?.provider === "linkedin") {
+        try {
+          const result = await fetch(END_POINT_LOGIN_LINKEDIN, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ accessToken: token.accessToken }),
+          });
+          const data = await result.json();
+          setAccessToken({
+            access_token: data.accessToken,
+            refresh_token: data.refreshToken,
+            expires_in: data.expiresIn,
+          });
+          const profile = await fetchMe(data.accessToken);
+          console.log("profile =============>", profile);
+          if (typeof profile !== "number" && profile?.user_profile) {
+            await setProfileCookieOnServer(profile.user_profile[0]);
+          }
+          await setCookieTokenOnServer(data);
+        } catch (error) {}
+      }
       return token;
     },
   },
   debug: true,
-  logger: {
-    error(code, metadata) {
-      console.error("AUTH ERROR", code, metadata);
-    },
-    warn(code) {
-      console.warn("AUTH WARN", code);
-    },
-    debug(code, metadata) {
-      console.log("AUTH DEBUG", code, metadata);
-    },
-  },
+  // logger: {
+  //   error(code, metadata) {
+  //     console.error("AUTH ERROR", code, metadata);
+  //   },
+  //   warn(code) {
+  //     console.warn("AUTH WARN", code);
+  //   },
+  //   debug(code, metadata) {
+  //     console.log("AUTH DEBUG", code, metadata);
+  //   },
+  // },
 };
 
 const handler = NextAuth(authOptions);

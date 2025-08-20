@@ -12,40 +12,29 @@ const PUBLIC_ROUTES = ["/login"];
 
 export default async function middleware(request: NextRequest) {
   const cookieStore = await cookies();
-  const allCookies = request.cookies.getAll();
-  console.log("env =====>", process.env.NEXT_PUBLIC_BASE_URL);
-  console.log("request =====>", request);
-  console.log("request.nextUrl =====>", request.nextUrl);
 
   const { pathname } = request.nextUrl;
-  console.log("allCookies =====>", allCookies);
-
-  console.log("request.cookie =====>", request.cookies);
 
   const pathNameBefore = request.cookies.get(CookiesKey.PathName)?.value;
-  // cookieStore.set(CookiesKey.PathName, pathname, {
-  //   ...(process.env.NEXT_PUBLIC_ENV === ENV_PROD
-  //     ? {
-  //         httpOnly: true,
-  //         sameSite: 'lax',
-  //       }
-  //     : {}),
-  //   expires: cookieExpires,
-  // });
+  cookieStore.set(CookiesKey.PathName, pathname, {
+    ...(process.env.NEXT_PUBLIC_ENV === ENV_PROD
+      ? {
+          httpOnly: true,
+          sameSite: "lax",
+        }
+      : {}),
+    expires: cookieExpires,
+  });
 
   // Set Auth User
   const accessToken = request.cookies.get(CookiesKey.AccessToken);
-  console.log("accessToken =====>", accessToken);
   // console.log('pathNameBefore =====>', pathNameBefore);
-  console.log("pathname =====>", pathname);
 
   let profile;
   if (accessToken && pathNameBefore === pathname) {
-    console.log("refetch =====>");
     const accessTokenData = accessToken?.value ? JSON.parse(accessToken?.value ?? "").access_token : "";
     let data = await fetchMe(accessTokenData);
 
-    console.log("data =====>", data);
     // Logic refresh token
     if (typeof data === "number" && data === StatusApiCode.Unauthorized) {
       const dataRefresh = await fetchRefreshToken(accessTokenData);
@@ -99,22 +88,17 @@ export default async function middleware(request: NextRequest) {
   // Check auth router
   const user = JSON.parse(request.cookies.get(CookiesKey.AuthUser)?.value || "{}");
   const isAuthenticated = Boolean(user?.id);
-  console.log("isAuthenticated =====>", isAuthenticated);
 
   const isPublicRoute = PUBLIC_ROUTES.some((route) => pathname.startsWith(route));
-  console.log("user profile =====>", profile);
-
   const locale = profile?.settings.language || "en";
-
-  console.log("user locale =====>", user);
 
   if (isAuthenticated && (pathname === `${locale}/login` || pathname === "/login")) {
     return NextResponse.redirect(new URL(`/${locale}`, request.url));
   }
 
-  // if (!isAuthenticated && !isPublicRoute) {
-  //   return NextResponse.redirect(new URL(`/login`, request.url));
-  // }
+  if (!isAuthenticated && !isPublicRoute) {
+    return NextResponse.redirect(new URL(`/login`, request.url));
+  }
 
   const language = user?.settings?.language;
   console.log(language);

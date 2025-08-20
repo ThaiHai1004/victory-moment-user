@@ -139,7 +139,7 @@ export default function AuthRightPanel() {
         // Now you can safely parse the JSON
         // const result = await cookieResponse.json();
         console.log(result);
-        const handleProfile = await setProfileCookieOnServer(profile);
+        await setProfileCookieOnServer(profile);
         setLoading(false);
         setTimeout(() => {
           router.push(`/`);

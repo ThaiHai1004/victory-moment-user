@@ -54,7 +54,7 @@ const Header: React.FC = () => {
             await deleteProfileCookie();
             setTimeout(() => {
               router.push(`/login`);
-            }, 300);
+            }, 0);
           }}
         >
           <LogoutIcon />
