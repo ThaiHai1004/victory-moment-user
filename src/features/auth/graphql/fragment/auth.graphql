@@ -13,4 +13,7 @@ fragment Me on user_profile {
   updatedAt
   updatedBy
   settings
+  facebookId
+  linkedInId
+  googleId
 }

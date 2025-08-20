@@ -1,8 +1,8 @@
-import { GetMeQuery } from '@/data-access/generated/controller-types';
-import { END_POINT_REFRESH_TOKEN } from '@/types/auth/api';
-import { IRefreshTokenResponse, StatusApiCode } from '@/types/auth/auth';
+import { GetMeQuery } from "@/data-access/generated/controller-types";
+import { END_POINT_REFRESH_TOKEN } from "@/types/auth/api";
+import { IRefreshTokenResponse, StatusApiCode } from "@/types/auth/auth";
 
-const PUBLIC_ROUTES = ['/login'];
+const PUBLIC_ROUTES = ["/login"];
 
 const GET_ME_QUERY = `
   query GetMe {
@@ -25,19 +25,22 @@ const GET_ME_QUERY = `
     updatedAt
     updatedBy
     settings
+    facebookId
+    linkedinId
+    googleId
     __typename
   }
 `;
 
 export async function fetchMe(token?: string): Promise<GetMeQuery | null | number> {
   const res = await fetch(process.env.NEXT_PUBLIC_CONTROLLER_URL!, {
-    method: 'POST',
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
       ...(token ? { authorization: `Bearer ${token}` } : {}),
     },
     body: JSON.stringify({ query: GET_ME_QUERY }),
-    cache: 'no-store',
+    cache: "no-store",
   });
 
   if (!res.ok) {
@@ -46,9 +49,9 @@ export async function fetchMe(token?: string): Promise<GetMeQuery | null | numbe
   }
 
   const json = (await res.json()) as { data: GetMeQuery; errors?: any };
-  console.log('json', json);
+  console.log("json", json);
   if (json.errors) {
-    console.error('GraphQL errors:', json.errors);
+    console.error("GraphQL errors:", json.errors);
     return StatusApiCode.Unauthorized;
   }
 
@@ -57,9 +60,9 @@ export async function fetchMe(token?: string): Promise<GetMeQuery | null | numbe
 
 export async function fetchRefreshToken(token?: string): Promise<IRefreshTokenResponse | null> {
   const res = await fetch(END_POINT_REFRESH_TOKEN, {
-    method: 'POST',
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
     body: JSON.stringify({ refreshToken: token! }),
   });
@@ -71,7 +74,7 @@ export async function fetchRefreshToken(token?: string): Promise<IRefreshTokenRe
 
   const json = await res.json();
   if (json.errors) {
-    console.error('Errors:', json.errors);
+    console.error("Errors:", json.errors);
     return null;
   }
 

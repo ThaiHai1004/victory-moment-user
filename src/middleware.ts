@@ -92,18 +92,18 @@ export default async function middleware(request: NextRequest) {
   const isPublicRoute = PUBLIC_ROUTES.some((route) => pathname.startsWith(route));
   const locale = profile?.settings.language || "en";
 
-  if (isAuthenticated && (pathname === `${locale}/login` || pathname === "/login")) {
-    return NextResponse.redirect(new URL(`/${locale}`, request.url));
-  }
+  // if (isAuthenticated && (pathname === `${locale}/login` || pathname === "/login")) {
+  //   return NextResponse.redirect(new URL(`/${locale}`, request.url));
+  // }
 
-  if (!isAuthenticated && !isPublicRoute) {
-    return NextResponse.redirect(new URL(`/login`, request.url));
-  }
+  // if (!isAuthenticated && !isPublicRoute) {
+  //   return NextResponse.redirect(new URL(`/login`, request.url));
+  // }
 
   const language = user?.settings?.language;
   console.log(language);
   // const intlMiddleware = createMiddleware(createDynamicRouting(!isAuthenticated ? localeCookie : locale));
-  const intlMiddleware = createMiddleware(createDynamicRouting(language || "en"));
+  const intlMiddleware = createMiddleware(createDynamicRouting("vi"));
 
   return intlMiddleware(request);
 }

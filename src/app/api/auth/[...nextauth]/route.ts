@@ -24,7 +24,7 @@ const authOptions: NextAuthOptions = {
       clientSecret: process.env.FACEBOOK_CLIENT_SECRET!,
       authorization: {
         params: {
-          scope: "public_profile",
+          scope: "public_profile,email",
           response_type: "code",
         },
       },
@@ -32,6 +32,7 @@ const authOptions: NextAuthOptions = {
         return {
           id: profile.id,
           name: profile.name,
+          image: profile.picture?.data?.url ?? null,
           email: profile.email,
         };
       },

@@ -1,12 +1,12 @@
+import FormItem from "@/components/common/FormItem";
+import NxButton from "@/components/common/NxButton";
+import UploadAvatar from "@/components/common/UploadAvatar";
+import { IAvatarData, IUserFormSubmit } from "@/types/models/user";
 import { Box, InputBase } from "@mui/material";
 import { styled } from "@mui/material/styles";
-import { IAvatarData, IUserFormSubmit } from "@/types/models/user";
 import { useFormik } from "formik";
-import * as Yup from "yup";
-import FormItem from "@/components/common/FormItem";
-import UploadAvatar from "@/components/common/UploadAvatar";
 import { useTranslations } from "next-intl";
-import NxButton from "@/components/common/NxButton";
+import * as Yup from "yup";
 import { userFormDefaultValues } from "../utils";
 
 const BorderInput = styled(Box)(() => ({
@@ -37,7 +37,7 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm
       firstName: Yup.string().required("First name is required"),
       lastName: Yup.string().required("Last name is required"),
       email: Yup.string().required("Email is required").email("Email is not in correct format"),
-      phoneNumber: Yup.string().required("Phone is required"),
+      // phoneNumber: Yup.string().required("Phone is required"),
     }),
     onSubmit,
   });

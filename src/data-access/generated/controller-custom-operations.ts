@@ -17,5 +17,8 @@ export const MeFragmentCustomDoc = gql`
   updatedAt
   updatedBy
   settings
+  facebookId
+  linkedInId
+  googleId
 }
     `;

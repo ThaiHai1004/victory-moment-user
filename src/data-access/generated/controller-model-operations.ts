@@ -18,6 +18,9 @@ export const MeFragmentDoc = gql`
   updatedAt
   updatedBy
   settings
+  facebookId
+  linkedInId
+  googleId
 }
     `;
 export const GetMeDocument = gql`
