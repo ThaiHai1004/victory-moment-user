@@ -1,11 +1,11 @@
 "use client";
 
 import { Box, Typography } from "@mui/material";
-import { useTranslations } from "next-intl";
 import { styled } from "@mui/material/styles";
-import CornerGrid from "./CornerGrid";
-import CupImage from "../../../../public/images/cup.png";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
+import CupImage from "../../../../public/images/cup.png";
+import CornerGrid from "./CornerGrid";
 
 const CornerContainer = styled("div")(({ theme }) => ({
   width: "650px",
@@ -24,7 +24,7 @@ export default function Corner() {
 
   return (
     <CornerContainer>
-      <Box sx={{ display: "flex", alignItems: "center", mt: { sm: 0, xs: 2 }, mb: { xs: 2 } }}>
+      <Box sx={{ display: "flex", alignItems: "center", mt: { sm: 0, xs: 2 }, mb: { xs: 2 }, backgroundColor: "#fff" }}>
         <Typography
           variant="h4"
           sx={{

@@ -5,8 +5,8 @@ import { Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import { useSelector } from "react-redux";
-import FilterSuggestionDate from "./FilterSuggestionDate";
 import Banner from "./Banner";
+import FilterSuggestionDate from "./FilterSuggestionDate";
 import Posts from "./Posts";
 
 const HomeContainer = styled("div")(({ theme }) => ({
@@ -15,6 +15,7 @@ const HomeContainer = styled("div")(({ theme }) => ({
   marginLeft: "auto",
   marginRight: "auto",
   padding: "14px 0px",
+  backgroundColor: "#fff",
   [theme.breakpoints.down("sm")]: {
     width: "-webkit-fill-available",
     padding: "0px 12px",

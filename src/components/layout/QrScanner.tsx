@@ -22,7 +22,6 @@ export default function QrScanner() {
         const codeReader = new BrowserQRCodeReader();
 
         if (videoRef.current && mounted) {
-          // Sử dụng decodeFromVideoDevice và lưu controls để cleanup
           controlsRef.current = await codeReader.decodeFromVideoDevice(
             undefined, // auto chọn camera
             videoRef.current,
