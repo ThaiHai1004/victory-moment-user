@@ -20,6 +20,7 @@ const PersonalSettingContainer = styled("div")(({ theme }) => ({
   width: "500px",
   [theme.breakpoints.down("sm")]: {
     width: "100%",
+    padding: "10px 14px",
   },
 }));
 
@@ -28,7 +29,6 @@ export default function LanguageSetting() {
   const router = useRouter();
   const pathname = usePathname();
   const profile = useSelector((state: RootState) => state.authUser.current);
-  console.log("profile =====>", profile);
   const [value, setValue] = useState<boolean>(Boolean(profile?.settings.language === "vi"));
   const [loading, setLoading] = useState<boolean>(false);
 
@@ -64,7 +64,19 @@ export default function LanguageSetting() {
   return (
     <Box sx={{ backgroundColor: "#fff", display: "flex", justifyContent: "center" }}>
       <PersonalSettingContainer>
-        <Typography variant="h5" sx={{ fontWeight: 600, mt: 1 }}>
+        <Typography
+          variant="h5"
+          sx={{
+            fontWeight: 550,
+            mt: {
+              sm: 1,
+              lg: 2,
+            },
+            "@media (max-width:600px)": {
+              textAlign: "center",
+            },
+          }}
+        >
           {t("title")}
         </Typography>
         <Divider sx={{ mt: 1, mb: 1 }} />

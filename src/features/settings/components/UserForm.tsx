@@ -55,7 +55,17 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm
         return false;
       }}
     >
-      <Box sx={{ marginLeft: "31%", mt: 7, mb: 4 }}>
+      <Box
+        sx={{
+          textAlign: "center",
+          mt: {
+            sm: 4,
+            xs: 4,
+            lg: 8,
+          },
+          mb: 4,
+        }}
+      >
         <UploadAvatar loading={loading} onChange={handleChangeAvatar} />
       </Box>
       <FormItem

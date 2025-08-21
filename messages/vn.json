@@ -1,10 +1,22 @@
 {
   "common": {
-    "upload_avatar": "Tải ảnh đại diện"
+    "upload_avatar": "Tải ảnh đại diện",
+    "filter": {
+      "all": "Cả ngày",
+      "today": "Hôm nay",
+      "yesterday": "Hôm qua",
+      "this_week": "Tuần này",
+      "last_week": "Tuần trước",
+      "this_month": "Tháng này",
+      "last_month": "Tháng trước"
+    },
+    "see_more": "Xem thêm",
+    "collapse": "Thu gọn"
   },
   "HomePage": {
     "title": "Trang chủ",
-    "about": "Đi đến trang About"
+    "about": "Đi đến trang About",
+    "welcome": "Xin chào"
   },
   "AboutPage": {
     "title": "Trang About!",
@@ -41,5 +53,8 @@
   "NotificationSetting": {
     "title": "Thông báo",
     "desc": "Thông báo mặc định"
+  },
+  "CornerPage": {
+    "title": "Giải thưởng của tôi"
   }
 }

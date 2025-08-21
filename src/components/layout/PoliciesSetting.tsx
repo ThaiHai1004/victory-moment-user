@@ -8,7 +8,7 @@ import { useTranslations } from "next-intl";
 
 const PoliciesSettingContainer = styled("div")(({ theme }) => ({
   position: "relative",
-  width: "500px",
+  width: "650px",
   [theme.breakpoints.down("sm")]: {
     width: "100%",
   },
@@ -20,20 +20,31 @@ export default function PoliciesSetting() {
   return (
     <Box sx={{ backgroundColor: "#fff", display: "flex", justifyContent: "center" }}>
       <PoliciesSettingContainer>
-        <Typography variant="h5" sx={{ fontWeight: 600, mt: 1 }}>
+        <Typography
+          variant="h5"
+          sx={{
+            fontWeight: 550,
+            mt: {
+              sm: 1,
+              lg: 2,
+            },
+            "@media (max-width:600px)": {
+              textAlign: "center",
+            },
+          }}
+        >
           {t("title")}
         </Typography>
         <Divider sx={{ mt: 1, mb: 1 }} />
 
         <Box sx={{ mt: 3 }}>
-          b
-          <Accordion>
+          <Accordion sx={{ mb: 2 }}>
             <AccordionSummary expandIcon={<ExpandMoreIcon />} aria-controls="panel1-content" id="panel1-header">
               <Typography component="span" sx={{ fontWeight: 600 }}>
                 {t("term")}
               </Typography>
             </AccordionSummary>
-            <AccordionDetails sx={{ borderTop: "1px solid #E0E2E5" }}>
+            <AccordionDetails sx={{ borderTop: "1px solid #E0E2E5", pt: 3, pb: 3 }}>
               A Terms and Conditions agreement is not required by law, unlike a Privacy Policy, but it's highly
               recommended to have one as you can prevent abuses happening to your website or mobile app, and to limit
               your own liability as the owner of the online business. Without this kind of agreement in place, and
@@ -51,7 +62,7 @@ export default function PoliciesSetting() {
                 {t("policy")}
               </Typography>
             </AccordionSummary>
-            <AccordionDetails sx={{ borderTop: "1px solid #E0E2E5" }}>
+            <AccordionDetails sx={{ borderTop: "1px solid #E0E2E5", pt: 3, pb: 3 }}>
               A Terms and Conditions agreement is not required by law, unlike a Privacy Policy, but it's highly
               recommended to have one as you can prevent abuses happening to your website or mobile app, and to limit
               your own liability as the owner of the online business. Without this kind of agreement in place, and

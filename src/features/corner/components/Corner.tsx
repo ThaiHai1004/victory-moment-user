@@ -1,0 +1,44 @@
+"use client";
+
+import { Box, Typography } from "@mui/material";
+import { useTranslations } from "next-intl";
+import { styled } from "@mui/material/styles";
+import CornerGrid from "./CornerGrid";
+import CupImage from "../../../../public/images/cup.png";
+import Image from "next/image";
+
+const CornerContainer = styled("div")(({ theme }) => ({
+  width: "650px",
+  display: "block",
+  marginLeft: "auto",
+  marginRight: "auto",
+  padding: "14px 0px",
+  [theme.breakpoints.down("sm")]: {
+    width: "-webkit-fill-available",
+    padding: "0px 12px",
+  },
+}));
+
+export default function Corner() {
+  const t = useTranslations("CornerPage");
+
+  return (
+    <CornerContainer>
+      <Box sx={{ display: "flex", alignItems: "center", mt: { sm: 0, xs: 2 }, mb: { xs: 2 } }}>
+        <Typography
+          variant="h4"
+          sx={{
+            fontWeight: 550,
+            lineHeight: 1,
+            mr: 3,
+            wordBreak: "break-word",
+          }}
+        >
+          {t("title")}
+        </Typography>
+        <Image src={CupImage.src} width={80} height={80} alt="cup-image" />
+      </Box>
+      <CornerGrid />
+    </CornerContainer>
+  );
+}

@@ -1,18 +1,14 @@
-import Profile from "@/features/post/post";
-import { Link } from "@/i18n/navigation";
-import { useTranslations } from "next-intl";
+import HomeLayout from "@/features/post/components/HomeLayout";
+import { Box } from "@mui/material";
 
 export const metadata = {
   title: "Victory Moment",
 };
 
 export default function HomePage() {
-  const t = useTranslations("HomePage");
   return (
-    <div>
-      <h1>{t("title")}</h1>
-      <Link href="/about">{t("about")}</Link>
-      <Profile />
-    </div>
+    <Box sx={{ backgroundColor: "#fff" }}>
+      <HomeLayout />
+    </Box>
   );
 }

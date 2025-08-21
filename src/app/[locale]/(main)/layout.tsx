@@ -3,6 +3,12 @@
 import Header from "@/components/common/Header";
 import Panel from "@/components/common/Panel";
 import Sidebar from "@/components/common/SideBar";
+import {
+  ROUTER_SETTING_LANGUAGE,
+  ROUTER_SETTING_NOTIFICATION,
+  ROUTER_SETTING_PERSONAL,
+  ROUTER_SETTING_POLICY,
+} from "@/types/models/path";
 import { COLOR_ICON_LAYOUT } from "@/utils/theme";
 import {
   Notifications as NotificationsIcon,
@@ -63,25 +69,25 @@ export default function MainLayout({ children }: { children: ReactNode }) {
           id: "personal",
           label: "Personal Information",
           icon: <PersonalIcon sx={{ fontSize: 20, color: COLOR_ICON_LAYOUT }} />,
-          link: "/settings/personal",
+          link: ROUTER_SETTING_PERSONAL,
         },
         {
           id: "language",
           label: "Language",
           icon: <TranslateIcon sx={{ fontSize: 20, color: COLOR_ICON_LAYOUT }} />,
-          link: "/settings/language",
+          link: ROUTER_SETTING_LANGUAGE,
         },
         {
           id: "terms",
           label: "Term & Policies",
           icon: <PolicyIcon sx={{ fontSize: 20, color: COLOR_ICON_LAYOUT }} />,
-          link: "/settings/policies",
+          link: ROUTER_SETTING_POLICY,
         },
         {
           id: "notification",
           label: "Notification",
           icon: <NotificationsIcon sx={{ fontSize: 20, color: COLOR_ICON_LAYOUT }} />,
-          link: "/settings/notification",
+          link: ROUTER_SETTING_NOTIFICATION,
         },
       ],
     },

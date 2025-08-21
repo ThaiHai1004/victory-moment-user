@@ -1,10 +1,22 @@
 {
   "common": {
-    "upload_avatar": "Tải ảnh đại diện"
+    "upload_avatar": "Upload avatar",
+    "filter": {
+      "all": "All day",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "this_week": "This week",
+      "last_week": "Last week",
+      "this_month": "This month",
+      "last_month": "Last month"
+    },
+    "see_more": "See more",
+    "collapse": "Collapse"
   },
   "HomePage": {
-    "title": "Hello world!",
-    "about": "Go to the about page"
+    "title": "Home",
+    "about": "Go to the about page",
+    "welcome": "Hello"
   },
   "AboutPage": {
     "title": "About Page!",
@@ -41,5 +53,8 @@
   "NotificationSetting": {
     "title": "Notification",
     "desc": "Default notification"
+  },
+  "CornerPage": {
+    "title": "My Corner"
   }
 }
