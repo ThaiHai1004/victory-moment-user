@@ -26,7 +26,6 @@ export default function NotificationSetting() {
   const t = useTranslations("NotificationSetting");
   const profile = useSelector((state: RootState) => state.authUser.current);
   const [loading, setLoading] = useState<boolean>(false);
-  console.log("profile", profile);
 
   const [updateMeMutation] = useUpdateMeMutation();
   const { getGraphQLErrorMessage } = useError();
@@ -59,7 +58,19 @@ export default function NotificationSetting() {
   return (
     <Box sx={{ backgroundColor: "#fff", display: "flex", justifyContent: "center" }}>
       <NotificationSettingContainer>
-        <Typography variant="h5" sx={{ fontWeight: 600, mt: 1 }}>
+        <Typography
+          variant="h5"
+          sx={{
+            fontWeight: 550,
+            mt: {
+              sm: 1,
+              lg: 2,
+            },
+            "@media (max-width:600px)": {
+              textAlign: "center",
+            },
+          }}
+        >
           {t("title")}
         </Typography>
         <Divider sx={{ mt: 1, mb: 1 }} />

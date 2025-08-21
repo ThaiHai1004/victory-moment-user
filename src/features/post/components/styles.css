@@ -1,0 +1,11 @@
+@media only screen and (max-width: 600px) {
+  .filter-container {
+    width: 400px;
+  }
+}
+
+@media only screen and (max-width: 390px) {
+  .filter-container {
+    width: 360px;
+  }
+}

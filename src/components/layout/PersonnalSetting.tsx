@@ -15,6 +15,8 @@ import { omit } from "radash";
 import { useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
+import avatarDefault from "../../../public/images/avatar-default.png";
+import backgroundPersonal from "../../../public/images/background-personal.svg";
 import "./styles.css";
 
 const PersonalSettingContainer = styled("div")(({ theme }) => ({
@@ -25,10 +27,15 @@ const PersonalSettingContainer = styled("div")(({ theme }) => ({
   },
 }));
 
-const Image = styled("img")(({ theme }) => ({
+const Image = styled("div")(({ theme }) => ({
   width: "500px",
+  height: "210px",
+  backgroundSize: "cover",
+  backgroundRepeat: "no-repeat",
+  backgroundImage: `url(${backgroundPersonal.src})`,
   [theme.breakpoints.down("sm")]: {
     width: "100%",
+    backgroundSize: "contain",
   },
 }));
 
@@ -112,9 +119,9 @@ export default function PersonalSetting() {
   return (
     <Box sx={{ backgroundColor: "#fff", display: "flex", justifyContent: "center" }}>
       <PersonalSettingContainer>
-        <Image src="/images/background-personal.svg" alt="bg-personal" />
+        <Image />
         <img
-          src={avatarData.preview || defaultValues?.avatarUrl || "/images/avatar-default.png"}
+          src={avatarData.preview || defaultValues?.avatarUrl || avatarDefault.src}
           width={110}
           height={110}
           className="avatar-img"

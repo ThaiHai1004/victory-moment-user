@@ -134,6 +134,7 @@ export default function LanguageSwitcher({ value, setValue, isChange = true, loa
         <FormGroup>
           <FormControlLabel
             label=""
+            sx={{ m: 0 }}
             onChange={handleChange}
             control={<MaterialUISwitch sx={{ m: 1 }} defaultChecked={valueDefault.current} disabled={loading} />}
           />

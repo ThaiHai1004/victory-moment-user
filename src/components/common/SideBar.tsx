@@ -8,6 +8,7 @@ import {
   Policy as PolicyIcon,
   Settings as SettingsIcon,
   Translate as TranslateIcon,
+  Home as HomeIcon,
 } from "@mui/icons-material";
 import {
   Collapse,
@@ -21,6 +22,8 @@ import {
 } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
+import { ROUTER_HOME } from "@/types/models/path";
 
 // Styled components
 const StyledDrawer = styled(Drawer)(({ theme }) => ({
@@ -51,6 +54,7 @@ interface MenuItem {
   id: string;
   icon: React.ReactElement;
   label: string;
+  link: string;
   subItems?: { id: string; label: string; content?: React.ReactNode }[];
 }
 
@@ -63,10 +67,12 @@ interface SidebarProps {
 
 const Sidebar: React.FC<SidebarProps> = ({
   menuItems = [
+    { id: "home", icon: <HomeIcon sx={{ fontSize: 24, color: "white" }} />, label: "Home", link: ROUTER_HOME },
     {
       id: "settings",
       icon: <SettingsIcon sx={{ fontSize: 24, color: "white" }} />,
       label: "Setting",
+      link: "/settings",
       subItems: [
         { id: "personal", label: "Personal Information" },
         { id: "language", label: "Language" },
@@ -74,13 +80,19 @@ const Sidebar: React.FC<SidebarProps> = ({
         { id: "notification", label: "Notification" },
       ],
     },
-    { id: "language", icon: <TranslateIcon sx={{ fontSize: 24, color: "white" }} />, label: "Language" },
-    { id: "terms", icon: <PolicyIcon sx={{ fontSize: 24, color: "white" }} />, label: "Term & Policies" },
-    { id: "notification", icon: <NotificationsIcon sx={{ fontSize: 24, color: "white" }} />, label: "Notification" },
+    { id: "language", icon: <TranslateIcon sx={{ fontSize: 24, color: "white" }} />, label: "Language", link: "/" },
+    { id: "terms", icon: <PolicyIcon sx={{ fontSize: 24, color: "white" }} />, label: "Term & Policies", link: "/" },
+    {
+      id: "notification",
+      icon: <NotificationsIcon sx={{ fontSize: 24, color: "white" }} />,
+      label: "Notification",
+      link: "/",
+    },
   ],
   onSelect,
   onToggle,
 }) => {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [selectedItem, setSelectedItem] = useState<string | null>(null);
   const [openSubmenu, setOpenSubmenu] = useState<string | null>(null);
@@ -113,7 +125,8 @@ const Sidebar: React.FC<SidebarProps> = ({
                       setOpenSubmenu(openSubmenu === item.id ? null : item.id);
                     }
                   } else {
-                    handleSelect(item.id);
+                    router.push(item.link);
+                    // handleSelect(item.id);
                   }
                 }}
                 sx={{
