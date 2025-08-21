@@ -1,15 +1,15 @@
 "use client";
 
 import { Box, Chip } from "@mui/material";
+import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { styled } from "@mui/material/styles";
 
 import "./styles.css";
 
 const FilterContainer = styled(Box)(({ theme }) => ({
   display: "flex",
-  gap: 1,
+  gap: 6,
   [theme.breakpoints.down("sm")]: {
     display: "flex",
     gap: 8,

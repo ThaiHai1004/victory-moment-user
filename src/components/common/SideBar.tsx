@@ -1,15 +1,14 @@
 "use client";
 
+import { ROUTER_HOME, ROUTER_SCAN } from "@/types/models/path";
 import {
   ExpandLess as ExpandLessIcon,
   ExpandMore as ExpandMoreIcon,
-  MoreVert as MoreVertIcon,
-  Notifications as NotificationsIcon,
-  Policy as PolicyIcon,
-  Settings as SettingsIcon,
-  Translate as TranslateIcon,
   Home as HomeIcon,
+  MoreVert as MoreVertIcon,
+  Settings as SettingsIcon,
 } from "@mui/icons-material";
+import QrCodeScannerIcon from "@mui/icons-material/QrCodeScanner";
 import {
   Collapse,
   Drawer,
@@ -21,9 +20,8 @@ import {
   ListItemText,
 } from "@mui/material";
 import { styled } from "@mui/material/styles";
-import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ROUTER_HOME } from "@/types/models/path";
+import React, { useState } from "react";
 
 // Styled components
 const StyledDrawer = styled(Drawer)(({ theme }) => ({
@@ -69,6 +67,12 @@ const Sidebar: React.FC<SidebarProps> = ({
   menuItems = [
     { id: "home", icon: <HomeIcon sx={{ fontSize: 24, color: "white" }} />, label: "Home", link: ROUTER_HOME },
     {
+      id: "scan-qr",
+      icon: <QrCodeScannerIcon sx={{ fontSize: 24, color: "white" }} />,
+      label: "Scan Qr",
+      link: ROUTER_SCAN,
+    },
+    {
       id: "settings",
       icon: <SettingsIcon sx={{ fontSize: 24, color: "white" }} />,
       label: "Setting",
@@ -80,14 +84,14 @@ const Sidebar: React.FC<SidebarProps> = ({
         { id: "notification", label: "Notification" },
       ],
     },
-    { id: "language", icon: <TranslateIcon sx={{ fontSize: 24, color: "white" }} />, label: "Language", link: "/" },
-    { id: "terms", icon: <PolicyIcon sx={{ fontSize: 24, color: "white" }} />, label: "Term & Policies", link: "/" },
-    {
-      id: "notification",
-      icon: <NotificationsIcon sx={{ fontSize: 24, color: "white" }} />,
-      label: "Notification",
-      link: "/",
-    },
+    // { id: "language", icon: <TranslateIcon sx={{ fontSize: 24, color: "white" }} />, label: "Language", link: "/" },
+    // { id: "terms", icon: <PolicyIcon sx={{ fontSize: 24, color: "white" }} />, label: "Term & Policies", link: "/" },
+    // {
+    //   id: "notification",
+    //   icon: <NotificationsIcon sx={{ fontSize: 24, color: "white" }} />,
+    //   label: "Notification",
+    //   link: "/",
+    // },
   ],
   onSelect,
   onToggle,

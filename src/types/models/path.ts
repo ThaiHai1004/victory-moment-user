@@ -3,3 +3,4 @@ export const ROUTER_SETTING_PERSONAL = "/settings/personal";
 export const ROUTER_SETTING_LANGUAGE = "/settings/language";
 export const ROUTER_SETTING_POLICY = "/settings/policies";
 export const ROUTER_SETTING_NOTIFICATION = "/settings/notification";
+export const ROUTER_SCAN = "/scan";
