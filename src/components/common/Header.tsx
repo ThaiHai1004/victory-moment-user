@@ -2,16 +2,19 @@
 
 import { deleteProfileCookie } from "@/app/actions";
 import authSlice from "@/features/auth/authSlice";
+import { RootState } from "@/store/store";
 import { AccountCircle, Notifications as NotificationsIcon } from "@mui/icons-material";
 import LogoutIcon from "@mui/icons-material/Logout";
 import { AppBar, Badge, IconButton, Toolbar } from "@mui/material";
+import { signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import React from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 const Header: React.FC = () => {
   const dispatch = useDispatch();
   const router = useRouter();
+  const profile = useSelector((state: RootState) => state.authUser.current);
 
   return (
     <AppBar position="static" color="default" elevation={0}>
@@ -50,11 +53,26 @@ const Header: React.FC = () => {
           color="inherit"
           sx={{ ml: 1 }}
           onClick={async () => {
-            dispatch(authSlice.actions.logout());
-            await deleteProfileCookie();
-            setTimeout(() => {
-              router.push(`/login`);
-            }, 0);
+            const handleLocalLogout = async () => {
+              dispatch(authSlice.actions.logout());
+              await deleteProfileCookie();
+              router.push("/login");
+            };
+
+            const handleSocialLogout = async () => {
+              dispatch(authSlice.actions.logout());
+              await deleteProfileCookie();
+              await signOut({
+                redirect: true,
+                callbackUrl: "/login",
+              });
+            };
+
+            if (profile?.linkedInId || profile?.facebookId || profile?.googleId) {
+              await handleSocialLogout();
+            } else {
+              await handleLocalLogout();
+            }
           }}
         >
           <LogoutIcon />

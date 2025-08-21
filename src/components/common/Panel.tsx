@@ -15,9 +15,10 @@ interface PanelProps {
   onSelect?: (itemId: string, subItemId?: string) => void;
   open?: boolean;
   onToggle: (open: boolean) => void;
+  selectedSubItem?: string;
 }
 
-const Panel: React.FC<PanelProps> = ({ selectedItem, menuItems, onSelect, open, onToggle }) => {
+const Panel: React.FC<PanelProps> = ({ selectedItem, menuItems, onSelect, open, onToggle, selectedSubItem }) => {
   const router = useRouter();
 
   const renderContent = () => {
@@ -39,8 +40,9 @@ const Panel: React.FC<PanelProps> = ({ selectedItem, menuItems, onSelect, open, 
                   mb: 1,
                   borderRadius: 6,
                   transition: "background-color 0.3s ease",
+                  backgroundColor: selectedSubItem === subItem.id ? "#E3F2FD" : "transparent",
                   "&:hover": {
-                    backgroundColor: "#F4F5F6",
+                    backgroundColor: selectedSubItem === subItem.id ? "#BBDEFB" : "#F4F5F6",
                     borderColor: "#E0E2E5",
                   },
                 }}
@@ -52,14 +54,16 @@ const Panel: React.FC<PanelProps> = ({ selectedItem, menuItems, onSelect, open, 
                   primary={subItem.label}
                   onClick={() => {
                     onSelect && onSelect(selectedItem, subItem.id);
-                    // onToggle(true);
                     subItem.link && router.push(subItem.link);
                   }}
                   sx={{
                     cursor: "pointer",
                     pl: 2,
-                    "& .MuiTypography-root:hover": {
-                      fontWeight: 900,
+                    "& .MuiTypography-root": {
+                      fontWeight: selectedSubItem === subItem.id ? 600 : 400,
+                      "&:hover": {
+                        fontWeight: 900,
+                      },
                     },
                   }}
                 />

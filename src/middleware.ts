@@ -32,6 +32,7 @@ export default async function middleware(request: NextRequest) {
 
   let profile;
   if (accessToken && pathNameBefore === pathname) {
+    console.log("call fetchMe with accessToken ==============>");
     const accessTokenData = accessToken?.value ? JSON.parse(accessToken?.value ?? "").access_token : "";
     let data = await fetchMe(accessTokenData);
 
@@ -90,20 +91,20 @@ export default async function middleware(request: NextRequest) {
   const isAuthenticated = Boolean(user?.id);
 
   const isPublicRoute = PUBLIC_ROUTES.some((route) => pathname.startsWith(route));
-  const locale = profile?.settings.language || "en";
-
-  // if (isAuthenticated && (pathname === `${locale}/login` || pathname === "/login")) {
-  //   return NextResponse.redirect(new URL(`/${locale}`, request.url));
-  // }
-
-  // if (!isAuthenticated && !isPublicRoute) {
-  //   return NextResponse.redirect(new URL(`/login`, request.url));
-  // }
-
   const language = user?.settings?.language;
   console.log(language);
+  if (isAuthenticated && (pathname === `${language}/login` || pathname === "/login")) {
+    console.log("redirect to home page");
+    return NextResponse.redirect(new URL(`/${language}`, request.url));
+  }
+
+  if (!isAuthenticated && !isPublicRoute) {
+    return NextResponse.redirect(new URL(`/login`, request.url));
+  }
+  console.log("user ==========>", user);
+
   // const intlMiddleware = createMiddleware(createDynamicRouting(!isAuthenticated ? localeCookie : locale));
-  const intlMiddleware = createMiddleware(createDynamicRouting("vi"));
+  const intlMiddleware = createMiddleware(createDynamicRouting(language || "vi"));
 
   return intlMiddleware(request);
 }

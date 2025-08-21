@@ -26,7 +26,7 @@ const GET_ME_QUERY = `
     updatedBy
     settings
     facebookId
-    linkedinId
+    linkedInId
     googleId
     __typename
   }

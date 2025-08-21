@@ -3,16 +3,16 @@
 import Header from "@/components/common/Header";
 import Panel from "@/components/common/Panel";
 import Sidebar from "@/components/common/SideBar";
-import { Box } from "@mui/material";
-import { styled } from "@mui/material/styles";
-import { ReactNode, useRef, useState } from "react";
+import { COLOR_ICON_LAYOUT } from "@/utils/theme";
 import {
   Notifications as NotificationsIcon,
+  PersonalInjury as PersonalIcon,
   Policy as PolicyIcon,
   Translate as TranslateIcon,
-  PersonalInjury as PersonalIcon,
 } from "@mui/icons-material";
-import { COLOR_ICON_LAYOUT, WIDTH_LAYOUT_PANEL } from "@/utils/theme";
+import { Box } from "@mui/material";
+import { styled } from "@mui/material/styles";
+import { ReactNode, useState } from "react";
 
 const LayoutContainer = styled("div")(({}) => ({
   display: "flex",
@@ -50,9 +50,8 @@ const MainContent = styled("main")<MainContentProps>(({ theme, sidebarOpen, open
 
 export default function MainLayout({ children }: { children: ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-
   const [selectedItem, setSelectedItem] = useState<string | undefined>();
-  const [selectedSubItem, setSelectedSubItem] = useState<string | undefined>();
+  const [selectedSubItems, setSelectedSubItems] = useState<Record<string, string>>({});
   const [open, setOpen] = useState(false);
 
   const menuItems = [
@@ -93,22 +92,31 @@ export default function MainLayout({ children }: { children: ReactNode }) {
 
   const handleSelect = (itemId: string, subItemId?: string) => {
     if (subItemId) {
-      setSelectedSubItem(subItemId);
-      setOpen(true);
+      setSelectedSubItems((prev) => ({
+        ...prev,
+        [itemId]: subItemId,
+      }));
     } else {
-      setSelectedItem(itemId === selectedItem ? undefined : itemId);
-      setSelectedSubItem(undefined);
-      setOpen(false);
+      if (itemId === selectedItem) {
+        setSelectedItem(undefined);
+      } else {
+        setSelectedItem(itemId);
+      }
+    }
+  };
+
+  const handleToggle = (newOpen: boolean) => {
+    setOpen(newOpen);
+
+    if (newOpen) {
+      setSelectedItem(undefined);
     }
   };
 
   const handleChangeOpen = (newValue: boolean) => {
-    setOpen(newValue);
-  };
-
-  const handleToggle = (newOpen: boolean) => {
-    handleChangeOpen(newOpen);
-    if (!newOpen && selectedItem) setSelectedSubItem(undefined);
+    if (!newValue && !open) {
+      setSelectedItem(undefined);
+    }
   };
 
   return (
@@ -118,6 +126,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
         <Box>
           <Panel
             selectedItem={selectedItem}
+            selectedSubItem={selectedItem ? selectedSubItems[selectedItem] : undefined}
             menuItems={menuItems}
             onSelect={handleSelect}
             open={open}

@@ -1,6 +1,6 @@
 import { setCookieTokenOnServer, setProfileCookieOnServer } from "@/app/actions";
 import { setAccessToken } from "@/graphql/jwt/storage";
-import { END_POINT_LOGIN_LINKEDIN } from "@/types/auth/api";
+import { END_POINT_LOGIN_FACEBOOK, END_POINT_LOGIN_GOOGLE, END_POINT_LOGIN_LINKEDIN } from "@/types/auth/api";
 import { fetchMe } from "@/utils/authApi";
 import NextAuth, { NextAuthOptions } from "next-auth";
 import FacebookProvider from "next-auth/providers/facebook";
@@ -16,6 +16,47 @@ console.log("Check NextAuth Environment Status:", {
   LINKEDIN_CLIENT_ID: process.env.LINKEDIN_CLIENT_ID ? "✓" : "✗ Missing",
   LINKEDIN_CLIENT_SECRET: process.env.LINKEDIN_CLIENT_SECRET ? "✓" : "✗ Missing",
 });
+
+const handleSocialLogin = async (provider: "linkedin" | "facebook" | "google", accessToken: string) => {
+  try {
+    // Map endpoint theo provider
+    const endpoints: Record<typeof provider, string> = {
+      linkedin: END_POINT_LOGIN_LINKEDIN,
+      facebook: END_POINT_LOGIN_FACEBOOK,
+      google: END_POINT_LOGIN_GOOGLE,
+    };
+
+    const result = await fetch(endpoints[provider], {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ accessToken }),
+    });
+
+    const data = await result.json();
+
+    // Lưu access token vào client
+    setAccessToken({
+      access_token: data.accessToken,
+      refresh_token: data.refreshToken,
+      expires_in: data.expiresIn,
+    });
+
+    // Lấy profile
+    const profile = await fetchMe(data.accessToken);
+    console.log(`[${provider}] profile =============>`, profile);
+
+    if (typeof profile !== "number" && profile?.user_profile) {
+      await setProfileCookieOnServer(profile.user_profile[0]);
+    }
+
+    // Lưu token vào cookie server
+    await setCookieTokenOnServer(data);
+  } catch (error) {
+    console.error(`[${provider}] login error`, error);
+  }
+};
 
 const authOptions: NextAuthOptions = {
   providers: [
@@ -105,28 +146,8 @@ const authOptions: NextAuthOptions = {
     },
     async jwt({ token, account }) {
       if (account) token.accessToken = account.access_token;
-      if (account?.provider === "linkedin") {
-        try {
-          const result = await fetch(END_POINT_LOGIN_LINKEDIN, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({ accessToken: token.accessToken }),
-          });
-          const data = await result.json();
-          setAccessToken({
-            access_token: data.accessToken,
-            refresh_token: data.refreshToken,
-            expires_in: data.expiresIn,
-          });
-          const profile = await fetchMe(data.accessToken);
-          console.log("profile =============>", profile);
-          if (typeof profile !== "number" && profile?.user_profile) {
-            await setProfileCookieOnServer(profile.user_profile[0]);
-          }
-          await setCookieTokenOnServer(data);
-        } catch (error) {}
+      if (account?.provider) {
+        await handleSocialLogin(account.provider as "linkedin" | "facebook" | "google", token.accessToken as string);
       }
       return token;
     },
