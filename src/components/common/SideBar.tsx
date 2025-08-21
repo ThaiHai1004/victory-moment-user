@@ -36,9 +36,9 @@ const StyledDrawer = styled(Drawer)(({ theme }) => ({
       easing: theme.transitions.easing.sharp,
       duration: theme.transitions.duration.enteringScreen,
     }),
-    [theme.breakpoints.down("sm")]: {
-      display: "none",
-    },
+    // [theme.breakpoints.down("sm")]: {
+    //   display: "block",
+    // },
   },
 }));
 
