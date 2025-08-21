@@ -1,7 +1,7 @@
 "use client";
 
 import { RootState } from "@/store/store";
-import { Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import { useSelector } from "react-redux";
@@ -27,24 +27,26 @@ export default function HomeLayout() {
   const profile = useSelector((state: RootState) => state.authUser.current);
 
   return (
-    <HomeContainer>
-      <Typography
-        variant="h4"
-        sx={{
-          fontWeight: 550,
-          mb: 4,
-          mt: {
-            sm: 2,
-            xs: 2,
-          },
-          wordBreak: "break-word",
-        }}
-      >
-        {`${t("welcome")}${Boolean(profile?.displayName) ? `, ${profile?.displayName}` : ""}`}
-      </Typography>
-      <FilterSuggestionDate />
-      <Banner />
-      <Posts />
-    </HomeContainer>
+    <Box sx={{ backgroundColor: "#fff" }}>
+      <HomeContainer>
+        <Typography
+          variant="h4"
+          sx={{
+            fontWeight: 550,
+            mb: 4,
+            mt: {
+              sm: 2,
+              xs: 2,
+            },
+            wordBreak: "break-word",
+          }}
+        >
+          {`${t("welcome")}${Boolean(profile?.displayName) ? `, ${profile?.displayName}` : ""}`}
+        </Typography>
+        <FilterSuggestionDate />
+        <Banner />
+        <Posts />
+      </HomeContainer>
+    </Box>
   );
 }
