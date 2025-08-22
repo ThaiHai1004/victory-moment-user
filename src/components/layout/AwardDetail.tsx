@@ -6,7 +6,8 @@ import { useRequestClaimAwardMutation } from "@/features/award/hooks/model";
 import { useClaimAward } from "@/features/award/hooks/useClaimAward";
 import { useGeneratedSignedUrlMutation } from "@/features/settings/hooks/model";
 import { withMutation } from "@/graphql/graphql-utils";
-import useUploadFile from "@/hooks/useUploadFile";
+import useError from "@/hooks/useError";
+import useUploadMultipleFiles from "@/hooks/useUploadFiles";
 import { Close as CloseIcon, EmojiEvents as TrophyIcon } from "@mui/icons-material";
 import {
   alpha,
@@ -24,6 +25,7 @@ import {
 } from "@mui/material";
 import Image from "next/image";
 import { useState } from "react";
+import { toast } from "react-toastify";
 
 // Define interface for rewardData prop
 interface RewardData {
@@ -328,7 +330,8 @@ export default function AwardDetail({
   });
   const [requestClaimAwardMutation, { loading: requestClaimAwardMutationLoading }] = useRequestClaimAwardMutation();
   const [generatedSignedUrl] = useGeneratedSignedUrlMutation();
-  const { uploadFile } = useUploadFile();
+  const { uploadFiles } = useUploadMultipleFiles();
+  const { catchError } = useError();
 
   const handleClaimReward = async () => {
     setIsShowVerifyDialog(true);
@@ -348,7 +351,14 @@ export default function AwardDetail({
       photos: data.photos,
       reUp: false,
     };
+
+    console.log("data.photos ===>,", data.photos);
     const tempFileImages = data.photos.filter((item) => typeof item !== "string");
+    let uploadedImageUrls: string[] = [];
+    let fileUploadImg: {
+      name: string;
+      url: string;
+    }[] = [];
     if (tempFileImages.length !== 0) {
       const results = await withMutation(generatedSignedUrl)({
         variables: {
@@ -356,34 +366,47 @@ export default function AwardDetail({
         },
       });
 
-      console.log("results ====", results);
+      console.log("results", results);
 
-      // if (results.generateSignedUrl?.urls?.length) {
-      //   const uploadPromises = results.generateSignedUrl.urls.map(async (urlObj, index) => {
-      //     const download_url = urlObj?.download;
-      //     const selectedImage = tempFileImages[index];
+      if (results.generateSignedUrl?.urls?.length) {
+        const uploadPromises = results.generateSignedUrl.urls.map(async (urlObj, index) => {
+          const download_url = urlObj?.download;
+          const selectedImage = tempFileImages[index];
 
-      //     // return uploadFile({
-      //     //   avatar_url: {
-      //     //     file: selectedImage,
-      //     //     download_url
-      //     //   } as UploadFile
-      //     // }, {
-      //     //   path: urlObj?.upload || "",
-      //     // }).then(() => download_url)
-      //     //   .catch((err) => {
-      //     //     //   setLoadingSubmit(false);
+          return uploadFiles(download_url!, [data.photos[index] as File])
+            .then(() => download_url)
+            .catch((err) => {
+              toast.error(catchError(err));
 
-      //     //     return null;
-      //     //   });
-      //   });
+              return;
+            });
 
-      //   uploadedImageUrls = (await Promise.all(uploadPromises)).filter(Boolean) as string[];
-      //   fileUploadImg = uploadedImageUrls.map((url, index) => ({
-      //     url: url,
-      //     name: tempFileImages[index]?.name || `file_${index}`,
-      //   }));
-      // }
+          // return uploadFile({
+          //   avatar_url: {
+          //     file: selectedImage,
+          //     download_url
+          //   } as UploadFile
+          // }, {
+          //   path: urlObj?.upload || "",
+          // }).then(() => download_url)
+          //   .catch((err) => {
+          //     //   setLoadingSubmit(false);
+
+          //     return null;
+          //   });
+        });
+        uploadedImageUrls = (await Promise.all(uploadPromises)).filter(Boolean) as string[];
+        fileUploadImg = uploadedImageUrls.map((url, index) => ({
+          url: url,
+          name: tempFileImages[index]?.name || `file_${index}`,
+        }));
+        console.log("fileUploadImg =====>", fileUploadImg);
+        // uploadedImageUrls = (await Promise.all(uploadPromises)).filter(Boolean) as string[];
+        // fileUploadImg = uploadedImageUrls.map((url, index) => ({
+        //   url: url,
+        //   name: tempFileImages[index]?.name || `file_${index}`,
+        // }));
+      }
     }
     await withMutation(requestClaimAwardMutation)({
       variables: {

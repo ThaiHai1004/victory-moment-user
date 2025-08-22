@@ -1,7 +1,7 @@
 "use client";
 
 import { BrowserQRCodeReader } from "@zxing/browser";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 export default function QrScanner() {
