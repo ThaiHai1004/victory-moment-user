@@ -1,0 +1,465 @@
+"use client";
+
+import { RequestClaimAwardInput } from "@/data-access/generated/controller-types";
+import VerifyAwardDialog from "@/features/award/components/VerifyAwardDialog";
+import { useRequestClaimAwardMutation } from "@/features/award/hooks/model";
+import { useClaimAward } from "@/features/award/hooks/useClaimAward";
+import { useGeneratedSignedUrlMutation } from "@/features/settings/hooks/model";
+import { withMutation } from "@/graphql/graphql-utils";
+import useUploadFile from "@/hooks/useUploadFile";
+import { Close as CloseIcon, EmojiEvents as TrophyIcon } from "@mui/icons-material";
+import {
+  alpha,
+  Box,
+  Button,
+  Chip,
+  CircularProgress,
+  Container,
+  IconButton,
+  Paper,
+  styled,
+  Theme,
+  Typography,
+  useTheme,
+} from "@mui/material";
+import Image from "next/image";
+import { useState } from "react";
+
+// Define interface for rewardData prop
+interface RewardData {
+  id?: string;
+  year: string;
+  title: string;
+  status: string;
+  cupImage: string;
+  backgroundImage: string;
+}
+
+// Define props interface for AwardDetail
+interface AwardDetailProps {
+  onClose?: () => void;
+  rewardData?: RewardData;
+  id?: string;
+}
+
+// Styled Components
+const MainContainer = styled(Box)(({ theme }: { theme: Theme }) => ({
+  minHeight: "100vh",
+  background: "linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 50%, #0f0f0f 100%)",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  padding: theme.spacing(3),
+  position: "relative",
+  overflow: "hidden",
+  [theme.breakpoints.down("md")]: {
+    padding: theme.spacing(2),
+  },
+  [theme.breakpoints.down("sm")]: {
+    padding: theme.spacing(1),
+    minHeight: "100vh",
+  },
+}));
+
+const BackgroundOverlay = styled(Box)<{ backgroundImage: string }>(({ backgroundImage }) => ({
+  position: "absolute",
+  inset: 0,
+  backgroundImage: `url(${backgroundImage})`,
+  backgroundSize: "cover",
+  backgroundPosition: "center",
+  opacity: 0.08,
+  filter: "blur(1px)",
+  "&::after": {
+    content: '""',
+    position: "absolute",
+    inset: 0,
+    background: "radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.3) 70%)",
+  },
+}));
+
+const StyledContainer = styled(Container)(({ theme }: { theme: Theme }) => ({
+  position: "relative",
+  zIndex: 1,
+  maxWidth: "800px !important",
+  [theme.breakpoints.down("lg")]: {
+    maxWidth: "600px !important",
+  },
+  [theme.breakpoints.down("md")]: {
+    maxWidth: "500px !important",
+  },
+  [theme.breakpoints.down("sm")]: {
+    maxWidth: "100% !important",
+    padding: 0,
+  },
+}));
+
+const GlassCard = styled(Paper)(({ theme }: { theme: Theme }) => ({
+  background: `linear-gradient(135deg, ${alpha("#ffffff", 0.12)} 0%, ${alpha("#ffffff", 0.08)} 100%)`,
+  backdropFilter: "blur(25px)",
+  border: `1px solid ${alpha("#ffffff", 0.15)}`,
+  borderRadius: "32px",
+  overflow: "hidden",
+  position: "relative",
+  boxShadow: `
+    0 25px 50px -12px rgba(0, 0, 0, 0.8),
+    0 0 0 1px ${alpha("#ffffff", 0.05)},
+    inset 0 1px 0 ${alpha("#ffffff", 0.1)}
+  `,
+  [theme.breakpoints.down("md")]: {
+    borderRadius: "24px",
+  },
+  [theme.breakpoints.down("sm")]: {
+    borderRadius: "16px",
+    margin: theme.spacing(1),
+  },
+}));
+
+const CloseButton = styled(IconButton)(({ theme }: { theme: Theme }) => ({
+  position: "absolute",
+  top: 24,
+  right: 24,
+  zIndex: 10,
+  width: 48,
+  height: 48,
+  backgroundColor: alpha("#000000", 0.4),
+  backdropFilter: "blur(10px)",
+  color: "rgba(255, 255, 255, 0.7)",
+  border: `1px solid ${alpha("#ffffff", 0.1)}`,
+  transition: "all 0.3s ease",
+  "&:hover": {
+    backgroundColor: alpha("#000000", 0.6),
+    color: "white",
+    transform: "scale(1.05)",
+  },
+  [theme.breakpoints.down("sm")]: {
+    top: 16,
+    right: 16,
+    width: 40,
+    height: 40,
+  },
+}));
+
+const ContentBox = styled(Box)(({ theme }: { theme: Theme }) => ({
+  padding: theme.spacing(8),
+  textAlign: "center",
+  [theme.breakpoints.down("md")]: {
+    padding: theme.spacing(6),
+  },
+  [theme.breakpoints.down("sm")]: {
+    padding: theme.spacing(4),
+  },
+}));
+
+const ClaimChip = styled(Chip)(({ theme }: { theme: Theme }) => ({
+  marginBottom: theme.spacing(4),
+  background: "linear-gradient(135deg, #ffd700 0%, #ffb700 100%)",
+  color: "#1a1a1a",
+  fontWeight: "bold",
+  fontSize: "1rem",
+  padding: theme.spacing(1, 2),
+  height: "auto",
+  borderRadius: "50px",
+  boxShadow: "0 8px 25px rgba(255, 215, 0, 0.25)",
+  [theme.breakpoints.down("sm")]: {
+    fontSize: "0.9rem",
+    marginBottom: theme.spacing(3),
+  },
+}));
+
+const TrophyContainer = styled(Box)(({ theme }: { theme: Theme }) => ({
+  position: "relative",
+  display: "flex",
+  justifyContent: "center",
+  marginBottom: theme.spacing(6),
+  [theme.breakpoints.down("sm")]: {
+    marginBottom: theme.spacing(4),
+  },
+}));
+
+const GoldenRing = styled(Paper)(({ theme }: { theme: Theme }) => ({
+  width: 320,
+  height: 320,
+  borderRadius: "50%",
+  background: "linear-gradient(135deg, #ffd700 0%, #ffb700 30%, #ffa000 70%, #ff8f00 100%)",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  position: "relative",
+  boxShadow: `
+    0 0 60px rgba(255, 215, 0, 0.4),
+    0 0 120px rgba(255, 215, 0, 0.2),
+    inset 0 4px 20px rgba(255, 255, 255, 0.3),
+    inset 0 -4px 20px rgba(0, 0, 0, 0.2)
+  `,
+  "&::before": {
+    content: '""',
+    position: "absolute",
+    inset: 12,
+    borderRadius: "50%",
+    background: "linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%)",
+    boxShadow: "inset 0 0 30px rgba(0, 0, 0, 0.5)",
+  },
+  [theme.breakpoints.down("md")]: {
+    width: 280,
+    height: 280,
+  },
+  [theme.breakpoints.down("sm")]: {
+    width: 240,
+    height: 240,
+    "&::before": {
+      inset: 8,
+    },
+  },
+}));
+
+const TrophyImageBox = styled(Box)(({ theme }: { theme: Theme }) => ({
+  position: "relative",
+  zIndex: 1,
+  width: 220,
+  height: 220,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  [theme.breakpoints.down("md")]: {
+    width: 180,
+    height: 180,
+  },
+  [theme.breakpoints.down("sm")]: {
+    width: 160,
+    height: 160,
+  },
+}));
+
+const YearText = styled(Typography)(({ theme }: { theme: Theme }) => ({
+  color: "#ffd700",
+  fontWeight: "bold",
+  marginBottom: theme.spacing(1),
+  textShadow: "0 0 20px rgba(255, 215, 0, 0.5)",
+  [theme.breakpoints.down("sm")]: {
+    fontSize: "1.2rem",
+  },
+}));
+
+const TitleText = styled(Typography)(({ theme }: { theme: Theme }) => ({
+  color: "white",
+  fontWeight: "bold",
+  marginBottom: theme.spacing(3),
+  textShadow: "0 4px 20px rgba(0, 0, 0, 0.5)",
+  lineHeight: 1.2,
+  [theme.breakpoints.down("md")]: {
+    fontSize: "2rem",
+  },
+  [theme.breakpoints.down("sm")]: {
+    fontSize: "1.5rem",
+    marginBottom: theme.spacing(2),
+  },
+}));
+
+const StatusBox = styled(Box)(({ theme }: { theme: Theme }) => ({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  marginBottom: theme.spacing(5),
+  [theme.breakpoints.down("sm")]: {
+    marginBottom: theme.spacing(4),
+  },
+}));
+
+const StatusText = styled(Typography)(({ theme }: { theme: Theme }) => ({
+  color: "rgba(255, 255, 255, 0.8)",
+  fontWeight: 500,
+  fontSize: "1.1rem",
+  [theme.breakpoints.down("sm")]: {
+    fontSize: "1rem",
+  },
+}));
+
+const ClaimButton = styled(Button)(({ theme }: { theme: Theme }) => ({
+  background: "linear-gradient(135deg, #dc004e 0%, #b8003d 100%)",
+  color: "white",
+  fontWeight: "bold",
+  fontSize: "1.2rem",
+  padding: theme.spacing(2.5, 6),
+  borderRadius: "16px",
+  textTransform: "none",
+  minHeight: "60px",
+  boxShadow: "0 12px 30px rgba(220, 0, 78, 0.4)",
+  transition: "all 0.3s ease",
+  "&:hover": {
+    background: "linear-gradient(135deg, #b8003d 0%, #dc004e 100%)",
+    boxShadow: "0 16px 40px rgba(220, 0, 78, 0.5)",
+    transform: "translateY(-3px)",
+  },
+  "&:disabled": {
+    background: "rgba(255, 255, 255, 0.15)",
+    color: "rgba(255, 255, 255, 0.4)",
+    boxShadow: "none",
+  },
+  [theme.breakpoints.down("md")]: {
+    fontSize: "1.1rem",
+    padding: theme.spacing(2, 4),
+    minHeight: "56px",
+  },
+  [theme.breakpoints.down("sm")]: {
+    fontSize: "1rem",
+    padding: theme.spacing(2, 3),
+    minHeight: "52px",
+    borderRadius: "12px",
+  },
+}));
+
+export default function AwardDetail({
+  onClose,
+  rewardData = {
+    year: "2025",
+    title: "VBSP Club Open 6.2025",
+    status: "Unclaimed",
+    cupImage: "/api/placeholder/300/300",
+    backgroundImage: "/api/placeholder/1200/800",
+  },
+  id = "",
+}: AwardDetailProps) {
+  const theme = useTheme();
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [imageError, setImageError] = useState<boolean>(false);
+  const [isShowVerifyDialog, setIsShowVerifyDialog] = useState<boolean>(false);
+  const { data } = useClaimAward({
+    awardId: id,
+  });
+  const [requestClaimAwardMutation, { loading: requestClaimAwardMutationLoading }] = useRequestClaimAwardMutation();
+  const [generatedSignedUrl] = useGeneratedSignedUrlMutation();
+  const { uploadFile } = useUploadFile();
+
+  const handleClaimReward = async () => {
+    setIsShowVerifyDialog(true);
+  };
+
+  const handleRequestClaimAward = async (data: {
+    firstName: string;
+    lastName: string;
+    phone: string;
+    photos: File[];
+  }) => {
+    const form: RequestClaimAwardInput = {
+      awardId: id,
+      firstName: data.firstName,
+      lastName: data.lastName,
+      phoneNumber: data.phone,
+      photos: data.photos,
+      reUp: false,
+    };
+    const tempFileImages = data.photos.filter((item) => typeof item !== "string");
+    if (tempFileImages.length !== 0) {
+      const results = await withMutation(generatedSignedUrl)({
+        variables: {
+          data: { objects: tempFileImages.map((file) => `award/${file.name}`) },
+        },
+      });
+
+      console.log("results ====", results);
+
+      // if (results.generateSignedUrl?.urls?.length) {
+      //   const uploadPromises = results.generateSignedUrl.urls.map(async (urlObj, index) => {
+      //     const download_url = urlObj?.download;
+      //     const selectedImage = tempFileImages[index];
+
+      //     // return uploadFile({
+      //     //   avatar_url: {
+      //     //     file: selectedImage,
+      //     //     download_url
+      //     //   } as UploadFile
+      //     // }, {
+      //     //   path: urlObj?.upload || "",
+      //     // }).then(() => download_url)
+      //     //   .catch((err) => {
+      //     //     //   setLoadingSubmit(false);
+
+      //     //     return null;
+      //     //   });
+      //   });
+
+      //   uploadedImageUrls = (await Promise.all(uploadPromises)).filter(Boolean) as string[];
+      //   fileUploadImg = uploadedImageUrls.map((url, index) => ({
+      //     url: url,
+      //     name: tempFileImages[index]?.name || `file_${index}`,
+      //   }));
+      // }
+    }
+    await withMutation(requestClaimAwardMutation)({
+      variables: {
+        form,
+      },
+    });
+  };
+
+  return (
+    <MainContainer>
+      <BackgroundOverlay backgroundImage={rewardData.backgroundImage} />
+
+      <StyledContainer>
+        <GlassCard elevation={0}>
+          <CloseButton onClick={onClose}>
+            <CloseIcon />
+          </CloseButton>
+
+          <ContentBox>
+            <ClaimChip label="Claim reward" />
+
+            <TrophyContainer>
+              <GoldenRing elevation={0}>
+                <TrophyImageBox>
+                  {!imageError ? (
+                    <Image
+                      src={rewardData.cupImage}
+                      alt="Trophy"
+                      width={200}
+                      height={200}
+                      style={{
+                        objectFit: "contain",
+                        filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
+                      }}
+                      onError={() => setImageError(true)}
+                      priority
+                    />
+                  ) : (
+                    <TrophyIcon
+                      sx={{
+                        fontSize: { xs: 100, sm: 120, md: 140 },
+                        color: "#ffd700",
+                        filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
+                      }}
+                    />
+                  )}
+                </TrophyImageBox>
+              </GoldenRing>
+            </TrophyContainer>
+
+            <YearText variant="h6">{rewardData.year}</YearText>
+
+            <TitleText variant="h3">{rewardData.title}</TitleText>
+
+            <StatusBox>
+              <TrophyIcon
+                sx={{
+                  color: "#ffd700",
+                  mr: 1,
+                  fontSize: { xs: "1.2rem", sm: "1.4rem" },
+                }}
+              />
+              <StatusText>{rewardData.status}</StatusText>
+            </StatusBox>
+
+            <ClaimButton variant="contained" size="large" fullWidth onClick={handleClaimReward} disabled={isLoading}>
+              {isLoading ? <CircularProgress size={28} sx={{ color: "white" }} /> : "Claim reward"}
+            </ClaimButton>
+          </ContentBox>
+        </GlassCard>
+        <VerifyAwardDialog
+          open={isShowVerifyDialog}
+          onClose={() => setIsShowVerifyDialog(false)}
+          onConfirm={handleRequestClaimAward}
+        />
+      </StyledContainer>
+    </MainContainer>
+  );
+}

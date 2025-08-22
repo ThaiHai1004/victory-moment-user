@@ -46,10 +46,6 @@ export type ChangeSystemUserPasswordInput = {
   password: Scalars['String']['input'];
 };
 
-export type ClaimAwardInput = {
-  awardId: Scalars['String']['input'];
-};
-
 export type CreateOrderInput = {
   address: Scalars['String']['input'];
   awardUploading?: InputMaybe<Scalars['Boolean']['input']>;
@@ -111,6 +107,22 @@ export type Int_Comparison_Exp = {
 export type MessageResponse = {
   __typename?: 'MessageResponse';
   message: Scalars['String']['output'];
+};
+
+export type ReferenceFile = {
+  mimeType?: InputMaybe<Scalars['String']['input']>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  size?: InputMaybe<Scalars['Float']['input']>;
+  url?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type RequestClaimAwardInput = {
+  awardId: Scalars['String']['input'];
+  firstName: Scalars['String']['input'];
+  lastName: Scalars['String']['input'];
+  phoneNumber: Scalars['String']['input'];
+  photos: Array<InputMaybe<ReferenceFile>>;
+  reUp?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 export type RequestEmailNewPasswordInput = {
@@ -367,9 +379,34 @@ export type Award_Receivers = {
   /** An object relationship */
   receiver: Users;
   receiverId: Scalars['uuid']['output'];
+  /** An array relationship */
+  requestLogs: Array<Award_Request_Logs>;
+  /** An aggregate relationship */
+  requestLogs_aggregate: Award_Request_Logs_Aggregate;
+  requestStatusId?: Maybe<Scalars['String']['output']>;
   status?: Maybe<Scalars['String']['output']>;
   updatedAt?: Maybe<Scalars['timestamptz']['output']>;
   updatedBy?: Maybe<Scalars['uuid']['output']>;
+};
+
+
+/** columns and relationships of "award_receivers" */
+export type Award_ReceiversRequestLogsArgs = {
+  distinct_on?: InputMaybe<Array<Award_Request_Logs_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Award_Request_Logs_Order_By>>;
+  where?: InputMaybe<Award_Request_Logs_Bool_Exp>;
+};
+
+
+/** columns and relationships of "award_receivers" */
+export type Award_ReceiversRequestLogs_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Award_Request_Logs_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Award_Request_Logs_Order_By>>;
+  where?: InputMaybe<Award_Request_Logs_Bool_Exp>;
 };
 
 /** aggregated selection of "award_receivers" */
@@ -433,6 +470,9 @@ export type Award_Receivers_Bool_Exp = {
   id?: InputMaybe<Uuid_Comparison_Exp>;
   receiver?: InputMaybe<Users_Bool_Exp>;
   receiverId?: InputMaybe<Uuid_Comparison_Exp>;
+  requestLogs?: InputMaybe<Award_Request_Logs_Bool_Exp>;
+  requestLogs_aggregate?: InputMaybe<Award_Request_Logs_Aggregate_Bool_Exp>;
+  requestStatusId?: InputMaybe<String_Comparison_Exp>;
   status?: InputMaybe<String_Comparison_Exp>;
   updatedAt?: InputMaybe<Timestamptz_Comparison_Exp>;
   updatedBy?: InputMaybe<Uuid_Comparison_Exp>;
@@ -454,6 +494,8 @@ export type Award_Receivers_Insert_Input = {
   id?: InputMaybe<Scalars['uuid']['input']>;
   receiver?: InputMaybe<Users_Obj_Rel_Insert_Input>;
   receiverId?: InputMaybe<Scalars['uuid']['input']>;
+  requestLogs?: InputMaybe<Award_Request_Logs_Arr_Rel_Insert_Input>;
+  requestStatusId?: InputMaybe<Scalars['String']['input']>;
   status?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
   updatedBy?: InputMaybe<Scalars['uuid']['input']>;
@@ -468,6 +510,7 @@ export type Award_Receivers_Max_Fields = {
   createdBy?: Maybe<Scalars['uuid']['output']>;
   id?: Maybe<Scalars['uuid']['output']>;
   receiverId?: Maybe<Scalars['uuid']['output']>;
+  requestStatusId?: Maybe<Scalars['String']['output']>;
   status?: Maybe<Scalars['String']['output']>;
   updatedAt?: Maybe<Scalars['timestamptz']['output']>;
   updatedBy?: Maybe<Scalars['uuid']['output']>;
@@ -481,6 +524,7 @@ export type Award_Receivers_Max_Order_By = {
   createdBy?: InputMaybe<Order_By>;
   id?: InputMaybe<Order_By>;
   receiverId?: InputMaybe<Order_By>;
+  requestStatusId?: InputMaybe<Order_By>;
   status?: InputMaybe<Order_By>;
   updatedAt?: InputMaybe<Order_By>;
   updatedBy?: InputMaybe<Order_By>;
@@ -495,6 +539,7 @@ export type Award_Receivers_Min_Fields = {
   createdBy?: Maybe<Scalars['uuid']['output']>;
   id?: Maybe<Scalars['uuid']['output']>;
   receiverId?: Maybe<Scalars['uuid']['output']>;
+  requestStatusId?: Maybe<Scalars['String']['output']>;
   status?: Maybe<Scalars['String']['output']>;
   updatedAt?: Maybe<Scalars['timestamptz']['output']>;
   updatedBy?: Maybe<Scalars['uuid']['output']>;
@@ -508,6 +553,7 @@ export type Award_Receivers_Min_Order_By = {
   createdBy?: InputMaybe<Order_By>;
   id?: InputMaybe<Order_By>;
   receiverId?: InputMaybe<Order_By>;
+  requestStatusId?: InputMaybe<Order_By>;
   status?: InputMaybe<Order_By>;
   updatedAt?: InputMaybe<Order_By>;
   updatedBy?: InputMaybe<Order_By>;
@@ -520,6 +566,13 @@ export type Award_Receivers_Mutation_Response = {
   affected_rows: Scalars['Int']['output'];
   /** data from the rows affected by the mutation */
   returning: Array<Award_Receivers>;
+};
+
+/** input type for inserting object relation for remote table "award_receivers" */
+export type Award_Receivers_Obj_Rel_Insert_Input = {
+  data: Award_Receivers_Insert_Input;
+  /** upsert condition */
+  on_conflict?: InputMaybe<Award_Receivers_On_Conflict>;
 };
 
 /** on_conflict condition type for table "award_receivers" */
@@ -540,6 +593,8 @@ export type Award_Receivers_Order_By = {
   id?: InputMaybe<Order_By>;
   receiver?: InputMaybe<Users_Order_By>;
   receiverId?: InputMaybe<Order_By>;
+  requestLogs_aggregate?: InputMaybe<Award_Request_Logs_Aggregate_Order_By>;
+  requestStatusId?: InputMaybe<Order_By>;
   status?: InputMaybe<Order_By>;
   updatedAt?: InputMaybe<Order_By>;
   updatedBy?: InputMaybe<Order_By>;
@@ -565,6 +620,8 @@ export type Award_Receivers_Select_Column =
   /** column name */
   | 'receiverId'
   /** column name */
+  | 'requestStatusId'
+  /** column name */
   | 'status'
   /** column name */
   | 'updatedAt'
@@ -579,6 +636,7 @@ export type Award_Receivers_Set_Input = {
   createdBy?: InputMaybe<Scalars['uuid']['input']>;
   id?: InputMaybe<Scalars['uuid']['input']>;
   receiverId?: InputMaybe<Scalars['uuid']['input']>;
+  requestStatusId?: InputMaybe<Scalars['String']['input']>;
   status?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
   updatedBy?: InputMaybe<Scalars['uuid']['input']>;
@@ -600,6 +658,7 @@ export type Award_Receivers_Stream_Cursor_Value_Input = {
   createdBy?: InputMaybe<Scalars['uuid']['input']>;
   id?: InputMaybe<Scalars['uuid']['input']>;
   receiverId?: InputMaybe<Scalars['uuid']['input']>;
+  requestStatusId?: InputMaybe<Scalars['String']['input']>;
   status?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
   updatedBy?: InputMaybe<Scalars['uuid']['input']>;
@@ -620,6 +679,8 @@ export type Award_Receivers_Update_Column =
   /** column name */
   | 'receiverId'
   /** column name */
+  | 'requestStatusId'
+  /** column name */
   | 'status'
   /** column name */
   | 'updatedAt'
@@ -631,6 +692,333 @@ export type Award_Receivers_Updates = {
   _set?: InputMaybe<Award_Receivers_Set_Input>;
   /** filter the rows which have to be updated */
   where: Award_Receivers_Bool_Exp;
+};
+
+/** columns and relationships of "award_request_logs" */
+export type Award_Request_Logs = {
+  __typename?: 'award_request_logs';
+  /** An object relationship */
+  awardReceiver: Award_Receivers;
+  awardReceiverId: Scalars['uuid']['output'];
+  createdAt: Scalars['timestamptz']['output'];
+  createdBy: Scalars['uuid']['output'];
+  firstName: Scalars['String']['output'];
+  id: Scalars['uuid']['output'];
+  lastName: Scalars['String']['output'];
+  phoneNumber: Scalars['String']['output'];
+  /** An array relationship */
+  photos: Array<Reference_Files>;
+  /** An aggregate relationship */
+  photos_aggregate: Reference_Files_Aggregate;
+  requestStatusId: Scalars['String']['output'];
+  status: Scalars['String']['output'];
+  updatedAt: Scalars['timestamptz']['output'];
+  updatedBy: Scalars['uuid']['output'];
+};
+
+
+/** columns and relationships of "award_request_logs" */
+export type Award_Request_LogsPhotosArgs = {
+  distinct_on?: InputMaybe<Array<Reference_Files_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Reference_Files_Order_By>>;
+  where?: InputMaybe<Reference_Files_Bool_Exp>;
+};
+
+
+/** columns and relationships of "award_request_logs" */
+export type Award_Request_LogsPhotos_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Reference_Files_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Reference_Files_Order_By>>;
+  where?: InputMaybe<Reference_Files_Bool_Exp>;
+};
+
+/** aggregated selection of "award_request_logs" */
+export type Award_Request_Logs_Aggregate = {
+  __typename?: 'award_request_logs_aggregate';
+  aggregate?: Maybe<Award_Request_Logs_Aggregate_Fields>;
+  nodes: Array<Award_Request_Logs>;
+};
+
+export type Award_Request_Logs_Aggregate_Bool_Exp = {
+  count?: InputMaybe<Award_Request_Logs_Aggregate_Bool_Exp_Count>;
+};
+
+export type Award_Request_Logs_Aggregate_Bool_Exp_Count = {
+  arguments?: InputMaybe<Array<Award_Request_Logs_Select_Column>>;
+  distinct?: InputMaybe<Scalars['Boolean']['input']>;
+  filter?: InputMaybe<Award_Request_Logs_Bool_Exp>;
+  predicate: Int_Comparison_Exp;
+};
+
+/** aggregate fields of "award_request_logs" */
+export type Award_Request_Logs_Aggregate_Fields = {
+  __typename?: 'award_request_logs_aggregate_fields';
+  count: Scalars['Int']['output'];
+  max?: Maybe<Award_Request_Logs_Max_Fields>;
+  min?: Maybe<Award_Request_Logs_Min_Fields>;
+};
+
+
+/** aggregate fields of "award_request_logs" */
+export type Award_Request_Logs_Aggregate_FieldsCountArgs = {
+  columns?: InputMaybe<Array<Award_Request_Logs_Select_Column>>;
+  distinct?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+/** order by aggregate values of table "award_request_logs" */
+export type Award_Request_Logs_Aggregate_Order_By = {
+  count?: InputMaybe<Order_By>;
+  max?: InputMaybe<Award_Request_Logs_Max_Order_By>;
+  min?: InputMaybe<Award_Request_Logs_Min_Order_By>;
+};
+
+/** input type for inserting array relation for remote table "award_request_logs" */
+export type Award_Request_Logs_Arr_Rel_Insert_Input = {
+  data: Array<Award_Request_Logs_Insert_Input>;
+  /** upsert condition */
+  on_conflict?: InputMaybe<Award_Request_Logs_On_Conflict>;
+};
+
+/** Boolean expression to filter rows from the table "award_request_logs". All fields are combined with a logical 'AND'. */
+export type Award_Request_Logs_Bool_Exp = {
+  _and?: InputMaybe<Array<Award_Request_Logs_Bool_Exp>>;
+  _not?: InputMaybe<Award_Request_Logs_Bool_Exp>;
+  _or?: InputMaybe<Array<Award_Request_Logs_Bool_Exp>>;
+  awardReceiver?: InputMaybe<Award_Receivers_Bool_Exp>;
+  awardReceiverId?: InputMaybe<Uuid_Comparison_Exp>;
+  createdAt?: InputMaybe<Timestamptz_Comparison_Exp>;
+  createdBy?: InputMaybe<Uuid_Comparison_Exp>;
+  firstName?: InputMaybe<String_Comparison_Exp>;
+  id?: InputMaybe<Uuid_Comparison_Exp>;
+  lastName?: InputMaybe<String_Comparison_Exp>;
+  phoneNumber?: InputMaybe<String_Comparison_Exp>;
+  photos?: InputMaybe<Reference_Files_Bool_Exp>;
+  photos_aggregate?: InputMaybe<Reference_Files_Aggregate_Bool_Exp>;
+  requestStatusId?: InputMaybe<String_Comparison_Exp>;
+  status?: InputMaybe<String_Comparison_Exp>;
+  updatedAt?: InputMaybe<Timestamptz_Comparison_Exp>;
+  updatedBy?: InputMaybe<Uuid_Comparison_Exp>;
+};
+
+/** unique or primary key constraints on table "award_request_logs" */
+export type Award_Request_Logs_Constraint =
+  /** unique or primary key constraint on columns "id" */
+  | 'award_requests_pkey';
+
+/** input type for inserting data into table "award_request_logs" */
+export type Award_Request_Logs_Insert_Input = {
+  awardReceiver?: InputMaybe<Award_Receivers_Obj_Rel_Insert_Input>;
+  awardReceiverId?: InputMaybe<Scalars['uuid']['input']>;
+  createdAt?: InputMaybe<Scalars['timestamptz']['input']>;
+  createdBy?: InputMaybe<Scalars['uuid']['input']>;
+  firstName?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['uuid']['input']>;
+  lastName?: InputMaybe<Scalars['String']['input']>;
+  phoneNumber?: InputMaybe<Scalars['String']['input']>;
+  photos?: InputMaybe<Reference_Files_Arr_Rel_Insert_Input>;
+  requestStatusId?: InputMaybe<Scalars['String']['input']>;
+  status?: InputMaybe<Scalars['String']['input']>;
+  updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
+  updatedBy?: InputMaybe<Scalars['uuid']['input']>;
+};
+
+/** aggregate max on columns */
+export type Award_Request_Logs_Max_Fields = {
+  __typename?: 'award_request_logs_max_fields';
+  awardReceiverId?: Maybe<Scalars['uuid']['output']>;
+  createdAt?: Maybe<Scalars['timestamptz']['output']>;
+  createdBy?: Maybe<Scalars['uuid']['output']>;
+  firstName?: Maybe<Scalars['String']['output']>;
+  id?: Maybe<Scalars['uuid']['output']>;
+  lastName?: Maybe<Scalars['String']['output']>;
+  phoneNumber?: Maybe<Scalars['String']['output']>;
+  requestStatusId?: Maybe<Scalars['String']['output']>;
+  status?: Maybe<Scalars['String']['output']>;
+  updatedAt?: Maybe<Scalars['timestamptz']['output']>;
+  updatedBy?: Maybe<Scalars['uuid']['output']>;
+};
+
+/** order by max() on columns of table "award_request_logs" */
+export type Award_Request_Logs_Max_Order_By = {
+  awardReceiverId?: InputMaybe<Order_By>;
+  createdAt?: InputMaybe<Order_By>;
+  createdBy?: InputMaybe<Order_By>;
+  firstName?: InputMaybe<Order_By>;
+  id?: InputMaybe<Order_By>;
+  lastName?: InputMaybe<Order_By>;
+  phoneNumber?: InputMaybe<Order_By>;
+  requestStatusId?: InputMaybe<Order_By>;
+  status?: InputMaybe<Order_By>;
+  updatedAt?: InputMaybe<Order_By>;
+  updatedBy?: InputMaybe<Order_By>;
+};
+
+/** aggregate min on columns */
+export type Award_Request_Logs_Min_Fields = {
+  __typename?: 'award_request_logs_min_fields';
+  awardReceiverId?: Maybe<Scalars['uuid']['output']>;
+  createdAt?: Maybe<Scalars['timestamptz']['output']>;
+  createdBy?: Maybe<Scalars['uuid']['output']>;
+  firstName?: Maybe<Scalars['String']['output']>;
+  id?: Maybe<Scalars['uuid']['output']>;
+  lastName?: Maybe<Scalars['String']['output']>;
+  phoneNumber?: Maybe<Scalars['String']['output']>;
+  requestStatusId?: Maybe<Scalars['String']['output']>;
+  status?: Maybe<Scalars['String']['output']>;
+  updatedAt?: Maybe<Scalars['timestamptz']['output']>;
+  updatedBy?: Maybe<Scalars['uuid']['output']>;
+};
+
+/** order by min() on columns of table "award_request_logs" */
+export type Award_Request_Logs_Min_Order_By = {
+  awardReceiverId?: InputMaybe<Order_By>;
+  createdAt?: InputMaybe<Order_By>;
+  createdBy?: InputMaybe<Order_By>;
+  firstName?: InputMaybe<Order_By>;
+  id?: InputMaybe<Order_By>;
+  lastName?: InputMaybe<Order_By>;
+  phoneNumber?: InputMaybe<Order_By>;
+  requestStatusId?: InputMaybe<Order_By>;
+  status?: InputMaybe<Order_By>;
+  updatedAt?: InputMaybe<Order_By>;
+  updatedBy?: InputMaybe<Order_By>;
+};
+
+/** response of any mutation on the table "award_request_logs" */
+export type Award_Request_Logs_Mutation_Response = {
+  __typename?: 'award_request_logs_mutation_response';
+  /** number of rows affected by the mutation */
+  affected_rows: Scalars['Int']['output'];
+  /** data from the rows affected by the mutation */
+  returning: Array<Award_Request_Logs>;
+};
+
+/** on_conflict condition type for table "award_request_logs" */
+export type Award_Request_Logs_On_Conflict = {
+  constraint: Award_Request_Logs_Constraint;
+  update_columns?: Array<Award_Request_Logs_Update_Column>;
+  where?: InputMaybe<Award_Request_Logs_Bool_Exp>;
+};
+
+/** Ordering options when selecting data from "award_request_logs". */
+export type Award_Request_Logs_Order_By = {
+  awardReceiver?: InputMaybe<Award_Receivers_Order_By>;
+  awardReceiverId?: InputMaybe<Order_By>;
+  createdAt?: InputMaybe<Order_By>;
+  createdBy?: InputMaybe<Order_By>;
+  firstName?: InputMaybe<Order_By>;
+  id?: InputMaybe<Order_By>;
+  lastName?: InputMaybe<Order_By>;
+  phoneNumber?: InputMaybe<Order_By>;
+  photos_aggregate?: InputMaybe<Reference_Files_Aggregate_Order_By>;
+  requestStatusId?: InputMaybe<Order_By>;
+  status?: InputMaybe<Order_By>;
+  updatedAt?: InputMaybe<Order_By>;
+  updatedBy?: InputMaybe<Order_By>;
+};
+
+/** primary key columns input for table: award_request_logs */
+export type Award_Request_Logs_Pk_Columns_Input = {
+  id: Scalars['uuid']['input'];
+};
+
+/** select columns of table "award_request_logs" */
+export type Award_Request_Logs_Select_Column =
+  /** column name */
+  | 'awardReceiverId'
+  /** column name */
+  | 'createdAt'
+  /** column name */
+  | 'createdBy'
+  /** column name */
+  | 'firstName'
+  /** column name */
+  | 'id'
+  /** column name */
+  | 'lastName'
+  /** column name */
+  | 'phoneNumber'
+  /** column name */
+  | 'requestStatusId'
+  /** column name */
+  | 'status'
+  /** column name */
+  | 'updatedAt'
+  /** column name */
+  | 'updatedBy';
+
+/** input type for updating data in table "award_request_logs" */
+export type Award_Request_Logs_Set_Input = {
+  awardReceiverId?: InputMaybe<Scalars['uuid']['input']>;
+  createdAt?: InputMaybe<Scalars['timestamptz']['input']>;
+  createdBy?: InputMaybe<Scalars['uuid']['input']>;
+  firstName?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['uuid']['input']>;
+  lastName?: InputMaybe<Scalars['String']['input']>;
+  phoneNumber?: InputMaybe<Scalars['String']['input']>;
+  requestStatusId?: InputMaybe<Scalars['String']['input']>;
+  status?: InputMaybe<Scalars['String']['input']>;
+  updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
+  updatedBy?: InputMaybe<Scalars['uuid']['input']>;
+};
+
+/** Streaming cursor of the table "award_request_logs" */
+export type Award_Request_Logs_Stream_Cursor_Input = {
+  /** Stream column input with initial value */
+  initial_value: Award_Request_Logs_Stream_Cursor_Value_Input;
+  /** cursor ordering */
+  ordering?: InputMaybe<Cursor_Ordering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type Award_Request_Logs_Stream_Cursor_Value_Input = {
+  awardReceiverId?: InputMaybe<Scalars['uuid']['input']>;
+  createdAt?: InputMaybe<Scalars['timestamptz']['input']>;
+  createdBy?: InputMaybe<Scalars['uuid']['input']>;
+  firstName?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['uuid']['input']>;
+  lastName?: InputMaybe<Scalars['String']['input']>;
+  phoneNumber?: InputMaybe<Scalars['String']['input']>;
+  requestStatusId?: InputMaybe<Scalars['String']['input']>;
+  status?: InputMaybe<Scalars['String']['input']>;
+  updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
+  updatedBy?: InputMaybe<Scalars['uuid']['input']>;
+};
+
+/** update columns of table "award_request_logs" */
+export type Award_Request_Logs_Update_Column =
+  /** column name */
+  | 'awardReceiverId'
+  /** column name */
+  | 'createdAt'
+  /** column name */
+  | 'createdBy'
+  /** column name */
+  | 'firstName'
+  /** column name */
+  | 'id'
+  /** column name */
+  | 'lastName'
+  /** column name */
+  | 'phoneNumber'
+  /** column name */
+  | 'requestStatusId'
+  /** column name */
+  | 'status'
+  /** column name */
+  | 'updatedAt'
+  /** column name */
+  | 'updatedBy';
+
+export type Award_Request_Logs_Updates = {
+  /** sets the columns of the filtered rows to the given values */
+  _set?: InputMaybe<Award_Request_Logs_Set_Input>;
+  /** filter the rows which have to be updated */
+  where: Award_Request_Logs_Bool_Exp;
 };
 
 /** columns and relationships of "awards" */
@@ -1509,7 +1897,6 @@ export type Mutation_Root = {
   actionDeleteUser: MessageResponse;
   actionUpdateSystemUser: MessageResponse;
   actionUpdateUser: MessageResponse;
-  claimAward: MessageResponse;
   createOrder: CreateOrderOutput;
   deleteMe: MessageResponse;
   deleteOrder: MessageResponse;
@@ -1521,6 +1908,10 @@ export type Mutation_Root = {
   delete_award_receivers?: Maybe<Award_Receivers_Mutation_Response>;
   /** delete single row from the table: "award_receivers" */
   delete_award_receivers_by_pk?: Maybe<Award_Receivers>;
+  /** delete data from the table: "award_request_logs" */
+  delete_award_request_logs?: Maybe<Award_Request_Logs_Mutation_Response>;
+  /** delete single row from the table: "award_request_logs" */
+  delete_award_request_logs_by_pk?: Maybe<Award_Request_Logs>;
   /** delete data from the table: "awards" */
   delete_awards?: Maybe<Awards_Mutation_Response>;
   /** delete single row from the table: "awards" */
@@ -1541,6 +1932,10 @@ export type Mutation_Root = {
   delete_posts?: Maybe<Posts_Mutation_Response>;
   /** delete single row from the table: "posts" */
   delete_posts_by_pk?: Maybe<Posts>;
+  /** delete data from the table: "reference_files" */
+  delete_reference_files?: Maybe<Reference_Files_Mutation_Response>;
+  /** delete single row from the table: "reference_files" */
+  delete_reference_files_by_pk?: Maybe<Reference_Files>;
   /** delete data from the table: "system_roles" */
   delete_system_roles?: Maybe<System_Roles_Mutation_Response>;
   /** delete single row from the table: "system_roles" */
@@ -1575,6 +1970,10 @@ export type Mutation_Root = {
   insert_award_receivers?: Maybe<Award_Receivers_Mutation_Response>;
   /** insert a single row into the table: "award_receivers" */
   insert_award_receivers_one?: Maybe<Award_Receivers>;
+  /** insert data into the table: "award_request_logs" */
+  insert_award_request_logs?: Maybe<Award_Request_Logs_Mutation_Response>;
+  /** insert a single row into the table: "award_request_logs" */
+  insert_award_request_logs_one?: Maybe<Award_Request_Logs>;
   /** insert data into the table: "awards" */
   insert_awards?: Maybe<Awards_Mutation_Response>;
   /** insert a single row into the table: "awards" */
@@ -1595,6 +1994,10 @@ export type Mutation_Root = {
   insert_posts?: Maybe<Posts_Mutation_Response>;
   /** insert a single row into the table: "posts" */
   insert_posts_one?: Maybe<Posts>;
+  /** insert data into the table: "reference_files" */
+  insert_reference_files?: Maybe<Reference_Files_Mutation_Response>;
+  /** insert a single row into the table: "reference_files" */
+  insert_reference_files_one?: Maybe<Reference_Files>;
   /** insert data into the table: "system_roles" */
   insert_system_roles?: Maybe<System_Roles_Mutation_Response>;
   /** insert a single row into the table: "system_roles" */
@@ -1623,6 +2026,7 @@ export type Mutation_Root = {
   insert_users?: Maybe<Users_Mutation_Response>;
   /** insert a single row into the table: "users" */
   insert_users_one?: Maybe<Users>;
+  requestClaimAward: MessageResponse;
   requestEmailNewPassword: MessageResponse;
   updateAward: MessageResponse;
   updateMe: MessageResponse;
@@ -1639,6 +2043,12 @@ export type Mutation_Root = {
   update_award_receivers_by_pk?: Maybe<Award_Receivers>;
   /** update multiples rows of table: "award_receivers" */
   update_award_receivers_many?: Maybe<Array<Maybe<Award_Receivers_Mutation_Response>>>;
+  /** update data of the table: "award_request_logs" */
+  update_award_request_logs?: Maybe<Award_Request_Logs_Mutation_Response>;
+  /** update single row of the table: "award_request_logs" */
+  update_award_request_logs_by_pk?: Maybe<Award_Request_Logs>;
+  /** update multiples rows of table: "award_request_logs" */
+  update_award_request_logs_many?: Maybe<Array<Maybe<Award_Request_Logs_Mutation_Response>>>;
   /** update data of the table: "awards" */
   update_awards?: Maybe<Awards_Mutation_Response>;
   /** update single row of the table: "awards" */
@@ -1669,6 +2079,12 @@ export type Mutation_Root = {
   update_posts_by_pk?: Maybe<Posts>;
   /** update multiples rows of table: "posts" */
   update_posts_many?: Maybe<Array<Maybe<Posts_Mutation_Response>>>;
+  /** update data of the table: "reference_files" */
+  update_reference_files?: Maybe<Reference_Files_Mutation_Response>;
+  /** update single row of the table: "reference_files" */
+  update_reference_files_by_pk?: Maybe<Reference_Files>;
+  /** update multiples rows of table: "reference_files" */
+  update_reference_files_many?: Maybe<Array<Maybe<Reference_Files_Mutation_Response>>>;
   /** update data of the table: "system_roles" */
   update_system_roles?: Maybe<System_Roles_Mutation_Response>;
   /** update single row of the table: "system_roles" */
@@ -1747,12 +2163,6 @@ export type Mutation_RootActionUpdateUserArgs = {
 
 
 /** mutation root */
-export type Mutation_RootClaimAwardArgs = {
-  form: ClaimAwardInput;
-};
-
-
-/** mutation root */
 export type Mutation_RootCreateOrderArgs = {
   form: CreateOrderInput;
 };
@@ -1784,6 +2194,18 @@ export type Mutation_RootDelete_Award_ReceiversArgs = {
 
 /** mutation root */
 export type Mutation_RootDelete_Award_Receivers_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+/** mutation root */
+export type Mutation_RootDelete_Award_Request_LogsArgs = {
+  where: Award_Request_Logs_Bool_Exp;
+};
+
+
+/** mutation root */
+export type Mutation_RootDelete_Award_Request_Logs_By_PkArgs = {
   id: Scalars['uuid']['input'];
 };
 
@@ -1844,6 +2266,18 @@ export type Mutation_RootDelete_PostsArgs = {
 
 /** mutation root */
 export type Mutation_RootDelete_Posts_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+/** mutation root */
+export type Mutation_RootDelete_Reference_FilesArgs = {
+  where: Reference_Files_Bool_Exp;
+};
+
+
+/** mutation root */
+export type Mutation_RootDelete_Reference_Files_By_PkArgs = {
   id: Scalars['uuid']['input'];
 };
 
@@ -1961,6 +2395,20 @@ export type Mutation_RootInsert_Award_Receivers_OneArgs = {
 
 
 /** mutation root */
+export type Mutation_RootInsert_Award_Request_LogsArgs = {
+  objects: Array<Award_Request_Logs_Insert_Input>;
+  on_conflict?: InputMaybe<Award_Request_Logs_On_Conflict>;
+};
+
+
+/** mutation root */
+export type Mutation_RootInsert_Award_Request_Logs_OneArgs = {
+  object: Award_Request_Logs_Insert_Input;
+  on_conflict?: InputMaybe<Award_Request_Logs_On_Conflict>;
+};
+
+
+/** mutation root */
 export type Mutation_RootInsert_AwardsArgs = {
   objects: Array<Awards_Insert_Input>;
   on_conflict?: InputMaybe<Awards_On_Conflict>;
@@ -2027,6 +2475,20 @@ export type Mutation_RootInsert_PostsArgs = {
 export type Mutation_RootInsert_Posts_OneArgs = {
   object: Posts_Insert_Input;
   on_conflict?: InputMaybe<Posts_On_Conflict>;
+};
+
+
+/** mutation root */
+export type Mutation_RootInsert_Reference_FilesArgs = {
+  objects: Array<Reference_Files_Insert_Input>;
+  on_conflict?: InputMaybe<Reference_Files_On_Conflict>;
+};
+
+
+/** mutation root */
+export type Mutation_RootInsert_Reference_Files_OneArgs = {
+  object: Reference_Files_Insert_Input;
+  on_conflict?: InputMaybe<Reference_Files_On_Conflict>;
 };
 
 
@@ -2125,6 +2587,12 @@ export type Mutation_RootInsert_Users_OneArgs = {
 
 
 /** mutation root */
+export type Mutation_RootRequestClaimAwardArgs = {
+  form: RequestClaimAwardInput;
+};
+
+
+/** mutation root */
 export type Mutation_RootRequestEmailNewPasswordArgs = {
   form: RequestEmailNewPasswordInput;
 };
@@ -2185,6 +2653,26 @@ export type Mutation_RootUpdate_Award_Receivers_By_PkArgs = {
 /** mutation root */
 export type Mutation_RootUpdate_Award_Receivers_ManyArgs = {
   updates: Array<Award_Receivers_Updates>;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_Award_Request_LogsArgs = {
+  _set?: InputMaybe<Award_Request_Logs_Set_Input>;
+  where: Award_Request_Logs_Bool_Exp;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_Award_Request_Logs_By_PkArgs = {
+  _set?: InputMaybe<Award_Request_Logs_Set_Input>;
+  pk_columns: Award_Request_Logs_Pk_Columns_Input;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_Award_Request_Logs_ManyArgs = {
+  updates: Array<Award_Request_Logs_Updates>;
 };
 
 
@@ -2297,6 +2785,28 @@ export type Mutation_RootUpdate_Posts_By_PkArgs = {
 /** mutation root */
 export type Mutation_RootUpdate_Posts_ManyArgs = {
   updates: Array<Posts_Updates>;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_Reference_FilesArgs = {
+  _inc?: InputMaybe<Reference_Files_Inc_Input>;
+  _set?: InputMaybe<Reference_Files_Set_Input>;
+  where: Reference_Files_Bool_Exp;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_Reference_Files_By_PkArgs = {
+  _inc?: InputMaybe<Reference_Files_Inc_Input>;
+  _set?: InputMaybe<Reference_Files_Set_Input>;
+  pk_columns: Reference_Files_Pk_Columns_Input;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_Reference_Files_ManyArgs = {
+  updates: Array<Reference_Files_Updates>;
 };
 
 
@@ -3138,6 +3648,12 @@ export type Query_Root = {
   award_receivers_aggregate: Award_Receivers_Aggregate;
   /** fetch data from the table: "award_receivers" using primary key columns */
   award_receivers_by_pk?: Maybe<Award_Receivers>;
+  /** fetch data from the table: "award_request_logs" */
+  award_request_logs: Array<Award_Request_Logs>;
+  /** fetch aggregated fields from the table: "award_request_logs" */
+  award_request_logs_aggregate: Award_Request_Logs_Aggregate;
+  /** fetch data from the table: "award_request_logs" using primary key columns */
+  award_request_logs_by_pk?: Maybe<Award_Request_Logs>;
   /** An array relationship */
   awards: Array<Awards>;
   /** An aggregate relationship */
@@ -3168,6 +3684,12 @@ export type Query_Root = {
   posts_aggregate: Posts_Aggregate;
   /** fetch data from the table: "posts" using primary key columns */
   posts_by_pk?: Maybe<Posts>;
+  /** fetch data from the table: "reference_files" */
+  reference_files: Array<Reference_Files>;
+  /** fetch aggregated fields from the table: "reference_files" */
+  reference_files_aggregate: Reference_Files_Aggregate;
+  /** fetch data from the table: "reference_files" using primary key columns */
+  reference_files_by_pk?: Maybe<Reference_Files>;
   /** fetch data from the table: "system_roles" */
   system_roles: Array<System_Roles>;
   /** fetch aggregated fields from the table: "system_roles" */
@@ -3251,6 +3773,29 @@ export type Query_RootAward_Receivers_AggregateArgs = {
 
 
 export type Query_RootAward_Receivers_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+export type Query_RootAward_Request_LogsArgs = {
+  distinct_on?: InputMaybe<Array<Award_Request_Logs_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Award_Request_Logs_Order_By>>;
+  where?: InputMaybe<Award_Request_Logs_Bool_Exp>;
+};
+
+
+export type Query_RootAward_Request_Logs_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Award_Request_Logs_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Award_Request_Logs_Order_By>>;
+  where?: InputMaybe<Award_Request_Logs_Bool_Exp>;
+};
+
+
+export type Query_RootAward_Request_Logs_By_PkArgs = {
   id: Scalars['uuid']['input'];
 };
 
@@ -3366,6 +3911,29 @@ export type Query_RootPosts_AggregateArgs = {
 
 
 export type Query_RootPosts_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+export type Query_RootReference_FilesArgs = {
+  distinct_on?: InputMaybe<Array<Reference_Files_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Reference_Files_Order_By>>;
+  where?: InputMaybe<Reference_Files_Bool_Exp>;
+};
+
+
+export type Query_RootReference_Files_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Reference_Files_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Reference_Files_Order_By>>;
+  where?: InputMaybe<Reference_Files_Bool_Exp>;
+};
+
+
+export type Query_RootReference_Files_By_PkArgs = {
   id: Scalars['uuid']['input'];
 };
 
@@ -3520,6 +4088,411 @@ export type Query_RootUsers_By_PkArgs = {
   id: Scalars['uuid']['input'];
 };
 
+/** columns and relationships of "reference_files" */
+export type Reference_Files = {
+  __typename?: 'reference_files';
+  createdAt?: Maybe<Scalars['timestamptz']['output']>;
+  createdBy?: Maybe<Scalars['uuid']['output']>;
+  id: Scalars['uuid']['output'];
+  mimeType?: Maybe<Scalars['String']['output']>;
+  name?: Maybe<Scalars['String']['output']>;
+  referenceId: Scalars['uuid']['output'];
+  size?: Maybe<Scalars['numeric']['output']>;
+  status?: Maybe<Scalars['String']['output']>;
+  updatedAt?: Maybe<Scalars['timestamptz']['output']>;
+  updatedBy?: Maybe<Scalars['uuid']['output']>;
+  url?: Maybe<Scalars['String']['output']>;
+};
+
+/** aggregated selection of "reference_files" */
+export type Reference_Files_Aggregate = {
+  __typename?: 'reference_files_aggregate';
+  aggregate?: Maybe<Reference_Files_Aggregate_Fields>;
+  nodes: Array<Reference_Files>;
+};
+
+export type Reference_Files_Aggregate_Bool_Exp = {
+  count?: InputMaybe<Reference_Files_Aggregate_Bool_Exp_Count>;
+};
+
+export type Reference_Files_Aggregate_Bool_Exp_Count = {
+  arguments?: InputMaybe<Array<Reference_Files_Select_Column>>;
+  distinct?: InputMaybe<Scalars['Boolean']['input']>;
+  filter?: InputMaybe<Reference_Files_Bool_Exp>;
+  predicate: Int_Comparison_Exp;
+};
+
+/** aggregate fields of "reference_files" */
+export type Reference_Files_Aggregate_Fields = {
+  __typename?: 'reference_files_aggregate_fields';
+  avg?: Maybe<Reference_Files_Avg_Fields>;
+  count: Scalars['Int']['output'];
+  max?: Maybe<Reference_Files_Max_Fields>;
+  min?: Maybe<Reference_Files_Min_Fields>;
+  stddev?: Maybe<Reference_Files_Stddev_Fields>;
+  stddev_pop?: Maybe<Reference_Files_Stddev_Pop_Fields>;
+  stddev_samp?: Maybe<Reference_Files_Stddev_Samp_Fields>;
+  sum?: Maybe<Reference_Files_Sum_Fields>;
+  var_pop?: Maybe<Reference_Files_Var_Pop_Fields>;
+  var_samp?: Maybe<Reference_Files_Var_Samp_Fields>;
+  variance?: Maybe<Reference_Files_Variance_Fields>;
+};
+
+
+/** aggregate fields of "reference_files" */
+export type Reference_Files_Aggregate_FieldsCountArgs = {
+  columns?: InputMaybe<Array<Reference_Files_Select_Column>>;
+  distinct?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+/** order by aggregate values of table "reference_files" */
+export type Reference_Files_Aggregate_Order_By = {
+  avg?: InputMaybe<Reference_Files_Avg_Order_By>;
+  count?: InputMaybe<Order_By>;
+  max?: InputMaybe<Reference_Files_Max_Order_By>;
+  min?: InputMaybe<Reference_Files_Min_Order_By>;
+  stddev?: InputMaybe<Reference_Files_Stddev_Order_By>;
+  stddev_pop?: InputMaybe<Reference_Files_Stddev_Pop_Order_By>;
+  stddev_samp?: InputMaybe<Reference_Files_Stddev_Samp_Order_By>;
+  sum?: InputMaybe<Reference_Files_Sum_Order_By>;
+  var_pop?: InputMaybe<Reference_Files_Var_Pop_Order_By>;
+  var_samp?: InputMaybe<Reference_Files_Var_Samp_Order_By>;
+  variance?: InputMaybe<Reference_Files_Variance_Order_By>;
+};
+
+/** input type for inserting array relation for remote table "reference_files" */
+export type Reference_Files_Arr_Rel_Insert_Input = {
+  data: Array<Reference_Files_Insert_Input>;
+  /** upsert condition */
+  on_conflict?: InputMaybe<Reference_Files_On_Conflict>;
+};
+
+/** aggregate avg on columns */
+export type Reference_Files_Avg_Fields = {
+  __typename?: 'reference_files_avg_fields';
+  size?: Maybe<Scalars['Float']['output']>;
+};
+
+/** order by avg() on columns of table "reference_files" */
+export type Reference_Files_Avg_Order_By = {
+  size?: InputMaybe<Order_By>;
+};
+
+/** Boolean expression to filter rows from the table "reference_files". All fields are combined with a logical 'AND'. */
+export type Reference_Files_Bool_Exp = {
+  _and?: InputMaybe<Array<Reference_Files_Bool_Exp>>;
+  _not?: InputMaybe<Reference_Files_Bool_Exp>;
+  _or?: InputMaybe<Array<Reference_Files_Bool_Exp>>;
+  createdAt?: InputMaybe<Timestamptz_Comparison_Exp>;
+  createdBy?: InputMaybe<Uuid_Comparison_Exp>;
+  id?: InputMaybe<Uuid_Comparison_Exp>;
+  mimeType?: InputMaybe<String_Comparison_Exp>;
+  name?: InputMaybe<String_Comparison_Exp>;
+  referenceId?: InputMaybe<Uuid_Comparison_Exp>;
+  size?: InputMaybe<Numeric_Comparison_Exp>;
+  status?: InputMaybe<String_Comparison_Exp>;
+  updatedAt?: InputMaybe<Timestamptz_Comparison_Exp>;
+  updatedBy?: InputMaybe<Uuid_Comparison_Exp>;
+  url?: InputMaybe<String_Comparison_Exp>;
+};
+
+/** unique or primary key constraints on table "reference_files" */
+export type Reference_Files_Constraint =
+  /** unique or primary key constraint on columns "id" */
+  | 'reference_file_pkey';
+
+/** input type for incrementing numeric columns in table "reference_files" */
+export type Reference_Files_Inc_Input = {
+  size?: InputMaybe<Scalars['numeric']['input']>;
+};
+
+/** input type for inserting data into table "reference_files" */
+export type Reference_Files_Insert_Input = {
+  createdAt?: InputMaybe<Scalars['timestamptz']['input']>;
+  createdBy?: InputMaybe<Scalars['uuid']['input']>;
+  id?: InputMaybe<Scalars['uuid']['input']>;
+  mimeType?: InputMaybe<Scalars['String']['input']>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  referenceId?: InputMaybe<Scalars['uuid']['input']>;
+  size?: InputMaybe<Scalars['numeric']['input']>;
+  status?: InputMaybe<Scalars['String']['input']>;
+  updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
+  updatedBy?: InputMaybe<Scalars['uuid']['input']>;
+  url?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** aggregate max on columns */
+export type Reference_Files_Max_Fields = {
+  __typename?: 'reference_files_max_fields';
+  createdAt?: Maybe<Scalars['timestamptz']['output']>;
+  createdBy?: Maybe<Scalars['uuid']['output']>;
+  id?: Maybe<Scalars['uuid']['output']>;
+  mimeType?: Maybe<Scalars['String']['output']>;
+  name?: Maybe<Scalars['String']['output']>;
+  referenceId?: Maybe<Scalars['uuid']['output']>;
+  size?: Maybe<Scalars['numeric']['output']>;
+  status?: Maybe<Scalars['String']['output']>;
+  updatedAt?: Maybe<Scalars['timestamptz']['output']>;
+  updatedBy?: Maybe<Scalars['uuid']['output']>;
+  url?: Maybe<Scalars['String']['output']>;
+};
+
+/** order by max() on columns of table "reference_files" */
+export type Reference_Files_Max_Order_By = {
+  createdAt?: InputMaybe<Order_By>;
+  createdBy?: InputMaybe<Order_By>;
+  id?: InputMaybe<Order_By>;
+  mimeType?: InputMaybe<Order_By>;
+  name?: InputMaybe<Order_By>;
+  referenceId?: InputMaybe<Order_By>;
+  size?: InputMaybe<Order_By>;
+  status?: InputMaybe<Order_By>;
+  updatedAt?: InputMaybe<Order_By>;
+  updatedBy?: InputMaybe<Order_By>;
+  url?: InputMaybe<Order_By>;
+};
+
+/** aggregate min on columns */
+export type Reference_Files_Min_Fields = {
+  __typename?: 'reference_files_min_fields';
+  createdAt?: Maybe<Scalars['timestamptz']['output']>;
+  createdBy?: Maybe<Scalars['uuid']['output']>;
+  id?: Maybe<Scalars['uuid']['output']>;
+  mimeType?: Maybe<Scalars['String']['output']>;
+  name?: Maybe<Scalars['String']['output']>;
+  referenceId?: Maybe<Scalars['uuid']['output']>;
+  size?: Maybe<Scalars['numeric']['output']>;
+  status?: Maybe<Scalars['String']['output']>;
+  updatedAt?: Maybe<Scalars['timestamptz']['output']>;
+  updatedBy?: Maybe<Scalars['uuid']['output']>;
+  url?: Maybe<Scalars['String']['output']>;
+};
+
+/** order by min() on columns of table "reference_files" */
+export type Reference_Files_Min_Order_By = {
+  createdAt?: InputMaybe<Order_By>;
+  createdBy?: InputMaybe<Order_By>;
+  id?: InputMaybe<Order_By>;
+  mimeType?: InputMaybe<Order_By>;
+  name?: InputMaybe<Order_By>;
+  referenceId?: InputMaybe<Order_By>;
+  size?: InputMaybe<Order_By>;
+  status?: InputMaybe<Order_By>;
+  updatedAt?: InputMaybe<Order_By>;
+  updatedBy?: InputMaybe<Order_By>;
+  url?: InputMaybe<Order_By>;
+};
+
+/** response of any mutation on the table "reference_files" */
+export type Reference_Files_Mutation_Response = {
+  __typename?: 'reference_files_mutation_response';
+  /** number of rows affected by the mutation */
+  affected_rows: Scalars['Int']['output'];
+  /** data from the rows affected by the mutation */
+  returning: Array<Reference_Files>;
+};
+
+/** on_conflict condition type for table "reference_files" */
+export type Reference_Files_On_Conflict = {
+  constraint: Reference_Files_Constraint;
+  update_columns?: Array<Reference_Files_Update_Column>;
+  where?: InputMaybe<Reference_Files_Bool_Exp>;
+};
+
+/** Ordering options when selecting data from "reference_files". */
+export type Reference_Files_Order_By = {
+  createdAt?: InputMaybe<Order_By>;
+  createdBy?: InputMaybe<Order_By>;
+  id?: InputMaybe<Order_By>;
+  mimeType?: InputMaybe<Order_By>;
+  name?: InputMaybe<Order_By>;
+  referenceId?: InputMaybe<Order_By>;
+  size?: InputMaybe<Order_By>;
+  status?: InputMaybe<Order_By>;
+  updatedAt?: InputMaybe<Order_By>;
+  updatedBy?: InputMaybe<Order_By>;
+  url?: InputMaybe<Order_By>;
+};
+
+/** primary key columns input for table: reference_files */
+export type Reference_Files_Pk_Columns_Input = {
+  id: Scalars['uuid']['input'];
+};
+
+/** select columns of table "reference_files" */
+export type Reference_Files_Select_Column =
+  /** column name */
+  | 'createdAt'
+  /** column name */
+  | 'createdBy'
+  /** column name */
+  | 'id'
+  /** column name */
+  | 'mimeType'
+  /** column name */
+  | 'name'
+  /** column name */
+  | 'referenceId'
+  /** column name */
+  | 'size'
+  /** column name */
+  | 'status'
+  /** column name */
+  | 'updatedAt'
+  /** column name */
+  | 'updatedBy'
+  /** column name */
+  | 'url';
+
+/** input type for updating data in table "reference_files" */
+export type Reference_Files_Set_Input = {
+  createdAt?: InputMaybe<Scalars['timestamptz']['input']>;
+  createdBy?: InputMaybe<Scalars['uuid']['input']>;
+  id?: InputMaybe<Scalars['uuid']['input']>;
+  mimeType?: InputMaybe<Scalars['String']['input']>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  referenceId?: InputMaybe<Scalars['uuid']['input']>;
+  size?: InputMaybe<Scalars['numeric']['input']>;
+  status?: InputMaybe<Scalars['String']['input']>;
+  updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
+  updatedBy?: InputMaybe<Scalars['uuid']['input']>;
+  url?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** aggregate stddev on columns */
+export type Reference_Files_Stddev_Fields = {
+  __typename?: 'reference_files_stddev_fields';
+  size?: Maybe<Scalars['Float']['output']>;
+};
+
+/** order by stddev() on columns of table "reference_files" */
+export type Reference_Files_Stddev_Order_By = {
+  size?: InputMaybe<Order_By>;
+};
+
+/** aggregate stddev_pop on columns */
+export type Reference_Files_Stddev_Pop_Fields = {
+  __typename?: 'reference_files_stddev_pop_fields';
+  size?: Maybe<Scalars['Float']['output']>;
+};
+
+/** order by stddev_pop() on columns of table "reference_files" */
+export type Reference_Files_Stddev_Pop_Order_By = {
+  size?: InputMaybe<Order_By>;
+};
+
+/** aggregate stddev_samp on columns */
+export type Reference_Files_Stddev_Samp_Fields = {
+  __typename?: 'reference_files_stddev_samp_fields';
+  size?: Maybe<Scalars['Float']['output']>;
+};
+
+/** order by stddev_samp() on columns of table "reference_files" */
+export type Reference_Files_Stddev_Samp_Order_By = {
+  size?: InputMaybe<Order_By>;
+};
+
+/** Streaming cursor of the table "reference_files" */
+export type Reference_Files_Stream_Cursor_Input = {
+  /** Stream column input with initial value */
+  initial_value: Reference_Files_Stream_Cursor_Value_Input;
+  /** cursor ordering */
+  ordering?: InputMaybe<Cursor_Ordering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type Reference_Files_Stream_Cursor_Value_Input = {
+  createdAt?: InputMaybe<Scalars['timestamptz']['input']>;
+  createdBy?: InputMaybe<Scalars['uuid']['input']>;
+  id?: InputMaybe<Scalars['uuid']['input']>;
+  mimeType?: InputMaybe<Scalars['String']['input']>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  referenceId?: InputMaybe<Scalars['uuid']['input']>;
+  size?: InputMaybe<Scalars['numeric']['input']>;
+  status?: InputMaybe<Scalars['String']['input']>;
+  updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
+  updatedBy?: InputMaybe<Scalars['uuid']['input']>;
+  url?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** aggregate sum on columns */
+export type Reference_Files_Sum_Fields = {
+  __typename?: 'reference_files_sum_fields';
+  size?: Maybe<Scalars['numeric']['output']>;
+};
+
+/** order by sum() on columns of table "reference_files" */
+export type Reference_Files_Sum_Order_By = {
+  size?: InputMaybe<Order_By>;
+};
+
+/** update columns of table "reference_files" */
+export type Reference_Files_Update_Column =
+  /** column name */
+  | 'createdAt'
+  /** column name */
+  | 'createdBy'
+  /** column name */
+  | 'id'
+  /** column name */
+  | 'mimeType'
+  /** column name */
+  | 'name'
+  /** column name */
+  | 'referenceId'
+  /** column name */
+  | 'size'
+  /** column name */
+  | 'status'
+  /** column name */
+  | 'updatedAt'
+  /** column name */
+  | 'updatedBy'
+  /** column name */
+  | 'url';
+
+export type Reference_Files_Updates = {
+  /** increments the numeric columns with given value of the filtered values */
+  _inc?: InputMaybe<Reference_Files_Inc_Input>;
+  /** sets the columns of the filtered rows to the given values */
+  _set?: InputMaybe<Reference_Files_Set_Input>;
+  /** filter the rows which have to be updated */
+  where: Reference_Files_Bool_Exp;
+};
+
+/** aggregate var_pop on columns */
+export type Reference_Files_Var_Pop_Fields = {
+  __typename?: 'reference_files_var_pop_fields';
+  size?: Maybe<Scalars['Float']['output']>;
+};
+
+/** order by var_pop() on columns of table "reference_files" */
+export type Reference_Files_Var_Pop_Order_By = {
+  size?: InputMaybe<Order_By>;
+};
+
+/** aggregate var_samp on columns */
+export type Reference_Files_Var_Samp_Fields = {
+  __typename?: 'reference_files_var_samp_fields';
+  size?: Maybe<Scalars['Float']['output']>;
+};
+
+/** order by var_samp() on columns of table "reference_files" */
+export type Reference_Files_Var_Samp_Order_By = {
+  size?: InputMaybe<Order_By>;
+};
+
+/** aggregate variance on columns */
+export type Reference_Files_Variance_Fields = {
+  __typename?: 'reference_files_variance_fields';
+  size?: Maybe<Scalars['Float']['output']>;
+};
+
+/** order by variance() on columns of table "reference_files" */
+export type Reference_Files_Variance_Order_By = {
+  size?: InputMaybe<Order_By>;
+};
+
 export type Subscription_Root = {
   __typename?: 'subscription_root';
   /** fetch data from the table: "auth_method" */
@@ -3538,6 +4511,14 @@ export type Subscription_Root = {
   award_receivers_by_pk?: Maybe<Award_Receivers>;
   /** fetch data from the table in a streaming manner: "award_receivers" */
   award_receivers_stream: Array<Award_Receivers>;
+  /** fetch data from the table: "award_request_logs" */
+  award_request_logs: Array<Award_Request_Logs>;
+  /** fetch aggregated fields from the table: "award_request_logs" */
+  award_request_logs_aggregate: Award_Request_Logs_Aggregate;
+  /** fetch data from the table: "award_request_logs" using primary key columns */
+  award_request_logs_by_pk?: Maybe<Award_Request_Logs>;
+  /** fetch data from the table in a streaming manner: "award_request_logs" */
+  award_request_logs_stream: Array<Award_Request_Logs>;
   /** An array relationship */
   awards: Array<Awards>;
   /** An aggregate relationship */
@@ -3578,6 +4559,14 @@ export type Subscription_Root = {
   posts_by_pk?: Maybe<Posts>;
   /** fetch data from the table in a streaming manner: "posts" */
   posts_stream: Array<Posts>;
+  /** fetch data from the table: "reference_files" */
+  reference_files: Array<Reference_Files>;
+  /** fetch aggregated fields from the table: "reference_files" */
+  reference_files_aggregate: Reference_Files_Aggregate;
+  /** fetch data from the table: "reference_files" using primary key columns */
+  reference_files_by_pk?: Maybe<Reference_Files>;
+  /** fetch data from the table in a streaming manner: "reference_files" */
+  reference_files_stream: Array<Reference_Files>;
   /** fetch data from the table: "system_roles" */
   system_roles: Array<System_Roles>;
   /** fetch aggregated fields from the table: "system_roles" */
@@ -3690,6 +4679,36 @@ export type Subscription_RootAward_Receivers_StreamArgs = {
   batch_size: Scalars['Int']['input'];
   cursor: Array<InputMaybe<Award_Receivers_Stream_Cursor_Input>>;
   where?: InputMaybe<Award_Receivers_Bool_Exp>;
+};
+
+
+export type Subscription_RootAward_Request_LogsArgs = {
+  distinct_on?: InputMaybe<Array<Award_Request_Logs_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Award_Request_Logs_Order_By>>;
+  where?: InputMaybe<Award_Request_Logs_Bool_Exp>;
+};
+
+
+export type Subscription_RootAward_Request_Logs_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Award_Request_Logs_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Award_Request_Logs_Order_By>>;
+  where?: InputMaybe<Award_Request_Logs_Bool_Exp>;
+};
+
+
+export type Subscription_RootAward_Request_Logs_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+export type Subscription_RootAward_Request_Logs_StreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: Array<InputMaybe<Award_Request_Logs_Stream_Cursor_Input>>;
+  where?: InputMaybe<Award_Request_Logs_Bool_Exp>;
 };
 
 
@@ -3840,6 +4859,36 @@ export type Subscription_RootPosts_StreamArgs = {
   batch_size: Scalars['Int']['input'];
   cursor: Array<InputMaybe<Posts_Stream_Cursor_Input>>;
   where?: InputMaybe<Posts_Bool_Exp>;
+};
+
+
+export type Subscription_RootReference_FilesArgs = {
+  distinct_on?: InputMaybe<Array<Reference_Files_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Reference_Files_Order_By>>;
+  where?: InputMaybe<Reference_Files_Bool_Exp>;
+};
+
+
+export type Subscription_RootReference_Files_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Reference_Files_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Reference_Files_Order_By>>;
+  where?: InputMaybe<Reference_Files_Bool_Exp>;
+};
+
+
+export type Subscription_RootReference_Files_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+export type Subscription_RootReference_Files_StreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: Array<InputMaybe<Reference_Files_Stream_Cursor_Input>>;
+  where?: InputMaybe<Reference_Files_Bool_Exp>;
 };
 
 
@@ -5861,6 +6910,51 @@ export type GetMeQuery = (
     & { __typename?: 'user_profile' }
   )> }
   & { __typename?: 'query_root' }
+);
+
+export type GetAwardDetailQueryVariables = Exact<{
+  id: Scalars['uuid']['input'];
+  receiverId: Scalars['uuid']['input'];
+}>;
+
+
+export type GetAwardDetailQuery = (
+  { awards_by_pk?: (
+    { id: string, name: string, imageUrl?: string | null | undefined, receiverName?: string | null | undefined, status?: string | null | undefined, createdAt: string, updatedAt?: string | null | undefined, createdBy?: string | null | undefined, updatedBy?: string | null | undefined, fileName?: string | null | undefined, createdUser?: (
+      { name: string }
+      & { __typename?: 'system_users' }
+    ) | null | undefined, updatedUser?: (
+      { name: string }
+      & { __typename?: 'system_users' }
+    ) | null | undefined, receivers: Array<(
+      { createdAt: string, claimStatusId?: string | null | undefined, claimStatus?: (
+        { id: string, name?: any | null | undefined }
+        & { __typename?: 'claim_status' }
+      ) | null | undefined, receiver: (
+        { displayName?: string | null | undefined }
+        & { __typename?: 'users' }
+      ) }
+      & { __typename?: 'award_receivers' }
+    )>, order: (
+      { code: string, customerName: string, year: string }
+      & { __typename?: 'orders' }
+    ) }
+    & { __typename?: 'awards' }
+  ) | null | undefined }
+  & { __typename?: 'query_root' }
+);
+
+export type RequestClaimAwardMutationVariables = Exact<{
+  form: RequestClaimAwardInput;
+}>;
+
+
+export type RequestClaimAwardMutation = (
+  { requestClaimAward: (
+    { message: string }
+    & { __typename?: 'MessageResponse' }
+  ) }
+  & { __typename?: 'mutation_root' }
 );
 
 export type UpdateMeMutationVariables = Exact<{

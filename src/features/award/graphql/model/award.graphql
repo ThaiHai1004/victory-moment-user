@@ -1,0 +1,42 @@
+query GetAwardDetail($id: uuid!, $receiverId: uuid!) {
+  awards_by_pk(id: $id) {
+    id
+    name # ten giai thuong
+    imageUrl # hinh anh giai thuong
+    receiverName
+    status
+    createdAt
+    updatedAt
+    createdBy
+    updatedBy
+    fileName
+    createdUser {
+      name
+    }
+    updatedUser {
+      name
+    }
+    receivers(where: { receiverId: { _eq: $receiverId } }) {
+      createdAt # ngay claim
+      claimStatusId
+      claimStatus {
+        id
+        name # trang thai nhan giai
+      }
+      receiver {
+        displayName # ten nguoi claim
+      }
+    }
+    order {
+      code
+      customerName
+      year # nam giai thuong
+    }
+  }
+}
+
+mutation RequestClaimAward($form: RequestClaimAwardInput!) {
+  requestClaimAward(form: $form) {
+    message
+  }
+}

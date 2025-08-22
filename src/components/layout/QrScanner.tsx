@@ -1,6 +1,7 @@
 "use client";
 
 import { BrowserQRCodeReader } from "@zxing/browser";
+import { useRouter } from "next/router";
 import { useEffect, useRef, useState } from "react";
 
 export default function QrScanner() {
@@ -11,6 +12,7 @@ export default function QrScanner() {
   const [error, setError] = useState<string>("");
   const streamRef = useRef<MediaStream | null>(null);
   const controlsRef = useRef<any>(null);
+  const router = useRouter();
 
   // Hàm phân tích QR code
   const parseQRData = (data: string) => {
@@ -132,6 +134,7 @@ export default function QrScanner() {
 
       console.log("Parsed result:", textResult);
       console.log("=======================");
+      router.push(`/award/${textResult}`);
       return textResult;
     } catch (error) {
       console.error("Parse error:", error);

@@ -1,0 +1,8 @@
+.ck-editor__editable_inline {
+  height: 245px;
+  overflow-y: auto; /* Optional: Add scrollbar if content exceeds height */
+}
+
+/* .ck-powered-by {
+  display: none !important;
+} */

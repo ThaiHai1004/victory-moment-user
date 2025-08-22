@@ -31,6 +31,55 @@ export const GetMeDocument = gql`
 }
     ${MeFragmentDoc}`;
 export type GetMeQueryResult = Apollo.QueryResult<gqlTypes.GetMeQuery, gqlTypes.GetMeQueryVariables>;
+export const GetAwardDetailDocument = gql`
+    query GetAwardDetail($id: uuid!, $receiverId: uuid!) {
+  awards_by_pk(id: $id) {
+    id
+    name
+    imageUrl
+    receiverName
+    status
+    createdAt
+    updatedAt
+    createdBy
+    updatedBy
+    fileName
+    createdUser {
+      name
+    }
+    updatedUser {
+      name
+    }
+    receivers(where: {receiverId: {_eq: $receiverId}}) {
+      createdAt
+      claimStatusId
+      claimStatus {
+        id
+        name
+      }
+      receiver {
+        displayName
+      }
+    }
+    order {
+      code
+      customerName
+      year
+    }
+  }
+}
+    `;
+export type GetAwardDetailQueryResult = Apollo.QueryResult<gqlTypes.GetAwardDetailQuery, gqlTypes.GetAwardDetailQueryVariables>;
+export const RequestClaimAwardDocument = gql`
+    mutation RequestClaimAward($form: RequestClaimAwardInput!) {
+  requestClaimAward(form: $form) {
+    message
+  }
+}
+    `;
+export type RequestClaimAwardMutationFn = Apollo.MutationFunction<gqlTypes.RequestClaimAwardMutation, gqlTypes.RequestClaimAwardMutationVariables>;
+export type RequestClaimAwardMutationResult = Apollo.MutationResult<gqlTypes.RequestClaimAwardMutation>;
+export type RequestClaimAwardMutationOptions = Apollo.BaseMutationOptions<gqlTypes.RequestClaimAwardMutation, gqlTypes.RequestClaimAwardMutationVariables>;
 export const UpdateMeDocument = gql`
     mutation UpdateMe($form: UpdateMeInput!) {
   updateMe(form: $form) {
