@@ -49,7 +49,6 @@ export async function fetchMe(token?: string): Promise<GetMeQuery | null | numbe
   }
 
   const json = (await res.json()) as { data: GetMeQuery; errors?: any };
-  console.log("json", json);
   if (json.errors) {
     console.error("GraphQL errors:", json.errors);
     return StatusApiCode.Unauthorized;

@@ -149,6 +149,7 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   const preloadedState = {
     authUser: { current: profile },
+    award: { claimedAward: null },
   };
 
   return (

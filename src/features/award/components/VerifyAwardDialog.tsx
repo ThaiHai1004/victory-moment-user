@@ -31,8 +31,12 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm }: VerifyAw
       //   .required("Phone is required")
       //   .matches(/^[0-9]+$/, "Phone must be numbers"),
     }),
-    onSubmit: (values) => {
-      onConfirm?.({ ...values, photos });
+    onSubmit: async (values, { setSubmitting }) => {
+      try {
+        await onConfirm?.({ ...values, photos });
+      } finally {
+        setSubmitting(false); // reset lại
+      }
     },
   });
 

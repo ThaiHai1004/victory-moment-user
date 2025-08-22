@@ -45,7 +45,6 @@ const handleSocialLogin = async (provider: "linkedin" | "facebook" | "google", a
 
     // Lấy profile
     const profile = await fetchMe(data.accessToken);
-    console.log(`[${provider}] profile =============>`, profile);
 
     if (typeof profile !== "number" && profile?.user_profile) {
       await setProfileCookieOnServer(profile.user_profile[0]);

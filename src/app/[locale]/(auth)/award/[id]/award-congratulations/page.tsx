@@ -1,13 +1,81 @@
 "use client";
 
 import { NxEditor } from "@/components/common/NxEditor";
-import { Box, Button, Container, Typography } from "@mui/material";
+import { RootState } from "@/store/store";
+import { EmojiEvents as TrophyIcon } from "@mui/icons-material";
+import { Box, Button, Container, Paper, styled, Theme, Typography } from "@mui/material";
+import Image from "next/image";
 import { useRef, useState } from "react";
+import { useSelector } from "react-redux";
+
+const TrophyContainer = styled(Box)(({ theme }: { theme: Theme }) => ({
+  position: "relative",
+  display: "flex",
+  justifyContent: "center",
+  marginBottom: theme.spacing(6),
+  [theme.breakpoints.down("sm")]: {
+    marginBottom: theme.spacing(4),
+  },
+}));
+
+const GoldenRing = styled(Paper)(({ theme }: { theme: Theme }) => ({
+  width: 320,
+  height: 320,
+  borderRadius: "50%",
+  background: "linear-gradient(135deg, #ffd700 0%, #ffb700 30%, #ffa000 70%, #ff8f00 100%)",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  position: "relative",
+  boxShadow: `
+    0 0 60px rgba(255, 215, 0, 0.4),
+    0 0 120px rgba(255, 215, 0, 0.2),
+    inset 0 4px 20px rgba(255, 255, 255, 0.3),
+    inset 0 -4px 20px rgba(0, 0, 0, 0.2)
+  `,
+  "&::before": {
+    content: '""',
+    position: "absolute",
+    inset: 12,
+    borderRadius: "50%",
+    background: "linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%)",
+    boxShadow: "inset 0 0 30px rgba(0, 0, 0, 0.5)",
+  },
+  [theme.breakpoints.down("md")]: {
+    width: 280,
+    height: 280,
+  },
+  [theme.breakpoints.down("sm")]: {
+    width: 240,
+    height: 240,
+    "&::before": {
+      inset: 8,
+    },
+  },
+}));
+
+const TrophyImageBox = styled(Box)(({ theme }: { theme: Theme }) => ({
+  position: "relative",
+  zIndex: 1,
+  width: 220,
+  height: 220,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  [theme.breakpoints.down("md")]: {
+    width: 180,
+    height: 180,
+  },
+  [theme.breakpoints.down("sm")]: {
+    width: 160,
+    height: 160,
+  },
+}));
 
 export default function CongratulationsPage() {
   const editorRef = useRef<any>(null);
   const [content, setContent] = useState("");
-
+  const claimedAward = useSelector((state: RootState) => state.award.claimedAward);
   const initialValue = `I feel incredibly honored and grateful to receive this award. 
   This achievement is not only a recognition of my efforts but also the support and 
   encouragement from everyone around me. This moment will always be a special milestone in my journey.`;
@@ -30,9 +98,33 @@ export default function CongratulationsPage() {
     >
       <Container maxWidth="sm" sx={{ textAlign: "center" }}>
         {/* Trophy */}
-        <Box sx={{ mb: 3 }}>
-          <img src="/trophy.png" alt="trophy" style={{ width: 120, height: 120, objectFit: "contain" }} />
-        </Box>
+        <TrophyContainer>
+          <GoldenRing elevation={0}>
+            <TrophyImageBox>
+              {claimedAward?.awards_by_pk?.imageUrl ? (
+                <Image
+                  src={claimedAward?.awards_by_pk?.imageUrl ?? "/images/cup.png"}
+                  alt="Trophy"
+                  width={200}
+                  height={200}
+                  style={{
+                    objectFit: "contain",
+                    filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
+                  }}
+                  priority
+                />
+              ) : (
+                <TrophyIcon
+                  sx={{
+                    fontSize: { xs: 100, sm: 120, md: 140 },
+                    color: "#ffd700",
+                    filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
+                  }}
+                />
+              )}
+            </TrophyImageBox>
+          </GoldenRing>
+        </TrophyContainer>
 
         {/* Title */}
         <Typography variant="h4" fontWeight="bold" gutterBottom>

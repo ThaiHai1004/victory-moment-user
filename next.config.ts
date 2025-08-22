@@ -4,6 +4,9 @@ import createNextIntlPlugin from "next-intl/plugin";
 const nextConfig: NextConfig = {
   /* config options here */
   output: "standalone",
+  images: {
+    domains: ["firebasestorage.googleapis.com"], // thêm domain của Firebase Storage
+  },
 };
 const withNextIntl = createNextIntlPlugin();
 

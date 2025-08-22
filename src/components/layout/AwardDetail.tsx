@@ -1,6 +1,7 @@
 "use client";
 
-import { RequestClaimAwardInput } from "@/data-access/generated/controller-types";
+import { GetAwardDetailQuery, RequestClaimAwardInput } from "@/data-access/generated/controller-types";
+import awardSlice from "@/features/award/awardSlice";
 import VerifyAwardDialog from "@/features/award/components/VerifyAwardDialog";
 import { useRequestClaimAwardMutation } from "@/features/award/hooks/model";
 import { useClaimAward } from "@/features/award/hooks/useClaimAward";
@@ -24,7 +25,9 @@ import {
   useTheme,
 } from "@mui/material";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
 
 // Define interface for rewardData prop
@@ -325,9 +328,13 @@ export default function AwardDetail({
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [imageError, setImageError] = useState<boolean>(false);
   const [isShowVerifyDialog, setIsShowVerifyDialog] = useState<boolean>(false);
-  const { data } = useClaimAward({
+  const router = useRouter();
+  const dispatch = useDispatch();
+
+  const { data: claimAwardData } = useClaimAward({
     awardId: id,
   });
+
   const [requestClaimAwardMutation, { loading: requestClaimAwardMutationLoading }] = useRequestClaimAwardMutation();
   const [generatedSignedUrl] = useGeneratedSignedUrlMutation();
   const { uploadFiles } = useUploadMultipleFiles();
@@ -352,7 +359,6 @@ export default function AwardDetail({
       reUp: false,
     };
 
-    console.log("data.photos ===>,", data.photos);
     const tempFileImages = data.photos.filter((item) => typeof item !== "string");
     let uploadedImageUrls: string[] = [];
     let fileUploadImg: {
@@ -366,58 +372,47 @@ export default function AwardDetail({
         },
       });
 
-      console.log("results", results);
-
       if (results.generateSignedUrl?.urls?.length) {
         const uploadPromises = results.generateSignedUrl.urls.map(async (urlObj, index) => {
           const download_url = urlObj?.download;
           const selectedImage = tempFileImages[index];
 
-          return uploadFiles(download_url!, [data.photos[index] as File])
+          return uploadFiles(download_url!, [selectedImage as File])
             .then(() => download_url)
             .catch((err) => {
               toast.error(catchError(err));
 
               return;
             });
-
-          // return uploadFile({
-          //   avatar_url: {
-          //     file: selectedImage,
-          //     download_url
-          //   } as UploadFile
-          // }, {
-          //   path: urlObj?.upload || "",
-          // }).then(() => download_url)
-          //   .catch((err) => {
-          //     //   setLoadingSubmit(false);
-
-          //     return null;
-          //   });
         });
         uploadedImageUrls = (await Promise.all(uploadPromises)).filter(Boolean) as string[];
         fileUploadImg = uploadedImageUrls.map((url, index) => ({
           url: url,
           name: tempFileImages[index]?.name || `file_${index}`,
+          mimeType: tempFileImages[index]?.type || "image/png",
+          size: tempFileImages[index]?.size || 0,
         }));
-        console.log("fileUploadImg =====>", fileUploadImg);
-        // uploadedImageUrls = (await Promise.all(uploadPromises)).filter(Boolean) as string[];
-        // fileUploadImg = uploadedImageUrls.map((url, index) => ({
-        //   url: url,
-        //   name: tempFileImages[index]?.name || `file_${index}`,
-        // }));
+        try {
+          await withMutation(requestClaimAwardMutation)({
+            variables: {
+              form: {
+                ...form,
+                photos: fileUploadImg,
+              },
+            },
+          });
+          dispatch(awardSlice.actions.setAward(claimAwardData as GetAwardDetailQuery));
+          router.push(`/award/${id}/award-congratulations`);
+        } catch (error) {
+          console.log("error", error);
+        }
       }
     }
-    await withMutation(requestClaimAwardMutation)({
-      variables: {
-        form,
-      },
-    });
   };
 
   return (
     <MainContainer>
-      <BackgroundOverlay backgroundImage={rewardData.backgroundImage} />
+      {/* <BackgroundOverlay backgroundImage={""} /> */}
 
       <StyledContainer>
         <GlassCard elevation={0}>
@@ -431,9 +426,9 @@ export default function AwardDetail({
             <TrophyContainer>
               <GoldenRing elevation={0}>
                 <TrophyImageBox>
-                  {!imageError ? (
+                  {claimAwardData?.awards_by_pk?.imageUrl && !imageError ? (
                     <Image
-                      src={rewardData.cupImage}
+                      src={claimAwardData?.awards_by_pk?.imageUrl ?? "/images/cup.png"}
                       alt="Trophy"
                       width={200}
                       height={200}
@@ -457,9 +452,9 @@ export default function AwardDetail({
               </GoldenRing>
             </TrophyContainer>
 
-            <YearText variant="h6">{rewardData.year}</YearText>
+            <YearText variant="h6">{"2025"}</YearText>
 
-            <TitleText variant="h3">{rewardData.title}</TitleText>
+            <TitleText variant="h3">{claimAwardData?.awards_by_pk?.name}</TitleText>
 
             <StatusBox>
               <TrophyIcon
@@ -469,7 +464,7 @@ export default function AwardDetail({
                   fontSize: { xs: "1.2rem", sm: "1.4rem" },
                 }}
               />
-              <StatusText>{rewardData.status}</StatusText>
+              <StatusText>{claimAwardData?.awards_by_pk?.status}</StatusText>
             </StatusBox>
 
             <ClaimButton variant="contained" size="large" fullWidth onClick={handleClaimReward} disabled={isLoading}>

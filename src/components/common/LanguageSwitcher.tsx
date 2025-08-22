@@ -102,9 +102,7 @@ export default function LanguageSwitcher({ value, setValue, isChange = true, loa
   const valueDefault = useRef<boolean>(value);
 
   const handleToggle = () => {
-    console.log("currentLocale ====>", currentLocale);
     const newLocale = currentLocale === "vi" ? "en" : "vi";
-    console.log("newLocale ====>", newLocale);
     router.replace(pathname, { locale: newLocale });
   };
 
@@ -114,8 +112,6 @@ export default function LanguageSwitcher({ value, setValue, isChange = true, loa
   };
 
   const current = locales.find((l) => l.code === currentLocale);
-
-  console.log("currentLocale", currentLocale);
 
   if (!current) return null;
 

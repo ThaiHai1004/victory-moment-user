@@ -14,16 +14,8 @@ export default function QrScanner() {
   const controlsRef = useRef<any>(null);
   const router = useRouter();
 
-  // Hàm phân tích QR code
   const parseQRData = (data: string) => {
-    console.log("=== PARSING QR DATA ===");
-    console.log("Raw data:", data);
-    console.log("Data length:", data.length);
-    console.log("Data type:", typeof data);
-
     try {
-      // Kiểm tra các định dạng phổ biến
-
       // 1. URL
       if (data.startsWith("http://") || data.startsWith("https://")) {
         const urlResult = {
@@ -31,8 +23,6 @@ export default function QrScanner() {
           url: data,
           domain: new URL(data).hostname,
         };
-        console.log("Detected URL:", urlResult);
-        console.log("=======================");
         return urlResult;
       }
 
@@ -43,8 +33,6 @@ export default function QrScanner() {
           type: "Email",
           email: email,
         };
-        console.log("Detected Email:", emailResult);
-        console.log("=======================");
         return emailResult;
       }
 
@@ -54,8 +42,6 @@ export default function QrScanner() {
           type: "Phone",
           phone: data.replace("tel:", ""),
         };
-        console.log("Detected Phone:", phoneResult);
-        console.log("=======================");
         return phoneResult;
       }
 
@@ -68,8 +54,6 @@ export default function QrScanner() {
           if (part.startsWith("P:")) wifiData.password = part.substring(2);
           if (part.startsWith("T:")) wifiData.security = part.substring(2);
         });
-        console.log("Detected WiFi:", wifiData);
-        console.log("=======================");
         return wifiData;
       }
 
@@ -83,8 +67,6 @@ export default function QrScanner() {
           if (line.startsWith("EMAIL:")) contact.email = line.substring(6);
           if (line.startsWith("ORG:")) contact.organization = line.substring(4);
         });
-        console.log("Detected Contact:", contact);
-        console.log("=======================");
         return contact;
       }
 
@@ -95,8 +77,6 @@ export default function QrScanner() {
           type: "JSON",
           data: jsonData,
         };
-        console.log("Detected JSON:", jsonResult);
-        console.log("=======================");
         return jsonResult;
       }
 
@@ -108,8 +88,6 @@ export default function QrScanner() {
           latitude: parseFloat(coords[0]),
           longitude: parseFloat(coords[1]),
         };
-        console.log("Detected Location:", locationResult);
-        console.log("=======================");
         return locationResult;
       }
 
@@ -121,8 +99,6 @@ export default function QrScanner() {
           phone: parts[1],
           message: parts[2] || "",
         };
-        console.log("Detected SMS:", smsResult);
-        console.log("=======================");
         return smsResult;
       }
 
@@ -132,9 +108,6 @@ export default function QrScanner() {
         content: data,
       };
 
-      console.log("Parsed result:", textResult);
-      console.log("=======================");
-      router.push(`/award/${textResult}`);
       return textResult;
     } catch (error) {
       console.error("Parse error:", error);
@@ -143,8 +116,6 @@ export default function QrScanner() {
         content: data,
         parseError: true,
       };
-      console.log("Error result:", errorResult);
-      console.log("=======================");
       return errorResult;
     }
   };
@@ -160,7 +131,6 @@ export default function QrScanner() {
         const codeReader = new BrowserQRCodeReader();
 
         if (videoRef.current && mounted) {
-          // Sử dụng decodeFromVideoDevice và lưu controls để cleanup
           controlsRef.current = await codeReader.decodeFromVideoDevice(
             undefined, // auto chọn camera
             videoRef.current,
@@ -169,19 +139,11 @@ export default function QrScanner() {
 
               if (result) {
                 const qrText = result.getText();
-
-                // Log chi tiết result object
-                console.log("=== QR SCAN RESULT ===");
-                console.log("Full result object:", result);
-                console.log("Result text:", qrText);
-                console.log("Result format:", result.getBarcodeFormat());
-                console.log("Result points:", result.getResultPoints());
-                console.log("Result metadata:", result.getResultMetadata());
-                console.log("Timestamp:", new Date().toISOString());
-                console.log("========================");
-
                 setResult(qrText);
                 setParsedData(parseQRData(qrText));
+                const parts = qrText.split("/");
+                const id = parts[parts.length - 1];
+                router.push(`/award/${id}`);
               }
 
               if (error && error.name !== "NotFoundException") {
@@ -193,7 +155,6 @@ export default function QrScanner() {
       } catch (err) {
         if (!mounted) return;
 
-        console.error("Lỗi khởi tạo camera:", err);
         setError("Không thể truy cập camera. Vui lòng cho phép quyền truy cập camera.");
         setIsScanning(false);
       }
@@ -222,7 +183,6 @@ export default function QrScanner() {
   };
 
   const stopScanning = () => {
-    // Dừng video stream
     if (videoRef.current && videoRef.current.srcObject) {
       const stream = videoRef.current.srcObject as MediaStream;
       stream.getTracks().forEach((track) => track.stop());

@@ -108,7 +108,6 @@ export default function AuthRightPanel() {
         //   throw new Error('Failed to set authentication cookie');
         // }
         const handleToken = await setCookieTokenOnServer(data);
-        console.log("handleToken ===>", handleToken);
         await setAccessToken({
           access_token: data.accessToken,
           refresh_token: data.refreshToken,
@@ -138,7 +137,6 @@ export default function AuthRightPanel() {
 
         // Now you can safely parse the JSON
         // const result = await cookieResponse.json();
-        console.log(result);
         await setProfileCookieOnServer(profile);
         setLoading(false);
         setTimeout(() => {

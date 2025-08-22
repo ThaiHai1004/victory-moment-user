@@ -1,15 +1,7 @@
 "use client";
 
 import { CameraAlt as CameraIcon, Save as SaveIcon } from "@mui/icons-material";
-import {
-  Avatar,
-  Button,
-  Card,
-  CardContent,
-  CardMedia,
-  IconButton,
-  TextField,
-} from "@mui/material";
+import { Avatar, Button, Card, CardContent, CardMedia, IconButton, TextField } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { Field, Form, Formik } from "formik";
 import React from "react";
@@ -102,7 +94,6 @@ const ProfileManage: React.FC = () => {
 
   const handleSubmit = (values: typeof initialValues) => {
     console.log("Form values:", values);
-    // Thêm logic lưu dữ liệu (API call, etc.) tại đây
   };
 
   return (
@@ -121,11 +112,7 @@ const ProfileManage: React.FC = () => {
         </UploadButton>
       </StyledCardMedia>
       <CardContent sx={{ pt: 6, textAlign: "center", px: 2 }}>
-        <Formik
-          initialValues={initialValues}
-          validationSchema={validationSchema}
-          onSubmit={handleSubmit}
-        >
+        <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={handleSubmit}>
           {({ errors, touched }) => (
             <Form>
               <Field
@@ -164,11 +151,7 @@ const ProfileManage: React.FC = () => {
                 error={touched.phoneNumber && !!errors.phoneNumber}
                 helperText={touched.phoneNumber && errors.phoneNumber}
               />
-              <SaveButton
-                type="submit"
-                variant="contained"
-                startIcon={<SaveIcon />}
-              >
+              <SaveButton type="submit" variant="contained" startIcon={<SaveIcon />}>
                 Save
               </SaveButton>
             </Form>

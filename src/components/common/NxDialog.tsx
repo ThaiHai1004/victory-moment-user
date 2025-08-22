@@ -1,7 +1,7 @@
 "use client";
 
 import CloseIcon from "@mui/icons-material/Close";
-import { Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, Typography } from "@mui/material";
+import { Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton } from "@mui/material";
 import * as React from "react";
 
 export interface DialogBaseProps {
@@ -12,6 +12,7 @@ export interface DialogBaseProps {
   onConfirm?: () => void;
   confirmText?: string;
   cancelText?: string;
+  loading?: boolean;
 }
 
 export default function NxDialog({
@@ -22,12 +23,13 @@ export default function NxDialog({
   onConfirm,
   confirmText = "Confirm",
   cancelText = "Cancel",
+  loading = false,
 }: DialogBaseProps) {
   return (
     <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth aria-labelledby="dialog-title">
       {title && (
         <DialogTitle id="dialog-title" sx={{ m: 0, p: 2 }}>
-          <Typography variant="h6">{title}</Typography>
+          {title}
           <IconButton
             aria-label="close"
             onClick={onClose}
@@ -46,7 +48,9 @@ export default function NxDialog({
       <DialogContent dividers>{children}</DialogContent>
 
       <DialogActions sx={{ px: 3, py: 2 }}>
-        <Button onClick={onClose}>{cancelText}</Button>
+        <Button onClick={onClose} disabled={loading}>
+          {cancelText}
+        </Button>
         {onConfirm && (
           <Button variant="contained" onClick={onConfirm}>
             {confirmText}

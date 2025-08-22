@@ -91,16 +91,13 @@ export default async function middleware(request: NextRequest) {
 
   const isPublicRoute = PUBLIC_ROUTES.some((route) => pathname.startsWith(route));
   const language = user?.settings?.language;
-  console.log(language);
   if (isAuthenticated && (pathname === `${language}/login` || pathname === "/login")) {
-    console.log("redirect to home page");
     return NextResponse.redirect(new URL(`/${language}`, request.url));
   }
 
   if (!isAuthenticated && !isPublicRoute) {
     return NextResponse.redirect(new URL(`/login`, request.url));
   }
-  console.log("user ==========>", user);
 
   // const intlMiddleware = createMiddleware(createDynamicRouting(!isAuthenticated ? localeCookie : locale));
   const intlMiddleware = createMiddleware(createDynamicRouting(language || "vi"));

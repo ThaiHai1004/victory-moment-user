@@ -1,6 +1,6 @@
-import { hasLocale } from 'next-intl';
-import { getRequestConfig } from 'next-intl/server';
-import { createDynamicRouting } from './routing';
+import { hasLocale } from "next-intl";
+import { getRequestConfig } from "next-intl/server";
+import { createDynamicRouting } from "./routing";
 
 export default getRequestConfig(async ({ requestLocale }) => {
   // Typically corresponds to the `[locale]` segment
@@ -9,12 +9,10 @@ export default getRequestConfig(async ({ requestLocale }) => {
     ? requested
     : createDynamicRouting().defaultLocale;
 
-  console.log('locale ===>', locale);
-
   return {
     locale,
     messages:
-      locale === 'en'
+      locale === "en"
         ? (await import(`../../messages/en.json`)).default
         : (await import(`../../messages/vn.json`)).default,
   };

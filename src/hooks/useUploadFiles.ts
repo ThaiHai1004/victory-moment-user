@@ -36,6 +36,7 @@ const useUploadMultipleFiles = () => {
 
     const uploadPromises = files.map(async (file) => {
       const storagePath = getStoragePath(pathFileName, file);
+
       const finalRef = ref(storage, storagePath);
 
       try {
