@@ -8,7 +8,7 @@ import CupImage from "../../../../public/images/cup.png";
 import CornerGrid from "./CornerGrid";
 
 const CornerContainer = styled("div")(({ theme }) => ({
-  width: "650px",
+  width: "60%",
   display: "block",
   marginLeft: "auto",
   marginRight: "auto",
@@ -23,22 +23,26 @@ export default function Corner() {
   const t = useTranslations("CornerPage");
 
   return (
-    <CornerContainer>
-      <Box sx={{ display: "flex", alignItems: "center", mt: { sm: 0, xs: 2 }, mb: { xs: 2 }, backgroundColor: "#fff" }}>
-        <Typography
-          variant="h4"
-          sx={{
-            fontWeight: 550,
-            lineHeight: 1,
-            mr: 3,
-            wordBreak: "break-word",
-          }}
+    <Box sx={{ backgroundColor: "#fff" }}>
+      <CornerContainer>
+        <Box
+          sx={{ display: "flex", alignItems: "center", mt: { sm: 0, xs: 2 }, mb: { xs: 2 }, backgroundColor: "#fff" }}
         >
-          {t("title")}
-        </Typography>
-        <Image src={CupImage.src} width={80} height={80} alt="cup-image" />
-      </Box>
-      <CornerGrid />
-    </CornerContainer>
+          <Typography
+            variant="h4"
+            sx={{
+              fontWeight: 550,
+              lineHeight: 1,
+              mr: 3,
+              wordBreak: "break-word",
+            }}
+          >
+            {t("title")}
+          </Typography>
+          <Image src={CupImage.src} width={80} height={80} alt="cup-image" />
+        </Box>
+        <CornerGrid />
+      </CornerContainer>
+    </Box>
   );
 }

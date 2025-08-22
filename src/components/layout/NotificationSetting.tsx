@@ -19,6 +19,7 @@ const NotificationSettingContainer = styled("div")(({ theme }) => ({
   width: "500px",
   [theme.breakpoints.down("sm")]: {
     width: "100%",
+    padding: "10px 14px",
   },
 }));
 
