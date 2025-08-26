@@ -1,0 +1,43 @@
+query GetPersonalAward(
+  $where: awards_bool_exp!
+  $orderBy: [awards_order_by!]
+  $receiverId: uuid!
+  $limit: Int
+  $offset: Int
+) {
+  awards(where: $where, order_by: $orderBy, limit: $limit, offset: $offset) {
+    id
+    name # ten giai thuong
+    imageUrl # hinh anh giai thuong
+    receiverName
+    status
+    createdAt
+    updatedAt
+    createdBy
+    updatedBy
+    fileName
+    createdUser {
+      name
+    }
+    updatedUser {
+      name
+    }
+    receivers(where: { receiverId: { _eq: $receiverId } }) {
+      createdAt # ngay claim
+      claimStatusId
+      claimStatus {
+        id
+        name # trang thai nhan giai
+      }
+      receiver {
+        avatarUrl
+        displayName # ten nguoi claim
+      }
+    }
+    order {
+      code
+      customerName
+      year # nam giai thuong
+    }
+  }
+}

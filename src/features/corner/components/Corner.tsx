@@ -6,6 +6,10 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import CupImage from "../../../../public/images/cup.png";
 import CornerGrid from "./CornerGrid";
+import { useGetPersonalAwardQuery } from "../hooks/model";
+import { useSelector } from "react-redux";
+import { RootState } from "@/store/store";
+import { Awards } from "@/data-access/generated/controller-types";
 
 const CornerContainer = styled("div")(({ theme }) => ({
   width: "30%",
@@ -21,6 +25,25 @@ const CornerContainer = styled("div")(({ theme }) => ({
 
 export default function Corner() {
   const t = useTranslations("CornerPage");
+  const profile = useSelector((state: RootState) => state.authUser.current);
+
+  const { data, loading, error } = useGetPersonalAwardQuery({
+    variables: {
+      where: {
+        receivers: {
+          receiverId: { _eq: profile?.id },
+        },
+        order: {
+          year: { _eq: "2025" },
+        },
+      },
+      receiverId: profile?.id || "",
+      orderBy: {
+        createdAt: "desc",
+      },
+    },
+    fetchPolicy: "cache-and-network",
+  });
 
   return (
     <Box sx={{ backgroundColor: "#fff" }}>
@@ -41,7 +64,7 @@ export default function Corner() {
           </Typography>
           <Image src={CupImage.src} width={80} height={80} alt="cup-image" />
         </Box>
-        <CornerGrid />
+        <CornerGrid data={(data?.awards || []) as Awards[]} />
       </CornerContainer>
     </Box>
   );

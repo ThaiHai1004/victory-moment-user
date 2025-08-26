@@ -6,30 +6,36 @@ import Masonry from "@mui/lab/Masonry";
 import { styled } from "@mui/material/styles";
 import Image from "next/image";
 import CalenderIcon from "../../../../public/icons/calender_corner.svg";
+import { Awards } from "@/data-access/generated/controller-types";
+import { FormatDateTime } from "@/utils/formatter";
+
+type IProps = {
+  data: Awards[];
+};
 
 const CornerGridBox = styled(Box)(({ theme }) => ({
   width: "100%",
   minHeight: "830px",
 }));
 
-export default function CornerGrid() {
+export default function CornerGrid({ data }: IProps) {
   const colCount = React.useMemo(() => {
-    const length = itemData.length;
+    const length = data.length;
     if (length <= 3) return 1;
     if (length >= 4 && length <= 8) return 2;
     if (length > 8) return 3;
     return 2;
-  }, [itemData.length]);
+  }, [data.length]);
 
   return (
     <CornerGridBox>
       <Masonry columns={colCount} spacing={2}>
-        {itemData.map((item, index) => (
+        {data.map((item, index) => (
           <div key={index}>
             <img
-              srcSet={`${item.img}?w=162&auto=format&dpr=2 2x`}
-              src={`${item.img}?w=162&auto=format`}
-              alt={item.title}
+              srcSet={`${item.imageUrl}?w=162&auto=format&dpr=2 2x`}
+              src={`${item.imageUrl}?w=162&auto=format`}
+              alt={item.id}
               loading="lazy"
               style={{
                 borderRadius: 12,
@@ -38,10 +44,14 @@ export default function CornerGrid() {
                 border: "1px solid #F4F5F6",
               }}
             />
-            <p className="m-0 pt-10">Vietnam Ladies Amateur Open</p>
+            <p className="m-0 pt-10">{item.name}</p>
             <Box sx={{ display: "flex", alignItems: "center", mt: 0.7 }}>
               <Image src={CalenderIcon.src} width={15} height={15} alt="calender-icon" />
-              <p className="m-0 text-muted pl-6">04/08/2025</p>
+              <p className="m-0 text-muted pl-6">
+                {item.receivers && item.receivers[0] && item.receivers[0].createdAt
+                  ? FormatDateTime(item.receivers[0].createdAt)
+                  : "--"}
+              </p>
             </Box>
           </div>
         ))}
