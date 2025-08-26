@@ -1,3 +1,4 @@
+import { deleteAccessToken } from "@/graphql/jwt/storage";
 import { AuthUser } from "@/store/types";
 import { createSlice } from "@reduxjs/toolkit";
 
@@ -29,6 +30,7 @@ const authSlice = createSlice({
     },
     logout(state) {
       state.current = null;
+      deleteAccessToken();
       // deleteCookie(CookiesKey.AuthUser);
       // deleteCookie(CookiesKey.AccessToken);
       // deleteProfileCookie();

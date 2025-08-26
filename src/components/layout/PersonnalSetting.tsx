@@ -40,6 +40,7 @@ const Image = styled("div")(({ theme }) => ({
 }));
 
 const UserFormContainer = styled("div")(({ theme }) => ({
+  paddingBottom: "10px",
   [theme.breakpoints.down("sm")]: {
     padding: "10px 14px",
   },
@@ -89,7 +90,7 @@ export default function PersonalSetting() {
       }
     }
     const dataSend = {
-      ...omit(values, ["avatarUrl"]),
+      ...omit(values, ["avatarUrl", "phoneNumber"]),
       ...(urlAvatar || values.avatarUrl
         ? {
             avatarUrl: urlAvatar || values.avatarUrl,
