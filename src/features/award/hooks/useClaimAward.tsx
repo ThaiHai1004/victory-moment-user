@@ -24,5 +24,6 @@ export const useClaimAward = ({ awardId = "", fetchPolicy = "cache-and-network" 
   return {
     data,
     refetch,
+    loading,
   };
 };

@@ -1,12 +1,13 @@
 "use client";
 
-import { ROUTER_HOME, ROUTER_SCAN } from "@/types/models/path";
+import { ROUTER_HOME, ROUTER_MY_CORNER, ROUTER_SCAN } from "@/types/models/path";
 import {
   ExpandLess as ExpandLessIcon,
   ExpandMore as ExpandMoreIcon,
   Home as HomeIcon,
   MoreVert as MoreVertIcon,
   Settings as SettingsIcon,
+  Try as TryIcon,
 } from "@mui/icons-material";
 import QrCodeScannerIcon from "@mui/icons-material/QrCodeScanner";
 import {
@@ -36,9 +37,9 @@ const StyledDrawer = styled(Drawer)(({ theme }) => ({
       easing: theme.transitions.easing.sharp,
       duration: theme.transitions.duration.enteringScreen,
     }),
-    // [theme.breakpoints.down("sm")]: {
-    //   display: "block",
-    // },
+    [theme.breakpoints.down("sm")]: {
+      display: "none",
+    },
   },
 }));
 
@@ -83,6 +84,12 @@ const Sidebar: React.FC<SidebarProps> = ({
         { id: "terms", label: "Term & Policies" },
         { id: "notification", label: "Notification" },
       ],
+    },
+    {
+      id: "corner",
+      icon: <TryIcon sx={{ fontSize: 24, color: "white" }} />,
+      label: "My Corner",
+      link: ROUTER_MY_CORNER,
     },
     // { id: "language", icon: <TranslateIcon sx={{ fontSize: 24, color: "white" }} />, label: "Language", link: "/" },
     // { id: "terms", icon: <PolicyIcon sx={{ fontSize: 24, color: "white" }} />, label: "Term & Policies", link: "/" },
