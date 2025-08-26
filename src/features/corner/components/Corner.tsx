@@ -8,7 +8,7 @@ import CupImage from "../../../../public/images/cup.png";
 import CornerGrid from "./CornerGrid";
 
 const CornerContainer = styled("div")(({ theme }) => ({
-  width: "60%",
+  width: "30%",
   display: "block",
   marginLeft: "auto",
   marginRight: "auto",

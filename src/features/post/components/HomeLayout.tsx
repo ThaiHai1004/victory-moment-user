@@ -10,7 +10,7 @@ import FilterSuggestionDate from "./FilterSuggestionDate";
 import Posts from "./Posts";
 
 const HomeContainer = styled("div")(({ theme }) => ({
-  width: "60%",
+  width: "30%",
   display: "block",
   marginLeft: "auto",
   marginRight: "auto",

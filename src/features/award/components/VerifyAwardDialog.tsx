@@ -56,6 +56,7 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm }: VerifyAw
       open={open}
       onClose={onClose}
       onConfirm={formik.submitForm}
+      loading={formik.isSubmitting}
       title="Verify the award"
       confirmText="Confirm"
       cancelText="Skip"
