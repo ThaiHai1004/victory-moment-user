@@ -59,6 +59,7 @@ export const GetAwardDetailDocument = gql`
       }
       receiver {
         displayName
+        avatarUrl
       }
     }
     order {
@@ -80,6 +81,46 @@ export const RequestClaimAwardDocument = gql`
 export type RequestClaimAwardMutationFn = Apollo.MutationFunction<gqlTypes.RequestClaimAwardMutation, gqlTypes.RequestClaimAwardMutationVariables>;
 export type RequestClaimAwardMutationResult = Apollo.MutationResult<gqlTypes.RequestClaimAwardMutation>;
 export type RequestClaimAwardMutationOptions = Apollo.BaseMutationOptions<gqlTypes.RequestClaimAwardMutation, gqlTypes.RequestClaimAwardMutationVariables>;
+export const GetPersonalAwardDocument = gql`
+    query GetPersonalAward($where: awards_bool_exp!, $orderBy: [awards_order_by!], $receiverId: uuid!, $limit: Int, $offset: Int) {
+  awards(where: $where, order_by: $orderBy, limit: $limit, offset: $offset) {
+    id
+    name
+    imageUrl
+    receiverName
+    status
+    createdAt
+    updatedAt
+    createdBy
+    updatedBy
+    fileName
+    createdUser {
+      name
+    }
+    updatedUser {
+      name
+    }
+    receivers(where: {receiverId: {_eq: $receiverId}}) {
+      createdAt
+      claimStatusId
+      claimStatus {
+        id
+        name
+      }
+      receiver {
+        avatarUrl
+        displayName
+      }
+    }
+    order {
+      code
+      customerName
+      year
+    }
+  }
+}
+    `;
+export type GetPersonalAwardQueryResult = Apollo.QueryResult<gqlTypes.GetPersonalAwardQuery, gqlTypes.GetPersonalAwardQueryVariables>;
 export const UpdateMeDocument = gql`
     mutation UpdateMe($form: UpdateMeInput!) {
   updateMe(form: $form) {

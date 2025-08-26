@@ -25,6 +25,7 @@ query GetAwardDetail($id: uuid!, $receiverId: uuid!) {
       }
       receiver {
         displayName # ten nguoi claim
+        avatarUrl
       }
     }
     order {
