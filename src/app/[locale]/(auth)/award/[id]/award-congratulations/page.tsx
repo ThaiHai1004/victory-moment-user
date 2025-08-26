@@ -1,10 +1,12 @@
 "use client";
 
+import NxButton from "@/components/common/NxButton";
 import { NxEditor } from "@/components/common/NxEditor";
 import { RootState } from "@/store/store";
 import { EmojiEvents as TrophyIcon } from "@mui/icons-material";
 import { Box, Button, Container, Paper, styled, Theme, Typography } from "@mui/material";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { useSelector } from "react-redux";
 
@@ -76,6 +78,8 @@ export default function CongratulationsPage() {
   const editorRef = useRef<any>(null);
   const [content, setContent] = useState("");
   const claimedAward = useSelector((state: RootState) => state.award.claimedAward);
+  const router = useRouter();
+
   const initialValue = `I feel incredibly honored and grateful to receive this award. 
   This achievement is not only a recognition of my efforts but also the support and 
   encouragement from everyone around me. This moment will always be a special milestone in my journey.`;
@@ -96,6 +100,20 @@ export default function CongratulationsPage() {
         bgcolor: "#f9fafc",
       }}
     >
+      <NxButton
+        variant="outlined"
+        sx={{
+          position: "absolute",
+          top: 16,
+          right: 16,
+          textTransform: "none",
+        }}
+        onClick={() => {
+          router.push(`/`);
+        }}
+      >
+        Skip
+      </NxButton>
       <Container maxWidth="sm" sx={{ textAlign: "center" }}>
         {/* Trophy */}
         <TrophyContainer>
@@ -152,7 +170,8 @@ export default function CongratulationsPage() {
         >
           <Button
             variant="outlined"
-            startIcon={<img src="/ai-icon.png" alt="ai" style={{ width: 20, height: 20 }} />}
+            // startIcon={<img src="/ai-icon.png" alt="ai" style={{ width: 20, height: 20 }} />}
+            startIcon={<Image src="/images/AI_Chatbot.svg" alt="AI Chatbot" width={20} height={20} />}
             sx={{
               borderRadius: "50px",
               textTransform: "none",

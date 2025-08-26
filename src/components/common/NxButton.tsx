@@ -26,20 +26,16 @@ const IconWrapper = styled("span")<{ iconColor?: string }>(({ iconColor }) => ({
 // Styled Button with custom variants
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const StyledNxButton: any = styled(Button, {
-  shouldForwardProp: (prop) =>
-    !["variant", "fullWidth", "loading", "iconColor"].includes(prop as string),
+  shouldForwardProp: (prop) => !["variant", "fullWidth", "loading", "iconColor"].includes(prop as string),
 })<NxButtonProps>(({ theme, variant = "primary", fullWidth }) => {
   const baseStyles = {
     borderRadius: theme.spacing(6),
     textTransform: "none" as const,
     fontWeight: 500,
-    padding: theme.spacing(1.5, 3),
-    transition: theme.transitions.create(
-      ["background-color", "transform", "box-shadow"],
-      {
-        duration: theme.transitions.duration.standard,
-      }
-    ),
+    padding: theme.spacing(1, 2),
+    transition: theme.transitions.create(["background-color", "transform", "box-shadow"], {
+      duration: theme.transitions.duration.standard,
+    }),
     ...(fullWidth && { width: "100%" }),
   };
 
@@ -178,16 +174,12 @@ const NxButton: React.FC<NxButtonProps> = ({
 }) => {
   // Determine the icon to display based on socialProvider or custom icons
   const buttonStartIcon = socialProvider ? (
-    <IconWrapper iconColor={iconColor}>
-      {SocialIcons[socialProvider]}
-    </IconWrapper>
+    <IconWrapper iconColor={iconColor}>{SocialIcons[socialProvider]}</IconWrapper>
   ) : startIcon ? (
     <IconWrapper iconColor={iconColor}>{startIcon}</IconWrapper>
   ) : undefined;
 
-  const buttonEndIcon = endIcon ? (
-    <IconWrapper iconColor={iconColor}>{endIcon}</IconWrapper>
-  ) : undefined;
+  const buttonEndIcon = endIcon ? <IconWrapper iconColor={iconColor}>{endIcon}</IconWrapper> : undefined;
 
   return (
     <StyledNxButton
