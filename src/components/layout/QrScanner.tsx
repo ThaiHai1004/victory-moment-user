@@ -141,8 +141,13 @@ export default function QrScanner() {
                 const qrText = result.getText();
                 setResult(qrText);
                 setParsedData(parseQRData(qrText));
+                console.log("qrText ====>", qrText);
                 const parts = qrText.split("/");
+                console.log("parts ====>", parts);
+
                 const id = parts[parts.length - 1];
+                console.log("id ====>", id);
+
                 router.push(`/award/${id}`);
               }
 

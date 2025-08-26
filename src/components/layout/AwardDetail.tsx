@@ -338,7 +338,7 @@ export default function AwardDetail({
   const [requestClaimAwardMutation, { loading: requestClaimAwardMutationLoading }] = useRequestClaimAwardMutation();
   const [generatedSignedUrl] = useGeneratedSignedUrlMutation();
   const { uploadFiles } = useUploadMultipleFiles();
-  const { catchError } = useError();
+  const { catchError, getGraphQLErrorMessage } = useError();
 
   const handleClaimReward = async () => {
     setIsShowVerifyDialog(true);
@@ -403,8 +403,8 @@ export default function AwardDetail({
           });
           dispatch(awardSlice.actions.setAward(claimAwardData as GetAwardDetailQuery));
           router.push(`/award/${id}/award-congratulations`);
-        } catch (error) {
-          console.log("error", error);
+        } catch (err) {
+          toast.error(getGraphQLErrorMessage(err as any));
         }
       }
     }

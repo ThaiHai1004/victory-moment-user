@@ -52,7 +52,20 @@ export default function NxDialog({
           {cancelText}
         </Button>
         {onConfirm && (
-          <Button variant="contained" onClick={onConfirm}>
+          <Button
+            variant="contained"
+            onClick={onConfirm}
+            disabled={loading}
+            sx={{
+              ...(loading && {
+                bgcolor: "grey.400",
+                color: "white",
+                "&:hover": {
+                  bgcolor: "grey.500",
+                },
+              }),
+            }}
+          >
             {confirmText}
           </Button>
         )}
