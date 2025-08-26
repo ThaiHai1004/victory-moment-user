@@ -23,7 +23,7 @@ export async function setProfileCookieOnServer(payload: any) {
     });
     return { success: true };
   } catch (err) {
-    console.log("err ========>", err);
+    console.log("err =========>", err);
   }
 }
 
