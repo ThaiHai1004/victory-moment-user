@@ -2,6 +2,7 @@
 
 import { setProfileCookieOnServer } from "@/app/actions";
 import { useAuthenticate } from "@/features/auth/hooks/useAuthentication";
+import { getAccessToken } from "@/graphql/jwt/storage";
 import { SessionProvider } from "next-auth/react";
 import React, { useEffect } from "react";
 
@@ -11,6 +12,7 @@ interface AuthProviderProps {
 
 export function AuthProvider({ children }: AuthProviderProps) {
   const { authenticate } = useAuthenticate();
+  const tokenData = getAccessToken();
 
   const reGetMe = async () => {
     const profile = await authenticate();
@@ -18,6 +20,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
   };
 
   useEffect(() => {
+    if (!tokenData) {
+      return;
+    }
     reGetMe();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

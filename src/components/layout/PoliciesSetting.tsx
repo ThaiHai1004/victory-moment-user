@@ -39,7 +39,7 @@ export default function PoliciesSetting() {
         <Divider sx={{ mt: 1, mb: 1 }} />
 
         <Box sx={{ mt: 3 }}>
-          <Accordion sx={{ mb: 2 }}>
+          <Accordion sx={{ mb: 2, borderRadius: "10px !important", border: "1px solid #E0E2E5" }}>
             <AccordionSummary expandIcon={<ExpandMoreIcon />} aria-controls="panel1-content" id="panel1-header">
               <Typography component="span" sx={{ fontWeight: 600 }}>
                 {t("term")}
@@ -57,7 +57,14 @@ export default function PoliciesSetting() {
               occur.
             </AccordionDetails>
           </Accordion>
-          <Accordion>
+
+          <Accordion
+            sx={{
+              borderRadius: "10px !important",
+              border: "1px solid #E0E2E5",
+              "&:before": { height: 0 },
+            }}
+          >
             <AccordionSummary expandIcon={<ExpandMoreIcon />} aria-controls="panel2-content" id="panel2-header">
               <Typography component="span" sx={{ fontWeight: 600 }}>
                 {t("policy")}
