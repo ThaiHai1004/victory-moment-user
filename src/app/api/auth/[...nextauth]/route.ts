@@ -37,21 +37,18 @@ const handleSocialLogin = async (provider: "linkedin" | "facebook" | "google", a
 
     const data = await result.json();
 
-    // Lưu access token vào client
     setAccessToken({
       access_token: data.accessToken,
       refresh_token: data.refreshToken,
       expires_in: data.expiresIn,
     });
 
-    // Lấy profile
     const profile = await fetchMe(data.accessToken);
 
     if (typeof profile !== "number" && profile?.user_profile) {
       await setProfileCookieOnServer(profile.user_profile[0]);
     }
 
-    // Lưu token vào cookie server
     await setCookieTokenOnServer(data);
 
     return {
@@ -145,25 +142,6 @@ const authOptions: NextAuthOptions = {
   // },
   callbacks: {
     async redirect({ url, baseUrl }) {
-      // return url.startsWith(baseUrl) ? url : baseUrl;
-
-      const cookieStore = await cookies();
-      const isNewUser = cookieStore.get("isNewUser")?.value === "true";
-
-      console.log("=========Redirect callback - isNewUser:", isNewUser, "url:", url);
-      console.log("=========baseUrl",baseUrl);
-      
-
-      if (isNewUser) {
-        cookieStore.set("isNewUser", "", {
-          expires: new Date(0),
-          path: "/",
-        });
-        console.log("==========url",`${baseUrl}/create-new-user`);
-        
-        return `${baseUrl}/create-new-user`;
-      }
-
       return url.startsWith(baseUrl) ? url : baseUrl;
     },
     async session({ session, token }) {
@@ -179,10 +157,10 @@ const authOptions: NextAuthOptions = {
           account.provider as "linkedin" | "facebook" | "google",
           token.accessToken as string,
         );
+        account.isNewUser = result?.isNewUser;
 
         if (result?.success && result.isNewUser) {
           token.isNewUser = true;
-
           const cookieStore = await cookies();
           cookieStore.set("isNewUser", "true", {
             path: "/",
@@ -196,17 +174,6 @@ const authOptions: NextAuthOptions = {
     },
   },
   debug: true,
-  // logger: {
-  //   error(code, metadata) {
-  //     console.error("AUTH ERROR", code, metadata);
-  //   },
-  //   warn(code) {
-  //     console.warn("AUTH WARN", code);
-  //   },
-  //   debug(code, metadata) {
-  //     console.log("AUTH DEBUG", code, metadata);
-  //   },
-  // },
 };
 
 const handler = NextAuth(authOptions);

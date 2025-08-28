@@ -1,19 +1,18 @@
-'use client';
+"use client";
 
-import AuthRightPanel from '@/features/auth/components/AuthRightPanel';
-import { Box, styled } from '@mui/material';
-import AuthLeftPanel from '../../features/auth/components/AuthLeftPanel';
-import CreateNewUserRightPanel from './CreateNewUserRightPanel';
+import { AccessToken } from "@/graphql/jwt/storage";
+import { Box, styled } from "@mui/material";
+import AuthLeftPanel from "../../features/auth/components/AuthLeftPanel";
+import CreateNewUserRightPanel from "./CreateNewUserRightPanel";
 
-
-export default function CreateNewUser() {
+export default function CreateNewUser({ accessToken }: { accessToken: AccessToken }) {
   const WrapperLogin = styled(Box)(({ theme }) => {
     return {
-      display: 'flex',
-      height: '100vh',
-      backgroundColor: '#141718',
-      [theme.breakpoints.down('sm')]: {
-        backgroundColor: '#ffffff',
+      display: "flex",
+      height: "100vh",
+      backgroundColor: "#141718",
+      [theme.breakpoints.down("sm")]: {
+        backgroundColor: "#ffffff",
       },
     };
   });
@@ -23,7 +22,7 @@ export default function CreateNewUser() {
     <div>
       <WrapperLogin>
         <AuthLeftPanel />
-        <CreateNewUserRightPanel />
+        <CreateNewUserRightPanel accessToken={accessToken} />
         {/* <AuthRightPanel /> */}
         {/* <VerificationCode /> */}
       </WrapperLogin>

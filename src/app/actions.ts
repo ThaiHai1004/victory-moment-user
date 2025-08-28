@@ -60,6 +60,7 @@ export async function setCookieTokenOnServer(data: any) {
         access_token: data.accessToken,
         refresh_token: data.refreshToken,
         expires_in: data.expiresIn,
+        isNewUser: data.isNewUser,
       }),
       httpOnly: true,
       secure: true,

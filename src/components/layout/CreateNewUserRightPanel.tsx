@@ -1,15 +1,14 @@
 "use client";
 
-import { UpdateMeInput, UserSetting} from "@/data-access/generated/controller-types";
+import { setProfileCookieOnServer } from "@/app/actions";
+import { UpdateMeInput, UserSetting } from "@/data-access/generated/controller-types";
+import { useUpdateMeMutation } from "@/features/auth/hooks/model";
+import { AccessToken, setAccessToken } from "@/graphql/jwt/storage";
 import useError from "@/hooks/useError";
 import { Box, Button, CircularProgress, Stack, styled, TextField, Typography } from "@mui/material";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import { withMutation } from "@/graphql/graphql-utils";
-import { useUpdateMeMutation } from "@/features/auth/hooks/model";
-
-
 
 const RightPanel = styled(Box)(({ theme }) => ({
   position: "relative",
@@ -48,11 +47,17 @@ const BlackButton = styled(Button)(({ theme }) => ({
   },
 }));
 
-export default function CreateNewUserRightPanel() {
+export default function CreateNewUserRightPanel({ accessToken }: { accessToken?: AccessToken }) {
   const router = useRouter();
   const { getGraphQLErrorMessage } = useError();
 
   const [updateMe, { loading }] = useUpdateMeMutation();
+
+  useEffect(() => {
+    if (accessToken) {
+      setAccessToken(accessToken);
+    }
+  }, [accessToken]);
 
   const [formState, setFormState] = useState({
     firstName: "",
@@ -70,7 +75,7 @@ export default function CreateNewUserRightPanel() {
   };
 
   const handleCreateAccount = async () => {
-    // Kiểm tra dữ liệu đầu vào 
+    // Kiểm tra dữ liệu đầu vào
     if (!formState.firstName || !formState.lastName || !formState.email) {
       toast.error("Please fill in all required fields.");
       return;
@@ -94,23 +99,21 @@ export default function CreateNewUserRightPanel() {
     console.log("form", form);
 
     try {
-      
       console.log("gọi updateMe");
       const result = await updateMe({
         variables: {
-          form: form 
-        }
+          form: form,
+        },
       });
-
 
       if (result.data?.updateMe?.message) {
         toast.success(result.data.updateMe.message);
+        setProfileCookieOnServer(form);
         router.push("/");
       }
     } catch (error) {
       console.log("error", error);
 
-      
       toast.error(getGraphQLErrorMessage(error as any));
     }
   };
@@ -127,7 +130,7 @@ export default function CreateNewUserRightPanel() {
             <TextField
               fullWidth
               id="first-name"
-              name="firstName" 
+              name="firstName"
               label="First name"
               placeholder="Enter first name"
               variant="outlined"
@@ -169,13 +172,7 @@ export default function CreateNewUserRightPanel() {
               onChange={handleInputChange}
               disabled={loading}
             />
-            <BlackButton
-              fullWidth
-              variant="contained"
-              size="large"
-              onClick={handleCreateAccount}
-              disabled={loading} 
-            >
+            <BlackButton fullWidth variant="contained" size="large" onClick={handleCreateAccount} disabled={loading}>
               {loading ? <CircularProgress size={24} color="inherit" /> : "Create account"}
             </BlackButton>
           </Stack>
