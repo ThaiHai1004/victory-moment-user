@@ -91,6 +91,7 @@ export default async function middleware(request: NextRequest) {
 
   const isPublicRoute = PUBLIC_ROUTES.some((route) => pathname.startsWith(route));
   const language = user?.settings?.language;
+  console.log("pathname =====>", pathname)
   if (isAuthenticated && (pathname === `${language}/login` || pathname === "/login")) {
     return NextResponse.redirect(new URL(`/${language}`, request.url));
   }

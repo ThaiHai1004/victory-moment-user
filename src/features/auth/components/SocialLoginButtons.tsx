@@ -42,11 +42,12 @@ export default function SocialLoginButtons() {
         variant="social"
         socialProvider="google"
         fullWidth
-        onClick={() =>
-          signIn("google", {
-            callbackUrl: "/",
-          })
-        }
+        // onClick={() =>
+        //   signIn("google", {
+        //     callbackUrl: "/",
+        //   })
+        // }
+        onClick={() => signIn("google")}
         size="large"
         sx={{ py: 1.5 }}
       >

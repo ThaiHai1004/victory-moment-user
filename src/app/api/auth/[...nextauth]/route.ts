@@ -6,6 +6,7 @@ import NextAuth, { NextAuthOptions } from "next-auth";
 import FacebookProvider from "next-auth/providers/facebook";
 import GoogleProvider from "next-auth/providers/google";
 import LinkedInProvider from "next-auth/providers/linkedin";
+import { cookies } from "next/headers";
 
 console.log("Check NextAuth Environment Status:", {
   NEXTAUTH_URL: process.env.NEXTAUTH_URL || "Not set",
@@ -52,6 +53,12 @@ const handleSocialLogin = async (provider: "linkedin" | "facebook" | "google", a
 
     // Lưu token vào cookie server
     await setCookieTokenOnServer(data);
+
+    return {
+      success: true,
+      isNewUser: data.isNewUser || false,
+      data: data,
+    };
   } catch (error) {
     console.error(`[${provider}] login error`, error);
   }
@@ -138,15 +145,52 @@ const authOptions: NextAuthOptions = {
   // },
   callbacks: {
     async redirect({ url, baseUrl }) {
+      // return url.startsWith(baseUrl) ? url : baseUrl;
+
+      const cookieStore = await cookies();
+      const isNewUser = cookieStore.get("isNewUser")?.value === "true";
+
+      console.log("=========Redirect callback - isNewUser:", isNewUser, "url:", url);
+      console.log("=========baseUrl",baseUrl);
+      
+
+      if (isNewUser) {
+        cookieStore.set("isNewUser", "", {
+          expires: new Date(0),
+          path: "/",
+        });
+        console.log("==========url",`${baseUrl}/create-new-user`);
+        
+        return `${baseUrl}/create-new-user`;
+      }
+
       return url.startsWith(baseUrl) ? url : baseUrl;
     },
     async session({ session, token }) {
+      if (token.isNewUser) {
+        session.isNewUser = token.isNewUser;
+      }
       return session;
     },
     async jwt({ token, account }) {
       if (account) token.accessToken = account.access_token;
       if (account?.provider) {
-        await handleSocialLogin(account.provider as "linkedin" | "facebook" | "google", token.accessToken as string);
+        const result = await handleSocialLogin(
+          account.provider as "linkedin" | "facebook" | "google",
+          token.accessToken as string,
+        );
+
+        if (result?.success && result.isNewUser) {
+          token.isNewUser = true;
+
+          const cookieStore = await cookies();
+          cookieStore.set("isNewUser", "true", {
+            path: "/",
+            maxAge: 60,
+            sameSite: "lax",
+            secure: process.env.NODE_ENV === "production",
+          });
+        }
       }
       return token;
     },
