@@ -1,5 +1,6 @@
 "use client";
 
+import BottomBar from "@/components/common/BottomBar";
 import Header from "@/components/common/Header";
 import Panel from "@/components/common/Panel";
 import Sidebar from "@/components/common/SideBar";
@@ -126,24 +127,27 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   };
 
   return (
-    <LayoutContainer>
-      <Box sx={{ display: "flex" }}>
-        <Sidebar onSelect={handleSelect} open={open} onToggle={handleToggle} />
-        <Box>
-          <Panel
-            selectedItem={selectedItem}
-            selectedSubItem={selectedItem ? selectedSubItems[selectedItem] : undefined}
-            menuItems={menuItems}
-            onSelect={handleSelect}
-            open={open}
-            onToggle={handleChangeOpen}
-          />
+    <>
+      <LayoutContainer>
+        <Box sx={{ display: "flex" }}>
+          <Sidebar onSelect={handleSelect} open={open} onToggle={handleToggle} />
+          <Box>
+            <Panel
+              selectedItem={selectedItem}
+              selectedSubItem={selectedItem ? selectedSubItems[selectedItem] : undefined}
+              menuItems={menuItems}
+              onSelect={handleSelect}
+              open={open}
+              onToggle={handleChangeOpen}
+            />
+          </Box>
         </Box>
-      </Box>
-      <MainContent sidebarOpen={sidebarOpen} open={open} selectedItem={selectedItem}>
-        <Header />
-        <LayoutContent>{children}</LayoutContent>
-      </MainContent>
-    </LayoutContainer>
+        <MainContent sidebarOpen={sidebarOpen} open={open} selectedItem={selectedItem}>
+          <Header />
+          <LayoutContent>{children}</LayoutContent>
+        </MainContent>
+      </LayoutContainer>
+      <BottomBar />
+    </>
   );
 }

@@ -1,5 +1,11 @@
 {
   "common": {
+    "bar": {
+      "home": "Home",
+      "scan_qr": "Scan QR",
+      "settings": "Settings",
+      "my_corner": "My Corner"
+    },
     "upload_avatar": "Upload avatar",
     "filter": {
       "all": "All day",

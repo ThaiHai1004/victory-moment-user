@@ -1,5 +1,11 @@
 {
   "common": {
+    "bar": {
+      "home": "Trang chủ",
+      "scan_qr": "Quét mã QR",
+      "settings": "Cài đặt",
+      "my_corner": "Giải thưởng của tôi"
+    },
     "upload_avatar": "Tải ảnh đại diện",
     "filter": {
       "all": "Cả ngày",
