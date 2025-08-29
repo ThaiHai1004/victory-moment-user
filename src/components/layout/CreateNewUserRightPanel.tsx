@@ -9,6 +9,9 @@ import { Box, Button, CircularProgress, Stack, styled, TextField, Typography } f
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
+import { InputRounded } from "../common/InputRounded";
+
+
 
 const RightPanel = styled(Box)(({ theme }) => ({
   position: "relative",
@@ -37,7 +40,7 @@ const BlackButton = styled(Button)(({ theme }) => ({
   textTransform: "none",
   fontSize: "1rem",
   fontWeight: "600",
-  borderRadius: "30px",
+  borderRadius: "9999px",
   marginTop: theme.spacing(2),
   "&:hover": {
     backgroundColor: "#333333",
@@ -66,16 +69,15 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
     phoneNumber: "",
   });
 
-  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = event.target;
-    setFormState((prevState) => ({
-      ...prevState,
-      [name]: value,
-    }));
-  };
+  // const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  //   const { name, value } = event.target;
+  //   setFormState((prevState) => ({
+  //     ...prevState,
+  //     [name]: value,
+  //   }));
+  // };
 
   const handleCreateAccount = async () => {
-    // Kiểm tra dữ liệu đầu vào
     if (!formState.firstName || !formState.lastName || !formState.email) {
       toast.error("Please fill in all required fields.");
       return;
@@ -99,7 +101,6 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
     console.log("form", form);
 
     try {
-      console.log("gọi updateMe");
       const result = await updateMe({
         variables: {
           form: form,
@@ -118,6 +119,14 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
     }
   };
 
+  const handleInputChange = (field: keyof typeof formState) => (event: React.ChangeEvent<HTMLInputElement>) => {
+    const { value } = event.target;
+    setFormState((prevState) => ({
+      ...prevState,
+      [field]: value,
+    }));
+  };
+
   return (
     <RightPanel>
       <ContentWrapper>
@@ -127,51 +136,31 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
           </Typography>
 
           <Stack spacing={3}>
-            <TextField
-              fullWidth
-              id="first-name"
-              name="firstName"
+            <InputRounded
               label="First name"
               placeholder="Enter first name"
-              variant="outlined"
               value={formState.firstName}
-              onChange={handleInputChange}
-              disabled={loading}
+              onChange={handleInputChange("firstName")}
             />
-            <TextField
-              fullWidth
-              id="last-name"
-              name="lastName"
+            <InputRounded
               label="Last name"
               placeholder="Enter last name"
-              variant="outlined"
               value={formState.lastName}
-              onChange={handleInputChange}
-              disabled={loading}
+              onChange={handleInputChange("lastName")}
             />
-            <TextField
-              fullWidth
-              id="email"
-              name="email"
+            <InputRounded
               label="Email"
-              type="email"
               placeholder="Enter email"
-              variant="outlined"
               value={formState.email}
-              onChange={handleInputChange}
-              disabled={loading}
+              onChange={handleInputChange("email")}
             />
-            <TextField
-              fullWidth
-              id="phone-number"
-              name="phoneNumber"
+            <InputRounded
               label="Phone number"
               placeholder="Enter phone number"
-              variant="outlined"
               value={formState.phoneNumber}
-              onChange={handleInputChange}
-              disabled={loading}
+              onChange={handleInputChange("phoneNumber")}
             />
+            
             <BlackButton fullWidth variant="contained" size="large" onClick={handleCreateAccount} disabled={loading}>
               {loading ? <CircularProgress size={24} color="inherit" /> : "Create account"}
             </BlackButton>
