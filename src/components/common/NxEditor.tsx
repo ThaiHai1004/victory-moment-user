@@ -14,7 +14,6 @@ const NxEditor: React.FC<NxEditorProps> = ({ initialContent = "", onChange }) =>
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [content, setContent] = useState(initialContent);
 
-  // Xử lý upload file
   const handleFileUpload = useCallback(
     async (event: React.ChangeEvent<HTMLInputElement>) => {
       const file = event.target.files?.[0];
@@ -67,9 +66,7 @@ const NxEditor: React.FC<NxEditorProps> = ({ initialContent = "", onChange }) =>
   );
 
   useEffect(() => {
-    if (!editorRef.current || quillRef.current) return; // tránh khởi tạo nhiều lần
-
-    // Clear DOM trước khi init
+    if (!editorRef.current || quillRef.current) return;
     editorRef.current.innerHTML = "";
 
     const quill = new Quill(editorRef.current, {
@@ -95,14 +92,12 @@ const NxEditor: React.FC<NxEditorProps> = ({ initialContent = "", onChange }) =>
 
     quillRef.current = quill;
 
-    // Set nội dung ban đầu
     if (initialContent) {
       quill.clipboard.dangerouslyPasteHTML(initialContent);
       setContent(initialContent);
       onChange?.(initialContent);
     }
 
-    // Lắng nghe thay đổi
     const handleTextChange = (_delta: unknown, _oldDelta: unknown, source: string) => {
       if (source === "user") {
         const newContent = quill.root.innerHTML;
@@ -112,8 +107,7 @@ const NxEditor: React.FC<NxEditorProps> = ({ initialContent = "", onChange }) =>
     };
     quill.on("text-change", handleTextChange);
 
-    // Custom nút file
-    const toolbar = quill.getModule("toolbar");
+    const toolbar: any = quill.getModule("toolbar");
     const fileButton = toolbar.container.querySelector(".ql-file");
     if (fileButton) {
       fileButton.innerHTML = "<span>📎</span>";
@@ -149,7 +143,6 @@ const NxEditor: React.FC<NxEditorProps> = ({ initialContent = "", onChange }) =>
         />
       </Paper>
 
-      {/* Preview */}
       <Paper elevation={1} sx={{ p: 2, mt: 3 }}>
         <Typography variant="subtitle1" gutterBottom>
           Preview
