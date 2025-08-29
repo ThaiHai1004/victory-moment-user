@@ -1,7 +1,7 @@
 "use client";
 
 import NxButton from "@/components/common/NxButton";
-import { NxEditor } from "@/components/common/NxEditor";
+import NxEditor from "@/components/common/NxEditor";
 import { RootState } from "@/store/store";
 import { EmojiEvents as TrophyIcon } from "@mui/icons-material";
 import { Box, Button, Container, Paper, styled, Theme, Typography } from "@mui/material";
@@ -79,6 +79,11 @@ export default function CongratulationsPage() {
   const [content, setContent] = useState("");
   const claimedAward = useSelector((state: RootState) => state.award.claimedAward);
   const router = useRouter();
+  const [editorContent, setEditorContent] = useState<string>("<p>Chào mừng bạn!</p>");
+
+  const handleContentChange = (content: string) => {
+    setEditorContent(content);
+  };
 
   const initialValue = `I feel incredibly honored and grateful to receive this award. 
   This achievement is not only a recognition of my efforts but also the support and 
@@ -152,13 +157,7 @@ export default function CongratulationsPage() {
           Let’s share this amazing moment!
         </Typography>
 
-        <NxEditor
-          value={content}
-          onChange={(val) => {
-            /// todo
-          }}
-        />
-
+        <NxEditor initialContent={editorContent} onChange={handleContentChange} />
         {/* Actions */}
         <Box
           sx={{
