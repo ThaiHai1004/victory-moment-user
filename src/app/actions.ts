@@ -73,7 +73,9 @@ export async function setCookieTokenOnServer(data: any) {
   }
 }
 
-export async function testCookies() {
-  const cookie = await cookies();
-  cookie.set("test coookies", "Hello worl");
+
+export async function getTokenCookieOnServer() {
+  const cookieStore = await cookies();
+  const accessToken = cookieStore.get(CookiesKey.AccessToken)?.value || "";
+  return accessToken ? JSON.parse(accessToken) : null;
 }

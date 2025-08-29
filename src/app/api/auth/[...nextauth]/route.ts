@@ -1,5 +1,4 @@
 import { setCookieTokenOnServer, setProfileCookieOnServer } from "@/app/actions";
-import { setAccessToken } from "@/graphql/jwt/storage";
 import { END_POINT_LOGIN_FACEBOOK, END_POINT_LOGIN_GOOGLE, END_POINT_LOGIN_LINKEDIN } from "@/types/auth/api";
 import { fetchMe } from "@/utils/authApi";
 import NextAuth, { NextAuthOptions } from "next-auth";
@@ -36,12 +35,6 @@ const handleSocialLogin = async (provider: "linkedin" | "facebook" | "google", a
     });
 
     const data = await result.json();
-
-    setAccessToken({
-      access_token: data.accessToken,
-      refresh_token: data.refreshToken,
-      expires_in: data.expiresIn,
-    });
 
     const profile = await fetchMe(data.accessToken);
 
