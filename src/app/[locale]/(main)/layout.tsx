@@ -1,6 +1,7 @@
 "use client";
 
 import { getTokenCookieOnServer } from "@/app/actions";
+import BottomBar from "@/components/common/BottomBar";
 import Header from "@/components/common/Header";
 import Panel from "@/components/common/Panel";
 import Sidebar from "@/components/common/SideBar";
@@ -20,6 +21,7 @@ import {
 } from "@mui/icons-material";
 import { Box } from "@mui/material";
 import { styled } from "@mui/material/styles";
+import { useTranslations } from "next-intl";
 import { ReactNode, useEffect, useState } from "react";
 
 const LayoutContainer = styled("div")(({}) => ({
@@ -57,12 +59,11 @@ const MainContent = styled("main")<MainContentProps>(({ theme, sidebarOpen, open
 }));
 
 export default function MainLayout({ children }: { children: ReactNode }) {
+  const t = useTranslations("common.bar");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [selectedItem, setSelectedItem] = useState<string | undefined>();
   const [selectedSubItems, setSelectedSubItems] = useState<Record<string, string>>({});
   const [open, setOpen] = useState(false);
-
-
 
   const getCookieOnServer = async () => {
     const cookie = await getTokenCookieOnServer();
@@ -80,33 +81,30 @@ export default function MainLayout({ children }: { children: ReactNode }) {
       subItems: [
         {
           id: "personal",
-          label: "Personal Information",
+          label: t("personal"),
           icon: <PersonalIcon sx={{ fontSize: 20, color: COLOR_ICON_LAYOUT }} />,
           link: ROUTER_SETTING_PERSONAL,
         },
         {
           id: "language",
-          label: "Language",
+          label: t("language"),
           icon: <TranslateIcon sx={{ fontSize: 20, color: COLOR_ICON_LAYOUT }} />,
           link: ROUTER_SETTING_LANGUAGE,
         },
         {
           id: "terms",
-          label: "Term & Policies",
+          label: t("terms"),
           icon: <PolicyIcon sx={{ fontSize: 20, color: COLOR_ICON_LAYOUT }} />,
           link: ROUTER_SETTING_POLICY,
         },
         {
           id: "notification",
-          label: "Notification",
+          label: t("notification"),
           icon: <NotificationsIcon sx={{ fontSize: 20, color: COLOR_ICON_LAYOUT }} />,
           link: ROUTER_SETTING_NOTIFICATION,
         },
       ],
     },
-    { id: "language", label: "Language" },
-    { id: "terms", label: "Term & Policies" },
-    { id: "notification", label: "Notification" },
   ];
 
   const handleSelect = (itemId: string, subItemId?: string) => {
@@ -139,24 +137,27 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   };
 
   return (
-    <LayoutContainer>
-      <Box sx={{ display: "flex" }}>
-        <Sidebar onSelect={handleSelect} open={open} onToggle={handleToggle} />
-        <Box>
-          <Panel
-            selectedItem={selectedItem}
-            selectedSubItem={selectedItem ? selectedSubItems[selectedItem] : undefined}
-            menuItems={menuItems}
-            onSelect={handleSelect}
-            open={open}
-            onToggle={handleChangeOpen}
-          />
+    <>
+      <LayoutContainer>
+        <Box sx={{ display: "flex" }}>
+          <Sidebar onSelect={handleSelect} open={open} onToggle={handleToggle} />
+          <Box>
+            <Panel
+              selectedItem={selectedItem}
+              selectedSubItem={selectedItem ? selectedSubItems[selectedItem] : undefined}
+              menuItems={menuItems}
+              onSelect={handleSelect}
+              open={open}
+              onToggle={handleChangeOpen}
+            />
+          </Box>
         </Box>
-      </Box>
-      <MainContent sidebarOpen={sidebarOpen} open={open} selectedItem={selectedItem}>
-        <Header />
-        <LayoutContent>{children}</LayoutContent>
-      </MainContent>
-    </LayoutContainer>
+        <MainContent sidebarOpen={sidebarOpen} open={open} selectedItem={selectedItem}>
+          <Header />
+          <LayoutContent>{children}</LayoutContent>
+        </MainContent>
+      </LayoutContainer>
+      <BottomBar />
+    </>
   );
 }
