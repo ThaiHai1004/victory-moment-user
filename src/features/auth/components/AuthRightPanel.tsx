@@ -140,7 +140,8 @@ export default function AuthRightPanel() {
         await setProfileCookieOnServer(profile);
         setLoading(false);
         setTimeout(() => {
-          router.push(`/`);
+          // router.push(`/`);
+          data.isNewUser ? router.push(`/create-new-user`) : router.push(`/`);
         }, 300);
 
         return;

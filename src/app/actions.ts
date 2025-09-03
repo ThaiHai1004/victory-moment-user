@@ -60,6 +60,7 @@ export async function setCookieTokenOnServer(data: any) {
         access_token: data.accessToken,
         refresh_token: data.refreshToken,
         expires_in: data.expiresIn,
+        isNewUser: data.isNewUser,
       }),
       httpOnly: true,
       secure: true,
@@ -72,7 +73,9 @@ export async function setCookieTokenOnServer(data: any) {
   }
 }
 
-export async function testCookies() {
-  const cookie = await cookies();
-  cookie.set("test coookies", "Hello worl");
+
+export async function getTokenCookieOnServer() {
+  const cookieStore = await cookies();
+  const accessToken = cookieStore.get(CookiesKey.AccessToken)?.value || "";
+  return accessToken ? JSON.parse(accessToken) : null;
 }

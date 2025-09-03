@@ -1,16 +1,17 @@
-import { Maybe } from '@/utils/data';
-import { makeSubject } from 'wonka';
+import { Maybe } from "@/utils/data";
+import { makeSubject } from "wonka";
 
 export type AccessToken = {
   access_token: string;
   expiry: number;
   expires_in?: Maybe<number>;
   refresh_token?: Maybe<string>;
+  isNewUser?: Maybe<boolean>;
 };
 
-const AppAccessToken = `${process.env.REACT_APP_APP_NAME || 'app'}-access-token`;
+const AppAccessToken = `${process.env.REACT_APP_APP_NAME || "app"}-access-token`;
 
-const isServer = () => typeof window === 'object';
+const isServer = () => typeof window === "object";
 
 export const getAccessToken = (): AccessToken | null => {
   if (!isServer()) {
@@ -32,7 +33,7 @@ export const getAccessToken = (): AccessToken | null => {
 
 export const accessTokenSubject = makeSubject<AccessToken | null>();
 
-export const setAccessToken = (token: Omit<AccessToken, 'expiry'>): void => {
+export const setAccessToken = (token: Omit<AccessToken, "expiry">): void => {
   if (!isServer()) {
     return;
   }

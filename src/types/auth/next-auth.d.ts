@@ -14,6 +14,7 @@ declare module "next-auth" {
       email: string;
       image: string;
     } & DefaultSession["user"];
+    isNewUser?: boolean
   }
 
   interface User {
@@ -29,5 +30,6 @@ declare module "next-auth/jwt" {
   /** Returned by the `jwt` callback and `getToken`, when using JWT sessions */
   interface JWT {
     id: string;
+    isNewUser?: boolean
   }
 }

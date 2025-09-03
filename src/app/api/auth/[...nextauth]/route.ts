@@ -1,11 +1,11 @@
 import { setCookieTokenOnServer, setProfileCookieOnServer } from "@/app/actions";
-import { setAccessToken } from "@/graphql/jwt/storage";
 import { END_POINT_LOGIN_FACEBOOK, END_POINT_LOGIN_GOOGLE, END_POINT_LOGIN_LINKEDIN } from "@/types/auth/api";
 import { fetchMe } from "@/utils/authApi";
 import NextAuth, { NextAuthOptions } from "next-auth";
 import FacebookProvider from "next-auth/providers/facebook";
 import GoogleProvider from "next-auth/providers/google";
 import LinkedInProvider from "next-auth/providers/linkedin";
+import { cookies } from "next/headers";
 
 console.log("Check NextAuth Environment Status:", {
   NEXTAUTH_URL: process.env.NEXTAUTH_URL || "Not set",
@@ -36,22 +36,19 @@ const handleSocialLogin = async (provider: "linkedin" | "facebook" | "google", a
 
     const data = await result.json();
 
-    // Lưu access token vào client
-    setAccessToken({
-      access_token: data.accessToken,
-      refresh_token: data.refreshToken,
-      expires_in: data.expiresIn,
-    });
-
-    // Lấy profile
     const profile = await fetchMe(data.accessToken);
 
     if (typeof profile !== "number" && profile?.user_profile) {
       await setProfileCookieOnServer(profile.user_profile[0]);
     }
 
-    // Lưu token vào cookie server
     await setCookieTokenOnServer(data);
+
+    return {
+      success: true,
+      isNewUser: data.isNewUser || false,
+      data: data,
+    };
   } catch (error) {
     console.error(`[${provider}] login error`, error);
   }
@@ -141,28 +138,35 @@ const authOptions: NextAuthOptions = {
       return url.startsWith(baseUrl) ? url : baseUrl;
     },
     async session({ session, token }) {
+      if (token.isNewUser) {
+        session.isNewUser = token.isNewUser;
+      }
       return session;
     },
     async jwt({ token, account }) {
       if (account) token.accessToken = account.access_token;
       if (account?.provider) {
-        await handleSocialLogin(account.provider as "linkedin" | "facebook" | "google", token.accessToken as string);
+        const result = await handleSocialLogin(
+          account.provider as "linkedin" | "facebook" | "google",
+          token.accessToken as string,
+        );
+        account.isNewUser = result?.isNewUser;
+
+        if (result?.success && result.isNewUser) {
+          token.isNewUser = true;
+          const cookieStore = await cookies();
+          cookieStore.set("isNewUser", "true", {
+            path: "/",
+            maxAge: 60,
+            sameSite: "lax",
+            secure: process.env.NODE_ENV === "production",
+          });
+        }
       }
       return token;
     },
   },
   debug: true,
-  // logger: {
-  //   error(code, metadata) {
-  //     console.error("AUTH ERROR", code, metadata);
-  //   },
-  //   warn(code) {
-  //     console.warn("AUTH WARN", code);
-  //   },
-  //   debug(code, metadata) {
-  //     console.log("AUTH DEBUG", code, metadata);
-  //   },
-  // },
 };
 
 const handler = NextAuth(authOptions);
