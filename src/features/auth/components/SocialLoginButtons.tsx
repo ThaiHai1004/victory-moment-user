@@ -1,25 +1,15 @@
 "use client";
 
 import { Stack } from "@mui/material";
-import { signIn } from "next-auth/react";
+import { signIn, useSession } from "next-auth/react";
 import NxButton from "../../../components/common/NxButton";
 
 export default function SocialLoginButtons() {
-  // const { data: session } = useSession();
+  const { data: session } = useSession();
 
   return (
     <Stack spacing={1}>
-      <NxButton
-        variant="social"
-        socialProvider="facebook"
-        fullWidth
-        onClick={() =>
-          signIn("facebook", {
-            callbackUrl: "/",
-          })
-        }
-        size="large"
-      >
+      <NxButton variant="social" socialProvider="facebook" fullWidth onClick={() => signIn("facebook")} size="large">
         Continue with Facebook
       </NxButton>
 
@@ -27,11 +17,7 @@ export default function SocialLoginButtons() {
         variant="social"
         socialProvider="linkedin"
         fullWidth
-        onClick={() =>
-          signIn("linkedin", {
-            callbackUrl: "/",
-          })
-        }
+        onClick={() => signIn("linkedin")}
         size="large"
         sx={{ py: 1.5 }}
       >
@@ -42,11 +28,12 @@ export default function SocialLoginButtons() {
         variant="social"
         socialProvider="google"
         fullWidth
-        onClick={() =>
-          signIn("google", {
-            callbackUrl: "/",
-          })
-        }
+        // onClick={() =>
+        //   signIn("google", {
+        //     callbackUrl: "/",
+        //   })
+        // }
+        onClick={() => signIn("google")}
         size="large"
         sx={{ py: 1.5 }}
       >

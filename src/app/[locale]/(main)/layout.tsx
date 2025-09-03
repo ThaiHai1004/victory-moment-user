@@ -1,9 +1,11 @@
 "use client";
 
+import { getTokenCookieOnServer } from "@/app/actions";
 import BottomBar from "@/components/common/BottomBar";
 import Header from "@/components/common/Header";
 import Panel from "@/components/common/Panel";
 import Sidebar from "@/components/common/SideBar";
+import { setAccessToken } from "@/graphql/jwt/storage";
 import {
   ROUTER_SETTING_LANGUAGE,
   ROUTER_SETTING_NOTIFICATION,
@@ -20,7 +22,7 @@ import {
 import { Box } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
-import { ReactNode, useState } from "react";
+import { ReactNode, useEffect, useState } from "react";
 
 const LayoutContainer = styled("div")(({}) => ({
   display: "flex",
@@ -62,6 +64,15 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   const [selectedItem, setSelectedItem] = useState<string | undefined>();
   const [selectedSubItems, setSelectedSubItems] = useState<Record<string, string>>({});
   const [open, setOpen] = useState(false);
+
+  const getCookieOnServer = async () => {
+    const cookie = await getTokenCookieOnServer();
+    setAccessToken(cookie);
+  };
+
+  useEffect(() => {
+    getCookieOnServer();
+  }, []);
 
   const menuItems = [
     {
