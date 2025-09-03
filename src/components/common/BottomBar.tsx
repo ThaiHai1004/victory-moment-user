@@ -6,9 +6,28 @@ import BottomNavigationAction from "@mui/material/BottomNavigationAction";
 import Box from "@mui/material/Box";
 import { styled } from "@mui/material/styles";
 import * as React from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { ROUTER_HOME, ROUTER_MY_CORNER, ROUTER_SCAN } from "@/types/models/path";
 import { useTranslations } from "next-intl";
+import bg from "../../../public/images/bottom-bg.svg";
+
+// const BottomBarContainer = styled("div")(({ theme }) => ({
+//   display: "none",
+//   [theme.breakpoints.down("sm")]: {
+//     position: "fixed",
+//     left: 0,
+//     right: 0,
+//     bottom: 0,
+//     height: "78px",
+//     width: "100%",
+//     zIndex: 9999,
+//     display: "block",
+//     background: "#ffffff",
+//     boxShadow: "0 -2px 8px rgba(0,0,0,0.1)",
+//     borderTopLeftRadius: 16,
+//     borderTopRightRadius: 16,
+//   },
+// }));
 
 const BottomBarContainer = styled("div")(({ theme }) => ({
   display: "none",
@@ -17,12 +36,12 @@ const BottomBarContainer = styled("div")(({ theme }) => ({
     left: 0,
     right: 0,
     bottom: 0,
-    height: "78px",
+    // height: "78px",
     width: "100%",
     zIndex: 9999,
     display: "block",
-    background: "#ffffff",
-    boxShadow: "0 -2px 8px rgba(0,0,0,0.1)",
+    // background: "#ffffff",
+    // boxShadow: "0 -2px 8px rgba(0,0,0,0.1)",
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16,
   },
@@ -30,7 +49,7 @@ const BottomBarContainer = styled("div")(({ theme }) => ({
 
 const FloatingBtn = styled(Box)(({}) => ({
   position: "absolute",
-  top: -25,
+  top: 0,
   left: "50%",
   transform: "translateX(-50%)",
   width: 64,
@@ -42,7 +61,6 @@ const FloatingBtn = styled(Box)(({}) => ({
   alignItems: "center",
   justifyContent: "center",
   borderTop: "1px solid rgba(0,0,0,0.1)",
-  // color: "#fff",
   // boxShadow: "0 -2px 8px rgba(0,0,0,0.1)",
   // boxShadow: "0 4px 12px rgba(0,0,0,0.3)",
   cursor: "pointer",
@@ -55,7 +73,7 @@ const TextQcCode = styled("span")(({}) => ({
   position: "absolute",
   left: "50%",
   transform: "translateX(-50%)",
-  top: "42px",
+  top: "66px",
   borderRadius: "10px",
   fontSize: "14px",
   fontWeight: 600,
@@ -63,7 +81,8 @@ const TextQcCode = styled("span")(({}) => ({
 
 export default function BottomBar() {
   const t = useTranslations("common.bar");
-  const [value, setValue] = React.useState(0);
+  const pathname = usePathname();
+  const [value, setValue] = React.useState(pathname === ROUTER_HOME ? 0 : pathname === ROUTER_MY_CORNER ? 1 : -1);
   const router = useRouter();
 
   const handleChange = (val: number) => {
@@ -90,7 +109,15 @@ export default function BottomBar() {
             setValue(newValue);
             handleChange(newValue);
           }}
-          sx={{ gap: 10 }}
+          sx={{
+            gap: 10,
+            backgroundColor: "transparent",
+            backgroundImage: `url(${bg.src})`,
+            height: "110px !important",
+            backgroundSize: "cover",
+            backgroundPosition: "initial",
+            backgroundRepeat: "no-repeat",
+          }}
         >
           <BottomNavigationAction
             sx={{

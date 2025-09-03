@@ -4,7 +4,11 @@
       "home": "Trang chủ",
       "scan_qr": "Quét mã QR",
       "settings": "Cài đặt",
-      "my_corner": "Giải thưởng của tôi"
+      "my_corner": "Giải thưởng của tôi",
+      "personal": "Thông tin cá nhân",
+      "language": "Ngôn ngữ",
+      "terms": "Điều khoản & Chính sách",
+      "notification": "Thông báo"
     },
     "upload_avatar": "Tải ảnh đại diện",
     "filter": {

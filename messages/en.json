@@ -4,7 +4,11 @@
       "home": "Home",
       "scan_qr": "Scan QR",
       "settings": "Settings",
-      "my_corner": "My Corner"
+      "my_corner": "My Corner",
+      "personal": "Profile",
+      "language": "Language",
+      "terms": "Term & Policies",
+      "notification": "Notification"
     },
     "upload_avatar": "Upload avatar",
     "filter": {

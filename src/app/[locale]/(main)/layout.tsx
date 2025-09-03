@@ -19,6 +19,7 @@ import {
 } from "@mui/icons-material";
 import { Box } from "@mui/material";
 import { styled } from "@mui/material/styles";
+import { useTranslations } from "next-intl";
 import { ReactNode, useState } from "react";
 
 const LayoutContainer = styled("div")(({}) => ({
@@ -56,6 +57,7 @@ const MainContent = styled("main")<MainContentProps>(({ theme, sidebarOpen, open
 }));
 
 export default function MainLayout({ children }: { children: ReactNode }) {
+  const t = useTranslations("common.bar");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [selectedItem, setSelectedItem] = useState<string | undefined>();
   const [selectedSubItems, setSelectedSubItems] = useState<Record<string, string>>({});
@@ -68,33 +70,30 @@ export default function MainLayout({ children }: { children: ReactNode }) {
       subItems: [
         {
           id: "personal",
-          label: "Personal Information",
+          label: t("personal"),
           icon: <PersonalIcon sx={{ fontSize: 20, color: COLOR_ICON_LAYOUT }} />,
           link: ROUTER_SETTING_PERSONAL,
         },
         {
           id: "language",
-          label: "Language",
+          label: t("language"),
           icon: <TranslateIcon sx={{ fontSize: 20, color: COLOR_ICON_LAYOUT }} />,
           link: ROUTER_SETTING_LANGUAGE,
         },
         {
           id: "terms",
-          label: "Term & Policies",
+          label: t("terms"),
           icon: <PolicyIcon sx={{ fontSize: 20, color: COLOR_ICON_LAYOUT }} />,
           link: ROUTER_SETTING_POLICY,
         },
         {
           id: "notification",
-          label: "Notification",
+          label: t("notification"),
           icon: <NotificationsIcon sx={{ fontSize: 20, color: COLOR_ICON_LAYOUT }} />,
           link: ROUTER_SETTING_NOTIFICATION,
         },
       ],
     },
-    { id: "language", label: "Language" },
-    { id: "terms", label: "Term & Policies" },
-    { id: "notification", label: "Notification" },
   ];
 
   const handleSelect = (itemId: string, subItemId?: string) => {
