@@ -1,36 +1,33 @@
 "use client";
 
-import { ROUTER_HOME, ROUTER_MY_CORNER, ROUTER_SCAN } from "@/types/models/path";
 import {
-  ExpandLess as ExpandLessIcon,
-  ExpandMore as ExpandMoreIcon,
-  Home as HomeIcon,
-  MoreVert as MoreVertIcon,
-  Settings as SettingsIcon,
-  Try as TryIcon,
-} from "@mui/icons-material";
-import QrCodeScannerIcon from "@mui/icons-material/QrCodeScanner";
-import {
-  Collapse,
-  Drawer,
-  IconButton,
-  List,
-  ListItem,
-  ListItemButton,
-  ListItemIcon,
-  ListItemText,
-} from "@mui/material";
+  ROUTER_HOME,
+  ROUTER_MY_CORNER,
+  ROUTER_SCAN,
+  ROUTER_SETTING_LANGUAGE,
+  ROUTER_SETTING_NOTIFICATION,
+  ROUTER_SETTING_PERSONAL,
+  ROUTER_SETTING_POLICY,
+} from "@/types/models/path";
+import { getYearCurrent } from "@/utils/formatter";
+import { COLOR_BLACK, COLOR_ICON_LAYOUT, COLOR_PRIMARY, COLOR_PRIMARY_BG, COLOR_WHITE } from "@/utils/theme";
+import { Box, Drawer, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from "@mui/material";
 import { styled } from "@mui/material/styles";
-import { useRouter } from "next/navigation";
-import React, { useState } from "react";
+import { useTranslations } from "next-intl";
+import { usePathname, useRouter } from "next/navigation";
+import React, { useMemo, useState } from "react";
+import HomeIcon from "../icon/HomeIcon";
+import MyConnerIcon from "../icon/MyConnerIcon";
+import ScanQrIcon from "../icon/ScanQRIcon";
+import SettingIcon from "../icon/SettingIcon";
 
 // Styled components
 const StyledDrawer = styled(Drawer)(({ theme }) => ({
   flexShrink: 0,
   "& .MuiDrawer-paper": {
     width: 60,
-    backgroundColor: "#1a1a1a",
-    color: "#fff",
+    backgroundColor: COLOR_WHITE,
+    color: COLOR_BLACK,
     boxSizing: "border-box",
     overflowX: "hidden",
     transition: theme.transitions.create("width", {
@@ -45,8 +42,21 @@ const StyledDrawer = styled(Drawer)(({ theme }) => ({
 
 const ExpandedDrawer = styled(StyledDrawer)(({ open }) => ({
   "& .MuiDrawer-paper": {
-    width: open ? 240 : 60,
+    width: 240,
   },
+}));
+
+const Logo = styled("img", {
+  shouldForwardProp: (prop) => prop !== "open",
+})<{ open: boolean }>(({ open }) => ({
+  width: 50,
+  marginLeft: open ? "18px" : "2px",
+}));
+
+const FooterSidebar = styled("div")(({ theme }) => ({
+  color: COLOR_ICON_LAYOUT,
+  textAlign: "center",
+  paddingBottom: "20px",
 }));
 
 interface MenuItem {
@@ -54,7 +64,7 @@ interface MenuItem {
   icon: React.ReactElement;
   label: string;
   link: string;
-  subItems?: { id: string; label: string; content?: React.ReactNode }[];
+  subItems?: { id: string; label: string; content?: React.ReactNode; link: string }[];
 }
 
 interface SidebarProps {
@@ -64,64 +74,61 @@ interface SidebarProps {
   onToggle: (open: boolean) => void;
 }
 
-const Sidebar: React.FC<SidebarProps> = ({
-  menuItems = [
-    { id: "home", icon: <HomeIcon sx={{ fontSize: 24, color: "white" }} />, label: "Home", link: ROUTER_HOME },
-    {
-      id: "scan-qr",
-      icon: <QrCodeScannerIcon sx={{ fontSize: 24, color: "white" }} />,
-      label: "Scan Qr",
-      link: ROUTER_SCAN,
-    },
-    {
-      id: "settings",
-      icon: <SettingsIcon sx={{ fontSize: 24, color: "white" }} />,
-      label: "Setting",
-      link: "/settings",
-      subItems: [
-        { id: "personal", label: "Personal Information" },
-        { id: "language", label: "Language" },
-        { id: "terms", label: "Term & Policies" },
-        { id: "notification", label: "Notification" },
-      ],
-    },
-    {
-      id: "corner",
-      icon: <TryIcon sx={{ fontSize: 24, color: "white" }} />,
-      label: "My Corner",
-      link: ROUTER_MY_CORNER,
-    },
-    // { id: "language", icon: <TranslateIcon sx={{ fontSize: 24, color: "white" }} />, label: "Language", link: "/" },
-    // { id: "terms", icon: <PolicyIcon sx={{ fontSize: 24, color: "white" }} />, label: "Term & Policies", link: "/" },
-    // {
-    //   id: "notification",
-    //   icon: <NotificationsIcon sx={{ fontSize: 24, color: "white" }} />,
-    //   label: "Notification",
-    //   link: "/",
-    // },
-  ],
-  onSelect,
-  onToggle,
-}) => {
+const Sidebar: React.FC<SidebarProps> = ({ onSelect, onToggle }) => {
+  const t = useTranslations("common.bar");
   const router = useRouter();
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [selectedItem, setSelectedItem] = useState<string | null>(null);
-  const [openSubmenu, setOpenSubmenu] = useState<string | null>(null);
-
-  const handleToggle = () => {
-    setOpen(!open);
-    onToggle(!open);
-    if (!open && selectedItem) setOpenSubmenu(selectedItem);
-  };
-
-  const handleSelect = (itemId: string, subItemId?: string) => {
-    setSelectedItem(itemId);
-    if (itemId !== selectedItem) setOpenSubmenu(itemId);
-    if (onSelect) onSelect(itemId, subItemId);
-  };
+  const menuItems = useMemo(
+    () => [
+      {
+        id: "home",
+        icon: <HomeIcon active={pathname === ROUTER_HOME}></HomeIcon>,
+        label: t("home"),
+        link: ROUTER_HOME,
+      },
+      {
+        id: "scan-qr",
+        icon: <ScanQrIcon active={pathname === ROUTER_SCAN}></ScanQrIcon>,
+        label: t("scan_qr"),
+        link: ROUTER_SCAN,
+      },
+      {
+        id: "settings",
+        icon: <SettingIcon active={pathname.includes("setting")}></SettingIcon>,
+        label: t("settings"),
+        link: "/settings",
+        subItems: [
+          { id: "personal", label: t("personal"), link: ROUTER_SETTING_PERSONAL },
+          { id: "language", label: t("language"), link: ROUTER_SETTING_LANGUAGE },
+          { id: "terms", label: t("terms"), link: ROUTER_SETTING_POLICY },
+          { id: "notification", label: t("notification"), link: ROUTER_SETTING_NOTIFICATION },
+        ],
+      },
+      {
+        id: "corner",
+        icon: <MyConnerIcon active={pathname === ROUTER_MY_CORNER}></MyConnerIcon>,
+        label: t("my_corner"),
+        link: ROUTER_MY_CORNER,
+      },
+    ],
+    [pathname],
+  );
 
   return (
     <ExpandedDrawer variant="permanent" open={open}>
+      <Box
+        sx={{
+          border: "1px solid #E5E7EB",
+          height: "62px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <Logo src="/images/victory_logo.svg" alt="logo" open={open} />
+      </Box>
       <List sx={{ flexGrow: 1 }}>
         {menuItems.map((item) => (
           <React.Fragment key={item.id}>
@@ -129,18 +136,14 @@ const Sidebar: React.FC<SidebarProps> = ({
               <ListItemButton
                 selected={selectedItem === item.id}
                 onClick={() => {
-                  if (item.subItems) {
-                    if (!open) {
-                      handleSelect(item.id);
-                    } else {
-                      setOpenSubmenu(openSubmenu === item.id ? null : item.id);
-                    }
+                  if (item.subItems?.length) {
+                    router.push(item.subItems[0].link);
                   } else {
                     router.push(item.link);
-                    // handleSelect(item.id);
                   }
                 }}
                 sx={{
+                  mb: 0.6,
                   "&.Mui-selected": {
                     backgroundColor: "rgba(255, 255, 255, 0.1)",
                   },
@@ -149,49 +152,44 @@ const Sidebar: React.FC<SidebarProps> = ({
                   },
                   justifyContent: open ? "flex-start" : "center",
                   padding: open ? "8px 16px" : "8px",
+                  "&:hover": {
+                    backgroundColor: COLOR_PRIMARY_BG,
+                    color: COLOR_PRIMARY,
+                    borderRight: "4px solid #BB2649",
+                    span: {
+                      fontWeight: "600",
+                    },
+                  },
+                  ...(pathname === item.link || item.subItems?.some((sub) => sub.link === pathname)
+                    ? {
+                        backgroundColor: COLOR_PRIMARY_BG,
+                        color: COLOR_PRIMARY,
+                        borderRight: "4px solid #BB2649",
+                        span: {
+                          fontWeight: "600",
+                        },
+                      }
+                    : {
+                        color: COLOR_BLACK,
+                      }),
                 }}
               >
                 <ListItemIcon sx={{ minWidth: open ? 36 : 0, justifyContent: "center" }}>
                   {React.cloneElement(item.icon)}
                 </ListItemIcon>
-                {open && <ListItemText primary={item.label} />}
-                {open && item.subItems && (
-                  <IconButton size="small" edge="end" onClick={() => setOpenSubmenu(item.id)}>
-                    {openSubmenu === item.id ? <ExpandLessIcon /> : <ExpandMoreIcon />}
-                  </IconButton>
-                )}
+                <ListItemText
+                  sx={{
+                    pl: 2,
+                  }}
+                >
+                  {item.label}
+                </ListItemText>
               </ListItemButton>
             </ListItem>
-            {item.subItems && open && (
-              <Collapse in={openSubmenu === item.id} timeout="auto" unmountOnExit>
-                <List component="div" disablePadding>
-                  {item.subItems.map((subItem) => (
-                    <ListItem key={subItem.id} disablePadding>
-                      <ListItemButton sx={{ pl: 4 }} onClick={() => handleSelect(item.id, subItem.id)}>
-                        <ListItemText primary={subItem.label} />
-                      </ListItemButton>
-                    </ListItem>
-                  ))}
-                </List>
-              </Collapse>
-            )}
           </React.Fragment>
         ))}
       </List>
-      <IconButton
-        color="inherit"
-        aria-label="toggle drawer"
-        onClick={handleToggle}
-        sx={{
-          position: "absolute",
-          bottom: 16,
-          left: "50%",
-          transform: "translateX(-50%)",
-          "&:hover": { backgroundColor: "rgba(255, 255, 255, 0.1)" },
-        }}
-      >
-        <MoreVertIcon />
-      </IconButton>
+      {open && <FooterSidebar>Victory Moments © {getYearCurrent()}</FooterSidebar>}
     </ExpandedDrawer>
   );
 };

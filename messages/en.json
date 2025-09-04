@@ -1,5 +1,15 @@
 {
   "common": {
+    "bar": {
+      "home": "Home",
+      "scan_qr": "Scan QR",
+      "settings": "Settings",
+      "my_corner": "My Corner",
+      "personal": "Profile",
+      "language": "Language",
+      "terms": "Term & Policies",
+      "notification": "Notification"
+    },
     "upload_avatar": "Upload avatar",
     "filter": {
       "all": "All day",
@@ -11,7 +21,12 @@
       "last_month": "Last month"
     },
     "see_more": "See more",
-    "collapse": "Collapse"
+    "collapse": "Collapse",
+    "preview": "Preview",
+    "post": "Post",
+    "edit": "Edit",
+    "ago": "ago",
+    "default_ago": "Seconds ago"
   },
   "HomePage": {
     "title": "Home",

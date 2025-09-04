@@ -1,51 +1,165 @@
-import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
-import { CKEditor } from "@ckeditor/ckeditor5-react";
-import { FC, useEffect, useState } from "react";
-import "./editor.css";
+import { Box, Paper, Typography } from "@mui/material";
+import Quill from "quill";
+import "quill/dist/quill.snow.css";
+import { useCallback, useEffect, useRef, useState } from "react";
 
-type Props = {
-  value: string;
-  onChange: (value: string) => void;
-  hideImageUploadPlugin?: boolean;
-};
-export const NxEditor: FC<Props> = ({ value, onChange, hideImageUploadPlugin = false }) => {
-  const [modelValue, setModelValue] = useState(value);
+interface NxEditorProps {
+  initialContent?: string;
+  onChange?: (content: string) => void;
+}
 
-  const handleBlur = () => {
-    console.log(`event: EventInfo, editor: ClassicEditor`, modelValue);
-    onChange(modelValue);
-  };
+const NxEditor: React.FC<NxEditorProps> = ({ initialContent = "", onChange }) => {
+  const quillRef = useRef<Quill | null>(null);
+  const editorRef = useRef<HTMLDivElement | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const [content, setContent] = useState(initialContent);
+
+  const handleFileUpload = useCallback(
+    async (event: React.ChangeEvent<HTMLInputElement>) => {
+      const file = event.target.files?.[0];
+      if (!file || !quillRef.current) {
+        alert("Không thể chọn file. Vui lòng thử lại.");
+        return;
+      }
+
+      const allowedTypes = [
+        "application/pdf",
+        "application/msword",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      ];
+      if (!allowedTypes.includes(file.type)) {
+        alert("Vui lòng chọn file PDF hoặc DOC/DOCX.");
+        event.target.value = "";
+        return;
+      }
+
+      try {
+        const formData = new FormData();
+        formData.append("file", file);
+        const response = await fetch("/api/upload", {
+          method: "POST",
+          body: formData,
+        });
+        if (!response.ok) throw new Error("Upload failed");
+        const data = await response.json();
+        const fileUrl = data.url;
+
+        const range = quillRef.current.getSelection(true) || {
+          index: quillRef.current.getLength(),
+          length: 0,
+        };
+
+        // Insert file link
+        quillRef.current.insertText(range.index, `📎 ${file.name}`, "link", fileUrl, "user");
+
+        const newContent = quillRef.current.root.innerHTML;
+        setContent(newContent);
+        onChange?.(newContent);
+      } catch (error) {
+        console.error("Upload failed:", error);
+        alert("Không thể upload file. Vui lòng thử lại.");
+      } finally {
+        event.target.value = "";
+      }
+    },
+    [onChange],
+  );
 
   useEffect(() => {
-    setModelValue(value);
-  }, [value]);
+    if (!editorRef.current || quillRef.current) return;
+    editorRef.current.innerHTML = "";
 
-  return (
-    <CKEditor
-      editor={ClassicEditor as any}
-      data={modelValue}
-      onChange={(_, editor) => {
-        const data = editor.getData();
-        setModelValue(data);
-      }}
-      onBlur={handleBlur}
-      config={{
-        ckfinder: {
-          uploadUrl: "",
-        },
-        image: {
-          toolbar: ["imageTextAlternative", "imageStyle:full", "imageStyle:side"],
-        },
-        removePlugins: hideImageUploadPlugin ? ["ImageToolbar", "ImageUpload", "EasyImage"] : [""],
-        licenseKey: "",
-        ui: {
-          poweredBy: {
-            forceVisible: false,
-            label: "Victory moment with",
-            position: "inside",
+    const quill = new Quill(editorRef.current, {
+      theme: "snow",
+      modules: {
+        toolbar: {
+          container: [
+            [{ header: [1, 2, 3, false] }],
+            ["bold", "italic", "underline"],
+            ["link", "image", "file"],
+            [{ list: "ordered" }, { list: "bullet" }],
+            ["clean"],
+          ],
+          handlers: {
+            file: () => {
+              fileInputRef.current?.click();
+            },
           },
         },
-      }}
-    />
+      },
+      placeholder: "Nhập nội dung của bạn...",
+    });
+
+    quillRef.current = quill;
+
+    if (initialContent) {
+      quill.clipboard.dangerouslyPasteHTML(initialContent);
+      setContent(initialContent);
+      onChange?.(initialContent);
+    }
+
+    const handleTextChange = (_delta: unknown, _oldDelta: unknown, source: string) => {
+      if (source === "user") {
+        const newContent = quill.root.innerHTML;
+        setContent(newContent);
+        onChange?.(newContent);
+      }
+    };
+    quill.on("text-change", handleTextChange);
+
+    const toolbar: any = quill.getModule("toolbar");
+    const fileButton = toolbar.container.querySelector(".ql-file");
+    if (fileButton) {
+      fileButton.innerHTML = "<span>📎</span>";
+    }
+
+    return () => {
+      quill.off("text-change", handleTextChange);
+      quillRef.current = null;
+    };
+  }, []);
+
+  return (
+    <Box sx={{ maxWidth: 800, mx: "auto", my: 4 }}>
+      <Paper elevation={3} sx={{ p: 2 }}>
+        <Typography variant="h6" gutterBottom>
+          Editor
+        </Typography>
+        <Box
+          ref={editorRef}
+          sx={{
+            minHeight: 200,
+            border: 1,
+            borderColor: "grey.300",
+            borderRadius: 1,
+          }}
+        />
+        <input
+          type="file"
+          accept=".pdf,.doc,.docx"
+          ref={fileInputRef}
+          style={{ display: "none" }}
+          onChange={handleFileUpload}
+        />
+      </Paper>
+
+      <Paper elevation={1} sx={{ p: 2, mt: 3 }}>
+        <Typography variant="subtitle1" gutterBottom>
+          Preview
+        </Typography>
+        <Box
+          sx={{
+            border: 1,
+            borderColor: "grey.200",
+            borderRadius: 1,
+            p: 2,
+            minHeight: 100,
+          }}
+          dangerouslySetInnerHTML={{ __html: content }}
+        />
+      </Paper>
+    </Box>
   );
 };
+
+export default NxEditor;

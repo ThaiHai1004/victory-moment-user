@@ -4,17 +4,24 @@ import { styled } from "@mui/material/styles";
 import postDefault from "../../../../public/images/post-default.png";
 import avatarDefault from "../../../../public/images/avatar-default.svg";
 import Image from "next/image";
-import { Box, Button } from "@mui/material";
+import { Box } from "@mui/material";
 import ShareIcon from "@mui/icons-material/Share";
 import { useState } from "react";
 import { textSliceLimit } from "@/utils/formatter";
 import { useTranslations } from "next-intl";
 
+export type IDataPost = {
+  id: string;
+  name: string;
+  avatarUrl?: string;
+  description: string;
+  thumbnail: string;
+};
+
 type IProps = {
-  data: {
-    id: string;
-    name: string;
-  };
+  isHtml?: boolean;
+  isPreview?: boolean;
+  data: IDataPost;
 };
 
 const PostContainer = styled("div")(({}) => ({
@@ -36,10 +43,16 @@ const PostBody = styled("div")(({ theme }) => ({
   marginBottom: "12px",
 }));
 
-const descriptionPost =
-  "The VAO and VLAO 2025 golf tournaments are the Vietnam Amateur Open Men's and Women's Championships, organized by the Vietnam Golf Association (VGA) and VG Corp. The tournament takes place at Dalat Palace Golf Club from June 11 to 14, with the participation of the top amateur golfers in Vietnam. VAO stands for Vietnam Amateur Open (men's tournament), and VLAO stands for Vietnam Ladies Amateur Open (women's tournament).";
+const defaultData = {
+  id: "default",
+  name: "Victory moment",
+  avatarUrl: "",
+  description:
+    "The VAO and VLAO 2025 golf tournaments are the Vietnam Amateur Open Men's and Women's Championships, organized by the Vietnam Golf Association (VGA) and VG Corp. The tournament takes place at Dalat Palace Golf Club from June 11 to 14, with the participation of the top amateur golfers in Vietnam. VAO stands for Vietnam Amateur Open (men's tournament), and VLAO stands for Vietnam Ladies Amateur Open (women's tournament).",
+  thumbnail: postDefault.src,
+};
 
-export default function PostItem({ data }: IProps) {
+export default function PostItem({ data, isHtml = false, isPreview = false }: IProps) {
   const t = useTranslations("common");
   const [show, setShow] = useState<boolean>(false);
 
@@ -47,29 +60,56 @@ export default function PostItem({ data }: IProps) {
     <PostContainer>
       <PostHeader>
         <Box sx={{ display: "flex", alignItems: "center" }}>
-          <Image src={avatarDefault.src} width={40} height={40} alt="user-avatar" style={{ borderRadius: "50%" }} />
+          <Image
+            src={data.avatarUrl || avatarDefault.src}
+            width={40}
+            height={40}
+            alt="user-avatar"
+            style={{ borderRadius: "50%" }}
+          />
           <Box sx={{ ml: 1 }}>
-            <p className="fw-600 m-0 pb-2">{data.name}</p>
-            <p className="text-muted m-0">9 hours ago</p>
+            <p className="fw-600 m-0 pb-2">{data.name || defaultData.name}</p>
+            <p className="text-muted m-0">{isPreview ? t("default_ago") : t("ago")}</p>
           </Box>
         </Box>
         <ShareIcon sx={{ fontSize: 18, cursor: "pointer" }} />
       </PostHeader>
       <PostBody>
-        <img src={postDefault.src} alt="post-img" style={{ width: "100%" }} />
+        {data.thumbnail && <img src={data.thumbnail || postDefault.src} alt="post-img" style={{ width: "100%" }} />}
         {show ? (
           <Box sx={{ wordBreak: "break-word" }}>
-            <p className="data--content data--inline">{descriptionPost}</p>
+            {isHtml ? (
+              <div
+                className="data--inline w-fit"
+                dangerouslySetInnerHTML={{ __html: data.description || defaultData.description }}
+              />
+            ) : (
+              <p className="data--content data--inline">{data.description || defaultData.description}</p>
+            )}
             <p onClick={() => setShow(false)} className="data--content data--inline pl-8 pointer fw-600">
               {t("collapse")}
             </p>
           </Box>
         ) : (
           <Box sx={{ wordBreak: "break-word" }}>
-            <p className="data--content data--inline">{textSliceLimit(descriptionPost, 200, true)}</p>
-            <p onClick={() => setShow(true)} className="data--content data--inline pl-8 pointer fw-600">
-              {t("see_more")}
-            </p>
+            {isHtml ? (
+              <div
+                className="data--inline w-fit"
+                dangerouslySetInnerHTML={{
+                  __html: textSliceLimit(data.description || defaultData.description, 200, true) ?? "",
+                }}
+              />
+            ) : (
+              <p className="data--content data--inline">
+                {textSliceLimit(data.description || defaultData.description, 200, true)}
+              </p>
+            )}
+
+            {(data.description || defaultData.description).length > 200 && (
+              <p onClick={() => setShow(true)} className="data--content data--inline pl-8 pointer fw-600">
+                {t("see_more")}
+              </p>
+            )}
           </Box>
         )}
       </PostBody>

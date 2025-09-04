@@ -75,6 +75,13 @@ export type CreateOrderOutput = {
   id: Scalars['uuid']['output'];
 };
 
+export type CreatePostInput = {
+  awardId: Scalars['uuid']['input'];
+  caption: Scalars['String']['input'];
+  media?: InputMaybe<Array<InputMaybe<ReferenceFile>>>;
+  privacyId: Scalars['String']['input'];
+};
+
 export type CreateSystemUserInput = {
   avatarUrl?: InputMaybe<Scalars['String']['input']>;
   email: Scalars['String']['input'];
@@ -93,6 +100,15 @@ export type DeleteSystemUserInput = {
 
 export type DeleteUserInput = {
   id: Scalars['uuid']['input'];
+};
+
+export type GenerateAiStoryInput = {
+  request: Scalars['String']['input'];
+};
+
+export type GenerateAiStoryOutput = {
+  __typename?: 'GenerateAIStoryOutput';
+  content: Scalars['String']['output'];
 };
 
 export type ImportAwardManyInput = {
@@ -188,6 +204,7 @@ export type String_Comparison_Exp = {
 };
 
 export type UpdateAwardInput = {
+  fileName?: InputMaybe<Scalars['String']['input']>;
   id: Scalars['uuid']['input'];
   imageUrl?: InputMaybe<Scalars['String']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
@@ -390,6 +407,10 @@ export type Award_Receivers = {
   receiver: Users;
   receiverId: Scalars['uuid']['output'];
   /** An array relationship */
+  receiverPosts: Array<Posts>;
+  /** An aggregate relationship */
+  receiverPosts_aggregate: Posts_Aggregate;
+  /** An array relationship */
   requestLogs: Array<Award_Request_Logs>;
   /** An aggregate relationship */
   requestLogs_aggregate: Award_Request_Logs_Aggregate;
@@ -400,6 +421,26 @@ export type Award_Receivers = {
   status?: Maybe<Scalars['String']['output']>;
   updatedAt?: Maybe<Scalars['timestamptz']['output']>;
   updatedBy?: Maybe<Scalars['uuid']['output']>;
+};
+
+
+/** columns and relationships of "award_receivers" */
+export type Award_ReceiversReceiverPostsArgs = {
+  distinct_on?: InputMaybe<Array<Posts_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Posts_Order_By>>;
+  where?: InputMaybe<Posts_Bool_Exp>;
+};
+
+
+/** columns and relationships of "award_receivers" */
+export type Award_ReceiversReceiverPosts_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Posts_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Posts_Order_By>>;
+  where?: InputMaybe<Posts_Bool_Exp>;
 };
 
 
@@ -499,6 +540,8 @@ export type Award_Receivers_Bool_Exp = {
   id?: InputMaybe<Uuid_Comparison_Exp>;
   receiver?: InputMaybe<Users_Bool_Exp>;
   receiverId?: InputMaybe<Uuid_Comparison_Exp>;
+  receiverPosts?: InputMaybe<Posts_Bool_Exp>;
+  receiverPosts_aggregate?: InputMaybe<Posts_Aggregate_Bool_Exp>;
   requestLogs?: InputMaybe<Award_Request_Logs_Bool_Exp>;
   requestLogs_aggregate?: InputMaybe<Award_Request_Logs_Aggregate_Bool_Exp>;
   requestReup?: InputMaybe<Boolean_Comparison_Exp>;
@@ -525,6 +568,7 @@ export type Award_Receivers_Insert_Input = {
   id?: InputMaybe<Scalars['uuid']['input']>;
   receiver?: InputMaybe<Users_Obj_Rel_Insert_Input>;
   receiverId?: InputMaybe<Scalars['uuid']['input']>;
+  receiverPosts?: InputMaybe<Posts_Arr_Rel_Insert_Input>;
   requestLogs?: InputMaybe<Award_Request_Logs_Arr_Rel_Insert_Input>;
   requestReup?: InputMaybe<Scalars['Boolean']['input']>;
   requestStatus?: InputMaybe<Request_Status_Obj_Rel_Insert_Input>;
@@ -626,6 +670,7 @@ export type Award_Receivers_Order_By = {
   id?: InputMaybe<Order_By>;
   receiver?: InputMaybe<Users_Order_By>;
   receiverId?: InputMaybe<Order_By>;
+  receiverPosts_aggregate?: InputMaybe<Posts_Aggregate_Order_By>;
   requestLogs_aggregate?: InputMaybe<Award_Request_Logs_Aggregate_Order_By>;
   requestReup?: InputMaybe<Order_By>;
   requestStatus?: InputMaybe<Request_Status_Order_By>;
@@ -1951,6 +1996,7 @@ export type Mutation_Root = {
   approveClaimRequest: MessageResponse;
   claimAward: MessageResponse;
   createOrder: CreateOrderOutput;
+  createPost: MessageResponse;
   deleteMe: MessageResponse;
   deleteOrder: MessageResponse;
   /** delete data from the table: "auth_method" */
@@ -1977,6 +2023,14 @@ export type Mutation_Root = {
   delete_configurations?: Maybe<Configurations_Mutation_Response>;
   /** delete single row from the table: "configurations" */
   delete_configurations_by_pk?: Maybe<Configurations>;
+  /** delete data from the table: "notification_user_reads" */
+  delete_notification_user_reads?: Maybe<Notification_User_Reads_Mutation_Response>;
+  /** delete single row from the table: "notification_user_reads" */
+  delete_notification_user_reads_by_pk?: Maybe<Notification_User_Reads>;
+  /** delete data from the table: "notification_users" */
+  delete_notification_users?: Maybe<Notification_Users_Mutation_Response>;
+  /** delete single row from the table: "notification_users" */
+  delete_notification_users_by_pk?: Maybe<Notification_Users>;
   /** delete data from the table: "orders" */
   delete_orders?: Maybe<Orders_Mutation_Response>;
   /** delete single row from the table: "orders" */
@@ -1985,6 +2039,10 @@ export type Mutation_Root = {
   delete_posts?: Maybe<Posts_Mutation_Response>;
   /** delete single row from the table: "posts" */
   delete_posts_by_pk?: Maybe<Posts>;
+  /** delete data from the table: "privacy" */
+  delete_privacy?: Maybe<Privacy_Mutation_Response>;
+  /** delete single row from the table: "privacy" */
+  delete_privacy_by_pk?: Maybe<Privacy>;
   /** delete data from the table: "reference_files" */
   delete_reference_files?: Maybe<Reference_Files_Mutation_Response>;
   /** delete single row from the table: "reference_files" */
@@ -2003,6 +2061,10 @@ export type Mutation_Root = {
   delete_system_users?: Maybe<System_Users_Mutation_Response>;
   /** delete single row from the table: "system_users" */
   delete_system_users_by_pk?: Maybe<System_Users>;
+  /** delete data from the table: "token_usage_logs" */
+  delete_token_usage_logs?: Maybe<Token_Usage_Logs_Mutation_Response>;
+  /** delete single row from the table: "token_usage_logs" */
+  delete_token_usage_logs_by_pk?: Maybe<Token_Usage_Logs>;
   /** delete data from the table: "user_activities" */
   delete_user_activities?: Maybe<User_Activities_Mutation_Response>;
   /** delete single row from the table: "user_activities" */
@@ -2017,6 +2079,7 @@ export type Mutation_Root = {
   delete_users?: Maybe<Users_Mutation_Response>;
   /** delete single row from the table: "users" */
   delete_users_by_pk?: Maybe<Users>;
+  generateAIStory?: Maybe<GenerateAiStoryOutput>;
   generateSignedUrl?: Maybe<SignedUrlOutput>;
   importAwardMany: MessageResponse;
   /** insert data into the table: "auth_method" */
@@ -2043,6 +2106,14 @@ export type Mutation_Root = {
   insert_configurations?: Maybe<Configurations_Mutation_Response>;
   /** insert a single row into the table: "configurations" */
   insert_configurations_one?: Maybe<Configurations>;
+  /** insert data into the table: "notification_user_reads" */
+  insert_notification_user_reads?: Maybe<Notification_User_Reads_Mutation_Response>;
+  /** insert a single row into the table: "notification_user_reads" */
+  insert_notification_user_reads_one?: Maybe<Notification_User_Reads>;
+  /** insert data into the table: "notification_users" */
+  insert_notification_users?: Maybe<Notification_Users_Mutation_Response>;
+  /** insert a single row into the table: "notification_users" */
+  insert_notification_users_one?: Maybe<Notification_Users>;
   /** insert data into the table: "orders" */
   insert_orders?: Maybe<Orders_Mutation_Response>;
   /** insert a single row into the table: "orders" */
@@ -2051,6 +2122,10 @@ export type Mutation_Root = {
   insert_posts?: Maybe<Posts_Mutation_Response>;
   /** insert a single row into the table: "posts" */
   insert_posts_one?: Maybe<Posts>;
+  /** insert data into the table: "privacy" */
+  insert_privacy?: Maybe<Privacy_Mutation_Response>;
+  /** insert a single row into the table: "privacy" */
+  insert_privacy_one?: Maybe<Privacy>;
   /** insert data into the table: "reference_files" */
   insert_reference_files?: Maybe<Reference_Files_Mutation_Response>;
   /** insert a single row into the table: "reference_files" */
@@ -2071,6 +2146,10 @@ export type Mutation_Root = {
   insert_system_users?: Maybe<System_Users_Mutation_Response>;
   /** insert a single row into the table: "system_users" */
   insert_system_users_one?: Maybe<System_Users>;
+  /** insert data into the table: "token_usage_logs" */
+  insert_token_usage_logs?: Maybe<Token_Usage_Logs_Mutation_Response>;
+  /** insert a single row into the table: "token_usage_logs" */
+  insert_token_usage_logs_one?: Maybe<Token_Usage_Logs>;
   /** insert data into the table: "user_activities" */
   insert_user_activities?: Maybe<User_Activities_Mutation_Response>;
   /** insert a single row into the table: "user_activities" */
@@ -2128,6 +2207,18 @@ export type Mutation_Root = {
   update_configurations_by_pk?: Maybe<Configurations>;
   /** update multiples rows of table: "configurations" */
   update_configurations_many?: Maybe<Array<Maybe<Configurations_Mutation_Response>>>;
+  /** update data of the table: "notification_user_reads" */
+  update_notification_user_reads?: Maybe<Notification_User_Reads_Mutation_Response>;
+  /** update single row of the table: "notification_user_reads" */
+  update_notification_user_reads_by_pk?: Maybe<Notification_User_Reads>;
+  /** update multiples rows of table: "notification_user_reads" */
+  update_notification_user_reads_many?: Maybe<Array<Maybe<Notification_User_Reads_Mutation_Response>>>;
+  /** update data of the table: "notification_users" */
+  update_notification_users?: Maybe<Notification_Users_Mutation_Response>;
+  /** update single row of the table: "notification_users" */
+  update_notification_users_by_pk?: Maybe<Notification_Users>;
+  /** update multiples rows of table: "notification_users" */
+  update_notification_users_many?: Maybe<Array<Maybe<Notification_Users_Mutation_Response>>>;
   /** update data of the table: "orders" */
   update_orders?: Maybe<Orders_Mutation_Response>;
   /** update single row of the table: "orders" */
@@ -2140,6 +2231,12 @@ export type Mutation_Root = {
   update_posts_by_pk?: Maybe<Posts>;
   /** update multiples rows of table: "posts" */
   update_posts_many?: Maybe<Array<Maybe<Posts_Mutation_Response>>>;
+  /** update data of the table: "privacy" */
+  update_privacy?: Maybe<Privacy_Mutation_Response>;
+  /** update single row of the table: "privacy" */
+  update_privacy_by_pk?: Maybe<Privacy>;
+  /** update multiples rows of table: "privacy" */
+  update_privacy_many?: Maybe<Array<Maybe<Privacy_Mutation_Response>>>;
   /** update data of the table: "reference_files" */
   update_reference_files?: Maybe<Reference_Files_Mutation_Response>;
   /** update single row of the table: "reference_files" */
@@ -2168,6 +2265,12 @@ export type Mutation_Root = {
   update_system_users_by_pk?: Maybe<System_Users>;
   /** update multiples rows of table: "system_users" */
   update_system_users_many?: Maybe<Array<Maybe<System_Users_Mutation_Response>>>;
+  /** update data of the table: "token_usage_logs" */
+  update_token_usage_logs?: Maybe<Token_Usage_Logs_Mutation_Response>;
+  /** update single row of the table: "token_usage_logs" */
+  update_token_usage_logs_by_pk?: Maybe<Token_Usage_Logs>;
+  /** update multiples rows of table: "token_usage_logs" */
+  update_token_usage_logs_many?: Maybe<Array<Maybe<Token_Usage_Logs_Mutation_Response>>>;
   /** update data of the table: "user_activities" */
   update_user_activities?: Maybe<User_Activities_Mutation_Response>;
   /** update single row of the table: "user_activities" */
@@ -2244,6 +2347,12 @@ export type Mutation_RootClaimAwardArgs = {
 /** mutation root */
 export type Mutation_RootCreateOrderArgs = {
   form: CreateOrderInput;
+};
+
+
+/** mutation root */
+export type Mutation_RootCreatePostArgs = {
+  form: CreatePostInput;
 };
 
 
@@ -2326,6 +2435,30 @@ export type Mutation_RootDelete_Configurations_By_PkArgs = {
 
 
 /** mutation root */
+export type Mutation_RootDelete_Notification_User_ReadsArgs = {
+  where: Notification_User_Reads_Bool_Exp;
+};
+
+
+/** mutation root */
+export type Mutation_RootDelete_Notification_User_Reads_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+/** mutation root */
+export type Mutation_RootDelete_Notification_UsersArgs = {
+  where: Notification_Users_Bool_Exp;
+};
+
+
+/** mutation root */
+export type Mutation_RootDelete_Notification_Users_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+/** mutation root */
 export type Mutation_RootDelete_OrdersArgs = {
   where: Orders_Bool_Exp;
 };
@@ -2346,6 +2479,18 @@ export type Mutation_RootDelete_PostsArgs = {
 /** mutation root */
 export type Mutation_RootDelete_Posts_By_PkArgs = {
   id: Scalars['uuid']['input'];
+};
+
+
+/** mutation root */
+export type Mutation_RootDelete_PrivacyArgs = {
+  where: Privacy_Bool_Exp;
+};
+
+
+/** mutation root */
+export type Mutation_RootDelete_Privacy_By_PkArgs = {
+  id: Scalars['String']['input'];
 };
 
 
@@ -2404,6 +2549,18 @@ export type Mutation_RootDelete_System_Users_By_PkArgs = {
 
 
 /** mutation root */
+export type Mutation_RootDelete_Token_Usage_LogsArgs = {
+  where: Token_Usage_Logs_Bool_Exp;
+};
+
+
+/** mutation root */
+export type Mutation_RootDelete_Token_Usage_Logs_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+/** mutation root */
 export type Mutation_RootDelete_User_ActivitiesArgs = {
   where: User_Activities_Bool_Exp;
 };
@@ -2442,6 +2599,12 @@ export type Mutation_RootDelete_UsersArgs = {
 /** mutation root */
 export type Mutation_RootDelete_Users_By_PkArgs = {
   id: Scalars['uuid']['input'];
+};
+
+
+/** mutation root */
+export type Mutation_RootGenerateAiStoryArgs = {
+  form: GenerateAiStoryInput;
 };
 
 
@@ -2542,6 +2705,34 @@ export type Mutation_RootInsert_Configurations_OneArgs = {
 
 
 /** mutation root */
+export type Mutation_RootInsert_Notification_User_ReadsArgs = {
+  objects: Array<Notification_User_Reads_Insert_Input>;
+  on_conflict?: InputMaybe<Notification_User_Reads_On_Conflict>;
+};
+
+
+/** mutation root */
+export type Mutation_RootInsert_Notification_User_Reads_OneArgs = {
+  object: Notification_User_Reads_Insert_Input;
+  on_conflict?: InputMaybe<Notification_User_Reads_On_Conflict>;
+};
+
+
+/** mutation root */
+export type Mutation_RootInsert_Notification_UsersArgs = {
+  objects: Array<Notification_Users_Insert_Input>;
+  on_conflict?: InputMaybe<Notification_Users_On_Conflict>;
+};
+
+
+/** mutation root */
+export type Mutation_RootInsert_Notification_Users_OneArgs = {
+  object: Notification_Users_Insert_Input;
+  on_conflict?: InputMaybe<Notification_Users_On_Conflict>;
+};
+
+
+/** mutation root */
 export type Mutation_RootInsert_OrdersArgs = {
   objects: Array<Orders_Insert_Input>;
   on_conflict?: InputMaybe<Orders_On_Conflict>;
@@ -2566,6 +2757,20 @@ export type Mutation_RootInsert_PostsArgs = {
 export type Mutation_RootInsert_Posts_OneArgs = {
   object: Posts_Insert_Input;
   on_conflict?: InputMaybe<Posts_On_Conflict>;
+};
+
+
+/** mutation root */
+export type Mutation_RootInsert_PrivacyArgs = {
+  objects: Array<Privacy_Insert_Input>;
+  on_conflict?: InputMaybe<Privacy_On_Conflict>;
+};
+
+
+/** mutation root */
+export type Mutation_RootInsert_Privacy_OneArgs = {
+  object: Privacy_Insert_Input;
+  on_conflict?: InputMaybe<Privacy_On_Conflict>;
 };
 
 
@@ -2634,6 +2839,20 @@ export type Mutation_RootInsert_System_UsersArgs = {
 export type Mutation_RootInsert_System_Users_OneArgs = {
   object: System_Users_Insert_Input;
   on_conflict?: InputMaybe<System_Users_On_Conflict>;
+};
+
+
+/** mutation root */
+export type Mutation_RootInsert_Token_Usage_LogsArgs = {
+  objects: Array<Token_Usage_Logs_Insert_Input>;
+  on_conflict?: InputMaybe<Token_Usage_Logs_On_Conflict>;
+};
+
+
+/** mutation root */
+export type Mutation_RootInsert_Token_Usage_Logs_OneArgs = {
+  object: Token_Usage_Logs_Insert_Input;
+  on_conflict?: InputMaybe<Token_Usage_Logs_On_Conflict>;
 };
 
 
@@ -2852,6 +3071,56 @@ export type Mutation_RootUpdate_Configurations_ManyArgs = {
 
 
 /** mutation root */
+export type Mutation_RootUpdate_Notification_User_ReadsArgs = {
+  _set?: InputMaybe<Notification_User_Reads_Set_Input>;
+  where: Notification_User_Reads_Bool_Exp;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_Notification_User_Reads_By_PkArgs = {
+  _set?: InputMaybe<Notification_User_Reads_Set_Input>;
+  pk_columns: Notification_User_Reads_Pk_Columns_Input;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_Notification_User_Reads_ManyArgs = {
+  updates: Array<Notification_User_Reads_Updates>;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_Notification_UsersArgs = {
+  _append?: InputMaybe<Notification_Users_Append_Input>;
+  _delete_at_path?: InputMaybe<Notification_Users_Delete_At_Path_Input>;
+  _delete_elem?: InputMaybe<Notification_Users_Delete_Elem_Input>;
+  _delete_key?: InputMaybe<Notification_Users_Delete_Key_Input>;
+  _prepend?: InputMaybe<Notification_Users_Prepend_Input>;
+  _set?: InputMaybe<Notification_Users_Set_Input>;
+  where: Notification_Users_Bool_Exp;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_Notification_Users_By_PkArgs = {
+  _append?: InputMaybe<Notification_Users_Append_Input>;
+  _delete_at_path?: InputMaybe<Notification_Users_Delete_At_Path_Input>;
+  _delete_elem?: InputMaybe<Notification_Users_Delete_Elem_Input>;
+  _delete_key?: InputMaybe<Notification_Users_Delete_Key_Input>;
+  _prepend?: InputMaybe<Notification_Users_Prepend_Input>;
+  _set?: InputMaybe<Notification_Users_Set_Input>;
+  pk_columns: Notification_Users_Pk_Columns_Input;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_Notification_Users_ManyArgs = {
+  updates: Array<Notification_Users_Updates>;
+};
+
+
+/** mutation root */
 export type Mutation_RootUpdate_OrdersArgs = {
   _inc?: InputMaybe<Orders_Inc_Input>;
   _set?: InputMaybe<Orders_Set_Input>;
@@ -2890,6 +3159,36 @@ export type Mutation_RootUpdate_Posts_By_PkArgs = {
 /** mutation root */
 export type Mutation_RootUpdate_Posts_ManyArgs = {
   updates: Array<Posts_Updates>;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_PrivacyArgs = {
+  _append?: InputMaybe<Privacy_Append_Input>;
+  _delete_at_path?: InputMaybe<Privacy_Delete_At_Path_Input>;
+  _delete_elem?: InputMaybe<Privacy_Delete_Elem_Input>;
+  _delete_key?: InputMaybe<Privacy_Delete_Key_Input>;
+  _prepend?: InputMaybe<Privacy_Prepend_Input>;
+  _set?: InputMaybe<Privacy_Set_Input>;
+  where: Privacy_Bool_Exp;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_Privacy_By_PkArgs = {
+  _append?: InputMaybe<Privacy_Append_Input>;
+  _delete_at_path?: InputMaybe<Privacy_Delete_At_Path_Input>;
+  _delete_elem?: InputMaybe<Privacy_Delete_Elem_Input>;
+  _delete_key?: InputMaybe<Privacy_Delete_Key_Input>;
+  _prepend?: InputMaybe<Privacy_Prepend_Input>;
+  _set?: InputMaybe<Privacy_Set_Input>;
+  pk_columns: Privacy_Pk_Columns_Input;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_Privacy_ManyArgs = {
+  updates: Array<Privacy_Updates>;
 };
 
 
@@ -3009,6 +3308,38 @@ export type Mutation_RootUpdate_System_Users_ManyArgs = {
 
 
 /** mutation root */
+export type Mutation_RootUpdate_Token_Usage_LogsArgs = {
+  _append?: InputMaybe<Token_Usage_Logs_Append_Input>;
+  _delete_at_path?: InputMaybe<Token_Usage_Logs_Delete_At_Path_Input>;
+  _delete_elem?: InputMaybe<Token_Usage_Logs_Delete_Elem_Input>;
+  _delete_key?: InputMaybe<Token_Usage_Logs_Delete_Key_Input>;
+  _inc?: InputMaybe<Token_Usage_Logs_Inc_Input>;
+  _prepend?: InputMaybe<Token_Usage_Logs_Prepend_Input>;
+  _set?: InputMaybe<Token_Usage_Logs_Set_Input>;
+  where: Token_Usage_Logs_Bool_Exp;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_Token_Usage_Logs_By_PkArgs = {
+  _append?: InputMaybe<Token_Usage_Logs_Append_Input>;
+  _delete_at_path?: InputMaybe<Token_Usage_Logs_Delete_At_Path_Input>;
+  _delete_elem?: InputMaybe<Token_Usage_Logs_Delete_Elem_Input>;
+  _delete_key?: InputMaybe<Token_Usage_Logs_Delete_Key_Input>;
+  _inc?: InputMaybe<Token_Usage_Logs_Inc_Input>;
+  _prepend?: InputMaybe<Token_Usage_Logs_Prepend_Input>;
+  _set?: InputMaybe<Token_Usage_Logs_Set_Input>;
+  pk_columns: Token_Usage_Logs_Pk_Columns_Input;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_Token_Usage_Logs_ManyArgs = {
+  updates: Array<Token_Usage_Logs_Updates>;
+};
+
+
+/** mutation root */
 export type Mutation_RootUpdate_User_ActivitiesArgs = {
   _set?: InputMaybe<User_Activities_Set_Input>;
   where: User_Activities_Bool_Exp;
@@ -3072,6 +3403,7 @@ export type Mutation_RootUpdate_UsersArgs = {
   _delete_at_path?: InputMaybe<Users_Delete_At_Path_Input>;
   _delete_elem?: InputMaybe<Users_Delete_Elem_Input>;
   _delete_key?: InputMaybe<Users_Delete_Key_Input>;
+  _inc?: InputMaybe<Users_Inc_Input>;
   _prepend?: InputMaybe<Users_Prepend_Input>;
   _set?: InputMaybe<Users_Set_Input>;
   where: Users_Bool_Exp;
@@ -3084,6 +3416,7 @@ export type Mutation_RootUpdate_Users_By_PkArgs = {
   _delete_at_path?: InputMaybe<Users_Delete_At_Path_Input>;
   _delete_elem?: InputMaybe<Users_Delete_Elem_Input>;
   _delete_key?: InputMaybe<Users_Delete_Key_Input>;
+  _inc?: InputMaybe<Users_Inc_Input>;
   _prepend?: InputMaybe<Users_Prepend_Input>;
   _set?: InputMaybe<Users_Set_Input>;
   pk_columns: Users_Pk_Columns_Input;
@@ -3093,6 +3426,632 @@ export type Mutation_RootUpdate_Users_By_PkArgs = {
 /** mutation root */
 export type Mutation_RootUpdate_Users_ManyArgs = {
   updates: Array<Users_Updates>;
+};
+
+/** columns and relationships of "notification_user_reads" */
+export type Notification_User_Reads = {
+  __typename?: 'notification_user_reads';
+  id: Scalars['uuid']['output'];
+  /** An object relationship */
+  notification?: Maybe<Notification_Users>;
+  notificationId?: Maybe<Scalars['uuid']['output']>;
+  readAt?: Maybe<Scalars['timestamptz']['output']>;
+  userId?: Maybe<Scalars['uuid']['output']>;
+};
+
+/** aggregated selection of "notification_user_reads" */
+export type Notification_User_Reads_Aggregate = {
+  __typename?: 'notification_user_reads_aggregate';
+  aggregate?: Maybe<Notification_User_Reads_Aggregate_Fields>;
+  nodes: Array<Notification_User_Reads>;
+};
+
+/** aggregate fields of "notification_user_reads" */
+export type Notification_User_Reads_Aggregate_Fields = {
+  __typename?: 'notification_user_reads_aggregate_fields';
+  count: Scalars['Int']['output'];
+  max?: Maybe<Notification_User_Reads_Max_Fields>;
+  min?: Maybe<Notification_User_Reads_Min_Fields>;
+};
+
+
+/** aggregate fields of "notification_user_reads" */
+export type Notification_User_Reads_Aggregate_FieldsCountArgs = {
+  columns?: InputMaybe<Array<Notification_User_Reads_Select_Column>>;
+  distinct?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+/** Boolean expression to filter rows from the table "notification_user_reads". All fields are combined with a logical 'AND'. */
+export type Notification_User_Reads_Bool_Exp = {
+  _and?: InputMaybe<Array<Notification_User_Reads_Bool_Exp>>;
+  _not?: InputMaybe<Notification_User_Reads_Bool_Exp>;
+  _or?: InputMaybe<Array<Notification_User_Reads_Bool_Exp>>;
+  id?: InputMaybe<Uuid_Comparison_Exp>;
+  notification?: InputMaybe<Notification_Users_Bool_Exp>;
+  notificationId?: InputMaybe<Uuid_Comparison_Exp>;
+  readAt?: InputMaybe<Timestamptz_Comparison_Exp>;
+  userId?: InputMaybe<Uuid_Comparison_Exp>;
+};
+
+/** unique or primary key constraints on table "notification_user_reads" */
+export type Notification_User_Reads_Constraint =
+  /** unique or primary key constraint on columns "id" */
+  | 'notification_reads_pkey';
+
+/** input type for inserting data into table "notification_user_reads" */
+export type Notification_User_Reads_Insert_Input = {
+  id?: InputMaybe<Scalars['uuid']['input']>;
+  notification?: InputMaybe<Notification_Users_Obj_Rel_Insert_Input>;
+  notificationId?: InputMaybe<Scalars['uuid']['input']>;
+  readAt?: InputMaybe<Scalars['timestamptz']['input']>;
+  userId?: InputMaybe<Scalars['uuid']['input']>;
+};
+
+/** aggregate max on columns */
+export type Notification_User_Reads_Max_Fields = {
+  __typename?: 'notification_user_reads_max_fields';
+  id?: Maybe<Scalars['uuid']['output']>;
+  notificationId?: Maybe<Scalars['uuid']['output']>;
+  readAt?: Maybe<Scalars['timestamptz']['output']>;
+  userId?: Maybe<Scalars['uuid']['output']>;
+};
+
+/** aggregate min on columns */
+export type Notification_User_Reads_Min_Fields = {
+  __typename?: 'notification_user_reads_min_fields';
+  id?: Maybe<Scalars['uuid']['output']>;
+  notificationId?: Maybe<Scalars['uuid']['output']>;
+  readAt?: Maybe<Scalars['timestamptz']['output']>;
+  userId?: Maybe<Scalars['uuid']['output']>;
+};
+
+/** response of any mutation on the table "notification_user_reads" */
+export type Notification_User_Reads_Mutation_Response = {
+  __typename?: 'notification_user_reads_mutation_response';
+  /** number of rows affected by the mutation */
+  affected_rows: Scalars['Int']['output'];
+  /** data from the rows affected by the mutation */
+  returning: Array<Notification_User_Reads>;
+};
+
+/** on_conflict condition type for table "notification_user_reads" */
+export type Notification_User_Reads_On_Conflict = {
+  constraint: Notification_User_Reads_Constraint;
+  update_columns?: Array<Notification_User_Reads_Update_Column>;
+  where?: InputMaybe<Notification_User_Reads_Bool_Exp>;
+};
+
+/** Ordering options when selecting data from "notification_user_reads". */
+export type Notification_User_Reads_Order_By = {
+  id?: InputMaybe<Order_By>;
+  notification?: InputMaybe<Notification_Users_Order_By>;
+  notificationId?: InputMaybe<Order_By>;
+  readAt?: InputMaybe<Order_By>;
+  userId?: InputMaybe<Order_By>;
+};
+
+/** primary key columns input for table: notification_user_reads */
+export type Notification_User_Reads_Pk_Columns_Input = {
+  id: Scalars['uuid']['input'];
+};
+
+/** select columns of table "notification_user_reads" */
+export type Notification_User_Reads_Select_Column =
+  /** column name */
+  | 'id'
+  /** column name */
+  | 'notificationId'
+  /** column name */
+  | 'readAt'
+  /** column name */
+  | 'userId';
+
+/** input type for updating data in table "notification_user_reads" */
+export type Notification_User_Reads_Set_Input = {
+  id?: InputMaybe<Scalars['uuid']['input']>;
+  notificationId?: InputMaybe<Scalars['uuid']['input']>;
+  readAt?: InputMaybe<Scalars['timestamptz']['input']>;
+  userId?: InputMaybe<Scalars['uuid']['input']>;
+};
+
+/** Streaming cursor of the table "notification_user_reads" */
+export type Notification_User_Reads_Stream_Cursor_Input = {
+  /** Stream column input with initial value */
+  initial_value: Notification_User_Reads_Stream_Cursor_Value_Input;
+  /** cursor ordering */
+  ordering?: InputMaybe<Cursor_Ordering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type Notification_User_Reads_Stream_Cursor_Value_Input = {
+  id?: InputMaybe<Scalars['uuid']['input']>;
+  notificationId?: InputMaybe<Scalars['uuid']['input']>;
+  readAt?: InputMaybe<Scalars['timestamptz']['input']>;
+  userId?: InputMaybe<Scalars['uuid']['input']>;
+};
+
+/** update columns of table "notification_user_reads" */
+export type Notification_User_Reads_Update_Column =
+  /** column name */
+  | 'id'
+  /** column name */
+  | 'notificationId'
+  /** column name */
+  | 'readAt'
+  /** column name */
+  | 'userId';
+
+export type Notification_User_Reads_Updates = {
+  /** sets the columns of the filtered rows to the given values */
+  _set?: InputMaybe<Notification_User_Reads_Set_Input>;
+  /** filter the rows which have to be updated */
+  where: Notification_User_Reads_Bool_Exp;
+};
+
+/** columns and relationships of "notification_users" */
+export type Notification_Users = {
+  __typename?: 'notification_users';
+  appOnesignalId?: Maybe<Scalars['String']['output']>;
+  appOnesignalResponse?: Maybe<Scalars['jsonb']['output']>;
+  content: Scalars['String']['output'];
+  createdAt: Scalars['timestamptz']['output'];
+  createdBy: Scalars['uuid']['output'];
+  icon?: Maybe<Scalars['String']['output']>;
+  id: Scalars['uuid']['output'];
+  image?: Maybe<Scalars['String']['output']>;
+  isPush: Scalars['Boolean']['output'];
+  metadata?: Maybe<Scalars['jsonb']['output']>;
+  notificationType: Scalars['String']['output'];
+  receiverIds: Scalars['jsonb']['output'];
+  referenceId: Scalars['uuid']['output'];
+  referenceTo: Scalars['String']['output'];
+  sendTime: Scalars['timestamptz']['output'];
+  senderId?: Maybe<Scalars['uuid']['output']>;
+  status: Scalars['String']['output'];
+  subtitle: Scalars['String']['output'];
+  target: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  updatedAt: Scalars['timestamptz']['output'];
+  updatedBy?: Maybe<Scalars['uuid']['output']>;
+  webOnesignalId?: Maybe<Scalars['String']['output']>;
+  webOnesignalResponse?: Maybe<Scalars['jsonb']['output']>;
+};
+
+
+/** columns and relationships of "notification_users" */
+export type Notification_UsersAppOnesignalResponseArgs = {
+  path?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+/** columns and relationships of "notification_users" */
+export type Notification_UsersMetadataArgs = {
+  path?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+/** columns and relationships of "notification_users" */
+export type Notification_UsersReceiverIdsArgs = {
+  path?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+/** columns and relationships of "notification_users" */
+export type Notification_UsersWebOnesignalResponseArgs = {
+  path?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** aggregated selection of "notification_users" */
+export type Notification_Users_Aggregate = {
+  __typename?: 'notification_users_aggregate';
+  aggregate?: Maybe<Notification_Users_Aggregate_Fields>;
+  nodes: Array<Notification_Users>;
+};
+
+/** aggregate fields of "notification_users" */
+export type Notification_Users_Aggregate_Fields = {
+  __typename?: 'notification_users_aggregate_fields';
+  count: Scalars['Int']['output'];
+  max?: Maybe<Notification_Users_Max_Fields>;
+  min?: Maybe<Notification_Users_Min_Fields>;
+};
+
+
+/** aggregate fields of "notification_users" */
+export type Notification_Users_Aggregate_FieldsCountArgs = {
+  columns?: InputMaybe<Array<Notification_Users_Select_Column>>;
+  distinct?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+/** append existing jsonb value of filtered columns with new jsonb value */
+export type Notification_Users_Append_Input = {
+  appOnesignalResponse?: InputMaybe<Scalars['jsonb']['input']>;
+  metadata?: InputMaybe<Scalars['jsonb']['input']>;
+  receiverIds?: InputMaybe<Scalars['jsonb']['input']>;
+  webOnesignalResponse?: InputMaybe<Scalars['jsonb']['input']>;
+};
+
+/** Boolean expression to filter rows from the table "notification_users". All fields are combined with a logical 'AND'. */
+export type Notification_Users_Bool_Exp = {
+  _and?: InputMaybe<Array<Notification_Users_Bool_Exp>>;
+  _not?: InputMaybe<Notification_Users_Bool_Exp>;
+  _or?: InputMaybe<Array<Notification_Users_Bool_Exp>>;
+  appOnesignalId?: InputMaybe<String_Comparison_Exp>;
+  appOnesignalResponse?: InputMaybe<Jsonb_Comparison_Exp>;
+  content?: InputMaybe<String_Comparison_Exp>;
+  createdAt?: InputMaybe<Timestamptz_Comparison_Exp>;
+  createdBy?: InputMaybe<Uuid_Comparison_Exp>;
+  icon?: InputMaybe<String_Comparison_Exp>;
+  id?: InputMaybe<Uuid_Comparison_Exp>;
+  image?: InputMaybe<String_Comparison_Exp>;
+  isPush?: InputMaybe<Boolean_Comparison_Exp>;
+  metadata?: InputMaybe<Jsonb_Comparison_Exp>;
+  notificationType?: InputMaybe<String_Comparison_Exp>;
+  receiverIds?: InputMaybe<Jsonb_Comparison_Exp>;
+  referenceId?: InputMaybe<Uuid_Comparison_Exp>;
+  referenceTo?: InputMaybe<String_Comparison_Exp>;
+  sendTime?: InputMaybe<Timestamptz_Comparison_Exp>;
+  senderId?: InputMaybe<Uuid_Comparison_Exp>;
+  status?: InputMaybe<String_Comparison_Exp>;
+  subtitle?: InputMaybe<String_Comparison_Exp>;
+  target?: InputMaybe<String_Comparison_Exp>;
+  title?: InputMaybe<String_Comparison_Exp>;
+  updatedAt?: InputMaybe<Timestamptz_Comparison_Exp>;
+  updatedBy?: InputMaybe<Uuid_Comparison_Exp>;
+  webOnesignalId?: InputMaybe<String_Comparison_Exp>;
+  webOnesignalResponse?: InputMaybe<Jsonb_Comparison_Exp>;
+};
+
+/** unique or primary key constraints on table "notification_users" */
+export type Notification_Users_Constraint =
+  /** unique or primary key constraint on columns "id" */
+  | 'notifications_pkey';
+
+/** delete the field or element with specified path (for JSON arrays, negative integers count from the end) */
+export type Notification_Users_Delete_At_Path_Input = {
+  appOnesignalResponse?: InputMaybe<Array<Scalars['String']['input']>>;
+  metadata?: InputMaybe<Array<Scalars['String']['input']>>;
+  receiverIds?: InputMaybe<Array<Scalars['String']['input']>>;
+  webOnesignalResponse?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+/** delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array */
+export type Notification_Users_Delete_Elem_Input = {
+  appOnesignalResponse?: InputMaybe<Scalars['Int']['input']>;
+  metadata?: InputMaybe<Scalars['Int']['input']>;
+  receiverIds?: InputMaybe<Scalars['Int']['input']>;
+  webOnesignalResponse?: InputMaybe<Scalars['Int']['input']>;
+};
+
+/** delete key/value pair or string element. key/value pairs are matched based on their key value */
+export type Notification_Users_Delete_Key_Input = {
+  appOnesignalResponse?: InputMaybe<Scalars['String']['input']>;
+  metadata?: InputMaybe<Scalars['String']['input']>;
+  receiverIds?: InputMaybe<Scalars['String']['input']>;
+  webOnesignalResponse?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** input type for inserting data into table "notification_users" */
+export type Notification_Users_Insert_Input = {
+  appOnesignalId?: InputMaybe<Scalars['String']['input']>;
+  appOnesignalResponse?: InputMaybe<Scalars['jsonb']['input']>;
+  content?: InputMaybe<Scalars['String']['input']>;
+  createdAt?: InputMaybe<Scalars['timestamptz']['input']>;
+  createdBy?: InputMaybe<Scalars['uuid']['input']>;
+  icon?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['uuid']['input']>;
+  image?: InputMaybe<Scalars['String']['input']>;
+  isPush?: InputMaybe<Scalars['Boolean']['input']>;
+  metadata?: InputMaybe<Scalars['jsonb']['input']>;
+  notificationType?: InputMaybe<Scalars['String']['input']>;
+  receiverIds?: InputMaybe<Scalars['jsonb']['input']>;
+  referenceId?: InputMaybe<Scalars['uuid']['input']>;
+  referenceTo?: InputMaybe<Scalars['String']['input']>;
+  sendTime?: InputMaybe<Scalars['timestamptz']['input']>;
+  senderId?: InputMaybe<Scalars['uuid']['input']>;
+  status?: InputMaybe<Scalars['String']['input']>;
+  subtitle?: InputMaybe<Scalars['String']['input']>;
+  target?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+  updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
+  updatedBy?: InputMaybe<Scalars['uuid']['input']>;
+  webOnesignalId?: InputMaybe<Scalars['String']['input']>;
+  webOnesignalResponse?: InputMaybe<Scalars['jsonb']['input']>;
+};
+
+/** aggregate max on columns */
+export type Notification_Users_Max_Fields = {
+  __typename?: 'notification_users_max_fields';
+  appOnesignalId?: Maybe<Scalars['String']['output']>;
+  content?: Maybe<Scalars['String']['output']>;
+  createdAt?: Maybe<Scalars['timestamptz']['output']>;
+  createdBy?: Maybe<Scalars['uuid']['output']>;
+  icon?: Maybe<Scalars['String']['output']>;
+  id?: Maybe<Scalars['uuid']['output']>;
+  image?: Maybe<Scalars['String']['output']>;
+  notificationType?: Maybe<Scalars['String']['output']>;
+  referenceId?: Maybe<Scalars['uuid']['output']>;
+  referenceTo?: Maybe<Scalars['String']['output']>;
+  sendTime?: Maybe<Scalars['timestamptz']['output']>;
+  senderId?: Maybe<Scalars['uuid']['output']>;
+  status?: Maybe<Scalars['String']['output']>;
+  subtitle?: Maybe<Scalars['String']['output']>;
+  target?: Maybe<Scalars['String']['output']>;
+  title?: Maybe<Scalars['String']['output']>;
+  updatedAt?: Maybe<Scalars['timestamptz']['output']>;
+  updatedBy?: Maybe<Scalars['uuid']['output']>;
+  webOnesignalId?: Maybe<Scalars['String']['output']>;
+};
+
+/** aggregate min on columns */
+export type Notification_Users_Min_Fields = {
+  __typename?: 'notification_users_min_fields';
+  appOnesignalId?: Maybe<Scalars['String']['output']>;
+  content?: Maybe<Scalars['String']['output']>;
+  createdAt?: Maybe<Scalars['timestamptz']['output']>;
+  createdBy?: Maybe<Scalars['uuid']['output']>;
+  icon?: Maybe<Scalars['String']['output']>;
+  id?: Maybe<Scalars['uuid']['output']>;
+  image?: Maybe<Scalars['String']['output']>;
+  notificationType?: Maybe<Scalars['String']['output']>;
+  referenceId?: Maybe<Scalars['uuid']['output']>;
+  referenceTo?: Maybe<Scalars['String']['output']>;
+  sendTime?: Maybe<Scalars['timestamptz']['output']>;
+  senderId?: Maybe<Scalars['uuid']['output']>;
+  status?: Maybe<Scalars['String']['output']>;
+  subtitle?: Maybe<Scalars['String']['output']>;
+  target?: Maybe<Scalars['String']['output']>;
+  title?: Maybe<Scalars['String']['output']>;
+  updatedAt?: Maybe<Scalars['timestamptz']['output']>;
+  updatedBy?: Maybe<Scalars['uuid']['output']>;
+  webOnesignalId?: Maybe<Scalars['String']['output']>;
+};
+
+/** response of any mutation on the table "notification_users" */
+export type Notification_Users_Mutation_Response = {
+  __typename?: 'notification_users_mutation_response';
+  /** number of rows affected by the mutation */
+  affected_rows: Scalars['Int']['output'];
+  /** data from the rows affected by the mutation */
+  returning: Array<Notification_Users>;
+};
+
+/** input type for inserting object relation for remote table "notification_users" */
+export type Notification_Users_Obj_Rel_Insert_Input = {
+  data: Notification_Users_Insert_Input;
+  /** upsert condition */
+  on_conflict?: InputMaybe<Notification_Users_On_Conflict>;
+};
+
+/** on_conflict condition type for table "notification_users" */
+export type Notification_Users_On_Conflict = {
+  constraint: Notification_Users_Constraint;
+  update_columns?: Array<Notification_Users_Update_Column>;
+  where?: InputMaybe<Notification_Users_Bool_Exp>;
+};
+
+/** Ordering options when selecting data from "notification_users". */
+export type Notification_Users_Order_By = {
+  appOnesignalId?: InputMaybe<Order_By>;
+  appOnesignalResponse?: InputMaybe<Order_By>;
+  content?: InputMaybe<Order_By>;
+  createdAt?: InputMaybe<Order_By>;
+  createdBy?: InputMaybe<Order_By>;
+  icon?: InputMaybe<Order_By>;
+  id?: InputMaybe<Order_By>;
+  image?: InputMaybe<Order_By>;
+  isPush?: InputMaybe<Order_By>;
+  metadata?: InputMaybe<Order_By>;
+  notificationType?: InputMaybe<Order_By>;
+  receiverIds?: InputMaybe<Order_By>;
+  referenceId?: InputMaybe<Order_By>;
+  referenceTo?: InputMaybe<Order_By>;
+  sendTime?: InputMaybe<Order_By>;
+  senderId?: InputMaybe<Order_By>;
+  status?: InputMaybe<Order_By>;
+  subtitle?: InputMaybe<Order_By>;
+  target?: InputMaybe<Order_By>;
+  title?: InputMaybe<Order_By>;
+  updatedAt?: InputMaybe<Order_By>;
+  updatedBy?: InputMaybe<Order_By>;
+  webOnesignalId?: InputMaybe<Order_By>;
+  webOnesignalResponse?: InputMaybe<Order_By>;
+};
+
+/** primary key columns input for table: notification_users */
+export type Notification_Users_Pk_Columns_Input = {
+  id: Scalars['uuid']['input'];
+};
+
+/** prepend existing jsonb value of filtered columns with new jsonb value */
+export type Notification_Users_Prepend_Input = {
+  appOnesignalResponse?: InputMaybe<Scalars['jsonb']['input']>;
+  metadata?: InputMaybe<Scalars['jsonb']['input']>;
+  receiverIds?: InputMaybe<Scalars['jsonb']['input']>;
+  webOnesignalResponse?: InputMaybe<Scalars['jsonb']['input']>;
+};
+
+/** select columns of table "notification_users" */
+export type Notification_Users_Select_Column =
+  /** column name */
+  | 'appOnesignalId'
+  /** column name */
+  | 'appOnesignalResponse'
+  /** column name */
+  | 'content'
+  /** column name */
+  | 'createdAt'
+  /** column name */
+  | 'createdBy'
+  /** column name */
+  | 'icon'
+  /** column name */
+  | 'id'
+  /** column name */
+  | 'image'
+  /** column name */
+  | 'isPush'
+  /** column name */
+  | 'metadata'
+  /** column name */
+  | 'notificationType'
+  /** column name */
+  | 'receiverIds'
+  /** column name */
+  | 'referenceId'
+  /** column name */
+  | 'referenceTo'
+  /** column name */
+  | 'sendTime'
+  /** column name */
+  | 'senderId'
+  /** column name */
+  | 'status'
+  /** column name */
+  | 'subtitle'
+  /** column name */
+  | 'target'
+  /** column name */
+  | 'title'
+  /** column name */
+  | 'updatedAt'
+  /** column name */
+  | 'updatedBy'
+  /** column name */
+  | 'webOnesignalId'
+  /** column name */
+  | 'webOnesignalResponse';
+
+/** input type for updating data in table "notification_users" */
+export type Notification_Users_Set_Input = {
+  appOnesignalId?: InputMaybe<Scalars['String']['input']>;
+  appOnesignalResponse?: InputMaybe<Scalars['jsonb']['input']>;
+  content?: InputMaybe<Scalars['String']['input']>;
+  createdAt?: InputMaybe<Scalars['timestamptz']['input']>;
+  createdBy?: InputMaybe<Scalars['uuid']['input']>;
+  icon?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['uuid']['input']>;
+  image?: InputMaybe<Scalars['String']['input']>;
+  isPush?: InputMaybe<Scalars['Boolean']['input']>;
+  metadata?: InputMaybe<Scalars['jsonb']['input']>;
+  notificationType?: InputMaybe<Scalars['String']['input']>;
+  receiverIds?: InputMaybe<Scalars['jsonb']['input']>;
+  referenceId?: InputMaybe<Scalars['uuid']['input']>;
+  referenceTo?: InputMaybe<Scalars['String']['input']>;
+  sendTime?: InputMaybe<Scalars['timestamptz']['input']>;
+  senderId?: InputMaybe<Scalars['uuid']['input']>;
+  status?: InputMaybe<Scalars['String']['input']>;
+  subtitle?: InputMaybe<Scalars['String']['input']>;
+  target?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+  updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
+  updatedBy?: InputMaybe<Scalars['uuid']['input']>;
+  webOnesignalId?: InputMaybe<Scalars['String']['input']>;
+  webOnesignalResponse?: InputMaybe<Scalars['jsonb']['input']>;
+};
+
+/** Streaming cursor of the table "notification_users" */
+export type Notification_Users_Stream_Cursor_Input = {
+  /** Stream column input with initial value */
+  initial_value: Notification_Users_Stream_Cursor_Value_Input;
+  /** cursor ordering */
+  ordering?: InputMaybe<Cursor_Ordering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type Notification_Users_Stream_Cursor_Value_Input = {
+  appOnesignalId?: InputMaybe<Scalars['String']['input']>;
+  appOnesignalResponse?: InputMaybe<Scalars['jsonb']['input']>;
+  content?: InputMaybe<Scalars['String']['input']>;
+  createdAt?: InputMaybe<Scalars['timestamptz']['input']>;
+  createdBy?: InputMaybe<Scalars['uuid']['input']>;
+  icon?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['uuid']['input']>;
+  image?: InputMaybe<Scalars['String']['input']>;
+  isPush?: InputMaybe<Scalars['Boolean']['input']>;
+  metadata?: InputMaybe<Scalars['jsonb']['input']>;
+  notificationType?: InputMaybe<Scalars['String']['input']>;
+  receiverIds?: InputMaybe<Scalars['jsonb']['input']>;
+  referenceId?: InputMaybe<Scalars['uuid']['input']>;
+  referenceTo?: InputMaybe<Scalars['String']['input']>;
+  sendTime?: InputMaybe<Scalars['timestamptz']['input']>;
+  senderId?: InputMaybe<Scalars['uuid']['input']>;
+  status?: InputMaybe<Scalars['String']['input']>;
+  subtitle?: InputMaybe<Scalars['String']['input']>;
+  target?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+  updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
+  updatedBy?: InputMaybe<Scalars['uuid']['input']>;
+  webOnesignalId?: InputMaybe<Scalars['String']['input']>;
+  webOnesignalResponse?: InputMaybe<Scalars['jsonb']['input']>;
+};
+
+/** update columns of table "notification_users" */
+export type Notification_Users_Update_Column =
+  /** column name */
+  | 'appOnesignalId'
+  /** column name */
+  | 'appOnesignalResponse'
+  /** column name */
+  | 'content'
+  /** column name */
+  | 'createdAt'
+  /** column name */
+  | 'createdBy'
+  /** column name */
+  | 'icon'
+  /** column name */
+  | 'id'
+  /** column name */
+  | 'image'
+  /** column name */
+  | 'isPush'
+  /** column name */
+  | 'metadata'
+  /** column name */
+  | 'notificationType'
+  /** column name */
+  | 'receiverIds'
+  /** column name */
+  | 'referenceId'
+  /** column name */
+  | 'referenceTo'
+  /** column name */
+  | 'sendTime'
+  /** column name */
+  | 'senderId'
+  /** column name */
+  | 'status'
+  /** column name */
+  | 'subtitle'
+  /** column name */
+  | 'target'
+  /** column name */
+  | 'title'
+  /** column name */
+  | 'updatedAt'
+  /** column name */
+  | 'updatedBy'
+  /** column name */
+  | 'webOnesignalId'
+  /** column name */
+  | 'webOnesignalResponse';
+
+export type Notification_Users_Updates = {
+  /** append existing jsonb value of filtered columns with new jsonb value */
+  _append?: InputMaybe<Notification_Users_Append_Input>;
+  /** delete the field or element with specified path (for JSON arrays, negative integers count from the end) */
+  _delete_at_path?: InputMaybe<Notification_Users_Delete_At_Path_Input>;
+  /** delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array */
+  _delete_elem?: InputMaybe<Notification_Users_Delete_Elem_Input>;
+  /** delete key/value pair or string element. key/value pairs are matched based on their key value */
+  _delete_key?: InputMaybe<Notification_Users_Delete_Key_Input>;
+  /** prepend existing jsonb value of filtered columns with new jsonb value */
+  _prepend?: InputMaybe<Notification_Users_Prepend_Input>;
+  /** sets the columns of the filtered rows to the given values */
+  _set?: InputMaybe<Notification_Users_Set_Input>;
+  /** filter the rows which have to be updated */
+  where: Notification_Users_Bool_Exp;
 };
 
 /** Boolean expression to compare columns of type "numeric". All fields are combined with logical 'AND'. */
@@ -3567,15 +4526,46 @@ export type Orders_Variance_Fields = {
 /** columns and relationships of "posts" */
 export type Posts = {
   __typename?: 'posts';
+  /** An object relationship */
+  award: Awards;
   awardId: Scalars['uuid']['output'];
   caption: Scalars['String']['output'];
   createdAt: Scalars['timestamptz']['output'];
   createdBy: Scalars['uuid']['output'];
   id: Scalars['uuid']['output'];
-  privacy: Scalars['String']['output'];
+  /** An array relationship */
+  media: Array<Reference_Files>;
+  /** An aggregate relationship */
+  media_aggregate: Reference_Files_Aggregate;
+  /** An object relationship */
+  privacy: Privacy;
+  privacyId: Scalars['String']['output'];
+  status?: Maybe<Scalars['String']['output']>;
   updatedAt: Scalars['timestamptz']['output'];
-  updatedBy: Scalars['uuid']['output'];
+  updatedBy?: Maybe<Scalars['uuid']['output']>;
+  /** An object relationship */
+  user: Users;
   userId: Scalars['uuid']['output'];
+};
+
+
+/** columns and relationships of "posts" */
+export type PostsMediaArgs = {
+  distinct_on?: InputMaybe<Array<Reference_Files_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Reference_Files_Order_By>>;
+  where?: InputMaybe<Reference_Files_Bool_Exp>;
+};
+
+
+/** columns and relationships of "posts" */
+export type PostsMedia_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Reference_Files_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Reference_Files_Order_By>>;
+  where?: InputMaybe<Reference_Files_Bool_Exp>;
 };
 
 /** aggregated selection of "posts" */
@@ -3583,6 +4573,17 @@ export type Posts_Aggregate = {
   __typename?: 'posts_aggregate';
   aggregate?: Maybe<Posts_Aggregate_Fields>;
   nodes: Array<Posts>;
+};
+
+export type Posts_Aggregate_Bool_Exp = {
+  count?: InputMaybe<Posts_Aggregate_Bool_Exp_Count>;
+};
+
+export type Posts_Aggregate_Bool_Exp_Count = {
+  arguments?: InputMaybe<Array<Posts_Select_Column>>;
+  distinct?: InputMaybe<Scalars['Boolean']['input']>;
+  filter?: InputMaybe<Posts_Bool_Exp>;
+  predicate: Int_Comparison_Exp;
 };
 
 /** aggregate fields of "posts" */
@@ -3600,19 +4601,39 @@ export type Posts_Aggregate_FieldsCountArgs = {
   distinct?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
+/** order by aggregate values of table "posts" */
+export type Posts_Aggregate_Order_By = {
+  count?: InputMaybe<Order_By>;
+  max?: InputMaybe<Posts_Max_Order_By>;
+  min?: InputMaybe<Posts_Min_Order_By>;
+};
+
+/** input type for inserting array relation for remote table "posts" */
+export type Posts_Arr_Rel_Insert_Input = {
+  data: Array<Posts_Insert_Input>;
+  /** upsert condition */
+  on_conflict?: InputMaybe<Posts_On_Conflict>;
+};
+
 /** Boolean expression to filter rows from the table "posts". All fields are combined with a logical 'AND'. */
 export type Posts_Bool_Exp = {
   _and?: InputMaybe<Array<Posts_Bool_Exp>>;
   _not?: InputMaybe<Posts_Bool_Exp>;
   _or?: InputMaybe<Array<Posts_Bool_Exp>>;
+  award?: InputMaybe<Awards_Bool_Exp>;
   awardId?: InputMaybe<Uuid_Comparison_Exp>;
   caption?: InputMaybe<String_Comparison_Exp>;
   createdAt?: InputMaybe<Timestamptz_Comparison_Exp>;
   createdBy?: InputMaybe<Uuid_Comparison_Exp>;
   id?: InputMaybe<Uuid_Comparison_Exp>;
-  privacy?: InputMaybe<String_Comparison_Exp>;
+  media?: InputMaybe<Reference_Files_Bool_Exp>;
+  media_aggregate?: InputMaybe<Reference_Files_Aggregate_Bool_Exp>;
+  privacy?: InputMaybe<Privacy_Bool_Exp>;
+  privacyId?: InputMaybe<String_Comparison_Exp>;
+  status?: InputMaybe<String_Comparison_Exp>;
   updatedAt?: InputMaybe<Timestamptz_Comparison_Exp>;
   updatedBy?: InputMaybe<Uuid_Comparison_Exp>;
+  user?: InputMaybe<Users_Bool_Exp>;
   userId?: InputMaybe<Uuid_Comparison_Exp>;
 };
 
@@ -3623,14 +4644,19 @@ export type Posts_Constraint =
 
 /** input type for inserting data into table "posts" */
 export type Posts_Insert_Input = {
+  award?: InputMaybe<Awards_Obj_Rel_Insert_Input>;
   awardId?: InputMaybe<Scalars['uuid']['input']>;
   caption?: InputMaybe<Scalars['String']['input']>;
   createdAt?: InputMaybe<Scalars['timestamptz']['input']>;
   createdBy?: InputMaybe<Scalars['uuid']['input']>;
   id?: InputMaybe<Scalars['uuid']['input']>;
-  privacy?: InputMaybe<Scalars['String']['input']>;
+  media?: InputMaybe<Reference_Files_Arr_Rel_Insert_Input>;
+  privacy?: InputMaybe<Privacy_Obj_Rel_Insert_Input>;
+  privacyId?: InputMaybe<Scalars['String']['input']>;
+  status?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
   updatedBy?: InputMaybe<Scalars['uuid']['input']>;
+  user?: InputMaybe<Users_Obj_Rel_Insert_Input>;
   userId?: InputMaybe<Scalars['uuid']['input']>;
 };
 
@@ -3642,10 +4668,25 @@ export type Posts_Max_Fields = {
   createdAt?: Maybe<Scalars['timestamptz']['output']>;
   createdBy?: Maybe<Scalars['uuid']['output']>;
   id?: Maybe<Scalars['uuid']['output']>;
-  privacy?: Maybe<Scalars['String']['output']>;
+  privacyId?: Maybe<Scalars['String']['output']>;
+  status?: Maybe<Scalars['String']['output']>;
   updatedAt?: Maybe<Scalars['timestamptz']['output']>;
   updatedBy?: Maybe<Scalars['uuid']['output']>;
   userId?: Maybe<Scalars['uuid']['output']>;
+};
+
+/** order by max() on columns of table "posts" */
+export type Posts_Max_Order_By = {
+  awardId?: InputMaybe<Order_By>;
+  caption?: InputMaybe<Order_By>;
+  createdAt?: InputMaybe<Order_By>;
+  createdBy?: InputMaybe<Order_By>;
+  id?: InputMaybe<Order_By>;
+  privacyId?: InputMaybe<Order_By>;
+  status?: InputMaybe<Order_By>;
+  updatedAt?: InputMaybe<Order_By>;
+  updatedBy?: InputMaybe<Order_By>;
+  userId?: InputMaybe<Order_By>;
 };
 
 /** aggregate min on columns */
@@ -3656,10 +4697,25 @@ export type Posts_Min_Fields = {
   createdAt?: Maybe<Scalars['timestamptz']['output']>;
   createdBy?: Maybe<Scalars['uuid']['output']>;
   id?: Maybe<Scalars['uuid']['output']>;
-  privacy?: Maybe<Scalars['String']['output']>;
+  privacyId?: Maybe<Scalars['String']['output']>;
+  status?: Maybe<Scalars['String']['output']>;
   updatedAt?: Maybe<Scalars['timestamptz']['output']>;
   updatedBy?: Maybe<Scalars['uuid']['output']>;
   userId?: Maybe<Scalars['uuid']['output']>;
+};
+
+/** order by min() on columns of table "posts" */
+export type Posts_Min_Order_By = {
+  awardId?: InputMaybe<Order_By>;
+  caption?: InputMaybe<Order_By>;
+  createdAt?: InputMaybe<Order_By>;
+  createdBy?: InputMaybe<Order_By>;
+  id?: InputMaybe<Order_By>;
+  privacyId?: InputMaybe<Order_By>;
+  status?: InputMaybe<Order_By>;
+  updatedAt?: InputMaybe<Order_By>;
+  updatedBy?: InputMaybe<Order_By>;
+  userId?: InputMaybe<Order_By>;
 };
 
 /** response of any mutation on the table "posts" */
@@ -3680,14 +4736,19 @@ export type Posts_On_Conflict = {
 
 /** Ordering options when selecting data from "posts". */
 export type Posts_Order_By = {
+  award?: InputMaybe<Awards_Order_By>;
   awardId?: InputMaybe<Order_By>;
   caption?: InputMaybe<Order_By>;
   createdAt?: InputMaybe<Order_By>;
   createdBy?: InputMaybe<Order_By>;
   id?: InputMaybe<Order_By>;
-  privacy?: InputMaybe<Order_By>;
+  media_aggregate?: InputMaybe<Reference_Files_Aggregate_Order_By>;
+  privacy?: InputMaybe<Privacy_Order_By>;
+  privacyId?: InputMaybe<Order_By>;
+  status?: InputMaybe<Order_By>;
   updatedAt?: InputMaybe<Order_By>;
   updatedBy?: InputMaybe<Order_By>;
+  user?: InputMaybe<Users_Order_By>;
   userId?: InputMaybe<Order_By>;
 };
 
@@ -3709,7 +4770,9 @@ export type Posts_Select_Column =
   /** column name */
   | 'id'
   /** column name */
-  | 'privacy'
+  | 'privacyId'
+  /** column name */
+  | 'status'
   /** column name */
   | 'updatedAt'
   /** column name */
@@ -3724,7 +4787,8 @@ export type Posts_Set_Input = {
   createdAt?: InputMaybe<Scalars['timestamptz']['input']>;
   createdBy?: InputMaybe<Scalars['uuid']['input']>;
   id?: InputMaybe<Scalars['uuid']['input']>;
-  privacy?: InputMaybe<Scalars['String']['input']>;
+  privacyId?: InputMaybe<Scalars['String']['input']>;
+  status?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
   updatedBy?: InputMaybe<Scalars['uuid']['input']>;
   userId?: InputMaybe<Scalars['uuid']['input']>;
@@ -3745,7 +4809,8 @@ export type Posts_Stream_Cursor_Value_Input = {
   createdAt?: InputMaybe<Scalars['timestamptz']['input']>;
   createdBy?: InputMaybe<Scalars['uuid']['input']>;
   id?: InputMaybe<Scalars['uuid']['input']>;
-  privacy?: InputMaybe<Scalars['String']['input']>;
+  privacyId?: InputMaybe<Scalars['String']['input']>;
+  status?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
   updatedBy?: InputMaybe<Scalars['uuid']['input']>;
   userId?: InputMaybe<Scalars['uuid']['input']>;
@@ -3764,7 +4829,9 @@ export type Posts_Update_Column =
   /** column name */
   | 'id'
   /** column name */
-  | 'privacy'
+  | 'privacyId'
+  /** column name */
+  | 'status'
   /** column name */
   | 'updatedAt'
   /** column name */
@@ -3777,6 +4844,183 @@ export type Posts_Updates = {
   _set?: InputMaybe<Posts_Set_Input>;
   /** filter the rows which have to be updated */
   where: Posts_Bool_Exp;
+};
+
+/** columns and relationships of "privacy" */
+export type Privacy = {
+  __typename?: 'privacy';
+  id: Scalars['String']['output'];
+  name: Scalars['jsonb']['output'];
+};
+
+
+/** columns and relationships of "privacy" */
+export type PrivacyNameArgs = {
+  path?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** aggregated selection of "privacy" */
+export type Privacy_Aggregate = {
+  __typename?: 'privacy_aggregate';
+  aggregate?: Maybe<Privacy_Aggregate_Fields>;
+  nodes: Array<Privacy>;
+};
+
+/** aggregate fields of "privacy" */
+export type Privacy_Aggregate_Fields = {
+  __typename?: 'privacy_aggregate_fields';
+  count: Scalars['Int']['output'];
+  max?: Maybe<Privacy_Max_Fields>;
+  min?: Maybe<Privacy_Min_Fields>;
+};
+
+
+/** aggregate fields of "privacy" */
+export type Privacy_Aggregate_FieldsCountArgs = {
+  columns?: InputMaybe<Array<Privacy_Select_Column>>;
+  distinct?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+/** append existing jsonb value of filtered columns with new jsonb value */
+export type Privacy_Append_Input = {
+  name?: InputMaybe<Scalars['jsonb']['input']>;
+};
+
+/** Boolean expression to filter rows from the table "privacy". All fields are combined with a logical 'AND'. */
+export type Privacy_Bool_Exp = {
+  _and?: InputMaybe<Array<Privacy_Bool_Exp>>;
+  _not?: InputMaybe<Privacy_Bool_Exp>;
+  _or?: InputMaybe<Array<Privacy_Bool_Exp>>;
+  id?: InputMaybe<String_Comparison_Exp>;
+  name?: InputMaybe<Jsonb_Comparison_Exp>;
+};
+
+/** unique or primary key constraints on table "privacy" */
+export type Privacy_Constraint =
+  /** unique or primary key constraint on columns "id" */
+  | 'privacy_pkey';
+
+/** delete the field or element with specified path (for JSON arrays, negative integers count from the end) */
+export type Privacy_Delete_At_Path_Input = {
+  name?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+/** delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array */
+export type Privacy_Delete_Elem_Input = {
+  name?: InputMaybe<Scalars['Int']['input']>;
+};
+
+/** delete key/value pair or string element. key/value pairs are matched based on their key value */
+export type Privacy_Delete_Key_Input = {
+  name?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** input type for inserting data into table "privacy" */
+export type Privacy_Insert_Input = {
+  id?: InputMaybe<Scalars['String']['input']>;
+  name?: InputMaybe<Scalars['jsonb']['input']>;
+};
+
+/** aggregate max on columns */
+export type Privacy_Max_Fields = {
+  __typename?: 'privacy_max_fields';
+  id?: Maybe<Scalars['String']['output']>;
+};
+
+/** aggregate min on columns */
+export type Privacy_Min_Fields = {
+  __typename?: 'privacy_min_fields';
+  id?: Maybe<Scalars['String']['output']>;
+};
+
+/** response of any mutation on the table "privacy" */
+export type Privacy_Mutation_Response = {
+  __typename?: 'privacy_mutation_response';
+  /** number of rows affected by the mutation */
+  affected_rows: Scalars['Int']['output'];
+  /** data from the rows affected by the mutation */
+  returning: Array<Privacy>;
+};
+
+/** input type for inserting object relation for remote table "privacy" */
+export type Privacy_Obj_Rel_Insert_Input = {
+  data: Privacy_Insert_Input;
+  /** upsert condition */
+  on_conflict?: InputMaybe<Privacy_On_Conflict>;
+};
+
+/** on_conflict condition type for table "privacy" */
+export type Privacy_On_Conflict = {
+  constraint: Privacy_Constraint;
+  update_columns?: Array<Privacy_Update_Column>;
+  where?: InputMaybe<Privacy_Bool_Exp>;
+};
+
+/** Ordering options when selecting data from "privacy". */
+export type Privacy_Order_By = {
+  id?: InputMaybe<Order_By>;
+  name?: InputMaybe<Order_By>;
+};
+
+/** primary key columns input for table: privacy */
+export type Privacy_Pk_Columns_Input = {
+  id: Scalars['String']['input'];
+};
+
+/** prepend existing jsonb value of filtered columns with new jsonb value */
+export type Privacy_Prepend_Input = {
+  name?: InputMaybe<Scalars['jsonb']['input']>;
+};
+
+/** select columns of table "privacy" */
+export type Privacy_Select_Column =
+  /** column name */
+  | 'id'
+  /** column name */
+  | 'name';
+
+/** input type for updating data in table "privacy" */
+export type Privacy_Set_Input = {
+  id?: InputMaybe<Scalars['String']['input']>;
+  name?: InputMaybe<Scalars['jsonb']['input']>;
+};
+
+/** Streaming cursor of the table "privacy" */
+export type Privacy_Stream_Cursor_Input = {
+  /** Stream column input with initial value */
+  initial_value: Privacy_Stream_Cursor_Value_Input;
+  /** cursor ordering */
+  ordering?: InputMaybe<Cursor_Ordering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type Privacy_Stream_Cursor_Value_Input = {
+  id?: InputMaybe<Scalars['String']['input']>;
+  name?: InputMaybe<Scalars['jsonb']['input']>;
+};
+
+/** update columns of table "privacy" */
+export type Privacy_Update_Column =
+  /** column name */
+  | 'id'
+  /** column name */
+  | 'name';
+
+export type Privacy_Updates = {
+  /** append existing jsonb value of filtered columns with new jsonb value */
+  _append?: InputMaybe<Privacy_Append_Input>;
+  /** delete the field or element with specified path (for JSON arrays, negative integers count from the end) */
+  _delete_at_path?: InputMaybe<Privacy_Delete_At_Path_Input>;
+  /** delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array */
+  _delete_elem?: InputMaybe<Privacy_Delete_Elem_Input>;
+  /** delete key/value pair or string element. key/value pairs are matched based on their key value */
+  _delete_key?: InputMaybe<Privacy_Delete_Key_Input>;
+  /** prepend existing jsonb value of filtered columns with new jsonb value */
+  _prepend?: InputMaybe<Privacy_Prepend_Input>;
+  /** sets the columns of the filtered rows to the given values */
+  _set?: InputMaybe<Privacy_Set_Input>;
+  /** filter the rows which have to be updated */
+  where: Privacy_Bool_Exp;
 };
 
 export type Query_Root = {
@@ -3817,6 +5061,18 @@ export type Query_Root = {
   configurations_aggregate: Configurations_Aggregate;
   /** fetch data from the table: "configurations" using primary key columns */
   configurations_by_pk?: Maybe<Configurations>;
+  /** fetch data from the table: "notification_user_reads" */
+  notification_user_reads: Array<Notification_User_Reads>;
+  /** fetch aggregated fields from the table: "notification_user_reads" */
+  notification_user_reads_aggregate: Notification_User_Reads_Aggregate;
+  /** fetch data from the table: "notification_user_reads" using primary key columns */
+  notification_user_reads_by_pk?: Maybe<Notification_User_Reads>;
+  /** fetch data from the table: "notification_users" */
+  notification_users: Array<Notification_Users>;
+  /** fetch aggregated fields from the table: "notification_users" */
+  notification_users_aggregate: Notification_Users_Aggregate;
+  /** fetch data from the table: "notification_users" using primary key columns */
+  notification_users_by_pk?: Maybe<Notification_Users>;
   /** fetch data from the table: "orders" */
   orders: Array<Orders>;
   /** fetch aggregated fields from the table: "orders" */
@@ -3829,6 +5085,12 @@ export type Query_Root = {
   posts_aggregate: Posts_Aggregate;
   /** fetch data from the table: "posts" using primary key columns */
   posts_by_pk?: Maybe<Posts>;
+  /** fetch data from the table: "privacy" */
+  privacy: Array<Privacy>;
+  /** fetch aggregated fields from the table: "privacy" */
+  privacy_aggregate: Privacy_Aggregate;
+  /** fetch data from the table: "privacy" using primary key columns */
+  privacy_by_pk?: Maybe<Privacy>;
   /** fetch data from the table: "reference_files" */
   reference_files: Array<Reference_Files>;
   /** fetch aggregated fields from the table: "reference_files" */
@@ -3857,6 +5119,12 @@ export type Query_Root = {
   system_users_aggregate: System_Users_Aggregate;
   /** fetch data from the table: "system_users" using primary key columns */
   system_users_by_pk?: Maybe<System_Users>;
+  /** fetch data from the table: "token_usage_logs" */
+  token_usage_logs: Array<Token_Usage_Logs>;
+  /** fetch aggregated fields from the table: "token_usage_logs" */
+  token_usage_logs_aggregate: Token_Usage_Logs_Aggregate;
+  /** fetch data from the table: "token_usage_logs" using primary key columns */
+  token_usage_logs_by_pk?: Maybe<Token_Usage_Logs>;
   /** fetch data from the table: "user_activities" */
   user_activities: Array<User_Activities>;
   /** fetch aggregated fields from the table: "user_activities" */
@@ -4020,6 +5288,52 @@ export type Query_RootConfigurations_By_PkArgs = {
 };
 
 
+export type Query_RootNotification_User_ReadsArgs = {
+  distinct_on?: InputMaybe<Array<Notification_User_Reads_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Notification_User_Reads_Order_By>>;
+  where?: InputMaybe<Notification_User_Reads_Bool_Exp>;
+};
+
+
+export type Query_RootNotification_User_Reads_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Notification_User_Reads_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Notification_User_Reads_Order_By>>;
+  where?: InputMaybe<Notification_User_Reads_Bool_Exp>;
+};
+
+
+export type Query_RootNotification_User_Reads_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+export type Query_RootNotification_UsersArgs = {
+  distinct_on?: InputMaybe<Array<Notification_Users_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Notification_Users_Order_By>>;
+  where?: InputMaybe<Notification_Users_Bool_Exp>;
+};
+
+
+export type Query_RootNotification_Users_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Notification_Users_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Notification_Users_Order_By>>;
+  where?: InputMaybe<Notification_Users_Bool_Exp>;
+};
+
+
+export type Query_RootNotification_Users_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
 export type Query_RootOrdersArgs = {
   distinct_on?: InputMaybe<Array<Orders_Select_Column>>;
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -4063,6 +5377,29 @@ export type Query_RootPosts_AggregateArgs = {
 
 export type Query_RootPosts_By_PkArgs = {
   id: Scalars['uuid']['input'];
+};
+
+
+export type Query_RootPrivacyArgs = {
+  distinct_on?: InputMaybe<Array<Privacy_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Privacy_Order_By>>;
+  where?: InputMaybe<Privacy_Bool_Exp>;
+};
+
+
+export type Query_RootPrivacy_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Privacy_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Privacy_Order_By>>;
+  where?: InputMaybe<Privacy_Bool_Exp>;
+};
+
+
+export type Query_RootPrivacy_By_PkArgs = {
+  id: Scalars['String']['input'];
 };
 
 
@@ -4172,6 +5509,29 @@ export type Query_RootSystem_Users_AggregateArgs = {
 
 
 export type Query_RootSystem_Users_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+export type Query_RootToken_Usage_LogsArgs = {
+  distinct_on?: InputMaybe<Array<Token_Usage_Logs_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Token_Usage_Logs_Order_By>>;
+  where?: InputMaybe<Token_Usage_Logs_Bool_Exp>;
+};
+
+
+export type Query_RootToken_Usage_Logs_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Token_Usage_Logs_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Token_Usage_Logs_Order_By>>;
+  where?: InputMaybe<Token_Usage_Logs_Bool_Exp>;
+};
+
+
+export type Query_RootToken_Usage_Logs_By_PkArgs = {
   id: Scalars['uuid']['input'];
 };
 
@@ -4908,6 +6268,22 @@ export type Subscription_Root = {
   configurations_by_pk?: Maybe<Configurations>;
   /** fetch data from the table in a streaming manner: "configurations" */
   configurations_stream: Array<Configurations>;
+  /** fetch data from the table: "notification_user_reads" */
+  notification_user_reads: Array<Notification_User_Reads>;
+  /** fetch aggregated fields from the table: "notification_user_reads" */
+  notification_user_reads_aggregate: Notification_User_Reads_Aggregate;
+  /** fetch data from the table: "notification_user_reads" using primary key columns */
+  notification_user_reads_by_pk?: Maybe<Notification_User_Reads>;
+  /** fetch data from the table in a streaming manner: "notification_user_reads" */
+  notification_user_reads_stream: Array<Notification_User_Reads>;
+  /** fetch data from the table: "notification_users" */
+  notification_users: Array<Notification_Users>;
+  /** fetch aggregated fields from the table: "notification_users" */
+  notification_users_aggregate: Notification_Users_Aggregate;
+  /** fetch data from the table: "notification_users" using primary key columns */
+  notification_users_by_pk?: Maybe<Notification_Users>;
+  /** fetch data from the table in a streaming manner: "notification_users" */
+  notification_users_stream: Array<Notification_Users>;
   /** fetch data from the table: "orders" */
   orders: Array<Orders>;
   /** fetch aggregated fields from the table: "orders" */
@@ -4924,6 +6300,14 @@ export type Subscription_Root = {
   posts_by_pk?: Maybe<Posts>;
   /** fetch data from the table in a streaming manner: "posts" */
   posts_stream: Array<Posts>;
+  /** fetch data from the table: "privacy" */
+  privacy: Array<Privacy>;
+  /** fetch aggregated fields from the table: "privacy" */
+  privacy_aggregate: Privacy_Aggregate;
+  /** fetch data from the table: "privacy" using primary key columns */
+  privacy_by_pk?: Maybe<Privacy>;
+  /** fetch data from the table in a streaming manner: "privacy" */
+  privacy_stream: Array<Privacy>;
   /** fetch data from the table: "reference_files" */
   reference_files: Array<Reference_Files>;
   /** fetch aggregated fields from the table: "reference_files" */
@@ -4962,6 +6346,14 @@ export type Subscription_Root = {
   system_users_by_pk?: Maybe<System_Users>;
   /** fetch data from the table in a streaming manner: "system_users" */
   system_users_stream: Array<System_Users>;
+  /** fetch data from the table: "token_usage_logs" */
+  token_usage_logs: Array<Token_Usage_Logs>;
+  /** fetch aggregated fields from the table: "token_usage_logs" */
+  token_usage_logs_aggregate: Token_Usage_Logs_Aggregate;
+  /** fetch data from the table: "token_usage_logs" using primary key columns */
+  token_usage_logs_by_pk?: Maybe<Token_Usage_Logs>;
+  /** fetch data from the table in a streaming manner: "token_usage_logs" */
+  token_usage_logs_stream: Array<Token_Usage_Logs>;
   /** fetch data from the table: "user_activities" */
   user_activities: Array<User_Activities>;
   /** fetch aggregated fields from the table: "user_activities" */
@@ -5175,6 +6567,66 @@ export type Subscription_RootConfigurations_StreamArgs = {
 };
 
 
+export type Subscription_RootNotification_User_ReadsArgs = {
+  distinct_on?: InputMaybe<Array<Notification_User_Reads_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Notification_User_Reads_Order_By>>;
+  where?: InputMaybe<Notification_User_Reads_Bool_Exp>;
+};
+
+
+export type Subscription_RootNotification_User_Reads_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Notification_User_Reads_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Notification_User_Reads_Order_By>>;
+  where?: InputMaybe<Notification_User_Reads_Bool_Exp>;
+};
+
+
+export type Subscription_RootNotification_User_Reads_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+export type Subscription_RootNotification_User_Reads_StreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: Array<InputMaybe<Notification_User_Reads_Stream_Cursor_Input>>;
+  where?: InputMaybe<Notification_User_Reads_Bool_Exp>;
+};
+
+
+export type Subscription_RootNotification_UsersArgs = {
+  distinct_on?: InputMaybe<Array<Notification_Users_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Notification_Users_Order_By>>;
+  where?: InputMaybe<Notification_Users_Bool_Exp>;
+};
+
+
+export type Subscription_RootNotification_Users_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Notification_Users_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Notification_Users_Order_By>>;
+  where?: InputMaybe<Notification_Users_Bool_Exp>;
+};
+
+
+export type Subscription_RootNotification_Users_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+export type Subscription_RootNotification_Users_StreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: Array<InputMaybe<Notification_Users_Stream_Cursor_Input>>;
+  where?: InputMaybe<Notification_Users_Bool_Exp>;
+};
+
+
 export type Subscription_RootOrdersArgs = {
   distinct_on?: InputMaybe<Array<Orders_Select_Column>>;
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -5232,6 +6684,36 @@ export type Subscription_RootPosts_StreamArgs = {
   batch_size: Scalars['Int']['input'];
   cursor: Array<InputMaybe<Posts_Stream_Cursor_Input>>;
   where?: InputMaybe<Posts_Bool_Exp>;
+};
+
+
+export type Subscription_RootPrivacyArgs = {
+  distinct_on?: InputMaybe<Array<Privacy_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Privacy_Order_By>>;
+  where?: InputMaybe<Privacy_Bool_Exp>;
+};
+
+
+export type Subscription_RootPrivacy_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Privacy_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Privacy_Order_By>>;
+  where?: InputMaybe<Privacy_Bool_Exp>;
+};
+
+
+export type Subscription_RootPrivacy_By_PkArgs = {
+  id: Scalars['String']['input'];
+};
+
+
+export type Subscription_RootPrivacy_StreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: Array<InputMaybe<Privacy_Stream_Cursor_Input>>;
+  where?: InputMaybe<Privacy_Bool_Exp>;
 };
 
 
@@ -5377,6 +6859,36 @@ export type Subscription_RootSystem_Users_StreamArgs = {
   batch_size: Scalars['Int']['input'];
   cursor: Array<InputMaybe<System_Users_Stream_Cursor_Input>>;
   where?: InputMaybe<System_Users_Bool_Exp>;
+};
+
+
+export type Subscription_RootToken_Usage_LogsArgs = {
+  distinct_on?: InputMaybe<Array<Token_Usage_Logs_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Token_Usage_Logs_Order_By>>;
+  where?: InputMaybe<Token_Usage_Logs_Bool_Exp>;
+};
+
+
+export type Subscription_RootToken_Usage_Logs_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Token_Usage_Logs_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Token_Usage_Logs_Order_By>>;
+  where?: InputMaybe<Token_Usage_Logs_Bool_Exp>;
+};
+
+
+export type Subscription_RootToken_Usage_Logs_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+export type Subscription_RootToken_Usage_Logs_StreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: Array<InputMaybe<Token_Usage_Logs_Stream_Cursor_Input>>;
+  where?: InputMaybe<Token_Usage_Logs_Bool_Exp>;
 };
 
 
@@ -6245,6 +7757,386 @@ export type Timestamptz_Comparison_Exp = {
   _nin?: InputMaybe<Array<Scalars['timestamptz']['input']>>;
 };
 
+/** columns and relationships of "token_usage_logs" */
+export type Token_Usage_Logs = {
+  __typename?: 'token_usage_logs';
+  completionTokens: Scalars['Int']['output'];
+  costUsd: Scalars['numeric']['output'];
+  createdAt: Scalars['timestamptz']['output'];
+  createdBy: Scalars['uuid']['output'];
+  id: Scalars['uuid']['output'];
+  promptTokens: Scalars['Int']['output'];
+  responseData?: Maybe<Scalars['jsonb']['output']>;
+  status?: Maybe<Scalars['String']['output']>;
+  totalTokens: Scalars['Int']['output'];
+  updatedAt: Scalars['timestamptz']['output'];
+  updatedBy: Scalars['uuid']['output'];
+  userId: Scalars['uuid']['output'];
+};
+
+
+/** columns and relationships of "token_usage_logs" */
+export type Token_Usage_LogsResponseDataArgs = {
+  path?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** aggregated selection of "token_usage_logs" */
+export type Token_Usage_Logs_Aggregate = {
+  __typename?: 'token_usage_logs_aggregate';
+  aggregate?: Maybe<Token_Usage_Logs_Aggregate_Fields>;
+  nodes: Array<Token_Usage_Logs>;
+};
+
+/** aggregate fields of "token_usage_logs" */
+export type Token_Usage_Logs_Aggregate_Fields = {
+  __typename?: 'token_usage_logs_aggregate_fields';
+  avg?: Maybe<Token_Usage_Logs_Avg_Fields>;
+  count: Scalars['Int']['output'];
+  max?: Maybe<Token_Usage_Logs_Max_Fields>;
+  min?: Maybe<Token_Usage_Logs_Min_Fields>;
+  stddev?: Maybe<Token_Usage_Logs_Stddev_Fields>;
+  stddev_pop?: Maybe<Token_Usage_Logs_Stddev_Pop_Fields>;
+  stddev_samp?: Maybe<Token_Usage_Logs_Stddev_Samp_Fields>;
+  sum?: Maybe<Token_Usage_Logs_Sum_Fields>;
+  var_pop?: Maybe<Token_Usage_Logs_Var_Pop_Fields>;
+  var_samp?: Maybe<Token_Usage_Logs_Var_Samp_Fields>;
+  variance?: Maybe<Token_Usage_Logs_Variance_Fields>;
+};
+
+
+/** aggregate fields of "token_usage_logs" */
+export type Token_Usage_Logs_Aggregate_FieldsCountArgs = {
+  columns?: InputMaybe<Array<Token_Usage_Logs_Select_Column>>;
+  distinct?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+/** append existing jsonb value of filtered columns with new jsonb value */
+export type Token_Usage_Logs_Append_Input = {
+  responseData?: InputMaybe<Scalars['jsonb']['input']>;
+};
+
+/** aggregate avg on columns */
+export type Token_Usage_Logs_Avg_Fields = {
+  __typename?: 'token_usage_logs_avg_fields';
+  completionTokens?: Maybe<Scalars['Float']['output']>;
+  costUsd?: Maybe<Scalars['Float']['output']>;
+  promptTokens?: Maybe<Scalars['Float']['output']>;
+  totalTokens?: Maybe<Scalars['Float']['output']>;
+};
+
+/** Boolean expression to filter rows from the table "token_usage_logs". All fields are combined with a logical 'AND'. */
+export type Token_Usage_Logs_Bool_Exp = {
+  _and?: InputMaybe<Array<Token_Usage_Logs_Bool_Exp>>;
+  _not?: InputMaybe<Token_Usage_Logs_Bool_Exp>;
+  _or?: InputMaybe<Array<Token_Usage_Logs_Bool_Exp>>;
+  completionTokens?: InputMaybe<Int_Comparison_Exp>;
+  costUsd?: InputMaybe<Numeric_Comparison_Exp>;
+  createdAt?: InputMaybe<Timestamptz_Comparison_Exp>;
+  createdBy?: InputMaybe<Uuid_Comparison_Exp>;
+  id?: InputMaybe<Uuid_Comparison_Exp>;
+  promptTokens?: InputMaybe<Int_Comparison_Exp>;
+  responseData?: InputMaybe<Jsonb_Comparison_Exp>;
+  status?: InputMaybe<String_Comparison_Exp>;
+  totalTokens?: InputMaybe<Int_Comparison_Exp>;
+  updatedAt?: InputMaybe<Timestamptz_Comparison_Exp>;
+  updatedBy?: InputMaybe<Uuid_Comparison_Exp>;
+  userId?: InputMaybe<Uuid_Comparison_Exp>;
+};
+
+/** unique or primary key constraints on table "token_usage_logs" */
+export type Token_Usage_Logs_Constraint =
+  /** unique or primary key constraint on columns "id" */
+  | 'token_usage_logs_pkey';
+
+/** delete the field or element with specified path (for JSON arrays, negative integers count from the end) */
+export type Token_Usage_Logs_Delete_At_Path_Input = {
+  responseData?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+/** delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array */
+export type Token_Usage_Logs_Delete_Elem_Input = {
+  responseData?: InputMaybe<Scalars['Int']['input']>;
+};
+
+/** delete key/value pair or string element. key/value pairs are matched based on their key value */
+export type Token_Usage_Logs_Delete_Key_Input = {
+  responseData?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** input type for incrementing numeric columns in table "token_usage_logs" */
+export type Token_Usage_Logs_Inc_Input = {
+  completionTokens?: InputMaybe<Scalars['Int']['input']>;
+  costUsd?: InputMaybe<Scalars['numeric']['input']>;
+  promptTokens?: InputMaybe<Scalars['Int']['input']>;
+  totalTokens?: InputMaybe<Scalars['Int']['input']>;
+};
+
+/** input type for inserting data into table "token_usage_logs" */
+export type Token_Usage_Logs_Insert_Input = {
+  completionTokens?: InputMaybe<Scalars['Int']['input']>;
+  costUsd?: InputMaybe<Scalars['numeric']['input']>;
+  createdAt?: InputMaybe<Scalars['timestamptz']['input']>;
+  createdBy?: InputMaybe<Scalars['uuid']['input']>;
+  id?: InputMaybe<Scalars['uuid']['input']>;
+  promptTokens?: InputMaybe<Scalars['Int']['input']>;
+  responseData?: InputMaybe<Scalars['jsonb']['input']>;
+  status?: InputMaybe<Scalars['String']['input']>;
+  totalTokens?: InputMaybe<Scalars['Int']['input']>;
+  updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
+  updatedBy?: InputMaybe<Scalars['uuid']['input']>;
+  userId?: InputMaybe<Scalars['uuid']['input']>;
+};
+
+/** aggregate max on columns */
+export type Token_Usage_Logs_Max_Fields = {
+  __typename?: 'token_usage_logs_max_fields';
+  completionTokens?: Maybe<Scalars['Int']['output']>;
+  costUsd?: Maybe<Scalars['numeric']['output']>;
+  createdAt?: Maybe<Scalars['timestamptz']['output']>;
+  createdBy?: Maybe<Scalars['uuid']['output']>;
+  id?: Maybe<Scalars['uuid']['output']>;
+  promptTokens?: Maybe<Scalars['Int']['output']>;
+  status?: Maybe<Scalars['String']['output']>;
+  totalTokens?: Maybe<Scalars['Int']['output']>;
+  updatedAt?: Maybe<Scalars['timestamptz']['output']>;
+  updatedBy?: Maybe<Scalars['uuid']['output']>;
+  userId?: Maybe<Scalars['uuid']['output']>;
+};
+
+/** aggregate min on columns */
+export type Token_Usage_Logs_Min_Fields = {
+  __typename?: 'token_usage_logs_min_fields';
+  completionTokens?: Maybe<Scalars['Int']['output']>;
+  costUsd?: Maybe<Scalars['numeric']['output']>;
+  createdAt?: Maybe<Scalars['timestamptz']['output']>;
+  createdBy?: Maybe<Scalars['uuid']['output']>;
+  id?: Maybe<Scalars['uuid']['output']>;
+  promptTokens?: Maybe<Scalars['Int']['output']>;
+  status?: Maybe<Scalars['String']['output']>;
+  totalTokens?: Maybe<Scalars['Int']['output']>;
+  updatedAt?: Maybe<Scalars['timestamptz']['output']>;
+  updatedBy?: Maybe<Scalars['uuid']['output']>;
+  userId?: Maybe<Scalars['uuid']['output']>;
+};
+
+/** response of any mutation on the table "token_usage_logs" */
+export type Token_Usage_Logs_Mutation_Response = {
+  __typename?: 'token_usage_logs_mutation_response';
+  /** number of rows affected by the mutation */
+  affected_rows: Scalars['Int']['output'];
+  /** data from the rows affected by the mutation */
+  returning: Array<Token_Usage_Logs>;
+};
+
+/** on_conflict condition type for table "token_usage_logs" */
+export type Token_Usage_Logs_On_Conflict = {
+  constraint: Token_Usage_Logs_Constraint;
+  update_columns?: Array<Token_Usage_Logs_Update_Column>;
+  where?: InputMaybe<Token_Usage_Logs_Bool_Exp>;
+};
+
+/** Ordering options when selecting data from "token_usage_logs". */
+export type Token_Usage_Logs_Order_By = {
+  completionTokens?: InputMaybe<Order_By>;
+  costUsd?: InputMaybe<Order_By>;
+  createdAt?: InputMaybe<Order_By>;
+  createdBy?: InputMaybe<Order_By>;
+  id?: InputMaybe<Order_By>;
+  promptTokens?: InputMaybe<Order_By>;
+  responseData?: InputMaybe<Order_By>;
+  status?: InputMaybe<Order_By>;
+  totalTokens?: InputMaybe<Order_By>;
+  updatedAt?: InputMaybe<Order_By>;
+  updatedBy?: InputMaybe<Order_By>;
+  userId?: InputMaybe<Order_By>;
+};
+
+/** primary key columns input for table: token_usage_logs */
+export type Token_Usage_Logs_Pk_Columns_Input = {
+  id: Scalars['uuid']['input'];
+};
+
+/** prepend existing jsonb value of filtered columns with new jsonb value */
+export type Token_Usage_Logs_Prepend_Input = {
+  responseData?: InputMaybe<Scalars['jsonb']['input']>;
+};
+
+/** select columns of table "token_usage_logs" */
+export type Token_Usage_Logs_Select_Column =
+  /** column name */
+  | 'completionTokens'
+  /** column name */
+  | 'costUsd'
+  /** column name */
+  | 'createdAt'
+  /** column name */
+  | 'createdBy'
+  /** column name */
+  | 'id'
+  /** column name */
+  | 'promptTokens'
+  /** column name */
+  | 'responseData'
+  /** column name */
+  | 'status'
+  /** column name */
+  | 'totalTokens'
+  /** column name */
+  | 'updatedAt'
+  /** column name */
+  | 'updatedBy'
+  /** column name */
+  | 'userId';
+
+/** input type for updating data in table "token_usage_logs" */
+export type Token_Usage_Logs_Set_Input = {
+  completionTokens?: InputMaybe<Scalars['Int']['input']>;
+  costUsd?: InputMaybe<Scalars['numeric']['input']>;
+  createdAt?: InputMaybe<Scalars['timestamptz']['input']>;
+  createdBy?: InputMaybe<Scalars['uuid']['input']>;
+  id?: InputMaybe<Scalars['uuid']['input']>;
+  promptTokens?: InputMaybe<Scalars['Int']['input']>;
+  responseData?: InputMaybe<Scalars['jsonb']['input']>;
+  status?: InputMaybe<Scalars['String']['input']>;
+  totalTokens?: InputMaybe<Scalars['Int']['input']>;
+  updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
+  updatedBy?: InputMaybe<Scalars['uuid']['input']>;
+  userId?: InputMaybe<Scalars['uuid']['input']>;
+};
+
+/** aggregate stddev on columns */
+export type Token_Usage_Logs_Stddev_Fields = {
+  __typename?: 'token_usage_logs_stddev_fields';
+  completionTokens?: Maybe<Scalars['Float']['output']>;
+  costUsd?: Maybe<Scalars['Float']['output']>;
+  promptTokens?: Maybe<Scalars['Float']['output']>;
+  totalTokens?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate stddev_pop on columns */
+export type Token_Usage_Logs_Stddev_Pop_Fields = {
+  __typename?: 'token_usage_logs_stddev_pop_fields';
+  completionTokens?: Maybe<Scalars['Float']['output']>;
+  costUsd?: Maybe<Scalars['Float']['output']>;
+  promptTokens?: Maybe<Scalars['Float']['output']>;
+  totalTokens?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate stddev_samp on columns */
+export type Token_Usage_Logs_Stddev_Samp_Fields = {
+  __typename?: 'token_usage_logs_stddev_samp_fields';
+  completionTokens?: Maybe<Scalars['Float']['output']>;
+  costUsd?: Maybe<Scalars['Float']['output']>;
+  promptTokens?: Maybe<Scalars['Float']['output']>;
+  totalTokens?: Maybe<Scalars['Float']['output']>;
+};
+
+/** Streaming cursor of the table "token_usage_logs" */
+export type Token_Usage_Logs_Stream_Cursor_Input = {
+  /** Stream column input with initial value */
+  initial_value: Token_Usage_Logs_Stream_Cursor_Value_Input;
+  /** cursor ordering */
+  ordering?: InputMaybe<Cursor_Ordering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type Token_Usage_Logs_Stream_Cursor_Value_Input = {
+  completionTokens?: InputMaybe<Scalars['Int']['input']>;
+  costUsd?: InputMaybe<Scalars['numeric']['input']>;
+  createdAt?: InputMaybe<Scalars['timestamptz']['input']>;
+  createdBy?: InputMaybe<Scalars['uuid']['input']>;
+  id?: InputMaybe<Scalars['uuid']['input']>;
+  promptTokens?: InputMaybe<Scalars['Int']['input']>;
+  responseData?: InputMaybe<Scalars['jsonb']['input']>;
+  status?: InputMaybe<Scalars['String']['input']>;
+  totalTokens?: InputMaybe<Scalars['Int']['input']>;
+  updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
+  updatedBy?: InputMaybe<Scalars['uuid']['input']>;
+  userId?: InputMaybe<Scalars['uuid']['input']>;
+};
+
+/** aggregate sum on columns */
+export type Token_Usage_Logs_Sum_Fields = {
+  __typename?: 'token_usage_logs_sum_fields';
+  completionTokens?: Maybe<Scalars['Int']['output']>;
+  costUsd?: Maybe<Scalars['numeric']['output']>;
+  promptTokens?: Maybe<Scalars['Int']['output']>;
+  totalTokens?: Maybe<Scalars['Int']['output']>;
+};
+
+/** update columns of table "token_usage_logs" */
+export type Token_Usage_Logs_Update_Column =
+  /** column name */
+  | 'completionTokens'
+  /** column name */
+  | 'costUsd'
+  /** column name */
+  | 'createdAt'
+  /** column name */
+  | 'createdBy'
+  /** column name */
+  | 'id'
+  /** column name */
+  | 'promptTokens'
+  /** column name */
+  | 'responseData'
+  /** column name */
+  | 'status'
+  /** column name */
+  | 'totalTokens'
+  /** column name */
+  | 'updatedAt'
+  /** column name */
+  | 'updatedBy'
+  /** column name */
+  | 'userId';
+
+export type Token_Usage_Logs_Updates = {
+  /** append existing jsonb value of filtered columns with new jsonb value */
+  _append?: InputMaybe<Token_Usage_Logs_Append_Input>;
+  /** delete the field or element with specified path (for JSON arrays, negative integers count from the end) */
+  _delete_at_path?: InputMaybe<Token_Usage_Logs_Delete_At_Path_Input>;
+  /** delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array */
+  _delete_elem?: InputMaybe<Token_Usage_Logs_Delete_Elem_Input>;
+  /** delete key/value pair or string element. key/value pairs are matched based on their key value */
+  _delete_key?: InputMaybe<Token_Usage_Logs_Delete_Key_Input>;
+  /** increments the numeric columns with given value of the filtered values */
+  _inc?: InputMaybe<Token_Usage_Logs_Inc_Input>;
+  /** prepend existing jsonb value of filtered columns with new jsonb value */
+  _prepend?: InputMaybe<Token_Usage_Logs_Prepend_Input>;
+  /** sets the columns of the filtered rows to the given values */
+  _set?: InputMaybe<Token_Usage_Logs_Set_Input>;
+  /** filter the rows which have to be updated */
+  where: Token_Usage_Logs_Bool_Exp;
+};
+
+/** aggregate var_pop on columns */
+export type Token_Usage_Logs_Var_Pop_Fields = {
+  __typename?: 'token_usage_logs_var_pop_fields';
+  completionTokens?: Maybe<Scalars['Float']['output']>;
+  costUsd?: Maybe<Scalars['Float']['output']>;
+  promptTokens?: Maybe<Scalars['Float']['output']>;
+  totalTokens?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate var_samp on columns */
+export type Token_Usage_Logs_Var_Samp_Fields = {
+  __typename?: 'token_usage_logs_var_samp_fields';
+  completionTokens?: Maybe<Scalars['Float']['output']>;
+  costUsd?: Maybe<Scalars['Float']['output']>;
+  promptTokens?: Maybe<Scalars['Float']['output']>;
+  totalTokens?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate variance on columns */
+export type Token_Usage_Logs_Variance_Fields = {
+  __typename?: 'token_usage_logs_variance_fields';
+  completionTokens?: Maybe<Scalars['Float']['output']>;
+  costUsd?: Maybe<Scalars['Float']['output']>;
+  promptTokens?: Maybe<Scalars['Float']['output']>;
+  totalTokens?: Maybe<Scalars['Float']['output']>;
+};
+
 /** columns and relationships of "user_activities" */
 export type User_Activities = {
   __typename?: 'user_activities';
@@ -6252,10 +8144,9 @@ export type User_Activities = {
   id: Scalars['uuid']['output'];
   ip?: Maybe<Scalars['inet']['output']>;
   metadata?: Maybe<Scalars['json']['output']>;
+  platform?: Maybe<Scalars['String']['output']>;
   type: User_Activity_Types_Enum;
   updatedAt?: Maybe<Scalars['timestamptz']['output']>;
-  /** An object relationship */
-  user: Users;
   userId: Scalars['uuid']['output'];
 };
 
@@ -6296,9 +8187,9 @@ export type User_Activities_Bool_Exp = {
   id?: InputMaybe<Uuid_Comparison_Exp>;
   ip?: InputMaybe<Inet_Comparison_Exp>;
   metadata?: InputMaybe<Json_Comparison_Exp>;
+  platform?: InputMaybe<String_Comparison_Exp>;
   type?: InputMaybe<User_Activity_Types_Enum_Comparison_Exp>;
   updatedAt?: InputMaybe<Timestamptz_Comparison_Exp>;
-  user?: InputMaybe<Users_Bool_Exp>;
   userId?: InputMaybe<Uuid_Comparison_Exp>;
 };
 
@@ -6313,9 +8204,9 @@ export type User_Activities_Insert_Input = {
   id?: InputMaybe<Scalars['uuid']['input']>;
   ip?: InputMaybe<Scalars['inet']['input']>;
   metadata?: InputMaybe<Scalars['json']['input']>;
+  platform?: InputMaybe<Scalars['String']['input']>;
   type?: InputMaybe<User_Activity_Types_Enum>;
   updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
-  user?: InputMaybe<Users_Obj_Rel_Insert_Input>;
   userId?: InputMaybe<Scalars['uuid']['input']>;
 };
 
@@ -6324,6 +8215,7 @@ export type User_Activities_Max_Fields = {
   __typename?: 'user_activities_max_fields';
   createdAt?: Maybe<Scalars['timestamptz']['output']>;
   id?: Maybe<Scalars['uuid']['output']>;
+  platform?: Maybe<Scalars['String']['output']>;
   updatedAt?: Maybe<Scalars['timestamptz']['output']>;
   userId?: Maybe<Scalars['uuid']['output']>;
 };
@@ -6333,6 +8225,7 @@ export type User_Activities_Min_Fields = {
   __typename?: 'user_activities_min_fields';
   createdAt?: Maybe<Scalars['timestamptz']['output']>;
   id?: Maybe<Scalars['uuid']['output']>;
+  platform?: Maybe<Scalars['String']['output']>;
   updatedAt?: Maybe<Scalars['timestamptz']['output']>;
   userId?: Maybe<Scalars['uuid']['output']>;
 };
@@ -6359,9 +8252,9 @@ export type User_Activities_Order_By = {
   id?: InputMaybe<Order_By>;
   ip?: InputMaybe<Order_By>;
   metadata?: InputMaybe<Order_By>;
+  platform?: InputMaybe<Order_By>;
   type?: InputMaybe<Order_By>;
   updatedAt?: InputMaybe<Order_By>;
-  user?: InputMaybe<Users_Order_By>;
   userId?: InputMaybe<Order_By>;
 };
 
@@ -6381,6 +8274,8 @@ export type User_Activities_Select_Column =
   /** column name */
   | 'metadata'
   /** column name */
+  | 'platform'
+  /** column name */
   | 'type'
   /** column name */
   | 'updatedAt'
@@ -6393,6 +8288,7 @@ export type User_Activities_Set_Input = {
   id?: InputMaybe<Scalars['uuid']['input']>;
   ip?: InputMaybe<Scalars['inet']['input']>;
   metadata?: InputMaybe<Scalars['json']['input']>;
+  platform?: InputMaybe<Scalars['String']['input']>;
   type?: InputMaybe<User_Activity_Types_Enum>;
   updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
   userId?: InputMaybe<Scalars['uuid']['input']>;
@@ -6412,6 +8308,7 @@ export type User_Activities_Stream_Cursor_Value_Input = {
   id?: InputMaybe<Scalars['uuid']['input']>;
   ip?: InputMaybe<Scalars['inet']['input']>;
   metadata?: InputMaybe<Scalars['json']['input']>;
+  platform?: InputMaybe<Scalars['String']['input']>;
   type?: InputMaybe<User_Activity_Types_Enum>;
   updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
   userId?: InputMaybe<Scalars['uuid']['input']>;
@@ -6427,6 +8324,8 @@ export type User_Activities_Update_Column =
   | 'ip'
   /** column name */
   | 'metadata'
+  /** column name */
+  | 'platform'
   /** column name */
   | 'type'
   /** column name */
@@ -6485,6 +8384,10 @@ export type User_Activity_Types_Constraint =
   | 'user_activity_types_pkey';
 
 export type User_Activity_Types_Enum =
+  /** login */
+  | 'L'
+  /** logout */
+  | 'LO'
   /** otp */
   | 'O';
 
@@ -6896,6 +8799,7 @@ export type Users = {
   linkedInId?: Maybe<Scalars['String']['output']>;
   phoneCode?: Maybe<Scalars['String']['output']>;
   phoneNumber?: Maybe<Scalars['String']['output']>;
+  quotaTokens?: Maybe<Scalars['Int']['output']>;
   settings?: Maybe<Scalars['jsonb']['output']>;
   status?: Maybe<Scalars['String']['output']>;
   updatedAt?: Maybe<Scalars['timestamptz']['output']>;
@@ -6904,6 +8808,7 @@ export type Users = {
   updatedSystemUser?: Maybe<System_Users>;
   /** An object relationship */
   updatedUser?: Maybe<Users>;
+  usedTokens?: Maybe<Scalars['Int']['output']>;
 };
 
 
@@ -6922,9 +8827,17 @@ export type Users_Aggregate = {
 /** aggregate fields of "users" */
 export type Users_Aggregate_Fields = {
   __typename?: 'users_aggregate_fields';
+  avg?: Maybe<Users_Avg_Fields>;
   count: Scalars['Int']['output'];
   max?: Maybe<Users_Max_Fields>;
   min?: Maybe<Users_Min_Fields>;
+  stddev?: Maybe<Users_Stddev_Fields>;
+  stddev_pop?: Maybe<Users_Stddev_Pop_Fields>;
+  stddev_samp?: Maybe<Users_Stddev_Samp_Fields>;
+  sum?: Maybe<Users_Sum_Fields>;
+  var_pop?: Maybe<Users_Var_Pop_Fields>;
+  var_samp?: Maybe<Users_Var_Samp_Fields>;
+  variance?: Maybe<Users_Variance_Fields>;
 };
 
 
@@ -6937,6 +8850,13 @@ export type Users_Aggregate_FieldsCountArgs = {
 /** append existing jsonb value of filtered columns with new jsonb value */
 export type Users_Append_Input = {
   settings?: InputMaybe<Scalars['jsonb']['input']>;
+};
+
+/** aggregate avg on columns */
+export type Users_Avg_Fields = {
+  __typename?: 'users_avg_fields';
+  quotaTokens?: Maybe<Scalars['Float']['output']>;
+  usedTokens?: Maybe<Scalars['Float']['output']>;
 };
 
 /** Boolean expression to filter rows from the table "users". All fields are combined with a logical 'AND'. */
@@ -6964,12 +8884,14 @@ export type Users_Bool_Exp = {
   linkedInId?: InputMaybe<String_Comparison_Exp>;
   phoneCode?: InputMaybe<String_Comparison_Exp>;
   phoneNumber?: InputMaybe<String_Comparison_Exp>;
+  quotaTokens?: InputMaybe<Int_Comparison_Exp>;
   settings?: InputMaybe<Jsonb_Comparison_Exp>;
   status?: InputMaybe<String_Comparison_Exp>;
   updatedAt?: InputMaybe<Timestamptz_Comparison_Exp>;
   updatedBy?: InputMaybe<Uuid_Comparison_Exp>;
   updatedSystemUser?: InputMaybe<System_Users_Bool_Exp>;
   updatedUser?: InputMaybe<Users_Bool_Exp>;
+  usedTokens?: InputMaybe<Int_Comparison_Exp>;
 };
 
 /** unique or primary key constraints on table "users" */
@@ -6994,6 +8916,12 @@ export type Users_Delete_Key_Input = {
   settings?: InputMaybe<Scalars['String']['input']>;
 };
 
+/** input type for incrementing numeric columns in table "users" */
+export type Users_Inc_Input = {
+  quotaTokens?: InputMaybe<Scalars['Int']['input']>;
+  usedTokens?: InputMaybe<Scalars['Int']['input']>;
+};
+
 /** input type for inserting data into table "users" */
 export type Users_Insert_Input = {
   authMethod?: InputMaybe<Scalars['String']['input']>;
@@ -7016,12 +8944,14 @@ export type Users_Insert_Input = {
   linkedInId?: InputMaybe<Scalars['String']['input']>;
   phoneCode?: InputMaybe<Scalars['String']['input']>;
   phoneNumber?: InputMaybe<Scalars['String']['input']>;
+  quotaTokens?: InputMaybe<Scalars['Int']['input']>;
   settings?: InputMaybe<Scalars['jsonb']['input']>;
   status?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
   updatedBy?: InputMaybe<Scalars['uuid']['input']>;
   updatedSystemUser?: InputMaybe<System_Users_Obj_Rel_Insert_Input>;
   updatedUser?: InputMaybe<Users_Obj_Rel_Insert_Input>;
+  usedTokens?: InputMaybe<Scalars['Int']['input']>;
 };
 
 /** aggregate max on columns */
@@ -7045,9 +8975,11 @@ export type Users_Max_Fields = {
   linkedInId?: Maybe<Scalars['String']['output']>;
   phoneCode?: Maybe<Scalars['String']['output']>;
   phoneNumber?: Maybe<Scalars['String']['output']>;
+  quotaTokens?: Maybe<Scalars['Int']['output']>;
   status?: Maybe<Scalars['String']['output']>;
   updatedAt?: Maybe<Scalars['timestamptz']['output']>;
   updatedBy?: Maybe<Scalars['uuid']['output']>;
+  usedTokens?: Maybe<Scalars['Int']['output']>;
 };
 
 /** aggregate min on columns */
@@ -7071,9 +9003,11 @@ export type Users_Min_Fields = {
   linkedInId?: Maybe<Scalars['String']['output']>;
   phoneCode?: Maybe<Scalars['String']['output']>;
   phoneNumber?: Maybe<Scalars['String']['output']>;
+  quotaTokens?: Maybe<Scalars['Int']['output']>;
   status?: Maybe<Scalars['String']['output']>;
   updatedAt?: Maybe<Scalars['timestamptz']['output']>;
   updatedBy?: Maybe<Scalars['uuid']['output']>;
+  usedTokens?: Maybe<Scalars['Int']['output']>;
 };
 
 /** response of any mutation on the table "users" */
@@ -7121,12 +9055,14 @@ export type Users_Order_By = {
   linkedInId?: InputMaybe<Order_By>;
   phoneCode?: InputMaybe<Order_By>;
   phoneNumber?: InputMaybe<Order_By>;
+  quotaTokens?: InputMaybe<Order_By>;
   settings?: InputMaybe<Order_By>;
   status?: InputMaybe<Order_By>;
   updatedAt?: InputMaybe<Order_By>;
   updatedBy?: InputMaybe<Order_By>;
   updatedSystemUser?: InputMaybe<System_Users_Order_By>;
   updatedUser?: InputMaybe<Users_Order_By>;
+  usedTokens?: InputMaybe<Order_By>;
 };
 
 /** primary key columns input for table: users */
@@ -7178,13 +9114,17 @@ export type Users_Select_Column =
   /** column name */
   | 'phoneNumber'
   /** column name */
+  | 'quotaTokens'
+  /** column name */
   | 'settings'
   /** column name */
   | 'status'
   /** column name */
   | 'updatedAt'
   /** column name */
-  | 'updatedBy';
+  | 'updatedBy'
+  /** column name */
+  | 'usedTokens';
 
 /** input type for updating data in table "users" */
 export type Users_Set_Input = {
@@ -7206,10 +9146,33 @@ export type Users_Set_Input = {
   linkedInId?: InputMaybe<Scalars['String']['input']>;
   phoneCode?: InputMaybe<Scalars['String']['input']>;
   phoneNumber?: InputMaybe<Scalars['String']['input']>;
+  quotaTokens?: InputMaybe<Scalars['Int']['input']>;
   settings?: InputMaybe<Scalars['jsonb']['input']>;
   status?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
   updatedBy?: InputMaybe<Scalars['uuid']['input']>;
+  usedTokens?: InputMaybe<Scalars['Int']['input']>;
+};
+
+/** aggregate stddev on columns */
+export type Users_Stddev_Fields = {
+  __typename?: 'users_stddev_fields';
+  quotaTokens?: Maybe<Scalars['Float']['output']>;
+  usedTokens?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate stddev_pop on columns */
+export type Users_Stddev_Pop_Fields = {
+  __typename?: 'users_stddev_pop_fields';
+  quotaTokens?: Maybe<Scalars['Float']['output']>;
+  usedTokens?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate stddev_samp on columns */
+export type Users_Stddev_Samp_Fields = {
+  __typename?: 'users_stddev_samp_fields';
+  quotaTokens?: Maybe<Scalars['Float']['output']>;
+  usedTokens?: Maybe<Scalars['Float']['output']>;
 };
 
 /** Streaming cursor of the table "users" */
@@ -7240,10 +9203,19 @@ export type Users_Stream_Cursor_Value_Input = {
   linkedInId?: InputMaybe<Scalars['String']['input']>;
   phoneCode?: InputMaybe<Scalars['String']['input']>;
   phoneNumber?: InputMaybe<Scalars['String']['input']>;
+  quotaTokens?: InputMaybe<Scalars['Int']['input']>;
   settings?: InputMaybe<Scalars['jsonb']['input']>;
   status?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
   updatedBy?: InputMaybe<Scalars['uuid']['input']>;
+  usedTokens?: InputMaybe<Scalars['Int']['input']>;
+};
+
+/** aggregate sum on columns */
+export type Users_Sum_Fields = {
+  __typename?: 'users_sum_fields';
+  quotaTokens?: Maybe<Scalars['Int']['output']>;
+  usedTokens?: Maybe<Scalars['Int']['output']>;
 };
 
 /** update columns of table "users" */
@@ -7285,13 +9257,17 @@ export type Users_Update_Column =
   /** column name */
   | 'phoneNumber'
   /** column name */
+  | 'quotaTokens'
+  /** column name */
   | 'settings'
   /** column name */
   | 'status'
   /** column name */
   | 'updatedAt'
   /** column name */
-  | 'updatedBy';
+  | 'updatedBy'
+  /** column name */
+  | 'usedTokens';
 
 export type Users_Updates = {
   /** append existing jsonb value of filtered columns with new jsonb value */
@@ -7302,12 +9278,35 @@ export type Users_Updates = {
   _delete_elem?: InputMaybe<Users_Delete_Elem_Input>;
   /** delete key/value pair or string element. key/value pairs are matched based on their key value */
   _delete_key?: InputMaybe<Users_Delete_Key_Input>;
+  /** increments the numeric columns with given value of the filtered values */
+  _inc?: InputMaybe<Users_Inc_Input>;
   /** prepend existing jsonb value of filtered columns with new jsonb value */
   _prepend?: InputMaybe<Users_Prepend_Input>;
   /** sets the columns of the filtered rows to the given values */
   _set?: InputMaybe<Users_Set_Input>;
   /** filter the rows which have to be updated */
   where: Users_Bool_Exp;
+};
+
+/** aggregate var_pop on columns */
+export type Users_Var_Pop_Fields = {
+  __typename?: 'users_var_pop_fields';
+  quotaTokens?: Maybe<Scalars['Float']['output']>;
+  usedTokens?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate var_samp on columns */
+export type Users_Var_Samp_Fields = {
+  __typename?: 'users_var_samp_fields';
+  quotaTokens?: Maybe<Scalars['Float']['output']>;
+  usedTokens?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate variance on columns */
+export type Users_Variance_Fields = {
+  __typename?: 'users_variance_fields';
+  quotaTokens?: Maybe<Scalars['Float']['output']>;
+  usedTokens?: Maybe<Scalars['Float']['output']>;
 };
 
 /** Boolean expression to compare columns of type "uuid". All fields are combined with logical 'AND'. */
@@ -7416,6 +9415,47 @@ export type GetPersonalAwardQuery = (
     ) }
     & { __typename?: 'awards' }
   )> }
+  & { __typename?: 'query_root' }
+);
+
+export type CreatePostMutationVariables = Exact<{
+  form: CreatePostInput;
+}>;
+
+
+export type CreatePostMutation = (
+  { createPost: (
+    { message: string }
+    & { __typename?: 'MessageResponse' }
+  ) }
+  & { __typename?: 'mutation_root' }
+);
+
+export type GetPostPaginationQueryVariables = Exact<{
+  where: Posts_Bool_Exp;
+  order_by?: InputMaybe<Array<Posts_Order_By> | Posts_Order_By>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+}>;
+
+
+export type GetPostPaginationQuery = (
+  { posts: Array<(
+    { id: string, userId: string, caption: string, updatedAt: string, user: (
+      { firstName?: string | null | undefined, lastName?: string | null | undefined, displayName?: string | null | undefined, avatarUrl?: string | null | undefined }
+      & { __typename?: 'users' }
+    ), media: Array<(
+      { name?: string | null | undefined, url?: string | null | undefined, size?: number | null | undefined, mimeType?: string | null | undefined }
+      & { __typename?: 'reference_files' }
+    )> }
+    & { __typename?: 'posts' }
+  )>, posts_aggregate: (
+    { aggregate?: (
+      { count: number }
+      & { __typename?: 'posts_aggregate_fields' }
+    ) | null | undefined }
+    & { __typename?: 'posts_aggregate' }
+  ) }
   & { __typename?: 'query_root' }
 );
 

@@ -10,6 +10,7 @@ import { useGetPersonalAwardQuery } from "../hooks/model";
 import { useSelector } from "react-redux";
 import { RootState } from "@/store/store";
 import { Awards } from "@/data-access/generated/controller-types";
+import Loading from "@/components/common/Loading";
 
 const CornerContainer = styled("div")(({ theme }) => ({
   width: "30%",
@@ -47,25 +48,29 @@ export default function Corner() {
 
   return (
     <Box sx={{ backgroundColor: "#fff" }}>
-      <CornerContainer>
-        <Box
-          sx={{ display: "flex", alignItems: "center", mt: { sm: 0, xs: 2 }, mb: { xs: 2 }, backgroundColor: "#fff" }}
-        >
-          <Typography
-            variant="h4"
-            sx={{
-              fontWeight: 550,
-              lineHeight: 1,
-              mr: 3,
-              wordBreak: "break-word",
-            }}
+      {loading ? (
+        <Loading loading />
+      ) : (
+        <CornerContainer>
+          <Box
+            sx={{ display: "flex", alignItems: "center", mt: { sm: 0, xs: 2 }, mb: { xs: 2 }, backgroundColor: "#fff" }}
           >
-            {t("title")}
-          </Typography>
-          <Image src={CupImage.src} width={80} height={80} alt="cup-image" />
-        </Box>
-        <CornerGrid data={(data?.awards || []) as Awards[]} />
-      </CornerContainer>
+            <Typography
+              variant="h4"
+              sx={{
+                fontWeight: 550,
+                lineHeight: 1,
+                mr: 3,
+                wordBreak: "break-word",
+              }}
+            >
+              {t("title")}
+            </Typography>
+            <Image src={CupImage.src} width={80} height={80} alt="cup-image" />
+          </Box>
+          <CornerGrid data={(data?.awards || []) as Awards[]} />
+        </CornerContainer>
+      )}
     </Box>
   );
 }

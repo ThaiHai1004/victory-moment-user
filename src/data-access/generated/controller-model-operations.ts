@@ -121,6 +121,44 @@ export const GetPersonalAwardDocument = gql`
 }
     `;
 export type GetPersonalAwardQueryResult = Apollo.QueryResult<gqlTypes.GetPersonalAwardQuery, gqlTypes.GetPersonalAwardQueryVariables>;
+export const CreatePostDocument = gql`
+    mutation CreatePost($form: CreatePostInput!) {
+  createPost(form: $form) {
+    message
+  }
+}
+    `;
+export type CreatePostMutationFn = Apollo.MutationFunction<gqlTypes.CreatePostMutation, gqlTypes.CreatePostMutationVariables>;
+export type CreatePostMutationResult = Apollo.MutationResult<gqlTypes.CreatePostMutation>;
+export type CreatePostMutationOptions = Apollo.BaseMutationOptions<gqlTypes.CreatePostMutation, gqlTypes.CreatePostMutationVariables>;
+export const GetPostPaginationDocument = gql`
+    query GetPostPagination($where: posts_bool_exp!, $order_by: [posts_order_by!], $offset: Int, $limit: Int) {
+  posts(where: $where, order_by: $order_by, offset: $offset, limit: $limit) {
+    id
+    userId
+    user {
+      firstName
+      lastName
+      displayName
+      avatarUrl
+    }
+    caption
+    updatedAt
+    media {
+      name
+      url
+      size
+      mimeType
+    }
+  }
+  posts_aggregate(where: $where) {
+    aggregate {
+      count
+    }
+  }
+}
+    `;
+export type GetPostPaginationQueryResult = Apollo.QueryResult<gqlTypes.GetPostPaginationQuery, gqlTypes.GetPostPaginationQueryVariables>;
 export const UpdateMeDocument = gql`
     mutation UpdateMe($form: UpdateMeInput!) {
   updateMe(form: $form) {

@@ -1,5 +1,15 @@
 {
   "common": {
+    "bar": {
+      "home": "Trang chủ",
+      "scan_qr": "Quét mã QR",
+      "settings": "Cài đặt",
+      "my_corner": "Giải thưởng của tôi",
+      "personal": "Thông tin cá nhân",
+      "language": "Ngôn ngữ",
+      "terms": "Điều khoản & Chính sách",
+      "notification": "Thông báo"
+    },
     "upload_avatar": "Tải ảnh đại diện",
     "filter": {
       "all": "Cả ngày",
@@ -11,7 +21,12 @@
       "last_month": "Tháng trước"
     },
     "see_more": "Xem thêm",
-    "collapse": "Thu gọn"
+    "collapse": "Thu gọn",
+    "preview": "Xem trước",
+    "post": "Đăng",
+    "edit": "Chỉnh sửa",
+    "ago": "trước",
+    "default_ago": "Vài giây trước"
   },
   "HomePage": {
     "title": "Trang chủ",

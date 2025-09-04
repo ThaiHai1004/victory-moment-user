@@ -33,3 +33,7 @@ export function FormatDateTime(time: Date | string, formatOutput: string = "DD/M
 
   return moment(time).locale(locale).format(formatOutput);
 }
+
+export function getYearCurrent() {
+  return moment().format("YYYY");
+}
