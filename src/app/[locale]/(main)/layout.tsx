@@ -5,6 +5,10 @@ import BottomBar from "@/components/common/BottomBar";
 import Header from "@/components/common/Header";
 import Panel from "@/components/common/Panel";
 import Sidebar from "@/components/common/SideBar";
+import NotificationIcon from "@/components/icon/NotificationIcon";
+import PolicyIcon from "@/components/icon/PolicyIcon";
+import ProfileIcon from "@/components/icon/ProfileIcon";
+import TranslateIcon from "@/components/icon/TranslateIcon";
 import { setAccessToken } from "@/graphql/jwt/storage";
 import {
   ROUTER_SETTING_LANGUAGE,
@@ -12,13 +16,6 @@ import {
   ROUTER_SETTING_PERSONAL,
   ROUTER_SETTING_POLICY,
 } from "@/types/models/path";
-import { COLOR_ICON_LAYOUT } from "@/utils/theme";
-import {
-  Notifications as NotificationsIcon,
-  PersonalInjury as PersonalIcon,
-  Policy as PolicyIcon,
-  Translate as TranslateIcon,
-} from "@mui/icons-material";
 import { Box } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
@@ -48,7 +45,6 @@ interface MainContentProps {
 
 const MainContent = styled("main")<MainContentProps>(({ theme, sidebarOpen, open, selectedItem }) => ({
   flexGrow: 1,
-  marginLeft: sidebarOpen ? 240 : selectedItem && !open ? 2 : 60,
   transition: theme.transitions.create("margin", {
     easing: theme.transitions.easing.sharp,
     duration: theme.transitions.duration.leavingScreen,
@@ -62,7 +58,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   const t = useTranslations("common.bar");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [selectedItem, setSelectedItem] = useState<string | undefined>();
-  const [selectedSubItems, setSelectedSubItems] = useState<Record<string, string>>({});
+  const [selectedSubItem, setSelectedSubItem] = useState<string | undefined>();
   const [open, setOpen] = useState(false);
 
   const getCookieOnServer = async () => {
@@ -74,7 +70,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
     getCookieOnServer();
   }, []);
 
-  const menuItems = [
+  const subMenuItems = [
     {
       id: "settings",
       label: "Setting",
@@ -82,45 +78,30 @@ export default function MainLayout({ children }: { children: ReactNode }) {
         {
           id: "personal",
           label: t("personal"),
-          icon: <PersonalIcon sx={{ fontSize: 20, color: COLOR_ICON_LAYOUT }} />,
+          icon: <ProfileIcon></ProfileIcon>,
           link: ROUTER_SETTING_PERSONAL,
         },
         {
           id: "language",
           label: t("language"),
-          icon: <TranslateIcon sx={{ fontSize: 20, color: COLOR_ICON_LAYOUT }} />,
+          icon: <TranslateIcon></TranslateIcon>,
           link: ROUTER_SETTING_LANGUAGE,
         },
         {
           id: "terms",
           label: t("terms"),
-          icon: <PolicyIcon sx={{ fontSize: 20, color: COLOR_ICON_LAYOUT }} />,
+          icon: <PolicyIcon></PolicyIcon>,
           link: ROUTER_SETTING_POLICY,
         },
         {
           id: "notification",
           label: t("notification"),
-          icon: <NotificationsIcon sx={{ fontSize: 20, color: COLOR_ICON_LAYOUT }} />,
+          icon: <NotificationIcon></NotificationIcon>,
           link: ROUTER_SETTING_NOTIFICATION,
         },
       ],
     },
   ];
-
-  const handleSelect = (itemId: string, subItemId?: string) => {
-    if (subItemId) {
-      setSelectedSubItems((prev) => ({
-        ...prev,
-        [itemId]: subItemId,
-      }));
-    } else {
-      if (itemId === selectedItem) {
-        setSelectedItem(undefined);
-      } else {
-        setSelectedItem(itemId);
-      }
-    }
-  };
 
   const handleToggle = (newOpen: boolean) => {
     setOpen(newOpen);
@@ -140,14 +121,14 @@ export default function MainLayout({ children }: { children: ReactNode }) {
     <>
       <LayoutContainer>
         <Box sx={{ display: "flex" }}>
-          <Sidebar onSelect={handleSelect} open={open} onToggle={handleToggle} />
+          <Sidebar open={open} onToggle={handleToggle} />
           <Box>
             <Panel
               selectedItem={selectedItem}
-              selectedSubItem={selectedItem ? selectedSubItems[selectedItem] : undefined}
-              menuItems={menuItems}
-              onSelect={handleSelect}
-              open={open}
+              setSelectedItem={setSelectedItem}
+              selectedSubItem={selectedSubItem}
+              setSelectedSubItem={setSelectedSubItem}
+              menuItems={subMenuItems}
               onToggle={handleChangeOpen}
             />
           </Box>
