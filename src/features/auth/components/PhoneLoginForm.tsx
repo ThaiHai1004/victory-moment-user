@@ -2,7 +2,7 @@
 
 import { PhoneNumberInput } from "@/components/common/PhoneNumberInput";
 import { END_POINT_REQUEST_OTP } from "@/types/auth/api";
-import { Box } from "@mui/material";
+import { Box, Button } from "@mui/material";
 import { useFormik } from "formik";
 import { toast } from "react-toastify";
 import * as Yup from "yup";
@@ -63,7 +63,7 @@ export default function PhoneLoginForm({ handleSetOtp, setLoading, setPhone }: I
         />
       </Box>
 
-      <NxButton variant="primary" fullWidth type="submit" size="large" sx={{ py: 1.5, fontSize: "1rem" }}>
+      <NxButton variant="primary" fullWidth type="submit" size="large" nxColor="white" nxBackgroundColor="#BB2649">
         Login
       </NxButton>
     </form>

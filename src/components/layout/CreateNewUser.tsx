@@ -21,7 +21,7 @@ export default function CreateNewUser({ accessToken }: { accessToken: AccessToke
     // Resolve Hydration failed because the initial UI does not match what was rendered on the server
     <div>
       <WrapperLogin>
-        <AuthLeftPanel />
+        {/* <AuthLeftPanel /> */}
         <CreateNewUserRightPanel accessToken={accessToken} />
         {/* <AuthRightPanel /> */}
         {/* <VerificationCode /> */}

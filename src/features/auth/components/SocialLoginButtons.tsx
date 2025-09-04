@@ -8,26 +8,26 @@ export default function SocialLoginButtons() {
   const { data: session } = useSession();
 
   return (
-    <Stack spacing={1}>
-      <NxButton variant="social" socialProvider="facebook" fullWidth onClick={() => signIn("facebook")} size="large">
-        Continue with Facebook
+    <Stack direction="row" spacing={2} justifyContent="center">
+      <NxButton variant="social" socialProvider="facebook" onClick={() => signIn("facebook")} size="large">
+        Facebook
       </NxButton>
 
       <NxButton
         variant="social"
         socialProvider="linkedin"
-        fullWidth
+        // fullWidth
         onClick={() => signIn("linkedin")}
         size="large"
         sx={{ py: 1.5 }}
       >
-        Continue with LinkedIn
+        LinkedIn
       </NxButton>
 
       <NxButton
         variant="social"
         socialProvider="google"
-        fullWidth
+        // fullWidth
         // onClick={() =>
         //   signIn("google", {
         //     callbackUrl: "/",
@@ -37,7 +37,22 @@ export default function SocialLoginButtons() {
         size="large"
         sx={{ py: 1.5 }}
       >
-        Continue with Google
+        Google
+      </NxButton>
+      <NxButton
+        variant="social"
+        socialProvider="apple"
+        // fullWidth
+        // onClick={() =>
+        //   signIn("google", {
+        //     callbackUrl: "/",
+        //   })
+        // }
+        onClick={() => signIn("apple")}
+        size="large"
+        sx={{ py: 1.5 }}
+      >
+        Apple
       </NxButton>
       {/* <Button variant="outlined" startIcon={<LinkedInIcon />} fullWidth>
         Continue with LinkedIn
