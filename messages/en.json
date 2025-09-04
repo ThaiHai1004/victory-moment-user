@@ -21,7 +21,12 @@
       "last_month": "Last month"
     },
     "see_more": "See more",
-    "collapse": "Collapse"
+    "collapse": "Collapse",
+    "preview": "Preview",
+    "post": "Post",
+    "edit": "Edit",
+    "ago": "ago",
+    "default_ago": "Seconds ago"
   },
   "HomePage": {
     "title": "Home",

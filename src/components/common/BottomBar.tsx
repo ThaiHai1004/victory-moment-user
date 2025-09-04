@@ -115,7 +115,7 @@ export default function BottomBar() {
             backgroundImage: `url(${bg.src})`,
             height: "110px !important",
             backgroundSize: "cover",
-            backgroundPosition: "initial",
+            backgroundPosition: "center",
             backgroundRepeat: "no-repeat",
           }}
         >

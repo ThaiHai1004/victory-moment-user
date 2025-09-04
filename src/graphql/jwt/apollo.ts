@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import { ApolloClient, NormalizedCacheObject, Observable } from '@apollo/client';
-import { onError } from '@apollo/client/link/error';
-import { deleteAccessToken, getAccessToken, setAccessToken } from './storage';
-import { ApolloAuthConfig } from '@/data-access/client';
-import { END_POINT_REFRESH_TOKEN } from '@/types/auth/api';
-import { toast } from 'react-toastify';
-import { setCookie } from 'cookies-next/client';
-import { CookiesKey } from '@/types/models';
-import { ENV_PROD } from '@/types/auth/auth';
+import { ApolloClient, NormalizedCacheObject, Observable } from "@apollo/client";
+import { onError } from "@apollo/client/link/error";
+import { deleteAccessToken, getAccessToken, setAccessToken } from "./storage";
+import { ApolloAuthConfig } from "@/data-access/client";
+import { END_POINT_REFRESH_TOKEN } from "@/types/auth/api";
+import { toast } from "react-toastify";
+import { setCookie } from "cookies-next/client";
+import { CookiesKey } from "@/types/models";
+import { ENV_PROD } from "@/types/auth/auth";
 
 const genToken = (token: string): string => `Bearer ${token}`;
 
@@ -29,7 +29,7 @@ const apolloJwtConfig: ApolloAuthConfig = {
         (!token
           ? {}
           : {
-              platform: 'admin',
+              platform: "portal",
               authorization: token,
             }) as Record<string, string>,
     ),
@@ -37,17 +37,18 @@ const apolloJwtConfig: ApolloAuthConfig = {
     onError(({ graphQLErrors, networkError, operation, forward }) => {
       if (graphQLErrors) {
         const tokenData = getAccessToken();
+        console.log("tokenData", tokenData);
 
         if (
           graphQLErrors.some(
             (e) =>
               e.message.includes("not found in type: 'query_root'") ||
-              e.message.includes('Authentication hook unauthorized this request') ||
-              e.message.includes('Invalid response from authorization hook'),
+              e.message.includes("Authentication hook unauthorized this request") ||
+              e.message.includes("Invalid response from authorization hook"),
           ) &&
           Boolean(tokenData?.refresh_token)
         ) {
-          console.log('onAuthenticated');
+          console.log("onAuthenticated");
           /**
            * the following code gets executed when an auth error has occurred
            * we should refresh the token if possible and return a new auth state
@@ -59,9 +60,9 @@ const apolloJwtConfig: ApolloAuthConfig = {
           if ((tokenData?.expiry ?? 0) - new Date().getTime() < 60 * 1000) {
             return new Observable((observer) => {
               void fetch(END_POINT_REFRESH_TOKEN, {
-                method: 'POST',
+                method: "POST",
                 headers: {
-                  'Content-Type': 'application/json',
+                  "Content-Type": "application/json",
                 },
                 body: JSON.stringify({ refreshToken: tokenData!.refresh_token! }),
               })
@@ -72,6 +73,14 @@ const apolloJwtConfig: ApolloAuthConfig = {
                       throw data.message;
                     }
                     if (data.accessToken) {
+                      // Modify the operation context with a new token
+                      const oldHeaders = operation.getContext().headers as Record<string, string>;
+                      operation.setContext({
+                        headers: {
+                          ...oldHeaders,
+                          Authorization: genToken(data.accessToken),
+                        },
+                      });
                       // save the new tokens in storage for next restart
                       setCookie(
                         CookiesKey.AccessToken,
@@ -84,7 +93,7 @@ const apolloJwtConfig: ApolloAuthConfig = {
                           ...(process.env.NEXT_PUBLIC_ENV === ENV_PROD
                             ? {
                                 httpOnly: true,
-                                sameSite: 'lax',
+                                sameSite: "lax",
                               }
                             : {}),
                           expires: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
