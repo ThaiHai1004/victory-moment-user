@@ -2,16 +2,17 @@
 
 import { Box, Button, CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle } from "@mui/material";
 import NxButton from "./NxButton";
+import { ReactNode } from "react";
 
 export interface MxDialogBaseProps {
   open: boolean;
-  icon?: React.ReactNode;
+  icon?: ReactNode;
   title?: string;
-  children?: React.ReactNode;
-  onLater: () => void;
-  onVerify?: () => void;
-  laterText?: string;
-  verifyText?: string;
+  children?: ReactNode;
+  onClose: () => void;
+  onConfim?: () => void;
+  confirmText?: string;
+  cancelText?: string;
   loading?: boolean;
 }
 
@@ -20,16 +21,16 @@ export default function NxDialog({
   icon,
   title,
   children,
-  onLater,
-  onVerify,
-  laterText = "Later",
-  verifyText = "Verify now",
+  onClose,
+  onConfim,
+  cancelText = "Later",
+  confirmText = "Verify now",
   loading = false,
 }: MxDialogBaseProps) {
   return (
     <Dialog
       open={open}
-      onClose={onLater}
+      onClose={onClose}
       maxWidth={false}
       slotProps={{
         paper: {
@@ -47,10 +48,10 @@ export default function NxDialog({
       <DialogContent sx={{ textAlign: "center" }}>{children}</DialogContent>
       <DialogActions sx={{ justifyContent: "center", p: 2, gap: 2 }}>
         <NxButton variant="outlined" type="submit" size="large" nxColor="black" fullWidth>
-          {laterText}
+          {cancelText}
         </NxButton>
         <NxButton variant="primary" type="submit" size="large" nxColor="white" nxBackgroundColor="#BB2649" fullWidth>
-          {verifyText}
+          {confirmText}
         </NxButton>
       </DialogActions>
     </Dialog>

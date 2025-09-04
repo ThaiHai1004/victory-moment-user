@@ -24,7 +24,7 @@ import {
 import { styled } from "@mui/material/styles";
 import { signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import React from "react";
+import React, { FC, MouseEvent, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import NotificationMenu from "./NotificationMenu";
 import ProfileMenu from "./ProfileMenu";
@@ -35,22 +35,22 @@ const AppBarHeader = styled(AppBar)(({ theme }) => ({
   },
 }));
 
-const Header: React.FC = () => {
+const Header: FC = () => {
   const dispatch = useDispatch();
   const router = useRouter();
   const profile = useSelector((state: RootState) => state.authUser.current);
 
-  const [profileAnchorEl, setprofileAnchorEl] = React.useState<null | HTMLElement>(null);
-  const [notificationAnchorEl, setNotificationAnchorEl] = React.useState<null | HTMLElement>(null);
+  const [profileAnchorEl, setprofileAnchorEl] = useState<null | HTMLElement>(null);
+  const [notificationAnchorEl, setNotificationAnchorEl] = useState<null | HTMLElement>(null);
 
   const openProfile = Boolean(profileAnchorEl);
   const openNotification = Boolean(notificationAnchorEl);
 
-  const handleAvatarClick = (event: React.MouseEvent<HTMLElement>) => {
+  const handleAvatarClick = (event: MouseEvent<HTMLElement>) => {
     setprofileAnchorEl(event.currentTarget);
   };
 
-  const handleNotificationClick = (event: React.MouseEvent<HTMLElement>) => {
+  const handleNotificationClick = (event: MouseEvent<HTMLElement>) => {
     setNotificationAnchorEl(event.currentTarget);
   };
 
@@ -82,18 +82,37 @@ const Header: React.FC = () => {
     setNotificationAnchorEl(null);
   };
 
-  const handleProfileClose = () => {
+  const handleProfileMenuClose = () => {
     setprofileAnchorEl(null);
   };
 
   const handleProfile = () => {
-    console.log("Profile clicked");
-    handleProfileClose();
+    router.push("/settings/personal");
+    handleProfileMenuClose();
   };
 
   const handleLogout = async () => {
-    console.log("Logout clicked");
-    handleProfileClose();
+    const handleLocalLogout = async () => {
+      dispatch(authSlice.actions.logout());
+      await deleteProfileCookie();
+      router.push("/login");
+    };
+
+    const handleSocialLogout = async () => {
+      dispatch(authSlice.actions.logout());
+      await deleteProfileCookie();
+      await signOut({
+        redirect: true,
+        callbackUrl: "/login",
+      });
+    };
+
+    if (profile?.linkedInId || profile?.facebookId || profile?.googleId) {
+      await handleSocialLogout();
+    } else {
+      await handleLocalLogout();
+    }
+    handleProfileMenuClose();
   };
 
   return (
@@ -133,38 +152,10 @@ const Header: React.FC = () => {
         <ProfileMenu
           anchorEl={profileAnchorEl}
           open={openProfile}
-          onClose={handleProfileClose}
+          onClose={handleProfileMenuClose}
           onProfileClick={handleProfile}
           onLogoutClick={handleLogout}
         />
-        <IconButton
-          color="inherit"
-          sx={{ ml: 1 }}
-          onClick={async () => {
-            const handleLocalLogout = async () => {
-              dispatch(authSlice.actions.logout());
-              await deleteProfileCookie();
-              router.push("/login");
-            };
-
-            const handleSocialLogout = async () => {
-              dispatch(authSlice.actions.logout());
-              await deleteProfileCookie();
-              await signOut({
-                redirect: true,
-                callbackUrl: "/login",
-              });
-            };
-
-            if (profile?.linkedInId || profile?.facebookId || profile?.googleId) {
-              await handleSocialLogout();
-            } else {
-              await handleLocalLogout();
-            }
-          }}
-        >
-          <LogoutIcon />
-        </IconButton>
       </Toolbar>
     </AppBarHeader>
   );

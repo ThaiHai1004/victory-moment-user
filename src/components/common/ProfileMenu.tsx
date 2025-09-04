@@ -3,6 +3,7 @@
 import { AccountCircle } from "@mui/icons-material";
 import { ListItemIcon, ListItemText, Menu, MenuItem } from "@mui/material";
 import LogoutIcon from "@mui/icons-material/Logout";
+import { FC } from "react";
 
 
 interface ProfileMenuProps {
@@ -13,7 +14,7 @@ interface ProfileMenuProps {
   onLogoutClick: () => void;
 }
 
-const ProfileMenu: React.FC<ProfileMenuProps> = ({ anchorEl, open, onClose, onProfileClick, onLogoutClick }) => {
+const ProfileMenu: FC<ProfileMenuProps> = ({ anchorEl, open, onClose, onProfileClick, onLogoutClick }) => {
   return (
     <Menu
       anchorEl={anchorEl}

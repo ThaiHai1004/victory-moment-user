@@ -13,7 +13,7 @@ import {
   Typography,
 } from "@mui/material";
 import Image from "next/image";
-import React from "react";
+import React, { FC } from "react";
 
 interface Notification {
   id: number;
@@ -28,7 +28,7 @@ interface NotificationMenuProps {
   notifications: Notification[];
 }
 
-const NotificationMenu: React.FC<NotificationMenuProps> = ({ anchorEl, open, onClose, notifications }) => {
+const NotificationMenu: FC<NotificationMenuProps> = ({ anchorEl, open, onClose, notifications }) => {
   return (
     <Menu
       anchorEl={anchorEl}
