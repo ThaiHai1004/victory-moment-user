@@ -1,23 +1,29 @@
 "use client";
 
-import { styled } from "@mui/material/styles";
-import bannerBg from "../../../../public/images/post-default.png";
-import avatarDefault from "../../../../public/images/avatar-default.svg";
-import Image from "next/image";
+import { Posts as PostType } from "@/data-access/generated/controller-types";
 import { Box } from "@mui/material";
-import PostItem from "./PostItem";
+import { useMemo } from "react";
+import PostItem, { IDataPost } from "./PostItem";
 
-const mockDataPosts = [
-  { id: "1", name: "Hải" },
-  { id: "2", name: "Tuyên" },
-  { id: "3", name: "Nam" },
-];
+type IProps = {
+  data: PostType[];
+};
 
-export default function Posts() {
+export default function Posts({ data }: IProps) {
+  const dataPost = useMemo<IDataPost[]>(() => {
+    return (data || []).map((it) => ({
+      id: it.id,
+      name: it.user?.displayName || `${it.user?.firstName ?? "-"} ${it.user?.lastName ?? "-"}`,
+      avatarUrl: it.user?.avatarUrl || "",
+      description: it.caption,
+      thumbnail: it.media && it.media.length && it.media[0] && it.media[0].url ? it.media[0].url : "",
+    }));
+  }, [data]);
+
   return (
     <Box>
-      {mockDataPosts.map((post) => (
-        <PostItem data={post} key={post.id} />
+      {dataPost.map((post) => (
+        <PostItem data={post} key={post.id} isHtml />
       ))}
     </Box>
   );

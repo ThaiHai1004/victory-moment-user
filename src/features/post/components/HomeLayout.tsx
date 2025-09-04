@@ -8,6 +8,11 @@ import { useSelector } from "react-redux";
 import Banner from "./Banner";
 import FilterSuggestionDate from "./FilterSuggestionDate";
 import Posts from "./Posts";
+import { Posts as PostType } from "@/data-access/generated/controller-types";
+
+type IProps = {
+  data: PostType[];
+};
 
 const HomeContainer = styled("div")(({ theme }) => ({
   width: "60%",
@@ -22,8 +27,9 @@ const HomeContainer = styled("div")(({ theme }) => ({
   },
 }));
 
-export default function HomeLayout() {
+export default function HomeLayout({ data }: IProps) {
   const t = useTranslations("HomePage");
+  console.log("data", data);
   const profile = useSelector((state: RootState) => state.authUser.current);
 
   return (
@@ -45,7 +51,7 @@ export default function HomeLayout() {
         </Typography>
         <FilterSuggestionDate />
         <Banner />
-        <Posts />
+        <Posts data={data} />
       </HomeContainer>
     </Box>
   );

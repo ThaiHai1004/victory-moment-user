@@ -21,7 +21,12 @@
       "last_month": "Tháng trước"
     },
     "see_more": "Xem thêm",
-    "collapse": "Thu gọn"
+    "collapse": "Thu gọn",
+    "preview": "Xem trước",
+    "post": "Đăng",
+    "edit": "Chỉnh sửa",
+    "ago": "trước",
+    "default_ago": "Vài giây trước"
   },
   "HomePage": {
     "title": "Trang chủ",
