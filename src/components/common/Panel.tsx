@@ -2,11 +2,10 @@
 
 import { WIDTH_LAYOUT_PANEL } from "@/utils/theme";
 import { Box, List, ListItem, ListItemIcon, ListItemText, Typography } from "@mui/material";
-import { useRouter } from "next/navigation";
-import React from "react";
+import { usePathname, useRouter } from "next/navigation";
+import React, { useEffect, useState } from "react";
 
 interface PanelProps {
-  selectedItem?: string;
   menuItems?: {
     id: string;
     label: string;
@@ -15,19 +14,48 @@ interface PanelProps {
   onSelect?: (itemId: string, subItemId?: string) => void;
   open?: boolean;
   onToggle: (open: boolean) => void;
-  selectedSubItem?: string;
+  selectedItem: any;
+  setSelectedItem: any;
+  selectedSubItem: any;
+  setSelectedSubItem: any;
 }
 
-const Panel: React.FC<PanelProps> = ({ selectedItem, menuItems, onSelect, open, onToggle, selectedSubItem }) => {
+const Panel: React.FC<PanelProps> = ({ menuItems, onSelect, open }) => {
   const router = useRouter();
+  const pathname = usePathname();
+
+  const [selectedItem, setSelectedItem] = useState<string | null>(null);
+  const [selectedSubItem, setSelectedSubItem] = useState<string | null>(null);
+
+  // Match URL để active menu/submenu
+  useEffect(() => {
+    if (!menuItems) return;
+    let matchedItem: string | null = null;
+    let matchedSubItem: string | null = null;
+
+    menuItems.forEach((item) => {
+      if (item.subItems) {
+        item.subItems.forEach((sub) => {
+          if (sub.link === pathname) {
+            matchedItem = item.id;
+            matchedSubItem = sub.id;
+          }
+          setSelectedItem(matchedItem);
+          setSelectedSubItem(matchedSubItem);
+        });
+      } else if (item.subItems === undefined && item.id === pathname) {
+        setSelectedSubItem(null);
+      }
+    });
+  }, [pathname, menuItems]);
 
   const renderContent = () => {
-    if (!selectedItem || open) return null;
+    if (!selectedItem) return <></>;
     const currentItem = menuItems?.find((item) => item.id === selectedItem);
 
     if (currentItem?.subItems) {
       return (
-        <Box sx={{ p: 3, marginLeft: 8 }}>
+        <Box sx={{ p: 3, marginLeft: 8, borderRight: "1px solid #E5E7EB", height: "100vh" }}>
           <Typography variant="h6">{currentItem.label}</Typography>
           <List>
             {currentItem.subItems.map((subItem) => (
@@ -40,10 +68,9 @@ const Panel: React.FC<PanelProps> = ({ selectedItem, menuItems, onSelect, open, 
                   mb: 1,
                   borderRadius: 6,
                   transition: "background-color 0.3s ease",
-                  backgroundColor: selectedSubItem === subItem.id ? "#E3F2FD" : "transparent",
+                  backgroundColor: selectedItem === subItem.id ? "#E3F2FD" : "transparent",
                   "&:hover": {
-                    backgroundColor: selectedSubItem === subItem.id ? "#BBDEFB" : "#F4F5F6",
-                    borderColor: "#E0E2E5",
+                    backgroundColor: selectedItem === subItem.id ? "#BBDEFB" : "#F4F5F6",
                   },
                 }}
               >
@@ -53,6 +80,8 @@ const Panel: React.FC<PanelProps> = ({ selectedItem, menuItems, onSelect, open, 
                 <ListItemText
                   primary={subItem.label}
                   onClick={() => {
+                    setSelectedItem(selectedItem);
+                    setSelectedSubItem(subItem.id);
                     onSelect && onSelect(selectedItem, subItem.id);
                     subItem.link && router.push(subItem.link);
                   }}
@@ -61,9 +90,6 @@ const Panel: React.FC<PanelProps> = ({ selectedItem, menuItems, onSelect, open, 
                     pl: 2,
                     "& .MuiTypography-root": {
                       fontWeight: selectedSubItem === subItem.id ? 600 : 400,
-                      "&:hover": {
-                        fontWeight: 900,
-                      },
                     },
                   }}
                 />
@@ -73,11 +99,12 @@ const Panel: React.FC<PanelProps> = ({ selectedItem, menuItems, onSelect, open, 
         </Box>
       );
     }
-    return <Typography sx={{ p: 3, marginLeft: 10 }}>No submenu available.</Typography>;
   };
 
-  return selectedItem && !open ? (
-    <Box sx={{ flexGrow: 1, backgroundColor: "#fff", minHeight: "100vh", width: WIDTH_LAYOUT_PANEL }}>
+  return selectedItem ? (
+    <Box
+      sx={{ flexGrow: 1, backgroundColor: "#fff", minHeight: "100vh", width: WIDTH_LAYOUT_PANEL, marginLeft: "180px" }}
+    >
       {renderContent()}
     </Box>
   ) : null;
