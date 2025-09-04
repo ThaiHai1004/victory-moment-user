@@ -12,7 +12,7 @@ export interface MxDialogBaseProps {
   onClose: () => void;
   onConfim?: () => void;
   confirmText?: string;
-  cancelText?: string;
+  closeText?: string;
   loading?: boolean;
 }
 
@@ -23,7 +23,7 @@ export default function NxDialog({
   children,
   onClose,
   onConfim,
-  cancelText = "Later",
+  closeText = "Later",
   confirmText = "Verify now",
   loading = false,
 }: MxDialogBaseProps) {
@@ -48,7 +48,7 @@ export default function NxDialog({
       <DialogContent sx={{ textAlign: "center" }}>{children}</DialogContent>
       <DialogActions sx={{ justifyContent: "center", p: 2, gap: 2 }}>
         <NxButton variant="outlined" type="submit" size="large" nxColor="black" fullWidth>
-          {cancelText}
+          {closeText}
         </NxButton>
         <NxButton variant="primary" type="submit" size="large" nxColor="white" nxBackgroundColor="#BB2649" fullWidth>
           {confirmText}
