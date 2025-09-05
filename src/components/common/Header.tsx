@@ -28,6 +28,7 @@ import React, { FC, MouseEvent, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import NotificationMenu from "./NotificationMenu";
 import ProfileMenu from "./ProfileMenu";
+import SearchAppBar from "./SearchAppBar";
 
 const AppBarHeader = styled(AppBar)(({ theme }) => ({
   [theme.breakpoints.down("sm")]: {
