@@ -1,74 +1,58 @@
 "use client";
 
-import CloseIcon from "@mui/icons-material/Close";
-import { Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton } from "@mui/material";
-import * as React from "react";
+import { Box, Button, CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle } from "@mui/material";
+import NxButton from "./NxButton";
+import { ReactNode } from "react";
 
-export interface DialogBaseProps {
+export interface MxDialogBaseProps {
   open: boolean;
+  icon?: ReactNode;
   title?: string;
-  children?: React.ReactNode;
+  children?: ReactNode;
   onClose: () => void;
-  onConfirm?: () => void;
+  onConfim?: () => void;
   confirmText?: string;
-  cancelText?: string;
+  closeText?: string;
   loading?: boolean;
 }
 
 export default function NxDialog({
   open,
+  icon,
   title,
   children,
   onClose,
-  onConfirm,
-  confirmText = "Confirm",
-  cancelText = "Cancel",
+  onConfim,
+  closeText = "Later",
+  confirmText = "Verify now",
   loading = false,
-}: DialogBaseProps) {
+}: MxDialogBaseProps) {
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth aria-labelledby="dialog-title">
+    <Dialog
+      open={open}
+      onClose={onClose}
+      maxWidth={false}
+      slotProps={{
+        paper: {
+          sx: { borderRadius: 3, width: "30%" },
+        },
+      }}
+      aria-labelledby="dialog-title"
+    >
+      {icon && <Box sx={{ display: "flex", justifyContent: "center", pt: 3 }}>{icon}</Box>}
       {title && (
-        <DialogTitle id="dialog-title" sx={{ m: 0, p: 2 }}>
+        <DialogTitle id="dialog-title" sx={{ textAlign: "center", fontWeight: "bold", fontSize: "1.5rem" }}>
           {title}
-          <IconButton
-            aria-label="close"
-            onClick={onClose}
-            sx={{
-              position: "absolute",
-              right: 8,
-              top: 8,
-              color: (theme) => theme.palette.grey[500],
-            }}
-          >
-            <CloseIcon />
-          </IconButton>
         </DialogTitle>
       )}
-
-      <DialogContent dividers>{children}</DialogContent>
-
-      <DialogActions sx={{ px: 3, py: 2 }}>
-        <Button onClick={onClose} disabled={loading}>
-          {cancelText}
-        </Button>
-        {onConfirm && (
-          <Button
-            variant="contained"
-            onClick={onConfirm}
-            disabled={loading}
-            sx={{
-              ...(loading && {
-                bgcolor: "grey.400",
-                color: "white",
-                "&:hover": {
-                  bgcolor: "grey.500",
-                },
-              }),
-            }}
-          >
-            {confirmText}
-          </Button>
-        )}
+      <DialogContent sx={{ textAlign: "center" }}>{children}</DialogContent>
+      <DialogActions sx={{ justifyContent: "center", p: 2, gap: 2 }}>
+        <NxButton variant="outlined" type="submit" size="large" nxColor="black" fullWidth>
+          {closeText}
+        </NxButton>
+        <NxButton variant="primary" type="submit" size="large" nxColor="white" nxBackgroundColor="#BB2649" fullWidth>
+          {confirmText}
+        </NxButton>
       </DialogActions>
     </Dialog>
   );

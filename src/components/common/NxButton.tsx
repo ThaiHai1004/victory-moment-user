@@ -6,12 +6,15 @@ import React from "react";
 
 export interface NxButtonProps extends Omit<ButtonProps, "variant"> {
   variant?: "primary" | "secondary" | "social" | "outlined" | "text";
-  socialProvider?: "facebook" | "google" | "linkedin" | "github";
+  socialProvider?: "facebook" | "google" | "linkedin" | "github" | "apple";
   loading?: boolean;
   fullWidth?: boolean;
   startIcon?: React.ReactNode;
   endIcon?: React.ReactNode;
   iconColor?: string;
+  nxColor?: string;
+  nxBackgroundColor?: string;
+  nxBorderColor?: string;
 }
 
 const IconWrapper = styled("span")<{ iconColor?: string }>(({ iconColor }) => ({
@@ -43,13 +46,13 @@ const StyledNxButton: any = styled(Button, {
   const variantStyles: any = {
     primary: {
       ...baseStyles,
-      backgroundColor: theme.palette.common.black,
-      color: theme.palette.common.white,
-      "&:hover": {
-        backgroundColor: theme.palette.grey[800],
-        transform: "translateY(-1px)",
-        boxShadow: theme.shadows[4],
-      },
+      // backgroundColor: theme.palette.common.black,
+      // color: theme.palette.common.white,
+      // "&:hover": {
+      //   backgroundColor: prop.nxBackgroundColor[800],
+      //   transform: "translateY(-1px)",
+      //   boxShadow: theme.shadows[4],
+      // },
       "&:active": {
         transform: "translateY(0)",
         boxShadow: theme.shadows[2],
@@ -76,16 +79,34 @@ const StyledNxButton: any = styled(Button, {
     },
     social: {
       ...baseStyles,
-      backgroundColor: theme.palette.common.white,
+      // backgroundColor: theme.palette.common.white,
+      // color: theme.palette.text.primary,
+      // border: `1px solid ${theme.palette.grey[300]}`,
+      // boxShadow: "none",
+      flexDirection: "column",
+      backgroundColor: "transparent",
       color: theme.palette.text.primary,
-      border: `1px solid ${theme.palette.grey[300]}`,
+      border: "none",
       boxShadow: "none",
-      "&:hover": {
-        backgroundColor: theme.palette.grey[50],
-        borderColor: theme.palette.grey[400],
-        transform: "translateY(-1px)",
-        boxShadow: theme.shadows[1],
+      padding: theme.spacing(1),
+      height: "auto",
+      "& .MuiButton-startIcon": {
+        margin: 0,
+        padding: theme.spacing(1.5),
+        border: `1px solid ${theme.palette.grey[300]}`,
+        borderRadius: "50%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        marginBottom: theme.spacing(1),
+        transition: theme.transitions.create(["background-color", "box-shadow"]),
       },
+      // "&:hover": {
+      //   backgroundColor: theme.palette.grey[50],
+      //   borderColor: theme.palette.grey[400],
+      //   transform: "translateY(-1px)",
+      //   boxShadow: theme.shadows[1],
+      // },
       "&:active": {
         transform: "translateY(0)",
       },
@@ -96,8 +117,10 @@ const StyledNxButton: any = styled(Button, {
     },
     outlined: {
       ...baseStyles,
-      backgroundColor: "transparent",
-      color: theme.palette.text.primary,
+      // backgroundColor: "transparent",
+      // color: theme.palette.text.primary,
+      // backgroundColor:  prop.nxBackgroundColor,
+
       border: `1px solid ${theme.palette.grey[300]}`,
       "&:hover": {
         backgroundColor: theme.palette.grey[50],
@@ -169,6 +192,9 @@ const NxButton: React.FC<NxButtonProps> = ({
   endIcon,
   iconColor,
   disabled,
+  nxColor,
+  nxBackgroundColor,
+  nxBorderColor,
   // sx,
   ...props
 }) => {
@@ -187,12 +213,19 @@ const NxButton: React.FC<NxButtonProps> = ({
       disabled={disabled || loading}
       startIcon={buttonStartIcon}
       endIcon={buttonEndIcon}
+      sx={{
+        py: 1.5,
+        fontSize: "1rem",
+        backgroundColor: nxBackgroundColor,
+        color: nxColor,
+        border: nxBorderColor ? `1px solid ${nxBorderColor}` : undefined,
+      }}
       // sx={{
       //   ...sx,
       //   "@keyframes spin": {
       //     "0%": { transform: "rotate(0deg)" },
       //     "100%": { transform: "rotate(360deg)" },
-      //   },
+      //   }, 
       // }}
       // aria-busy={loading ? "true" : undefined}
       {...props}

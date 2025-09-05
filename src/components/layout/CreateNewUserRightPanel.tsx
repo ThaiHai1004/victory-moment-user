@@ -10,43 +10,28 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { InputRounded } from "../common/InputRounded";
-
-
+import Image from "next/image";
+import NxButton from "../common/NxButton";
 
 const RightPanel = styled(Box)(({ theme }) => ({
-  position: "relative",
   display: "flex",
   flexDirection: "column",
   justifyContent: "center",
   alignItems: "center",
-  width: "70%",
+  width: "100%",
   backgroundColor: "#ffffff",
-  borderTopLeftRadius: theme.spacing(5),
-  borderBottomLeftRadius: theme.spacing(5),
   [theme.breakpoints.down("sm")]: {
     width: "100%",
     borderRadius: 0,
   },
 }));
 
-const ContentWrapper = styled(Box)(() => ({
-  width: "65%",
-}));
-
-const BlackButton = styled(Button)(({ theme }) => ({
-  backgroundColor: "#1A1A1A",
-  color: "#ffffff",
-  padding: theme.spacing(1.5, 0),
-  textTransform: "none",
-  fontSize: "1rem",
-  fontWeight: "600",
-  borderRadius: "9999px",
-  marginTop: theme.spacing(2),
-  "&:hover": {
-    backgroundColor: "#333333",
-  },
-  "&:disabled": {
-    backgroundColor: theme.palette.grey[300],
+const ContentWrapper = styled(Box)(({ theme }) => ({
+  alignItems: "center",
+  width: "40%",
+  [theme.breakpoints.down("sm")]: {
+    width: "90%",
+    borderRadius: 0,
   },
 }));
 
@@ -68,14 +53,6 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
     email: "",
     phoneNumber: "",
   });
-
-  // const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-  //   const { name, value } = event.target;
-  //   setFormState((prevState) => ({
-  //     ...prevState,
-  //     [name]: value,
-  //   }));
-  // };
 
   const handleCreateAccount = async () => {
     if (!formState.firstName || !formState.lastName || !formState.email) {
@@ -131,7 +108,10 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
     <RightPanel>
       <ContentWrapper>
         <Box>
-          <Typography variant="h4" component="h1" sx={{ fontWeight: "bold", textAlign: "center", mb: 5 }}>
+          <Box sx={{ display: "flex", justifyContent: "center" }}>
+            <Image src="/images/create-your-account.svg" alt="Logo" width={200} height={200} />
+          </Box>
+          <Typography variant="h4" component="h1" sx={{ fontWeight: "bold", textAlign: "center", mb: 3 }}>
             Create your account
           </Typography>
 
@@ -160,10 +140,17 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
               value={formState.phoneNumber}
               onChange={handleInputChange("phoneNumber")}
             />
-            
-            <BlackButton fullWidth variant="contained" size="large" onClick={handleCreateAccount} disabled={loading}>
+            <NxButton
+              variant="primary"
+              fullWidth
+              size="large"
+              onClick={handleCreateAccount}
+              disabled={loading}
+              nxColor="white"
+              nxBackgroundColor="#BB2649"
+            >
               {loading ? <CircularProgress size={24} color="inherit" /> : "Create account"}
-            </BlackButton>
+            </NxButton>
           </Stack>
         </Box>
       </ContentWrapper>

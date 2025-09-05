@@ -73,7 +73,7 @@ export const PhoneNumberInput: React.FC<PhoneNumberInputProps> = ({ prefix, phon
       <InputBase
         value={phone}
         onChange={handlePhoneChange}
-        placeholder="0123456789"
+        placeholder="Input your phone numbers"
         inputProps={{ inputMode: "numeric" }}
         sx={{ flex: 1 }}
       />

@@ -1,6 +1,5 @@
 "use client";
 
-import NxDialog from "@/components/common/NxDialog";
 import NxInput from "@/components/common/NxInput";
 import CloseIcon from "@mui/icons-material/Close";
 import PhotoCamera from "@mui/icons-material/PhotoCamera";
@@ -8,6 +7,7 @@ import { Box, Button, IconButton, Typography } from "@mui/material";
 import { useFormik } from "formik";
 import { ChangeEvent, useState } from "react";
 import * as Yup from "yup";
+import NxModal from "@/components/common/NxModal";
 
 interface VerifyAwardProps {
   open: boolean;
@@ -52,7 +52,7 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm }: VerifyAw
   };
 
   return (
-    <NxDialog
+    <NxModal
       open={open}
       onClose={onClose}
       onConfirm={formik.submitForm}
@@ -127,6 +127,6 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm }: VerifyAw
           </Box>
         </Box>
       </form>
-    </NxDialog>
+    </NxModal>
   );
 }
