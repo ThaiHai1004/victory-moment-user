@@ -16,6 +16,17 @@ import { setAccessToken } from "@/graphql/jwt/storage";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 
+const WrapperLogin = styled(Box)(({ theme }) => {
+  return {
+    display: "flex",
+    height: "100vh",
+    backgroundColor: "#ffffff",
+    [theme.breakpoints.down("sm")]: {
+      backgroundColor: "#ffffff",
+    },
+  };
+});
+
 export default function Login() {
   const router = useRouter();
   const locale = useLocale();
@@ -120,17 +131,6 @@ export default function Login() {
       toast.error((error as Error).message);
     }
   };
-
-  const WrapperLogin = styled(Box)(({ theme }) => {
-    return {
-      display: "flex",
-      height: "100vh",
-      backgroundColor: "#ffffff",
-      [theme.breakpoints.down("sm")]: {
-        backgroundColor: "#ffffff",
-      },
-    };
-  });
 
   return (
     <div>

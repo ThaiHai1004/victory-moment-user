@@ -37,7 +37,7 @@ const apolloJwtConfig: ApolloAuthConfig = {
     onError(({ graphQLErrors, networkError, operation, forward }) => {
       if (graphQLErrors) {
         const tokenData = getAccessToken();
-        console.log("tokenData", tokenData);
+        
 
         if (
           graphQLErrors.some(

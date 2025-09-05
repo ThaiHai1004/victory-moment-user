@@ -29,7 +29,6 @@ const HomeContainer = styled("div")(({ theme }) => ({
 
 export default function HomeLayout({ data }: IProps) {
   const t = useTranslations("HomePage");
-  console.log("data", data);
   const profile = useSelector((state: RootState) => state.authUser.current);
 
   return (

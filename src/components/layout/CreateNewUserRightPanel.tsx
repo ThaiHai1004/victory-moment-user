@@ -1,6 +1,6 @@
 "use client";
 
-import { setProfileCookieOnServer } from "@/app/actions";
+import { getProfileCookieOnServer, getTokenCookieOnServer, setProfileCookieOnServer } from "@/app/actions";
 import { UpdateMeInput, UserSetting } from "@/data-access/generated/controller-types";
 import { useUpdateMeMutation } from "@/features/auth/hooks/model";
 import { AccessToken, setAccessToken } from "@/graphql/jwt/storage";
@@ -12,6 +12,8 @@ import { toast } from "react-toastify";
 import { InputRounded } from "../common/InputRounded";
 import Image from "next/image";
 import NxButton from "../common/NxButton";
+import NxDialog from "../common/NxDialog";
+import WarningIcon from "../icon/WarningIcon";
 
 const RightPanel = styled(Box)(({ theme }) => ({
   display: "flex",
@@ -28,7 +30,7 @@ const RightPanel = styled(Box)(({ theme }) => ({
 
 const ContentWrapper = styled(Box)(({ theme }) => ({
   alignItems: "center",
-  width: "40%",
+  width: "30%",
   [theme.breakpoints.down("sm")]: {
     width: "90%",
     borderRadius: 0,
@@ -38,8 +40,29 @@ const ContentWrapper = styled(Box)(({ theme }) => ({
 export default function CreateNewUserRightPanel({ accessToken }: { accessToken?: AccessToken }) {
   const router = useRouter();
   const { getGraphQLErrorMessage } = useError();
+  const [isCancelDialogOpen, setCancelDialogOpen] = useState(false);
 
   const [updateMe, { loading }] = useUpdateMeMutation();
+
+  const isSocialLogin = accessToken?.authMethod !== "local";
+  useEffect(() => {
+    const fetchProfile = async () => {
+      if (!isSocialLogin) {
+        const profile = await getProfileCookieOnServer();
+        if (profile) {
+          setFormState((prevState) => ({
+            ...prevState,
+            firstName: profile.firstName || "",
+            lastName: profile.lastName || "",
+            email: profile.email || "",
+            phoneNumber: profile.phoneNumber || "",
+          }));
+        }
+      }
+    };
+
+    fetchProfile();
+  }, [isSocialLogin]);
 
   useEffect(() => {
     if (accessToken) {
@@ -60,19 +83,11 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
       return;
     }
 
-    const settings: UserSetting = {
-      language: "vi",
-      notificationEnabled: true,
-    };
-
     const form: UpdateMeInput = {
       firstName: formState.firstName,
       lastName: formState.lastName,
       email: formState.email,
-      phoneNumber: formState.phoneNumber || "",
-      avatarUrl: "https://123.png",
       firstLoginAt: new Date().toISOString(),
-      settings: settings,
     };
 
     console.log("form", form);
@@ -104,9 +119,27 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
     }));
   };
 
+  const handleConfirmCancel = () => {
+    setCancelDialogOpen(false);
+    router.push("/");
+  };
+
   return (
     <RightPanel>
       <ContentWrapper>
+        <NxButton
+          variant="outlined"
+          sx={{
+            position: "absolute",
+            top: 16,
+            right: 16,
+            textTransform: "none",
+            color: "black",
+          }}
+          onClick={() => setCancelDialogOpen(true)}
+        >
+          Close
+        </NxButton>
         <Box>
           <Box sx={{ display: "flex", justifyContent: "center" }}>
             <Image src="/images/create-your-account.svg" alt="Logo" width={200} height={200} />
@@ -139,6 +172,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
               placeholder="Enter phone number"
               value={formState.phoneNumber}
               onChange={handleInputChange("phoneNumber")}
+              disabled={!isSocialLogin}
             />
             <NxButton
               variant="primary"
@@ -154,6 +188,19 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
           </Stack>
         </Box>
       </ContentWrapper>
+      <NxDialog
+        open={isCancelDialogOpen}
+        onClose={() => setCancelDialogOpen(false)}
+        onConfim={handleConfirmCancel}
+        icon={<WarningIcon active={false} width={100} height={100} />}
+        title="Cancel Account Creation?"
+        confirmText="Confirm"
+        closeText="Close"
+      >
+        <Typography>
+          You're just a step away from sharing your victory moments. Are you sure you want to stop now?
+        </Typography>
+      </NxDialog>
     </RightPanel>
   );
 }

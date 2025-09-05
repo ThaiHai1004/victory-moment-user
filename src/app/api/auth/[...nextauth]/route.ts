@@ -47,6 +47,7 @@ const handleSocialLogin = async (provider: "linkedin" | "facebook" | "google", a
     return {
       success: true,
       isNewUser: data.isNewUser || false,
+      authMethod: data.authMethod,
       data: data,
     };
   } catch (error) {
@@ -138,6 +139,7 @@ const authOptions: NextAuthOptions = {
       return url.startsWith(baseUrl) ? url : baseUrl;
     },
     async session({ session, token }) {
+      session.authMethod = token.authMethod;
       if (token.isNewUser) {
         session.isNewUser = token.isNewUser;
       }
@@ -151,7 +153,7 @@ const authOptions: NextAuthOptions = {
           token.accessToken as string,
         );
         account.isNewUser = result?.isNewUser;
-
+        token.authMethod = result?.authMethod;
         if (result?.success && result.isNewUser) {
           token.isNewUser = true;
           const cookieStore = await cookies();
