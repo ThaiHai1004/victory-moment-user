@@ -5,6 +5,7 @@ interface InputRoundedProps {
   placeholder?: string;
   value: string;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  disaled?: boolean;
 }
 
 export const InputRounded: React.FC<InputRoundedProps> = ({
@@ -12,6 +13,7 @@ export const InputRounded: React.FC<InputRoundedProps> = ({
   placeholder = "",
   value,
   onChange,
+  disaled = false,
 }) => {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
@@ -29,6 +31,7 @@ export const InputRounded: React.FC<InputRoundedProps> = ({
         placeholder={placeholder}
         value={value}
         onChange={onChange}
+        disabled={disaled}
         style={{
           padding: "12px 20px",
           borderRadius: "9999px",
