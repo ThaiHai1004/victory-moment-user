@@ -38,7 +38,7 @@ const BottomBarContainer = styled("div")(({ theme }) => ({
     bottom: 0,
     // height: "78px",
     width: "100%",
-    zIndex: 9999,
+    // zIndex: 9999,
     display: "block",
     // background: "#ffffff",
     // boxShadow: "0 -2px 8px rgba(0,0,0,0.1)",

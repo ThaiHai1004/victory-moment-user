@@ -65,6 +65,9 @@ export default function FilterSuggestionDate() {
           sx={{
             cursor: "pointer",
             borderRadius: "12px",
+            span: {
+              padding: "0px 11px",
+            },
             ...(active === item.id && {
               color: "#BB2649",
               backgroundColor: "#E61D571A",

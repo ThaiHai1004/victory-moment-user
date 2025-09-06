@@ -9441,7 +9441,10 @@ export type GetPostPaginationQueryVariables = Exact<{
 
 export type GetPostPaginationQuery = (
   { posts: Array<(
-    { id: string, userId: string, caption: string, updatedAt: string, user: (
+    { id: string, userId: string, caption: string, updatedAt: string, award: (
+      { name: string, imageUrl?: string | null | undefined }
+      & { __typename?: 'awards' }
+    ), user: (
       { firstName?: string | null | undefined, lastName?: string | null | undefined, displayName?: string | null | undefined, avatarUrl?: string | null | undefined }
       & { __typename?: 'users' }
     ), media: Array<(
