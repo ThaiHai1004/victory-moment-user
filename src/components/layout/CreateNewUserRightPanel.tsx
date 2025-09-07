@@ -179,6 +179,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
                 formik={formik}
                 name="phoneNumber"
                 label="Phone number"
+                placeholder="Enter phone number"
                 disabled={!isSocialLogin}
                 labelColor="#777E90"
               />
