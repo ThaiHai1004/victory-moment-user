@@ -1,11 +1,13 @@
 "use client";
 
-import { GetAwardDetailDocument, RequestClaimAwardDocument } from "@/data-access/generated/controller-model-operations";
+import { GetAwardDetailDocument, RequestClaimAwardDocument, SearchAwardDocument } from "@/data-access/generated/controller-model-operations";
 import {
   GetAwardDetailQuery,
   GetAwardDetailQueryVariables,
   RequestClaimAwardMutation,
   RequestClaimAwardMutationVariables,
+  SearchAwardQuery,
+  SearchAwardQueryVariables,
 } from "@/data-access/generated/controller-types";
 import { ApolloHookCustomOptions } from "@/graphql/graphql-utils";
 import * as Apollo from "@apollo/client";
@@ -23,4 +25,9 @@ export function useRequestClaimAwardMutation(
   return Apollo.useMutation<RequestClaimAwardMutation, RequestClaimAwardMutationVariables>(RequestClaimAwardDocument, {
     ...baseOptions,
   });
+}
+export function useSearchAwardQuery(
+  options: Apollo.QueryHookOptions<SearchAwardQuery, SearchAwardQueryVariables>,
+) {
+  return Apollo.useQuery<SearchAwardQuery, SearchAwardQueryVariables>(SearchAwardDocument, options);
 }

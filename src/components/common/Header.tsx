@@ -135,6 +135,8 @@ const Header: FC = () => {
         >
           <div style={{ width: "24px", height: "24px", background: "#000" }} />{" "}
         </IconButton> */}
+        <div style={{ flexGrow: 1 }} /> {/* Đẩy SearchAppBar vào giữa */}
+        <SearchAppBar />
         <div style={{ flexGrow: 1 }} /> {/* Đẩy các phần tử sang phải */}
         <IconButton color="inherit" onClick={handleNotificationClick}>
           <Badge badgeContent={9} color="error">

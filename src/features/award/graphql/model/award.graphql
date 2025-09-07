@@ -41,3 +41,40 @@ mutation RequestClaimAward($form: RequestClaimAwardInput!) {
     message
   }
 }
+#Để tạm thời
+query SearchAward($where: awards_bool_exp!, $orderBy: [awards_order_by!], $limit: Int, $offset: Int) {
+  awards(where: $where, order_by: $orderBy, limit: $limit, offset: $offset) {
+    id
+    name # ten giai thuong
+    imageUrl # hinh anh giai thuong
+    receiverName # ten nguoi nhan giai
+    status
+    createdAt
+    updatedAt
+    createdBy
+    updatedBy
+    fileName
+    createdUser {
+      name
+    }
+    updatedUser {
+      name
+    }
+    receivers {
+      createdAt # ngay claim
+      claimStatusId
+      claimStatus {
+        id
+        name
+      }
+      receiver {
+        displayName # ten nguoi claim
+      }
+    }
+    order {
+      code
+      customerName
+      year # nam giai thuong
+    }
+  }
+}
