@@ -152,7 +152,9 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm
         fullWidth
         type="submit"
         size="large"
-        sx={{ py: 1.5, fontSize: "1rem" }}
+        // sx={{ py: 1.5, fontSize: "1rem" }}
+        nxColor="white"
+        nxBackgroundColor="#BB2649"
       >
         Save
       </NxButton>

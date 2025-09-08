@@ -5,7 +5,7 @@ import authSlice from "@/features/auth/authSlice";
 import { useNotification } from "@/features/notifications/hooks/useNotification";
 import { RootState } from "@/store/store";
 import { Notification } from "@/types/notifications/notification";
-import { AppBar, Avatar, IconButton, Toolbar, Typography } from "@mui/material";
+import { AppBar, Avatar, Box, IconButton, Toolbar, Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
@@ -14,6 +14,7 @@ import { useDispatch, useSelector } from "react-redux";
 import NotificationIcon from "../icon/NotificationIcon";
 import NotificationMenu from "./NotificationMenu";
 import ProfileMenu from "./ProfileMenu";
+
 import NxDialog from "./NxDialog";
 import WarningIcon from "../icon/WarningIcon";
 
@@ -21,8 +22,38 @@ const AppBarHeader = styled(AppBar)(({ theme }) => ({
   background: "#ffff",
   borderBottom: "1px solid #E5E7EB",
   [theme.breakpoints.down("sm")]: {
+    // display: "none",
+  },
+}));
+
+const StyledToolbar = styled(Toolbar)(({ theme }) => ({
+  display: "flex",
+  justifyContent: "flex-end",
+  [theme.breakpoints.down("sm")]: {
+    justifyContent: "space-between",
+  },
+}));
+
+const MobileBox = styled(Box)(({ theme }) => ({
+  display: "none",
+  [theme.breakpoints.down("sm")]: {
+    display: "flex",
+    alignItems: "center",
+  },
+}));
+
+const DesktopBox = styled(Box)(({ theme }) => ({
+  display: "flex",
+  alignItems: "center",
+  [theme.breakpoints.down("md")]: {
     display: "none",
   },
+}));
+
+const RightIconsContainer = styled(Box)(({ theme }) => ({
+  display: "flex",
+  alignItems: "center",
+  gap: theme.spacing(1),
 }));
 
 const PAGE_SIZE = 6;
@@ -39,7 +70,6 @@ const Header: FC = () => {
   const { data: notificationData } = useNotification({});
 
   const [isLogoutDialogOpen, setLogoutDialogOpen] = useState(false);
-
 
   useEffect(() => {
     if (notificationData?.notification_users) {
@@ -87,7 +117,6 @@ const Header: FC = () => {
     handleProfileMenuClose();
   };
 
-
   const handleConfirmLogout = async () => {
     setLogoutDialogOpen(false);
     const handleLocalLogout = async () => {
@@ -113,9 +142,18 @@ const Header: FC = () => {
     handleProfileMenuClose();
   };
 
+  const handleMobileAvatarClick = () => {
+    router.push("/settings/personal");
+  };
+
   return (
     <AppBarHeader position="static" elevation={0}>
-      <Toolbar>
+      <StyledToolbar>
+        <MobileBox>
+          <IconButton color="inherit" sx={{ ml: 1 }} onClick={handleMobileAvatarClick}>
+            <Avatar src={profile?.avatarUrl ?? "images/avatar-default.png"} />
+          </IconButton>
+        </MobileBox>
         {/* <Search>
           <SearchIconWrapper>
             <SearchIcon />
@@ -132,12 +170,20 @@ const Header: FC = () => {
         >
           <div style={{ width: "24px", height: "24px", background: "#000" }} />{" "}
         </IconButton> */}
-        <div style={{ flexGrow: 1 }} />
-        <NotificationIcon
-          active={false}
-          badgeContent={notifications.length}
-          onClick={handleNotificationClick}
-        ></NotificationIcon>
+        {/* <div style={{ flexGrow: 1 }} /> */}
+        <RightIconsContainer>
+          <NotificationIcon
+            active={false}
+            badgeContent={notifications.length}
+            onClick={handleNotificationClick}
+          ></NotificationIcon>
+          <DesktopBox>
+            <IconButton color="inherit" sx={{ ml: 1 }} onClick={handleAvatarClick}>
+              <Avatar src={profile?.avatarUrl ?? "images/avatar-default.png"} />
+            </IconButton>
+          </DesktopBox>
+        </RightIconsContainer>
+
         <NotificationMenu
           anchorEl={notificationAnchorEl}
           open={openNotification}
@@ -148,9 +194,7 @@ const Header: FC = () => {
           limit={5}
           offset={offset}
         />
-        <IconButton color="inherit" sx={{ ml: 1 }} onClick={handleAvatarClick}>
-          <Avatar src={profile?.avatarUrl ?? "images/avatar-default.png"} />
-        </IconButton>
+
         <ProfileMenu
           anchorEl={profileAnchorEl}
           open={openProfile}
@@ -158,7 +202,7 @@ const Header: FC = () => {
           onProfileClick={handleProfile}
           onLogoutClick={handleLogoutClick}
         />
-      </Toolbar>
+      </StyledToolbar>
       <NxDialog
         open={isLogoutDialogOpen}
         onClose={() => setLogoutDialogOpen(false)}
@@ -168,9 +212,7 @@ const Header: FC = () => {
         confirmText="Log out"
         closeText="Cancel"
       >
-        <Typography>
-          Are you sure you want to logout?
-        </Typography>
+        <Typography>Are you sure you want to logout?</Typography>
       </NxDialog>
     </AppBarHeader>
   );

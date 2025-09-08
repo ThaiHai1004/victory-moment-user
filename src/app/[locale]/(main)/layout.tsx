@@ -137,7 +137,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
       <LayoutContainer>
         <Box sx={{ display: "flex" }}>
           <Sidebar open={open} onToggle={handleToggle} />
-          <Box>
+          <Box sx={{ display: open ? "block" : "none" }}>
             <Panel
               selectedItem={selectedItem}
               setSelectedItem={setSelectedItem}
