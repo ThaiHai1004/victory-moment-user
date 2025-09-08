@@ -31,6 +31,8 @@ import ProfileMenu from "./ProfileMenu";
 import { useNotification } from "@/features/notifications/hooks/useNotification";
 import { Notification } from "@/types/notifications/notification";
 import NotificationIcon from "../icon/NotificationIcon";
+import NxDialog from "./NxDialog";
+import WarningIcon from "../icon/WarningIcon";
 
 const AppBarHeader = styled(AppBar)(({ theme }) => ({
   [theme.breakpoints.down("sm")]: {
@@ -50,6 +52,9 @@ const Header: FC = () => {
   const [hasMore, setHasMore] = useState(true);
 
   const { data: notificationData } = useNotification({});
+
+  const [isLogoutDialogOpen, setLogoutDialogOpen] = useState(false);
+
 
   useEffect(() => {
     if (notificationData?.notification_users) {
@@ -92,8 +97,14 @@ const Header: FC = () => {
     router.push("/settings/personal");
     handleProfileMenuClose();
   };
+  const handleLogoutClick = () => {
+    setLogoutDialogOpen(true);
+    handleProfileMenuClose();
+  };
 
-  const handleLogout = async () => {
+
+  const handleConfirmLogout = async () => {
+    setLogoutDialogOpen(false);
     const handleLocalLogout = async () => {
       dispatch(authSlice.actions.logout());
       await deleteProfileCookie();
@@ -137,7 +148,11 @@ const Header: FC = () => {
           <div style={{ width: "24px", height: "24px", background: "#000" }} />{" "}
         </IconButton> */}
         <div style={{ flexGrow: 1 }} /> {/* Đẩy các phần tử sang phải */}
-        <NotificationIcon active={false} badgeContent={notifications.length} onClick={handleNotificationClick}></NotificationIcon>
+        <NotificationIcon
+          active={false}
+          badgeContent={notifications.length}
+          onClick={handleNotificationClick}
+        ></NotificationIcon>
         <NotificationMenu
           anchorEl={notificationAnchorEl}
           open={openNotification}
@@ -156,9 +171,22 @@ const Header: FC = () => {
           open={openProfile}
           onClose={handleProfileMenuClose}
           onProfileClick={handleProfile}
-          onLogoutClick={handleLogout}
+          onLogoutClick={handleLogoutClick}
         />
       </Toolbar>
+      <NxDialog
+        open={isLogoutDialogOpen}
+        onClose={() => setLogoutDialogOpen(false)}
+        onConfim={handleConfirmLogout}
+        icon={<WarningIcon active={false} width={100} height={100} />}
+        title="Confirm Logout"
+        confirmText="Logout"
+        closeText="Cancel"
+      >
+        <Typography>
+          Are you sure you want to logout?
+        </Typography>
+      </NxDialog>
     </AppBarHeader>
   );
 };
