@@ -42,14 +42,11 @@ type LayoutContentProps = {
 const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open }) => ({
   display: "flex",
   backgroundColor: "#f5f5f5",
+  height: "100vh",
   "& > div": {
     width: "100%",
     boxSizing: "border-box",
   },
-  ...(!open && {
-    width: "calc(100wh - 240)",
-    marginLeft: 240,
-  }),
   [theme.breakpoints.down("sm")]: {
     marginLeft: 0,
   },
