@@ -6,19 +6,19 @@ import { getAccessToken } from "@/graphql/jwt/storage";
 import { SessionProvider } from "next-auth/react";
 import React, { useEffect } from "react";
 import { styled } from "@mui/material/styles";
-import { Box } from "@mui/material";
 
 interface AuthProviderProps {
   children: React.ReactNode;
 }
 
-const LayoutContainer = styled(Box)(({ theme }) => ({
+const LayoutContainer = styled("div")(({ theme }) => ({
+  // height: "calc(100vh -)",
   [theme.breakpoints.down("sm")]: {
-    paddingBottom: "60px",
+    paddingBottom: "80px",
   },
-  "@media (max-width:390px)": {
-    paddingBottom: "100px",
-  },
+  // "@media (max-width:390px)": {
+  //   paddingBottom: "100px",
+  // },
 }));
 
 export function AuthProvider({ children }: AuthProviderProps) {

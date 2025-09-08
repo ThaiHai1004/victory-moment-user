@@ -188,6 +188,8 @@ export default function CongratulationsPage() {
           <PostPreview
             description={editorContent}
             thumbnail={images && images[0] ? window.URL.createObjectURL(images[0] as File) : ""}
+            imgAward={claimedAward?.awards_by_pk?.imageUrl || ""}
+            awardName={claimedAward?.awards_by_pk?.name || ""}
           />
           <PostPreviewActions>
             <Button

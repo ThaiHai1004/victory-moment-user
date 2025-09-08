@@ -21,19 +21,37 @@ import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import { ReactNode, useEffect, useState } from "react";
 
-const LayoutContainer = styled("div")(({}) => ({
+const LayoutContainer = styled("div")(() => ({
   display: "flex",
-  minHeight: "100vh",
   backgroundColor: "#f5f5f5",
 }));
 
-const LayoutContent = styled("div")(({}) => ({
+// const LayoutContent = styled("div")(({ theme }) => ({
+//   display: "flex",
+//   backgroundColor: "#f5f5f5",
+//   "& > div": {
+//     width: "100%",
+//     boxSizing: "border-box",
+//   },
+// }));
+
+type LayoutContentProps = {
+  open: boolean;
+};
+
+const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open }) => ({
   display: "flex",
-  height: "calc(100vh - 64px)",
   backgroundColor: "#f5f5f5",
   "& > div": {
     width: "100%",
     boxSizing: "border-box",
+  },
+  ...(!open && {
+    width: "calc(100wh - 240)",
+    marginLeft: 240,
+  }),
+  [theme.breakpoints.down("sm")]: {
+    marginLeft: 0,
   },
 }));
 
@@ -118,7 +136,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   };
 
   return (
-    <>
+    <div>
       <LayoutContainer>
         <Box sx={{ display: "flex" }}>
           <Sidebar open={open} onToggle={handleToggle} />
@@ -135,10 +153,10 @@ export default function MainLayout({ children }: { children: ReactNode }) {
         </Box>
         <MainContent sidebarOpen={sidebarOpen} open={open} selectedItem={selectedItem}>
           <Header />
-          <LayoutContent>{children}</LayoutContent>
+          <LayoutContent open={open}>{children}</LayoutContent>
         </MainContent>
       </LayoutContainer>
       <BottomBar />
-    </>
+    </div>
   );
 }

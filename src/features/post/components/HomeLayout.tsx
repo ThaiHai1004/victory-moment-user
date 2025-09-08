@@ -5,7 +5,6 @@ import { Box, Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import { useSelector } from "react-redux";
-import Banner from "./Banner";
 import FilterSuggestionDate from "./FilterSuggestionDate";
 import Posts from "./Posts";
 import { Posts as PostType } from "@/data-access/generated/controller-types";
@@ -14,8 +13,8 @@ type IProps = {
   data: PostType[];
 };
 
-const HomeContainer = styled("div")(({ theme }) => ({
-  width: "60%",
+const HomeContainer = styled(Box)(({ theme }) => ({
+  width: "40%",
   display: "block",
   marginLeft: "auto",
   marginRight: "auto",
@@ -38,6 +37,7 @@ export default function HomeLayout({ data }: IProps) {
           variant="h4"
           sx={{
             fontWeight: 550,
+            fontSize: "34px",
             mb: 4,
             mt: {
               sm: 2,
@@ -49,7 +49,9 @@ export default function HomeLayout({ data }: IProps) {
           {`${t("welcome")}${Boolean(profile?.displayName) ? `, ${profile?.displayName}` : ""}`}
         </Typography>
         <FilterSuggestionDate />
-        <Banner />
+        {/* <Box sx={{ display: "flex" }}>
+          <Banner />
+        </Box> */}
         <Posts data={data} />
       </HomeContainer>
     </Box>

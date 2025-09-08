@@ -4,10 +4,38 @@ import { useClaimAward } from "@/features/award/hooks/useClaimAward";
 import useError from "@/hooks/useError";
 import { ClaimStatus } from "@/types/models/claim";
 import { Close as CloseIcon, EmojiEvents as TrophyIcon } from "@mui/icons-material";
-import { alpha, Box, Chip, Container, IconButton, Paper, styled, Theme, Tooltip, Typography } from "@mui/material";
-import { useLocale } from "next-intl";
+import {
+  alpha,
+  Box,
+  Button,
+  Chip,
+  Container,
+  IconButton,
+  Paper,
+  styled,
+  Theme,
+  Tooltip,
+  Typography,
+} from "@mui/material";
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { useMemo, useState } from "react";
+import dynamic from "next/dynamic";
+import UploadImages from "../common/UploadImages";
+import { COLOR_PRIMARY } from "@/utils/theme";
+import PostPreview from "@/features/post/components/PostPreview";
+import { toast } from "react-toastify";
+import { ROUTER_HOME, ROUTER_MY_CORNER } from "@/types/models/path";
+import { useCreatePostMutation } from "@/features/post/hooks/model";
+import { useGeneratedSignedUrlMutation } from "@/features/settings/hooks/model";
+import useUploadMultipleFiles from "@/hooks/useUploadFiles";
+import { withMutation } from "@/graphql/graphql-utils";
+import { useRouter } from "next/navigation";
+import { ReferenceFile } from "@/data-access/generated/controller-types";
+
+const NxEditor = dynamic(() => import("../common/NxEditor"), {
+  ssr: false,
+});
 
 // Define interface for rewardData prop
 interface RewardData {
@@ -21,20 +49,19 @@ interface RewardData {
 
 // Define props interface for AwardDetail
 interface AwardDetailProps {
-  onClose?: () => void;
   rewardData?: RewardData;
   id?: string;
 }
 
 // Styled Components
 const MainContainer = styled(Box)(({ theme }: { theme: Theme }) => ({
-  backgroundImage: `url(${"/images/corner-bg.jpg"})`,
+  backgroundImage: `url(${"/images/corner-bg.svg"})`,
   backgroundSize: "cover",
   backgroundRepeat: "no-repeat",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  padding: theme.spacing(3),
+  padding: theme.spacing(4.5),
   position: "relative",
   overflow: "hidden",
   [theme.breakpoints.down("md")]: {
@@ -43,6 +70,9 @@ const MainContainer = styled(Box)(({ theme }: { theme: Theme }) => ({
   [theme.breakpoints.down("sm")]: {
     padding: theme.spacing(1),
     minHeight: "100vh",
+    ".ql-toolbar.ql-snow": {
+      border: "none !important",
+    },
   },
 }));
 
@@ -63,7 +93,7 @@ const StyledContainer = styled(Container)(({ theme }: { theme: Theme }) => ({
 }));
 
 const GlassCard = styled(Paper)(({ theme }: { theme: Theme }) => ({
-  backgroundColor: "transparent",
+  backgroundColor: "rgba(255, 255, 255, 0.6)",
   backdropFilter: "blur(3px)",
   border: `1px solid #FFFFFF`,
   borderRadius: "32px",
@@ -76,6 +106,7 @@ const GlassCard = styled(Paper)(({ theme }: { theme: Theme }) => ({
   [theme.breakpoints.down("sm")]: {
     borderRadius: "16px",
     margin: theme.spacing(1),
+    marginBottom: "24px !important",
   },
 }));
 
@@ -179,6 +210,13 @@ const TrophyImageBox = styled(Box)(({ theme }: { theme: Theme }) => ({
   },
 }));
 
+const ImageCup = styled(Image)(({ theme }) => ({
+  [theme.breakpoints.down("sm")]: {
+    height: 150,
+    width: 150,
+  },
+}));
+
 const YearText = styled(Typography)(({ theme }: { theme: Theme }) => ({
   color: "#bb2649",
   backgroundColor: "#F8E9ED",
@@ -221,6 +259,19 @@ const StatusBox = styled(Box)(({ theme }: { theme: Theme }) => ({
   },
 }));
 
+export const PostPreviewActions = styled(Box)(({ theme }) => ({
+  display: "flex",
+  justifyContent: "center",
+  gap: 20,
+  padding: "10px 14px",
+  [theme.breakpoints.down("sm")]: {
+    display: "flex",
+    justifyContent: "space-between",
+    gap: 2,
+    padding: "10px 14px",
+  },
+}));
+
 const StatusText = styled(Typography)(({ theme }: { theme: Theme }) => ({
   color: "#141718",
   fontWeight: 600,
@@ -230,10 +281,52 @@ const StatusText = styled(Typography)(({ theme }: { theme: Theme }) => ({
   },
 }));
 
-export default function CornerDetail({ onClose, id = "" }: AwardDetailProps) {
-  const currentLocale = useLocale();
-  const [imageError, setImageError] = useState<boolean>(false);
+const NutOne = styled("img")(({ theme }: { theme: Theme }) => ({
+  width: 15,
+  height: 65,
+  zIndex: 9,
+  position: "absolute",
+  top: "-16px",
+  left: "35px",
+  [theme.breakpoints.down("sm")]: {
+    width: 10,
+    height: 45,
+    top: "-35px",
+    left: "35px",
+  },
+  "@media (max-width:390px)": {},
+}));
 
+const NutTwo = styled("img")(({ theme }: { theme: Theme }) => ({
+  width: 15,
+  height: 65,
+  zIndex: 9,
+  position: "absolute",
+  top: "-16px",
+  right: "35px",
+  [theme.breakpoints.down("sm")]: {
+    width: 10,
+    height: 45,
+    top: "-35px",
+    right: "35px",
+  },
+  "@media (max-width:390px)": {},
+}));
+
+export default function CornerDetail({ id = "" }: AwardDetailProps) {
+  const t = useTranslations("common");
+  const currentLocale = useLocale();
+  const router = useRouter();
+  const [imageError, setImageError] = useState<boolean>(false);
+  const [editorContent, setEditorContent] = useState<string>("<p></p>");
+  const [images, setImages] = useState<(File | string)[]>([]);
+  const [isPreview, setIsPreview] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(false);
+
+  const [createPostMutation] = useCreatePostMutation();
+  const [generatedSignedUrl] = useGeneratedSignedUrlMutation();
+  const { uploadFiles } = useUploadMultipleFiles();
+  const { catchError, getGraphQLErrorMessage } = useError();
   const { data: claimAwardData } = useClaimAward({
     awardId: id,
   });
@@ -246,13 +339,85 @@ export default function CornerDetail({ onClose, id = "" }: AwardDetailProps) {
       : claimAwardData?.awards_by_pk?.receivers[0].claimStatus?.name.en;
   }, [claimAwardData?.awards_by_pk]);
 
-  const { catchError, getGraphQLErrorMessage } = useError();
+  const handleContentChange = (content: string) => {
+    setEditorContent(content);
+  };
+
+  const handlePreview = () => {
+    setIsPreview(true);
+  };
+
+  const handleEdit = () => {
+    setIsPreview(false);
+  };
+
+  const handlePost = async () => {
+    setLoading(true);
+    const tempFileImages = images.filter((item) => typeof item !== "string");
+    let uploadedImageUrls: string[] = [];
+    let uploadedImage: ReferenceFile[] = [];
+    if (tempFileImages.length !== 0) {
+      const results = await withMutation(generatedSignedUrl)({
+        variables: {
+          data: { objects: tempFileImages.map((file) => `award/${file.name}`) },
+        },
+      });
+
+      if (results.generateSignedUrl?.urls?.length) {
+        const uploadPromises = results.generateSignedUrl.urls.map(async (urlObj, index) => {
+          const download_url = urlObj?.download;
+          const selectedImage = tempFileImages[index];
+
+          return uploadFiles(download_url!, [selectedImage as File])
+            .then((result) => {
+              return result[0];
+            })
+            .catch((err) => {
+              toast.error(catchError(err));
+
+              return;
+            });
+        });
+        uploadedImageUrls = (await Promise.all(uploadPromises)).filter(Boolean) as string[];
+        uploadedImage = uploadedImageUrls.map((url, index) => ({
+          url: url,
+          name: tempFileImages[index]?.name || `file_${index}`,
+          mimeType: tempFileImages[index]?.type || "image/png",
+          size: tempFileImages[index]?.size || 0,
+        }));
+      }
+    }
+
+    await withMutation(createPostMutation)({
+      variables: {
+        form: {
+          awardId: id as string,
+          caption: editorContent,
+          privacyId: "private",
+          media: uploadedImage,
+        },
+      },
+    })
+      .then(async (result) => {
+        toast.success(result.createPost.message);
+        setLoading(false);
+        router.push(ROUTER_HOME);
+      })
+      .catch((err) => {
+        toast.error(getGraphQLErrorMessage(err));
+        setLoading(false);
+      });
+  };
 
   return (
     <MainContainer>
       <StyledContainer>
         <GlassCard elevation={0}>
-          <CloseButton onClick={onClose}>
+          <CloseButton
+            onClick={() => {
+              router.push(ROUTER_MY_CORNER);
+            }}
+          >
             <CloseIcon />
           </CloseButton>
 
@@ -261,7 +426,7 @@ export default function CornerDetail({ onClose, id = "" }: AwardDetailProps) {
               <GoldenRing elevation={0}>
                 <TrophyImageBox>
                   {claimAwardData?.awards_by_pk?.imageUrl && !imageError ? (
-                    <Image
+                    <ImageCup
                       src={claimAwardData?.awards_by_pk?.imageUrl ?? "/images/cup.png"}
                       alt="Trophy"
                       width={200}
@@ -312,6 +477,123 @@ export default function CornerDetail({ onClose, id = "" }: AwardDetailProps) {
               </Tooltip>
             </StatusBox>
           </ContentBox>
+        </GlassCard>
+
+        <Box sx={{ position: "relative" }}>
+          <NutOne src="/images/nut.svg" alt="nut1" />
+          <NutTwo src="/images/nut.svg" alt="nut2" />
+        </Box>
+
+        <GlassCard elevation={0} sx={{ mt: 4, backgroundColor: "rgba(255, 255, 255, 0.8)" }}>
+          {isPreview ? (
+            <Box sx={{ padding: "10px 14px" }}>
+              <PostPreview
+                fullWidth={true}
+                description={editorContent}
+                thumbnail={images && images[0] ? window.URL.createObjectURL(images[0] as File) : ""}
+                imgAward={claimAwardData?.awards_by_pk?.imageUrl || ""}
+                awardName={claimAwardData?.awards_by_pk?.name || ""}
+              />
+            </Box>
+          ) : (
+            <Box>
+              <NxEditor initialContent={editorContent} onChange={handleContentChange} isCustomerBg={true} />
+              <Box sx={{ padding: "10px 14px" }}>
+                <UploadImages
+                  values={images}
+                  onChange={(values: (File | string)[]) => {
+                    setImages(values);
+                  }}
+                />
+              </Box>
+            </Box>
+          )}
+          {isPreview ? (
+            <PostPreviewActions>
+              <Button
+                loading={loading}
+                disabled={loading}
+                variant="outlined"
+                sx={{
+                  borderRadius: "50px",
+                  textTransform: "none",
+                  "@media (max-width:390px)": {
+                    px: 8,
+                  },
+                  "@media (max-width:600px)": {
+                    px: 8.7,
+                  },
+                  px: 10.5,
+                  fontWeight: 600,
+                }}
+                onClick={handleEdit}
+              >
+                {t("edit")}
+              </Button>
+              <Button
+                loading={loading}
+                disabled={loading}
+                variant="contained"
+                sx={{
+                  borderRadius: "50px",
+                  textTransform: "none",
+                  "@media (max-width:390px)": {
+                    px: 8,
+                  },
+                  "@media (max-width:600px)": {
+                    px: 8.7,
+                  },
+                  px: 10.5,
+                  fontWeight: 600,
+                  backgroundColor: COLOR_PRIMARY,
+                }}
+                onClick={handlePost}
+              >
+                {t("post")}
+              </Button>
+            </PostPreviewActions>
+          ) : (
+            <PostPreviewActions>
+              <Button
+                variant="outlined"
+                startIcon={<Image src="/images/AI_Chatbot.svg" alt="AI Chatbot" width={20} height={20} />}
+                sx={{
+                  borderRadius: "50px",
+                  textTransform: "none",
+                  "@media (max-width:390px)": {
+                    paddingLeft: "24px !important",
+                    paddingRight: "24px !important",
+                  },
+                  "@media (max-width:600px)": {
+                    px: 5,
+                  },
+                  px: 10.5,
+                  fontWeight: 500,
+                }}
+              >
+                Rewrite with AI
+              </Button>
+              <Button
+                variant="contained"
+                sx={{
+                  borderRadius: "50px",
+                  textTransform: "none",
+                  "@media (max-width:390px)": {
+                    px: 1,
+                  },
+                  "@media (max-width:600px)": {
+                    px: 5,
+                  },
+                  px: 10.5,
+                  fontWeight: 600,
+                  backgroundColor: COLOR_PRIMARY,
+                }}
+                onClick={handlePreview}
+              >
+                {t("preview")}
+              </Button>
+            </PostPreviewActions>
+          )}
         </GlassCard>
       </StyledContainer>
     </MainContainer>

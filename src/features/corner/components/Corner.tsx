@@ -53,7 +53,13 @@ export default function Corner() {
       ) : (
         <CornerContainer>
           <Box
-            sx={{ display: "flex", alignItems: "center", mt: { sm: 0, xs: 2 }, mb: { xs: 2 }, backgroundColor: "#fff" }}
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              mt: { sm: 0, xs: 1 },
+              mb: { xs: 2 },
+              backgroundColor: "#fff",
+            }}
           >
             <Typography
               variant="h4"
