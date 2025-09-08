@@ -61,6 +61,7 @@ export async function setCookieTokenOnServer(data: any) {
         refresh_token: data.refreshToken,
         expires_in: data.expiresIn,
         isNewUser: data.isNewUser,
+        authMethod: data.authMethod,
       }),
       httpOnly: true,
       secure: true,
@@ -78,4 +79,10 @@ export async function getTokenCookieOnServer() {
   const cookieStore = await cookies();
   const accessToken = cookieStore.get(CookiesKey.AccessToken)?.value || "";
   return accessToken ? JSON.parse(accessToken) : null;
+}
+
+export async function getProfileCookieOnServer() {
+  const cookieStore = await cookies();
+  const profile = cookieStore.get(CookiesKey.AuthUser)?.value || "";
+  return profile ? JSON.parse(profile) : null;
 }

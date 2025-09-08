@@ -1,14 +1,18 @@
 "use client";
 
-import { SvgIcon, SvgIconProps } from "@mui/material";
+import { Badge, IconButton, IconButtonProps, SvgIcon, SvgIconProps } from "@mui/material";
 
-interface NotificationIconProps extends SvgIconProps {
+
+interface NotificationIconProps extends Omit<IconButtonProps, "children"> {
   active?: boolean;
+  badgeContent?: number;
+  svgProps?: SvgIconProps;
 }
 
-function NotificationIcon({ active = false, ...props }: NotificationIconProps) {
-  return (
-    <SvgIcon {...props}>
+
+function NotificationIcon({ active = false, badgeContent = 0, svgProps, ...props }: NotificationIconProps) {
+  const CustomIcon = (
+    <SvgIcon {...svgProps}>
       {active ? (
         <></>
       ) : (
@@ -27,6 +31,17 @@ function NotificationIcon({ active = false, ...props }: NotificationIconProps) {
         </svg>
       )}
     </SvgIcon>
+  );
+  return (
+    <IconButton color="inherit" {...props}>
+      {badgeContent > 0 ? (
+        <Badge badgeContent={badgeContent} color="error">
+          {CustomIcon}
+        </Badge>
+      ) : (
+        CustomIcon
+      )}
+    </IconButton>
   );
 }
 

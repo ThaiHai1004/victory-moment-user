@@ -1,8 +1,35 @@
 "use client";
 
-import { Box, Button, CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle } from "@mui/material";
+import { Box, Button, CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle, styled } from "@mui/material";
 import NxButton from "./NxButton";
 import { ReactNode } from "react";
+
+const StyledDialog = styled(Dialog)(({ theme }) => ({
+  "& .MuiDialog-paper": {
+    borderRadius: theme.spacing(3),
+    width: "90%",
+    [theme.breakpoints.up("sm")]: {
+      width: "70%",
+    },
+    [theme.breakpoints.up("md")]: {
+      width: "50%",
+    },
+    [theme.breakpoints.up("lg")]: {
+      width: "30%",
+    },
+  },
+}));
+
+const StyledDialogActions = styled(DialogActions)(({ theme }) => ({
+  justifyContent: "center",
+  padding: theme.spacing(2),
+  gap: theme.spacing(2),
+  flexDirection: "column",
+  [theme.breakpoints.up("sm")]: {
+    flexDirection: "row",
+  },
+}));
+
 
 export interface MxDialogBaseProps {
   open: boolean;
@@ -28,7 +55,7 @@ export default function NxDialog({
   loading = false,
 }: MxDialogBaseProps) {
   return (
-    <Dialog
+    <StyledDialog
       open={open}
       onClose={onClose}
       maxWidth={false}
@@ -46,14 +73,23 @@ export default function NxDialog({
         </DialogTitle>
       )}
       <DialogContent sx={{ textAlign: "center" }}>{children}</DialogContent>
-      <DialogActions sx={{ justifyContent: "center", p: 2, gap: 2 }}>
-        <NxButton variant="outlined" type="submit" size="large" nxColor="black" fullWidth>
+      <StyledDialogActions sx={{ justifyContent: "center", p: 2, gap: 2 }}>
+        <NxButton variant="outlined" type="submit" size="large" nxColor="black" fullWidth onClick={onClose}>
           {closeText}
         </NxButton>
-        <NxButton variant="primary" type="submit" size="large" nxColor="white" nxBackgroundColor="#BB2649" fullWidth>
+        <NxButton
+          variant="primary"
+          type="submit"
+          size="large"
+          nxColor="white"
+          nxBackgroundColor="#BB2649"
+          fullWidth
+          onClick={onConfim}
+          disabled={loading}
+        >
           {confirmText}
         </NxButton>
-      </DialogActions>
-    </Dialog>
+      </StyledDialogActions>
+    </StyledDialog>
   );
 }

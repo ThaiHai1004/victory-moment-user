@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { Box, Button, Grid, Stack, TextField, Typography } from '@mui/material';
-import { useEffect, useRef, useState } from 'react';
+import { Box, Button, Grid, Stack, TextField, Typography } from "@mui/material";
+import { useEffect, useRef, useState } from "react";
 
 type IProps = {
   phoneValue: string;
@@ -9,7 +9,7 @@ type IProps = {
 };
 
 const VerificationCode = ({ handleVerifyOTP, phoneValue }: IProps) => {
-  const [code, setCode] = useState<string[]>(Array(6).fill(''));
+  const [code, setCode] = useState<string[]>(Array(6).fill(""));
   const [timer, setTimer] = useState<number>(39);
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
@@ -26,8 +26,8 @@ const VerificationCode = ({ handleVerifyOTP, phoneValue }: IProps) => {
       const newCode = [...code];
       newCode[index] = value.slice(-1);
       setCode(newCode);
-      if (newCode.every((it) => it !== '')) {
-        handleVerifyOTP(newCode.join(''));
+      if (newCode.every((it) => it !== "")) {
+        handleVerifyOTP(newCode.join(""));
         return;
       }
 
@@ -39,27 +39,27 @@ const VerificationCode = ({ handleVerifyOTP, phoneValue }: IProps) => {
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>, index: number) => {
-    if (e.key === 'Backspace' && !code[index] && index > 0) {
+    if (e.key === "Backspace" && !code[index] && index > 0) {
       inputRefs.current[index - 1]?.focus();
     }
   };
 
   const resendCode = () => {
     setTimer(39);
-    setCode(Array(6).fill(''));
+    setCode(Array(6).fill(""));
     inputRefs.current[0]?.focus();
   };
 
   return (
     <Box
       sx={{
-        height: '100vh',
+        height: "100vh",
         px: 2,
-        bgcolor: 'white',
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        position: 'relative',
+        bgcolor: "white",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        position: "relative",
       }}
     >
       {/* Language Toggle */}
@@ -99,14 +99,18 @@ const VerificationCode = ({ handleVerifyOTP, phoneValue }: IProps) => {
                 inputRef={(el) => (inputRefs.current[index] = el)}
                 value={digit}
                 onChange={(e) => handleChange(e, index)}
+                sx={{
+                  width: { xs: 40, sm: 48 },
+                  height: { xs: 40, sm: 48 },
+                  "& .MuiInputBase-input": {
+                    textAlign: "center",
+                    fontSize: 22,
+                    height: "100%",
+                    boxSizing: "border-box",
+                  },
+                }}
                 inputProps={{
                   maxLength: 1,
-                  style: {
-                    textAlign: 'center',
-                    fontSize: 22,
-                    width: 48,
-                    height: 48,
-                  },
                   onKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => handleKeyDown(e, index),
                 }}
               />
@@ -116,13 +120,13 @@ const VerificationCode = ({ handleVerifyOTP, phoneValue }: IProps) => {
 
         {/* Timer */}
         <Typography variant="body2" color="text.secondary">
-          00:{String(timer).padStart(2, '0')}
+          00:{String(timer).padStart(2, "0")}
         </Typography>
 
         {/* Resend */}
         <Typography variant="body2" color="#141718">
-          Didn’t get the code?{' '}
-          <Button variant="text" size="small" onClick={resendCode} sx={{ textTransform: 'none', color: '#0065FF' }}>
+          Didn’t get the code?{" "}
+          <Button variant="text" size="small" onClick={resendCode} sx={{ textTransform: "none", color: "#0065FF" }}>
             <strong>Send again</strong>
           </Button>
         </Typography>

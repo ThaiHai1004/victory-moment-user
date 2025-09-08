@@ -121,6 +121,37 @@ export const GetPersonalAwardDocument = gql`
 }
     `;
 export type GetPersonalAwardQueryResult = Apollo.QueryResult<gqlTypes.GetPersonalAwardQuery, gqlTypes.GetPersonalAwardQueryVariables>;
+export const GetNotificationUserPaginationDocument = gql`
+    query GetNotificationUserPagination($where: notification_users_bool_exp!, $order_by: [notification_users_order_by!], $offset: Int, $limit: Int) {
+  notification_users(
+    where: $where
+    order_by: $order_by
+    offset: $offset
+    limit: $limit
+  ) {
+    id
+    status
+    title
+    subtitle
+    image
+    content
+    target
+    notificationType
+    senderId
+    referenceId
+    referenceTo
+    sendTime
+    icon
+    metadata
+  }
+  notification_users_aggregate(where: $where) {
+    aggregate {
+      count
+    }
+  }
+}
+    `;
+export type GetNotificationUserPaginationQueryResult = Apollo.QueryResult<gqlTypes.GetNotificationUserPaginationQuery, gqlTypes.GetNotificationUserPaginationQueryVariables>;
 export const CreatePostDocument = gql`
     mutation CreatePost($form: CreatePostInput!) {
   createPost(form: $form) {

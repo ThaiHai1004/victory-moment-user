@@ -24,10 +24,13 @@ import {
 import { styled } from "@mui/material/styles";
 import { signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import React, { FC, MouseEvent, useState } from "react";
+import React, { FC, MouseEvent, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import NotificationMenu from "./NotificationMenu";
 import ProfileMenu from "./ProfileMenu";
+import { useNotification } from "@/features/notifications/hooks/useNotification";
+import { Notification } from "@/types/notifications/notification";
+import NotificationIcon from "../icon/NotificationIcon";
 
 const AppBarHeader = styled(AppBar)(({ theme }) => ({
   [theme.breakpoints.down("sm")]: {
@@ -35,10 +38,33 @@ const AppBarHeader = styled(AppBar)(({ theme }) => ({
   },
 }));
 
+const PAGE_SIZE = 6;
+
 const Header: FC = () => {
   const dispatch = useDispatch();
   const router = useRouter();
   const profile = useSelector((state: RootState) => state.authUser.current);
+
+  const [offset, setOffset] = useState(0);
+  const [notifications, setNotifications] = useState<Notification[]>([]);
+  const [hasMore, setHasMore] = useState(true);
+
+  const { data: notificationData } = useNotification({});
+
+  useEffect(() => {
+    if (notificationData?.notification_users) {
+      if (offset === 0) {
+        setNotifications(notificationData.notification_users);
+      } else {
+        setNotifications((prev) => [...prev, ...notificationData.notification_users]);
+      }
+      setHasMore(notificationData.notification_users.length === PAGE_SIZE);
+    }
+  }, [notificationData, offset]);
+
+  const handleLoadMore = (newOffset: number) => {
+    setOffset(newOffset);
+  };
 
   const [profileAnchorEl, setprofileAnchorEl] = useState<null | HTMLElement>(null);
   const [notificationAnchorEl, setNotificationAnchorEl] = useState<null | HTMLElement>(null);
@@ -53,30 +79,6 @@ const Header: FC = () => {
   const handleNotificationClick = (event: MouseEvent<HTMLElement>) => {
     setNotificationAnchorEl(event.currentTarget);
   };
-
-  const notifications = [
-    { id: 1, message: "Congratulations! You have claimed the VBSP Club Open 06.2025 award", time: "9 hours ago" },
-    {
-      id: 2,
-      message: "Congratulations! You have successfully verified the Vietnam Ladies Amateur Open...",
-      time: "2 weeks ago",
-    },
-    {
-      id: 3,
-      message: "The Football League Trophy award has already been claimed by another user",
-      time: "1 month ago",
-    },
-    {
-      id: 4,
-      message: "The Football League Trophy award has already been claimed by another user",
-      time: "1 month ago",
-    },
-    {
-      id: 5,
-      message: "The Football League Trophy award has already been claimed by another user",
-      time: "1 month ago",
-    },
-  ];
 
   const handleNotificationClose = () => {
     setNotificationAnchorEl(null);
@@ -135,16 +137,16 @@ const Header: FC = () => {
           <div style={{ width: "24px", height: "24px", background: "#000" }} />{" "}
         </IconButton> */}
         <div style={{ flexGrow: 1 }} /> {/* Đẩy các phần tử sang phải */}
-        <IconButton color="inherit" onClick={handleNotificationClick}>
-          <Badge badgeContent={9} color="error">
-            <NotificationsIcon />
-          </Badge>
-        </IconButton>
+        <NotificationIcon active={false} badgeContent={notifications.length} onClick={handleNotificationClick}></NotificationIcon>
         <NotificationMenu
           anchorEl={notificationAnchorEl}
           open={openNotification}
           onClose={handleNotificationClose}
           notifications={notifications}
+          onLoadMore={handleLoadMore}
+          hasMore={hasMore}
+          limit={5}
+          offset={offset}
         />
         <IconButton color="inherit" sx={{ ml: 1 }} onClick={handleAvatarClick}>
           <Avatar src={profile?.avatarUrl ?? "images/avatar-default.png"} />

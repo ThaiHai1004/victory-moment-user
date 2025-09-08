@@ -6,23 +6,28 @@ import Loading from "@/components/common/Loading";
 import PhoneLoginForm from "./PhoneLoginForm";
 import SocialLoginButtons from "./SocialLoginButtons";
 import VerificationCode from "./VerificationCode";
+import Image from "next/image";
 
-const RightPanel = styled(Box, { shouldForwardProp: (prop) => prop !== "isOtp" })<{ isOtp?: boolean }> (({ theme, isOtp }) => ({
-  display: "flex",
-  flexDirection: "column",
-  justifyContent: "center",
-  alignItems: "center",
-  width: isOtp ? "100%" : "50%",
-  backgroundColor: "#ffffff",
-  borderTopLeftRadius: theme.spacing(5),
-  borderBottomLeftRadius: theme.spacing(5),
-  [theme.breakpoints.down("sm")]: {
-    width: "100%",
-  },
-}));
+const RightPanel = styled(Box, { shouldForwardProp: (prop) => prop !== "isOtp" })<{ isOtp?: boolean }>(
+  ({ theme, isOtp }) => ({
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "center",
+    alignItems: "center",
+    width: isOtp ? "100%" : "50%",
+    backgroundColor: "#ffffff",
+    borderTopLeftRadius: theme.spacing(5),
+    borderBottomLeftRadius: theme.spacing(5),
+    [theme.breakpoints.down("sm")]: {
+      width: "100%",
+      borderTopLeftRadius: 0,
+      borderBottomLeftRadius: 0,
+    },
+  }),
+);
 
 const ContentWrapper = styled(Box)(() => ({
-  width: "65%",
+  width: "90%",
 }));
 
 const BoxLoading = styled("div")(() => ({
@@ -37,7 +42,6 @@ const BoxLoading = styled("div")(() => ({
   marginTop: "-250px",
 }));
 
-
 interface AuthRightPanelProps {
   isOtp: boolean;
   loading: boolean;
@@ -48,8 +52,6 @@ interface AuthRightPanelProps {
   verifyOTP: (otpCode: string) => Promise<void>;
 }
 
-
-
 export default function AuthRightPanel({
   isOtp,
   loading,
@@ -57,9 +59,8 @@ export default function AuthRightPanel({
   handleSetOtp,
   setLoading,
   setPhone,
-  verifyOTP
+  verifyOTP,
 }: AuthRightPanelProps) {
-
   return (
     <RightPanel isOtp={isOtp}>
       {loading ? (
@@ -75,12 +76,15 @@ export default function AuthRightPanel({
         </Box>
       ) : (
         <ContentWrapper>
+          <Box sx={{ display: { xs: "block", sm: "none" }, textAlign: "center", mb: 2 }}>
+            <Image src="/images/login-illustration1.svg" alt="Login Illustration" width={300} height={200} />
+          </Box>
           <Box textAlign="center" mb={3}>
             <Typography variant="h4" fontWeight="bold" gutterBottom>
               Welcome to <br />
               Victory Moments
             </Typography>
-            <Typography variant="body1" mb={4} color="text.secondary">
+            <Typography variant="body1" mb={4} sx={{ color: "#777E90" }}>
               Save and share your victory moments
             </Typography>
           </Box>

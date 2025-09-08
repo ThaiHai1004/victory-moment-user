@@ -15,6 +15,7 @@ declare module "next-auth" {
       image: string;
     } & DefaultSession["user"];
     isNewUser?: boolean
+    authMethod?: string
   }
 
   interface User {
@@ -31,5 +32,6 @@ declare module "next-auth/jwt" {
   interface JWT {
     id: string;
     isNewUser?: boolean
+    authMethod?: string
   }
 }
