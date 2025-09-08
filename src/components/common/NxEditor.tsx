@@ -6,9 +6,16 @@ import { useCallback, useEffect, useRef, useState } from "react";
 interface NxEditorProps {
   initialContent?: string;
   onChange?: (content: string) => void;
+  isPreview?: boolean;
+  isCustomerBg?: boolean;
 }
 
-const NxEditor: React.FC<NxEditorProps> = ({ initialContent = "", onChange }) => {
+const NxEditor: React.FC<NxEditorProps> = ({
+  initialContent = "",
+  onChange,
+  isPreview = false,
+  isCustomerBg = false,
+}) => {
   const quillRef = useRef<Quill | null>(null);
   const editorRef = useRef<HTMLDivElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -120,11 +127,18 @@ const NxEditor: React.FC<NxEditorProps> = ({ initialContent = "", onChange }) =>
   }, []);
 
   return (
-    <Box sx={{ maxWidth: 800, mx: "auto", my: 4 }}>
-      <Paper elevation={3} sx={{ p: 2 }}>
-        <Typography variant="h6" gutterBottom>
-          Editor
-        </Typography>
+    <Box
+      sx={{
+        maxWidth: 800,
+        mx: "auto",
+        my: 4,
+        ...(isCustomerBg && { backgroundColor: "transparent" }),
+      }}
+    >
+      <Paper
+        elevation={3}
+        sx={{ p: 2, ...(isCustomerBg && { backgroundColor: "transparent", boxShadow: "none", p: 0 }) }}
+      >
         <Box
           ref={editorRef}
           sx={{
@@ -132,6 +146,7 @@ const NxEditor: React.FC<NxEditorProps> = ({ initialContent = "", onChange }) =>
             border: 1,
             borderColor: "grey.300",
             borderRadius: 1,
+            ...(isCustomerBg && { backgroundColor: "transparent", borderColor: "transparent !important" }),
           }}
         />
         <input
@@ -143,21 +158,23 @@ const NxEditor: React.FC<NxEditorProps> = ({ initialContent = "", onChange }) =>
         />
       </Paper>
 
-      <Paper elevation={1} sx={{ p: 2, mt: 3 }}>
-        <Typography variant="subtitle1" gutterBottom>
-          Preview
-        </Typography>
-        <Box
-          sx={{
-            border: 1,
-            borderColor: "grey.200",
-            borderRadius: 1,
-            p: 2,
-            minHeight: 100,
-          }}
-          dangerouslySetInnerHTML={{ __html: content }}
-        />
-      </Paper>
+      {isPreview && (
+        <Paper elevation={1} sx={{ p: 2, mt: 3 }}>
+          <Typography variant="subtitle1" gutterBottom>
+            Preview
+          </Typography>
+          <Box
+            sx={{
+              border: 1,
+              borderColor: "grey.200",
+              borderRadius: 1,
+              p: 2,
+              minHeight: 100,
+            }}
+            dangerouslySetInnerHTML={{ __html: content }}
+          />
+        </Paper>
+      )}
     </Box>
   );
 };

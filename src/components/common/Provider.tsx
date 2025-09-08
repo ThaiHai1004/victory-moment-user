@@ -40,16 +40,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   return (
     <SessionProvider>
-      <LayoutContainer
-        className="check"
-        sx={{
-          "@media (max-width:390px)": {
-            paddingBottom: "100px",
-          },
-        }}
-      >
-        {children}
-      </LayoutContainer>
+      <LayoutContainer>{children}</LayoutContainer>
     </SessionProvider>
   );
 }

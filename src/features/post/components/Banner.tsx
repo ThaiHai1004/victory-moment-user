@@ -97,7 +97,7 @@ export default function Banner({ imgAward, awardName }: { imgAward: string; awar
             ) : (
               <TrophyIcon
                 sx={{
-                  fontSize: { xs: 100, sm: 120, md: 140 },
+                  fontSize: { xs: 20, sm: 20, md: 30 },
                   color: "#ffd700",
                   filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
                 }}
