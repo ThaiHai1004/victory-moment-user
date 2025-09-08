@@ -3,7 +3,7 @@ import NxButton from "@/components/common/NxButton";
 import UploadAvatar from "@/components/common/UploadAvatar";
 import { IAvatarData, IUserFormSubmit } from "@/types/models/user";
 import { Box, InputBase } from "@mui/material";
-import { styled } from "@mui/material/styles";
+import { styled, useTheme } from "@mui/material/styles";
 import { useFormik } from "formik";
 import { useTranslations } from "next-intl";
 import * as Yup from "yup";
@@ -26,6 +26,7 @@ type IUserForm = {
 
 const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm) => {
   const t = useTranslations("PersonalSetting");
+  const theme = useTheme();
 
   const onSubmit = (values: IUserFormSubmit) => {
     onFinish(values);
@@ -59,11 +60,13 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm
         sx={{
           textAlign: "center",
           mt: {
-            sm: 4,
-            xs: 4,
+            xs: 2,
             lg: 8,
           },
-          mb: 4,
+          mb: {
+            xs: 1,
+            lg: 4,
+          },
         }}
       >
         <UploadAvatar loading={loading} onChange={handleChangeAvatar} />

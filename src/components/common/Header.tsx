@@ -5,8 +5,8 @@ import authSlice from "@/features/auth/authSlice";
 import { useNotification } from "@/features/notifications/hooks/useNotification";
 import { RootState } from "@/store/store";
 import { Notification } from "@/types/notifications/notification";
-import { AppBar, Avatar, Box, IconButton, Toolbar, Typography } from "@mui/material";
-import { styled } from "@mui/material/styles";
+import { AppBar, Avatar, Box, IconButton, Toolbar, Typography, useMediaQuery } from "@mui/material";
+import { styled, useTheme } from "@mui/material/styles";
 import { signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { FC, MouseEvent, useEffect, useState } from "react";
@@ -18,6 +18,7 @@ import SearchAppBar from "./SearchAppBar";
 
 import NxDialog from "./NxDialog";
 import WarningIcon from "../icon/WarningIcon";
+import SearchEditIcon from "../icon/SearchEditIcon";
 
 const AppBarHeader = styled(AppBar)(({ theme }) => ({
   background: "#ffff",
@@ -32,6 +33,7 @@ const StyledToolbar = styled(Toolbar)(({ theme }) => ({
   justifyContent: "flex-end",
   [theme.breakpoints.down("sm")]: {
     justifyContent: "space-between",
+    padding: "0 16px",
   },
 }));
 
@@ -55,6 +57,31 @@ const RightIconsContainer = styled(Box)(({ theme }) => ({
   display: "flex",
   alignItems: "center",
   gap: theme.spacing(1),
+  [theme.breakpoints.down("sm")]: {
+    gap: theme.spacing(0.5),
+  },
+}));
+const SearchContainer = styled(Box)(({ theme }) => ({
+  flexGrow: 1,
+  display: "flex",
+  justifyContent: "center",
+  [theme.breakpoints.down("sm")]: {
+    flexGrow: 0,
+    marginRight: theme.spacing(0.5),
+  },
+}));
+const MobileSearchIconButton = styled(IconButton)(({ theme }) => ({
+  // backgroundColor: "#F5F5F5",
+  borderRadius: "50%",
+  padding: "6px",
+  minWidth: "32px",
+  height: "32px",
+  "&:hover": {
+    backgroundColor: "#EEEEEE",
+  },
+  [theme.breakpoints.up("sm")]: {
+    display: "none",
+  },
 }));
 
 const PAGE_SIZE = 6;
@@ -63,6 +90,9 @@ const Header: FC = () => {
   const dispatch = useDispatch();
   const router = useRouter();
   const profile = useSelector((state: RootState) => state.authUser.current);
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const [showMobileSearch, setShowMobileSearch] = useState(false);
 
   const [offset, setOffset] = useState(0);
   const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -146,15 +176,37 @@ const Header: FC = () => {
   const handleMobileAvatarClick = () => {
     router.push("/settings/personal");
   };
+  const handleMobileSearchClick = () => {
+    setShowMobileSearch(true);
+  };
 
   return (
     <AppBarHeader position="static" elevation={0}>
       <StyledToolbar>
         <MobileBox>
-          <IconButton color="inherit" sx={{ ml: 1 }} onClick={handleMobileAvatarClick}>
-            <Avatar src={profile?.avatarUrl ?? "images/avatar-default.png"} />
+          <IconButton color="inherit" onClick={handleMobileAvatarClick}>
+            <Avatar src={profile?.avatarUrl ?? "images/avatar-default.png"} sx={{ width: 32, height: 32 }} />
           </IconButton>
         </MobileBox>
+
+        {/* Search */}
+        {/* <SearchContainer>
+          <SearchAppBar
+            showFullScreenSearch={showMobileSearch}
+            onCloseFullScreen={() => setShowMobileSearch(false)}
+            openFullScreenSearch={handleMobileSearchClick}
+            isMobileView={isMobile}
+          />
+        </SearchContainer> */}
+        <Box sx={{
+          flexGrow: 1,
+          display: { xs: 'none', sm: 'flex' },
+          justifyContent: 'center'
+        }}>
+          <SearchAppBar
+            isMobileView={false}
+          />
+        </Box>
         {/* <Search>
           <SearchIconWrapper>
             <SearchIcon />
@@ -172,21 +224,50 @@ const Header: FC = () => {
           <div style={{ width: "24px", height: "24px", background: "#000" }} />{" "}
         </IconButton> */}
         {/* <div style={{ flexGrow: 1 }} /> */}
-        <div style={{ flexGrow: 1 }} /> {/* Đẩy SearchAppBar vào giữa */}
-        <SearchAppBar />
-        <div style={{ flexGrow: 1 }} /> {/* Đẩy các phần tử sang phải */}
+
         <RightIconsContainer>
-          <NotificationIcon
-            active={false}
-            badgeContent={notifications.length}
+          <MobileSearchIconButton
+            onClick={handleMobileSearchClick}
+            sx={{
+              border: '1px solid #E0E2E5',
+              borderRadius: '50%',
+              width: '32px',
+              height: '32px',
+              padding: 0,
+              display: { sm: 'none' }
+            }}
+          >
+            <SearchEditIcon sx={{ fontSize: '18px' }} />
+          </MobileSearchIconButton>
+          <IconButton
             onClick={handleNotificationClick}
-          ></NotificationIcon>
+            sx={{
+              border: '1px solid #E0E2E5',
+              borderRadius: '50%',
+              width: '32px',
+              height: '32px',
+              padding: 0
+            }}
+          >
+            <NotificationIcon
+              active={false}
+              badgeContent={notifications.length}
+              sx={{ fontSize: '18px' }}
+            />
+          </IconButton>
+
           <DesktopBox>
             <IconButton color="inherit" sx={{ ml: 1 }} onClick={handleAvatarClick}>
               <Avatar src={profile?.avatarUrl ?? "images/avatar-default.png"} />
             </IconButton>
           </DesktopBox>
         </RightIconsContainer>
+
+        <SearchAppBar
+          showFullScreenSearch={showMobileSearch}
+          onCloseFullScreen={() => setShowMobileSearch(false)}
+          isMobileView={true}
+        />
 
         <NotificationMenu
           anchorEl={notificationAnchorEl}

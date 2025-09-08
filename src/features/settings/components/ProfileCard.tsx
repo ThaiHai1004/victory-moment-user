@@ -1,13 +1,16 @@
-import { Avatar, Box, IconButton, styled, Typography } from "@mui/material";
+import { Avatar, Box, IconButton, styled, SvgIcon, Typography } from "@mui/material";
 import backgroundPersonal from "../../../../public/images/background-personal.jpg";
 import { LocalPhoneOutlined, MailOutline, BorderColorOutlined } from "@mui/icons-material";
+import { IUserForm } from "@/types/models/user";
+import EditIcon from '@mui/icons-material/Edit';
+import EditImageIcon from "@/components/icon/EditImageIcon";
 
 const BackgroundContainer = styled(Box)({
   backgroundImage: `url(${backgroundPersonal.src})`,
   backgroundPosition: "center",
   backgroundSize: "cover",
   padding: "40px 20px",
-  borderRadius: "20px",
+  // borderRadius: "20px",
 });
 
 const ContainerProfileCard = styled(Box)(({ theme }) => ({
@@ -39,43 +42,71 @@ const InfoRow = styled(Box)(({ theme }) => ({
   marginTop: theme.spacing(1),
 }));
 
-const EditButton = styled(IconButton)(({ theme }) => ({
-  position: "absolute",
-  top: 16,
-  right: 16,
+const EditImgButton = styled(IconButton)(({ theme }) => ({
   color: "#fff",
   backgroundColor: "rgba(255, 255, 255, 0.2)",
   "&:hover": {
     backgroundColor: "rgba(255, 255, 255, 0.3)",
   },
 }));
+const EditButton = styled(IconButton)(({ theme }) => ({
+  position: "absolute",
+  top: 16,
+  right: 16,
+  color: "#fff",
+  // backgroundColor: "rgba(255, 255, 255, 0.2)",
+  "&:hover": {
+    backgroundColor: "rgba(255, 255, 255, 0.3)",
+  },
+}));
 
 interface ProfileCardProps {
-    onEdit?: () => void;
+  onEdit?: () => void;
+  defaultValues?: IUserForm;
+  onEditImage?: () => void;
 }
+const MobileHeader = styled(Box)(({ theme }) => ({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  marginBottom: "24px",
+}));
 
 
-const ProfileCard = ({ onEdit }: ProfileCardProps) => {
+const ProfileCard = ({ onEdit, defaultValues, onEditImage }: ProfileCardProps) => {
   return (
     <BackgroundContainer>
-      <Typography variant="h6" textAlign="center" color="white">
-        Profile
-      </Typography>
+      <MobileHeader>
+        <Box sx={{ width: 40, height: 40 }}>
+        </Box>
+        <Typography
+          textAlign="center"
+          color="white"
+          fontWeight={600}
+          fontSize={20}
+          sx={{ flexGrow: 1 }}
+        >
+          Profile
+        </Typography>
+        <EditImgButton onClick={onEditImage} sx={{ color: 'white', width: 40, height: 40 }}>
+          <EditImageIcon />
+        </EditImgButton>
+      </MobileHeader>
       <ContainerProfileCard>
-        <ProfileAvatar src="https://i.pravatar.cc/150?img=32" alt="Diễm" />
+        <ProfileAvatar src={defaultValues?.avatarUrl} alt={defaultValues?.displayName} />
         <EditButton onClick={onEdit}>
-          <BorderColorOutlined fontSize="small" />
+          <EditIcon fontSize="small" sx={{ color: "white" }} />
         </EditButton>
-        <Typography variant="h5" fontWeight="bold">
-          Diễm
+        <Typography variant="h5" sx={{ fontWeight: 600, mb: 0.5 }}>
+          {defaultValues?.displayName}
         </Typography>
         <InfoRow>
           <MailOutline />
-          <Typography variant="body1">Diemle@gmail.com</Typography>
+          <Typography variant="body1" sx={{ opacity: 0.9 }}>{defaultValues?.email}</Typography>
         </InfoRow>
         <InfoRow>
           <LocalPhoneOutlined />
-          <Typography variant="body1">0942 289 999</Typography>
+          <Typography variant="body1" sx={{ opacity: 0.9 }}>{defaultValues?.phoneNumber}</Typography>
         </InfoRow>
       </ContainerProfileCard>
     </BackgroundContainer>
