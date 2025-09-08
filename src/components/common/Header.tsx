@@ -179,8 +179,8 @@ const Header: FC = () => {
         onClose={() => setLogoutDialogOpen(false)}
         onConfim={handleConfirmLogout}
         icon={<WarningIcon active={false} width={100} height={100} />}
-        title="Confirm Logout"
-        confirmText="Logout"
+        title="Log out"
+        confirmText="Log out"
         closeText="Cancel"
       >
         <Typography>
