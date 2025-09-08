@@ -14,6 +14,7 @@ import { useDispatch, useSelector } from "react-redux";
 import NotificationIcon from "../icon/NotificationIcon";
 import NotificationMenu from "./NotificationMenu";
 import ProfileMenu from "./ProfileMenu";
+import SearchAppBar from "./SearchAppBar";
 
 const AppBarHeader = styled(AppBar)(({ theme }) => ({
   background: "#ffff",
@@ -121,7 +122,15 @@ const Header: FC = () => {
         >
           <div style={{ width: "24px", height: "24px", background: "#000" }} />{" "}
         </IconButton> */}
-        <div style={{ flexGrow: 1 }} />
+        <div style={{ flexGrow: 1 }} /> {/* Đẩy SearchAppBar vào giữa */}
+        <SearchAppBar />
+        <div style={{ flexGrow: 1 }} /> {/* Đẩy các phần tử sang phải */}
+        {/* <IconButton color="inherit" onClick={handleNotificationClick}>
+          <Badge badgeContent={9} color="error">
+            <NotificationsIcon />
+          </Badge>
+        </IconButton> */}
+        {/* <div style={{ flexGrow: 1 }} /> */}
         <NotificationIcon
           active={false}
           badgeContent={notifications.length}
