@@ -26,7 +26,6 @@ type IUserForm = {
 
 const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm) => {
   const t = useTranslations("PersonalSetting");
-  const theme = useTheme();
 
   const onSubmit = (values: IUserFormSubmit) => {
     onFinish(values);
