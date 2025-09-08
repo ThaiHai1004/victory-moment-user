@@ -1,18 +1,16 @@
+import ClientRefreshHomeWrapper from "@/components/layout/ClientRefreshHomeWrapper";
+import { GetPostPaginationQueryVariables, Posts } from "@/data-access/generated/controller-types";
 import HomeLayout from "@/features/post/components/HomeLayout";
 import { getPostPagination } from "@/utils/publicApi";
-import { CookiesKey } from "@/types/models";
-import { cookies } from "next/headers";
-import { GetPostPaginationQueryVariables, Posts } from "@/data-access/generated/controller-types";
+import { getTokenInfo } from "@/utils/refreshToken";
 
 export const metadata = {
   title: "Victory Moment",
 };
 
 export default async function HomePage() {
-  let loading = true;
-  const cookieStore = await cookies();
-  const accessToken = cookieStore.get(CookiesKey.AccessToken)?.value;
-  const token = JSON.parse(accessToken || "{}");
+  const tokenInfo = await getTokenInfo();
+
   let posts = null;
   const createVariables = {
     where: {},
@@ -20,9 +18,18 @@ export default async function HomePage() {
       updatedAt: "desc",
     },
   } as GetPostPaginationQueryVariables;
-  if (token.access_token) {
-    posts = await getPostPagination(createVariables, token.access_token);
+
+  if (tokenInfo.token) {
+    try {
+      posts = await getPostPagination(createVariables, tokenInfo.token);
+    } catch (error) {
+      console.error("Failed to fetch posts:", error);
+    }
   }
 
-  return <HomeLayout data={posts?.posts as Posts[]}></HomeLayout>;
+  if (tokenInfo.needRefresh && tokenInfo.refreshToken) {
+    return <ClientRefreshHomeWrapper refreshToken={tokenInfo.refreshToken} createVariables={createVariables} />;
+  }
+
+  return posts && tokenInfo.token && <HomeLayout data={posts?.posts as Posts[]} />;
 }

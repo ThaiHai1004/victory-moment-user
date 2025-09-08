@@ -3,18 +3,18 @@
 import AuthRightPanel from "@/features/auth/components/AuthRightPanel";
 import { Box, styled } from "@mui/material";
 
-import AuthLeftPanel from "../../features/auth/components/AuthLeftPanel";
-import { useLocale } from "next-intl";
-import { useAuthenticate } from "@/features/auth/hooks/useAuthentication";
-import { useState } from "react";
-import { END_POINT_VERIFY_OTP } from "@/types/auth/api";
-import { setCookie } from "cookies-next/client";
-import { CookiesKey } from "@/types/models";
-import { ENV_PROD } from "@/types/auth/auth";
 import { setCookieTokenOnServer, setProfileCookieOnServer } from "@/app/actions";
+import { useAuthenticate } from "@/features/auth/hooks/useAuthentication";
 import { setAccessToken } from "@/graphql/jwt/storage";
-import { toast } from "react-toastify";
+import { END_POINT_VERIFY_OTP } from "@/types/auth/api";
+import { ENV_PROD } from "@/types/auth/auth";
+import { CookiesKey } from "@/types/models";
+import { setCookie } from "cookies-next/client";
+import { useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { toast } from "react-toastify";
+import AuthLeftPanel from "../../features/auth/components/AuthLeftPanel";
 
 const WrapperLogin = styled(Box)(({ theme }) => {
   return {
@@ -62,6 +62,7 @@ export default function Login() {
             access_token: data.accessToken,
             refresh_token: data.refreshToken,
             expires_in: data.expiresIn,
+            expiry: new Date().getTime() + (data.expires_in ?? 60) * 1000,
           },
           {
             ...(process.env.NEXT_PUBLIC_ENV === ENV_PROD
