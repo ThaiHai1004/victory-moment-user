@@ -46,10 +46,11 @@ const PersonalSettingContainer = styled("div")(({ theme }) => ({
 
 const Image = styled("div")(({ theme }) => ({
   width: "500px",
-  height: "210px",
+  height: "250px",
   backgroundSize: "cover",
   backgroundRepeat: "no-repeat",
   backgroundImage: `url(${backgroundPersonal.src})`,
+  borderRadius: "24px",
   [theme.breakpoints.down("sm")]: {
     width: "100%",
     height: "150px",
@@ -213,6 +214,7 @@ export default function PersonalSetting() {
   return (
     <Box sx={{ backgroundColor: "#fff", display: "flex", justifyContent: "center" }}>
       <PersonalSettingContainer>
+<<<<<<< HEAD
         {/* <Box sx={{ display: { xs: "block", md: "none" } }}>
           <ProfileCard />
         </Box>
@@ -343,6 +345,8 @@ export default function PersonalSetting() {
             </>
           )}
         </Box> */}
+=======
+>>>>>>> f512778a6d2ffe00fb1537c3a3d352a97102a5fa
         <Box sx={{ display: { xs: "block", md: "none" } }}>
           <ProfileCard onEdit={handleEdit} defaultValues={defaultValues} onEditImage={handleEditImg} />
           <Box sx={{
@@ -637,7 +641,71 @@ export default function PersonalSetting() {
               </List>
             </>
           )}
+<<<<<<< HEAD
         </Box> */}
+=======
+        </Box>
+        <Box sx={{ display: { xs: "none", md: "block" } }}>
+          <Image />
+          <img
+            src={avatarData.preview || defaultValues?.avatarUrl || avatarDefault.src}
+            width={110}
+            height={110}
+            className="avatar-img"
+            alt="avatar-default"
+          />
+        </Box>
+        <Box sx={{ display: { xs: "none", md: "block" } }}>
+          <UserFormContainer>
+            <UserForm
+              defaultValues={defaultValues}
+              setAvatarData={setAvatarData}
+              onFinish={onSubmit}
+              loading={loading}
+            />
+          </UserFormContainer>
+        </Box>
+
+        {/* <List sx={{ display: { sm: "block", md: "none" } }}>
+          {subItems.map((subItem) => (
+            <ListItem
+              key={subItem.id}
+              disablePadding
+              sx={{
+                p: 1,
+                pl: 3,
+                mb: 1,
+                borderRadius: 6,
+                transition: "background-color 0.3s ease",
+                backgroundColor: selectedItem === subItem.id ? "#E3F2FD" : "transparent",
+                "&:hover": {
+                  backgroundColor: selectedItem === subItem.id ? "#BBDEFB" : "#F4F5F6",
+                },
+              }}
+            >
+              <ListItemIcon sx={{ minWidth: 36, justifyContent: "center" }}>
+                {subItem.icon && React.cloneElement(subItem.icon)}
+              </ListItemIcon>
+              <ListItemText
+                primary={subItem.label}
+                onClick={() => {
+                  setSelectedItem(selectedItem);
+                  setSelectedSubItem(subItem.id);
+
+                  subItem.link && router.push(subItem.link);
+                }}
+                sx={{
+                  cursor: "pointer",
+                  pl: 2,
+                  "& .MuiTypography-root": {
+                    fontWeight: selectedSubItem === subItem.id ? 600 : 400,
+                  },
+                }}
+              />
+            </ListItem>
+          ))}
+        </List> */}
+>>>>>>> f512778a6d2ffe00fb1537c3a3d352a97102a5fa
       </PersonalSettingContainer>
     </Box>
   );
