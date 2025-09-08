@@ -42,10 +42,11 @@ const PersonalSettingContainer = styled("div")(({ theme }) => ({
 
 const Image = styled("div")(({ theme }) => ({
   width: "500px",
-  height: "210px",
+  height: "250px",
   backgroundSize: "cover",
   backgroundRepeat: "no-repeat",
   backgroundImage: `url(${backgroundPersonal.src})`,
+  borderRadius: "24px",
   [theme.breakpoints.down("sm")]: {
     width: "100%",
     height: "150px",
@@ -173,29 +174,6 @@ export default function PersonalSetting() {
   return (
     <Box sx={{ backgroundColor: "#fff", display: "flex", justifyContent: "center" }}>
       <PersonalSettingContainer>
-        {/* <Box sx={{ display: { xs: "block", md: "none" } }}>
-          <ProfileCard />
-        </Box>
-        <Box sx={{ display: { xs: "none", md: "block" } }}>
-          <Image />
-          <img
-            src={avatarData.preview || defaultValues?.avatarUrl || avatarDefault.src}
-            width={110}
-            height={110}
-            className="avatar-img"
-            alt="avatar-default"
-          />
-        </Box>
-        <Box sx={{ display: { xs: "none", md: "block" } }}>
-          <UserFormContainer>
-            <UserForm
-              defaultValues={defaultValues}
-              setAvatarData={setAvatarData}
-              onFinish={onSubmit}
-              loading={loading}
-            />
-          </UserFormContainer>
-        </Box> */}
         <Box sx={{ display: { xs: "block", md: "none" } }}>
           {isEditing ? (
             <UserFormContainer>
@@ -254,8 +232,28 @@ export default function PersonalSetting() {
             </>
           )}
         </Box>
+        <Box sx={{ display: { xs: "none", md: "block" } }}>
+          <Image />
+          <img
+            src={avatarData.preview || defaultValues?.avatarUrl || avatarDefault.src}
+            width={110}
+            height={110}
+            className="avatar-img"
+            alt="avatar-default"
+          />
+        </Box>
+        <Box sx={{ display: { xs: "none", md: "block" } }}>
+          <UserFormContainer>
+            <UserForm
+              defaultValues={defaultValues}
+              setAvatarData={setAvatarData}
+              onFinish={onSubmit}
+              loading={loading}
+            />
+          </UserFormContainer>
+        </Box>
 
-       {/* <List sx={{ display: { sm: "block", md: "none" } }}>
+        {/* <List sx={{ display: { sm: "block", md: "none" } }}>
           {subItems.map((subItem) => (
             <ListItem
               key={subItem.id}
