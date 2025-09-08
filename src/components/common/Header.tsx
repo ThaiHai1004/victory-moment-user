@@ -2,39 +2,24 @@
 
 import { deleteProfileCookie } from "@/app/actions";
 import authSlice from "@/features/auth/authSlice";
+import { useNotification } from "@/features/notifications/hooks/useNotification";
 import { RootState } from "@/store/store";
-import { AccountCircle, CheckCircleOutline, Notifications as NotificationsIcon } from "@mui/icons-material";
-import LogoutIcon from "@mui/icons-material/Logout";
-import {
-  AppBar,
-  Avatar,
-  Badge,
-  Box,
-  Divider,
-  IconButton,
-  List,
-  ListItemAvatar,
-  ListItemIcon,
-  ListItemText,
-  Menu,
-  MenuItem,
-  Toolbar,
-  Typography,
-} from "@mui/material";
+import { Notification } from "@/types/notifications/notification";
+import { AppBar, Avatar, IconButton, Toolbar, Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import React, { FC, MouseEvent, useEffect, useState } from "react";
+import { FC, MouseEvent, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import NotificationIcon from "../icon/NotificationIcon";
 import NotificationMenu from "./NotificationMenu";
 import ProfileMenu from "./ProfileMenu";
-import { useNotification } from "@/features/notifications/hooks/useNotification";
-import { Notification } from "@/types/notifications/notification";
-import NotificationIcon from "../icon/NotificationIcon";
 import NxDialog from "./NxDialog";
 import WarningIcon from "../icon/WarningIcon";
 
 const AppBarHeader = styled(AppBar)(({ theme }) => ({
+  background: "#ffff",
+  borderBottom: "1px solid #E5E7EB",
   [theme.breakpoints.down("sm")]: {
     display: "none",
   },
@@ -129,7 +114,7 @@ const Header: FC = () => {
   };
 
   return (
-    <AppBarHeader position="static" color="default" elevation={0}>
+    <AppBarHeader position="static" elevation={0}>
       <Toolbar>
         {/* <Search>
           <SearchIconWrapper>
@@ -147,7 +132,7 @@ const Header: FC = () => {
         >
           <div style={{ width: "24px", height: "24px", background: "#000" }} />{" "}
         </IconButton> */}
-        <div style={{ flexGrow: 1 }} /> {/* Đẩy các phần tử sang phải */}
+        <div style={{ flexGrow: 1 }} />
         <NotificationIcon
           active={false}
           badgeContent={notifications.length}
