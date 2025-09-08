@@ -14,6 +14,7 @@ import { useDispatch, useSelector } from "react-redux";
 import NotificationIcon from "../icon/NotificationIcon";
 import NotificationMenu from "./NotificationMenu";
 import ProfileMenu from "./ProfileMenu";
+import SearchAppBar from "./SearchAppBar";
 
 import NxDialog from "./NxDialog";
 import WarningIcon from "../icon/WarningIcon";
@@ -171,6 +172,9 @@ const Header: FC = () => {
           <div style={{ width: "24px", height: "24px", background: "#000" }} />{" "}
         </IconButton> */}
         {/* <div style={{ flexGrow: 1 }} /> */}
+        <div style={{ flexGrow: 1 }} /> {/* Đẩy SearchAppBar vào giữa */}
+        <SearchAppBar />
+        <div style={{ flexGrow: 1 }} /> {/* Đẩy các phần tử sang phải */}
         <RightIconsContainer>
           <NotificationIcon
             active={false}

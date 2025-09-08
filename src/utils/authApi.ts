@@ -1,6 +1,5 @@
 import { GetMeQuery } from "@/data-access/generated/controller-types";
-import { END_POINT_REFRESH_TOKEN } from "@/types/auth/api";
-import { IRefreshTokenResponse, StatusApiCode } from "@/types/auth/auth";
+import { StatusApiCode } from "@/types/auth/auth";
 
 const PUBLIC_ROUTES = ["/login"];
 
@@ -55,27 +54,4 @@ export async function fetchMe(token?: string): Promise<GetMeQuery | null | numbe
   }
 
   return json.data;
-}
-
-export async function fetchRefreshToken(token?: string): Promise<IRefreshTokenResponse | null> {
-  const res = await fetch(END_POINT_REFRESH_TOKEN, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ refreshToken: token! }),
-  });
-
-  if (!res.ok) {
-    console.error(`Refresh token failed: ${res.status}`);
-    return null;
-  }
-
-  const json = await res.json();
-  if (json.errors) {
-    console.error("Errors:", json.errors);
-    return null;
-  }
-
-  return json;
 }
