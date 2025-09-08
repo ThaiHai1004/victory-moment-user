@@ -26,8 +26,9 @@ export default async function middleware(request: NextRequest) {
   const accessToken = request.cookies.get(CookiesKey.AccessToken);
 
   let isNewUser = accessToken?.value ? JSON.parse(accessToken?.value ?? "").isNewUser : "";
+  let authMethod = accessToken?.value ? JSON.parse(accessToken?.value ?? "").authMethod : "";
 
-  if (isNewUser) {
+  if (isNewUser && authMethod) {
     const updatedToken = {
       ...JSON.parse(accessToken?.value ?? ""),
       isNewUser: false,

@@ -9,6 +9,7 @@ export const metadata = {
 };
 
 export default async function HomePage() {
+  let loading = true;
   const cookieStore = await cookies();
   const accessToken = cookieStore.get(CookiesKey.AccessToken)?.value;
   const token = JSON.parse(accessToken || "{}");

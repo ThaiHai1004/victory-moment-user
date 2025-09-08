@@ -101,6 +101,11 @@ a {
   display: inline;
 }
 
+.data--between {
+  display: "flex";
+  justify-content: "space-between";
+}
+
 .data--content {
   line-height: 24px;
   font-family: "Regular";

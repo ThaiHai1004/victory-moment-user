@@ -101,14 +101,19 @@ const StyledNxButton: any = styled(Button, {
         marginBottom: theme.spacing(1),
         transition: theme.transitions.create(["background-color", "box-shadow"]),
       },
-      // "&:hover": {
-      //   backgroundColor: theme.palette.grey[50],
-      //   borderColor: theme.palette.grey[400],
-      //   transform: "translateY(-1px)",
-      //   boxShadow: theme.shadows[1],
-      // },
-      "&:active": {
+      "&:hover": {
+        backgroundColor: "transparent",
+        boxShadow: "none",
+      },
+      "&:hover .MuiButton-startIcon": {
+        backgroundColor: theme.palette.grey[50],
+        borderColor: theme.palette.grey[400],
+        transform: "translateY(-1px)",
+        boxShadow: theme.shadows[1],
+      },
+      "&:active .MuiButton-startIcon": {
         transform: "translateY(0)",
+        boxShadow: theme.shadows[1],
       },
       "&:disabled": {
         borderColor: theme.palette.grey[300],
@@ -213,6 +218,7 @@ const NxButton: React.FC<NxButtonProps> = ({
       disabled={disabled || loading}
       startIcon={buttonStartIcon}
       endIcon={buttonEndIcon}
+      disableRipple={variant === "social"}
       sx={{
         py: 1.5,
         fontSize: "1rem",
@@ -225,7 +231,7 @@ const NxButton: React.FC<NxButtonProps> = ({
       //   "@keyframes spin": {
       //     "0%": { transform: "rotate(0deg)" },
       //     "100%": { transform: "rotate(360deg)" },
-      //   }, 
+      //   },
       // }}
       // aria-busy={loading ? "true" : undefined}
       {...props}

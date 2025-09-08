@@ -7,10 +7,14 @@ import Banner from "./Banner";
 import PostItem from "./PostItem";
 import { useSelector } from "react-redux";
 import { RootState } from "@/store/store";
+import { Awards } from "@/data-access/generated/controller-types";
 
 type IProps = {
   description: string;
   thumbnail: string;
+  fullWidth?: boolean;
+  imgAward: string;
+  awardName: string;
 };
 
 const PostPreviewContainer = styled(Box)(({ theme }) => ({
@@ -36,13 +40,13 @@ export const PostPreviewActions = styled(Box)(({ theme }) => ({
   },
 }));
 
-export default function PostPreview({ description, thumbnail }: IProps) {
+export default function PostPreview({ description, thumbnail, fullWidth = false, imgAward, awardName }: IProps) {
   const t = useTranslations("common");
   const profile = useSelector((state: RootState) => state.authUser.current);
 
   return (
     <Box sx={{ backgroundColor: "#fff", display: "flex", justifyContent: "center" }}>
-      <PostPreviewContainer>
+      <PostPreviewContainer sx={{ ...(fullWidth && { width: "100%" }) }}>
         <Typography
           variant="h5"
           sx={{
@@ -59,7 +63,7 @@ export default function PostPreview({ description, thumbnail }: IProps) {
           {t("preview")}
         </Typography>
         <Divider sx={{ mt: 1, mb: 1 }} />
-        <Banner />
+        <Banner imgAward={imgAward} awardName={awardName} />
         <PostItem
           isHtml
           isPreview
@@ -69,6 +73,7 @@ export default function PostPreview({ description, thumbnail }: IProps) {
             avatarUrl: profile?.avatarUrl || "",
             description,
             thumbnail,
+            award: undefined as unknown as Awards,
           }}
         />
       </PostPreviewContainer>

@@ -4,11 +4,12 @@ import { styled } from "@mui/material/styles";
 import postDefault from "../../../../public/images/post-default.png";
 import avatarDefault from "../../../../public/images/avatar-default.svg";
 import Image from "next/image";
-import { Box } from "@mui/material";
+import { Box, Skeleton } from "@mui/material";
 import ShareIcon from "@mui/icons-material/Share";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { textSliceLimit } from "@/utils/formatter";
 import { useTranslations } from "next-intl";
+import { Awards } from "@/data-access/generated/controller-types";
 
 export type IDataPost = {
   id: string;
@@ -16,6 +17,7 @@ export type IDataPost = {
   avatarUrl?: string;
   description: string;
   thumbnail: string;
+  award: Awards;
 };
 
 type IProps = {
@@ -24,20 +26,20 @@ type IProps = {
   data: IDataPost;
 };
 
-const PostContainer = styled("div")(({}) => ({
+const PostContainer = styled(Box)(({}) => ({
   width: "100%",
   marginBottom: "12px",
   paddingBottom: "12px",
   borderBottom: "1px solid #F4F5F6",
 }));
 
-const PostHeader = styled("div")(({ theme }) => ({
+const PostHeader = styled(Box)(({ theme }) => ({
   width: "100%",
   display: "flex",
   justifyContent: "space-between",
 }));
 
-const PostBody = styled("div")(({ theme }) => ({
+const PostBody = styled(Box)(({ theme }) => ({
   width: "100%",
   marginTop: "12px",
   marginBottom: "12px",
@@ -54,11 +56,19 @@ const defaultData = {
 
 export default function PostItem({ data, isHtml = false, isPreview = false }: IProps) {
   const t = useTranslations("common");
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const [show, setShow] = useState<boolean>(false);
+  const [loaded, setLoaded] = useState(!data.thumbnail);
+
+  useEffect(() => {
+    if (imgRef.current?.complete) {
+      setLoaded(true);
+    }
+  }, [data.thumbnail]);
 
   return (
     <PostContainer>
-      <PostHeader>
+      <PostHeader className="data--between">
         <Box sx={{ display: "flex", alignItems: "center" }}>
           <Image
             src={data.avatarUrl || avatarDefault.src}
@@ -75,7 +85,21 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
         <ShareIcon sx={{ fontSize: 18, cursor: "pointer" }} />
       </PostHeader>
       <PostBody>
-        {data.thumbnail && <img src={data.thumbnail || postDefault.src} alt="post-img" style={{ width: "100%" }} />}
+        {!loaded && <Skeleton variant="rectangular" sx={{ width: "100%", height: "150px", borderRadius: "12px" }} />}
+        {data.thumbnail && (
+          <img
+            ref={imgRef}
+            src={data.thumbnail || postDefault.src}
+            alt="post-img"
+            onLoad={() => {
+              setLoaded(true);
+            }}
+            onError={() => {
+              setLoaded(true);
+            }}
+            style={{ width: "100%", borderRadius: "20px" }}
+          />
+        )}
         {show ? (
           <Box sx={{ wordBreak: "break-word" }}>
             {isHtml ? (

@@ -3,6 +3,10 @@ import { GetPostPaginationQuery, GetPostPaginationQueryVariables } from "@/data-
 const GET_POSTS_QUERY = `query GetPostPagination($where: posts_bool_exp!, $order_by: [posts_order_by!], $offset: Int, $limit: Int) {
   posts(where: $where, order_by: $order_by, offset: $offset, limit: $limit) {
     id
+    award {
+      name
+      imageUrl
+    }
     userId
     user {
       firstName

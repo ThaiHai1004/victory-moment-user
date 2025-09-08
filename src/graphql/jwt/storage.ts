@@ -7,6 +7,7 @@ export type AccessToken = {
   expires_in?: Maybe<number>;
   refresh_token?: Maybe<string>;
   isNewUser?: Maybe<boolean>;
+  authMethod?: Maybe<string>;
 };
 
 const AppAccessToken = `${process.env.REACT_APP_APP_NAME || "app"}-access-token`;

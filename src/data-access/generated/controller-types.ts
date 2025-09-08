@@ -9452,6 +9452,28 @@ export type GetPersonalAwardQuery = (
   & { __typename?: 'query_root' }
 );
 
+export type GetNotificationUserPaginationQueryVariables = Exact<{
+  where: Notification_Users_Bool_Exp;
+  order_by?: InputMaybe<Array<Notification_Users_Order_By> | Notification_Users_Order_By>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+}>;
+
+
+export type GetNotificationUserPaginationQuery = (
+  { notification_users: Array<(
+    { id: string, status: string, title: string, subtitle: string, image?: string | null | undefined, content: string, target: string, notificationType: string, senderId?: string | null | undefined, referenceId: string, referenceTo: string, sendTime: string, icon?: string | null | undefined, metadata?: any | null | undefined }
+    & { __typename?: 'notification_users' }
+  )>, notification_users_aggregate: (
+    { aggregate?: (
+      { count: number }
+      & { __typename?: 'notification_users_aggregate_fields' }
+    ) | null | undefined }
+    & { __typename?: 'notification_users_aggregate' }
+  ) }
+  & { __typename?: 'query_root' }
+);
+
 export type CreatePostMutationVariables = Exact<{
   form: CreatePostInput;
 }>;
@@ -9475,7 +9497,10 @@ export type GetPostPaginationQueryVariables = Exact<{
 
 export type GetPostPaginationQuery = (
   { posts: Array<(
-    { id: string, userId: string, caption: string, updatedAt: string, user: (
+    { id: string, userId: string, caption: string, updatedAt: string, award: (
+      { name: string, imageUrl?: string | null | undefined }
+      & { __typename?: 'awards' }
+    ), user: (
       { firstName?: string | null | undefined, lastName?: string | null | undefined, displayName?: string | null | undefined, avatarUrl?: string | null | undefined }
       & { __typename?: 'users' }
     ), media: Array<(
