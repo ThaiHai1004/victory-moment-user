@@ -24,6 +24,7 @@ import { ReactNode, useEffect, useState } from "react";
 
 const LayoutContainer = styled("div")(() => ({
   display: "flex",
+  backgroundColor: "#EBEDF0",
 }));
 
 // const LayoutContent = styled("div")(({ theme }) => ({
@@ -37,9 +38,10 @@ const LayoutContainer = styled("div")(() => ({
 
 type LayoutContentProps = {
   open: boolean;
+  isSetting: boolean;
 };
 
-const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open }) => ({
+const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open, isSetting }) => ({
   display: "flex",
   backgroundColor: "#f5f5f5",
   "& > div": {
@@ -48,8 +50,14 @@ const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open }) => ({
   },
   ...(!open && {
     width: "calc(100wh - 240)",
-    height: "100%",
-    marginLeft: 0,
+    ...(isSetting
+      ? {
+          height: "100%",
+          marginLeft: 0,
+        }
+      : {
+          marginLeft: 239,
+        }),
   }),
   [theme.breakpoints.down("sm")]: {
     marginLeft: 0,
@@ -177,7 +185,9 @@ export default function MainLayout({ children }: { children: ReactNode }) {
         </Box>
         <MainContent sidebarOpen={sidebarOpen} open={open} selectedItem={selectedItem}>
           {!shouldHideHeader && <Header />}
-          <LayoutContent open={open}>{children}</LayoutContent>
+          <LayoutContent open={open} isSetting={shouldHideHeader}>
+            {children}
+          </LayoutContent>
         </MainContent>
       </LayoutContainer>
       <BottomBar />
