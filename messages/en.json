@@ -11,6 +11,10 @@
       "notification": "Notification"
     },
     "upload_avatar": "Upload avatar",
+    "change_wallpaper": {
+      "title": "Change wallpaper",
+      "description": "Select a wallpaper or upload from your photos"
+    },
     "filter": {
       "all": "All day",
       "today": "Today",

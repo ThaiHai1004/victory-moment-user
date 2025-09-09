@@ -112,6 +112,45 @@ export const GetAwardDetailForCheckDocument = gql`
 }
     `;
 export type GetAwardDetailForCheckQueryResult = Apollo.QueryResult<gqlTypes.GetAwardDetailForCheckQuery, gqlTypes.GetAwardDetailForCheckQueryVariables>;
+export const SearchAwardDocument = gql`
+    query SearchAward($where: awards_bool_exp!, $orderBy: [awards_order_by!], $limit: Int, $offset: Int) {
+  awards(where: $where, order_by: $orderBy, limit: $limit, offset: $offset) {
+    id
+    name
+    imageUrl
+    receiverName
+    status
+    createdAt
+    updatedAt
+    createdBy
+    updatedBy
+    fileName
+    createdUser {
+      name
+    }
+    updatedUser {
+      name
+    }
+    receivers {
+      createdAt
+      claimStatusId
+      claimStatus {
+        id
+        name
+      }
+      receiver {
+        displayName
+      }
+    }
+    order {
+      code
+      customerName
+      year
+    }
+  }
+}
+    `;
+export type SearchAwardQueryResult = Apollo.QueryResult<gqlTypes.SearchAwardQuery, gqlTypes.SearchAwardQueryVariables>;
 export const GetPersonalAwardDocument = gql`
     query GetPersonalAward($where: awards_bool_exp!, $orderBy: [awards_order_by!], $receiverId: uuid!, $limit: Int, $offset: Int) {
   awards(where: $where, order_by: $orderBy, limit: $limit, offset: $offset) {

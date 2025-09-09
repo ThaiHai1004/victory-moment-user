@@ -5,8 +5,8 @@ import authSlice from "@/features/auth/authSlice";
 import { useNotification } from "@/features/notifications/hooks/useNotification";
 import { RootState } from "@/store/store";
 import { Notification } from "@/types/notifications/notification";
-import { AppBar, Avatar, IconButton, Toolbar } from "@mui/material";
-import { styled } from "@mui/material/styles";
+import { AppBar, Avatar, Box, IconButton, Toolbar, Typography, useMediaQuery } from "@mui/material";
+import { styled, useTheme } from "@mui/material/styles";
 import { signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { FC, MouseEvent, useEffect, useState } from "react";
@@ -14,11 +14,72 @@ import { useDispatch, useSelector } from "react-redux";
 import NotificationIcon from "../icon/NotificationIcon";
 import NotificationMenu from "./NotificationMenu";
 import ProfileMenu from "./ProfileMenu";
+import SearchAppBar from "./SearchAppBar";
+
+import NxDialog from "./NxDialog";
+import WarningIcon from "../icon/WarningIcon";
+import SearchEditIcon from "../icon/SearchEditIcon";
 
 const AppBarHeader = styled(AppBar)(({ theme }) => ({
   background: "#ffff",
   borderBottom: "1px solid #E5E7EB",
   [theme.breakpoints.down("sm")]: {
+    // display: "none",
+  },
+}));
+
+const StyledToolbar = styled(Toolbar)(({ theme }) => ({
+  display: "flex",
+  justifyContent: "flex-end",
+  [theme.breakpoints.down("sm")]: {
+    justifyContent: "space-between",
+    padding: "0 16px",
+  },
+}));
+
+const MobileBox = styled(Box)(({ theme }) => ({
+  display: "none",
+  [theme.breakpoints.down("sm")]: {
+    display: "flex",
+    alignItems: "center",
+  },
+}));
+
+const DesktopBox = styled(Box)(({ theme }) => ({
+  display: "flex",
+  alignItems: "center",
+  [theme.breakpoints.down("md")]: {
+    display: "none",
+  },
+}));
+
+const RightIconsContainer = styled(Box)(({ theme }) => ({
+  display: "flex",
+  alignItems: "center",
+  gap: theme.spacing(1),
+  [theme.breakpoints.down("sm")]: {
+    gap: theme.spacing(0.5),
+  },
+}));
+const SearchContainer = styled(Box)(({ theme }) => ({
+  flexGrow: 1,
+  display: "flex",
+  justifyContent: "center",
+  [theme.breakpoints.down("sm")]: {
+    flexGrow: 0,
+    marginRight: theme.spacing(0.5),
+  },
+}));
+const MobileSearchIconButton = styled(IconButton)(({ theme }) => ({
+  // backgroundColor: "#F5F5F5",
+  borderRadius: "50%",
+  padding: "6px",
+  minWidth: "32px",
+  height: "32px",
+  "&:hover": {
+    backgroundColor: "#EEEEEE",
+  },
+  [theme.breakpoints.up("sm")]: {
     display: "none",
   },
 }));
@@ -29,12 +90,17 @@ const Header: FC = () => {
   const dispatch = useDispatch();
   const router = useRouter();
   const profile = useSelector((state: RootState) => state.authUser.current);
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const [showMobileSearch, setShowMobileSearch] = useState(false);
 
   const [offset, setOffset] = useState(0);
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [hasMore, setHasMore] = useState(true);
 
   const { data: notificationData } = useNotification({});
+
+  const [isLogoutDialogOpen, setLogoutDialogOpen] = useState(false);
 
   useEffect(() => {
     if (notificationData?.notification_users) {
@@ -77,8 +143,13 @@ const Header: FC = () => {
     router.push("/settings/personal");
     handleProfileMenuClose();
   };
+  const handleLogoutClick = () => {
+    setLogoutDialogOpen(true);
+    handleProfileMenuClose();
+  };
 
-  const handleLogout = async () => {
+  const handleConfirmLogout = async () => {
+    setLogoutDialogOpen(false);
     const handleLocalLogout = async () => {
       dispatch(authSlice.actions.logout());
       await deleteProfileCookie();
@@ -102,9 +173,40 @@ const Header: FC = () => {
     handleProfileMenuClose();
   };
 
+  const handleMobileAvatarClick = () => {
+    router.push("/settings/personal");
+  };
+  const handleMobileSearchClick = () => {
+    setShowMobileSearch(true);
+  };
+
   return (
     <AppBarHeader position="static" elevation={0}>
-      <Toolbar>
+      <StyledToolbar>
+        <MobileBox>
+          <IconButton color="inherit" onClick={handleMobileAvatarClick}>
+            <Avatar src={profile?.avatarUrl ?? "images/avatar-default.png"} sx={{ width: 32, height: 32 }} />
+          </IconButton>
+        </MobileBox>
+
+        {/* Search */}
+        {/* <SearchContainer>
+          <SearchAppBar
+            showFullScreenSearch={showMobileSearch}
+            onCloseFullScreen={() => setShowMobileSearch(false)}
+            openFullScreenSearch={handleMobileSearchClick}
+            isMobileView={isMobile}
+          />
+        </SearchContainer> */}
+        <Box sx={{
+          flexGrow: 1,
+          display: { xs: 'none', sm: 'flex' },
+          justifyContent: 'center'
+        }}>
+          <SearchAppBar
+            isMobileView={false}
+          />
+        </Box>
         {/* <Search>
           <SearchIconWrapper>
             <SearchIcon />
@@ -121,12 +223,52 @@ const Header: FC = () => {
         >
           <div style={{ width: "24px", height: "24px", background: "#000" }} />{" "}
         </IconButton> */}
-        <div style={{ flexGrow: 1 }} />
-        <NotificationIcon
-          active={false}
-          badgeContent={notifications.length}
-          onClick={handleNotificationClick}
-        ></NotificationIcon>
+        {/* <div style={{ flexGrow: 1 }} /> */}
+
+        <RightIconsContainer>
+          <MobileSearchIconButton
+            onClick={handleMobileSearchClick}
+            sx={{
+              border: '1px solid #E0E2E5',
+              borderRadius: '50%',
+              width: '32px',
+              height: '32px',
+              padding: 0,
+              display: { sm: 'none' }
+            }}
+          >
+            <SearchEditIcon sx={{ fontSize: '18px' }} />
+          </MobileSearchIconButton>
+          <IconButton
+            onClick={handleNotificationClick}
+            sx={{
+              border: '1px solid #E0E2E5',
+              borderRadius: '50%',
+              width: '32px',
+              height: '32px',
+              padding: 0
+            }}
+          >
+            <NotificationIcon
+              active={false}
+              badgeContent={notifications.length}
+              sx={{ fontSize: '18px' }}
+            />
+          </IconButton>
+
+          <DesktopBox>
+            <IconButton color="inherit" sx={{ ml: 1 }} onClick={handleAvatarClick}>
+              <Avatar src={profile?.avatarUrl ?? "images/avatar-default.png"} />
+            </IconButton>
+          </DesktopBox>
+        </RightIconsContainer>
+
+        <SearchAppBar
+          showFullScreenSearch={showMobileSearch}
+          onCloseFullScreen={() => setShowMobileSearch(false)}
+          isMobileView={true}
+        />
+
         <NotificationMenu
           anchorEl={notificationAnchorEl}
           open={openNotification}
@@ -137,17 +279,26 @@ const Header: FC = () => {
           limit={5}
           offset={offset}
         />
-        <IconButton color="inherit" sx={{ ml: 1 }} onClick={handleAvatarClick}>
-          <Avatar src={profile?.avatarUrl ?? "images/avatar-default.png"} />
-        </IconButton>
+
         <ProfileMenu
           anchorEl={profileAnchorEl}
           open={openProfile}
           onClose={handleProfileMenuClose}
           onProfileClick={handleProfile}
-          onLogoutClick={handleLogout}
+          onLogoutClick={handleLogoutClick}
         />
-      </Toolbar>
+      </StyledToolbar>
+      <NxDialog
+        open={isLogoutDialogOpen}
+        onClose={() => setLogoutDialogOpen(false)}
+        onConfim={handleConfirmLogout}
+        icon={<WarningIcon active={false} width={100} height={100} />}
+        title="Log out"
+        confirmText="Log out"
+        closeText="Cancel"
+      >
+        <Typography>Are you sure you want to logout?</Typography>
+      </NxDialog>
     </AppBarHeader>
   );
 };

@@ -9448,6 +9448,40 @@ export type GetAwardDetailForCheckQuery = (
   & { __typename?: 'query_root' }
 );
 
+export type SearchAwardQueryVariables = Exact<{
+  where: Awards_Bool_Exp;
+  orderBy?: InputMaybe<Array<Awards_Order_By> | Awards_Order_By>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+}>;
+
+
+export type SearchAwardQuery = (
+  { awards: Array<(
+    { id: string, name: string, imageUrl?: string | null | undefined, receiverName?: string | null | undefined, status: string, createdAt: string, updatedAt?: string | null | undefined, createdBy?: string | null | undefined, updatedBy?: string | null | undefined, fileName?: string | null | undefined, createdUser?: (
+      { name: string }
+      & { __typename?: 'system_users' }
+    ) | null | undefined, updatedUser?: (
+      { name: string }
+      & { __typename?: 'system_users' }
+    ) | null | undefined, receivers: Array<(
+      { createdAt: string, claimStatusId?: string | null | undefined, claimStatus?: (
+        { id: string, name?: any | null | undefined }
+        & { __typename?: 'claim_status' }
+      ) | null | undefined, receiver: (
+        { displayName?: string | null | undefined }
+        & { __typename?: 'users' }
+      ) }
+      & { __typename?: 'award_receivers' }
+    )>, order: (
+      { code: string, customerName: string, year: string }
+      & { __typename?: 'orders' }
+    ) }
+    & { __typename?: 'awards' }
+  )> }
+  & { __typename?: 'query_root' }
+);
+
 export type GetPersonalAwardQueryVariables = Exact<{
   where: Awards_Bool_Exp;
   orderBy?: InputMaybe<Array<Awards_Order_By> | Awards_Order_By>;

@@ -1,5 +1,6 @@
 "use server";
 
+import { END_POINT_REFRESH_TOKEN } from "@/types/auth/api";
 import { cookieExpires, CookiesKey } from "@/types/models";
 import { cookies } from "next/headers";
 
@@ -37,22 +38,6 @@ export async function deleteProfileCookie() {
 export async function setCookieTokenOnServer(data: any) {
   try {
     const cookie = await cookies();
-    // cookie.set(
-    //   CookiesKey.AccessToken,
-    //   JSON.stringify({
-    //     access_token: data.accessToken,
-    //     refresh_token: data.refreshToken,
-    //     expires_in: data.expiresIn,
-    //   }),
-    //   {
-    //     ...(process.env.NEXT_PUBLIC_ENV === ENV_PROD
-    //       ? {
-    //           httpOnly: true,
-    //         }
-    //       : {}),
-    //     expires: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
-    //   },
-    // );
     console.log("start set cookie ====>");
     cookie.set({
       name: CookiesKey.AccessToken,
@@ -62,6 +47,7 @@ export async function setCookieTokenOnServer(data: any) {
         expires_in: data.expiresIn,
         isNewUser: data.isNewUser,
         authMethod: data.authMethod,
+        expiry: new Date().getTime() + (data.expiresIn ?? 60) * 1000,
       }),
       httpOnly: true,
       secure: true,
@@ -74,7 +60,6 @@ export async function setCookieTokenOnServer(data: any) {
   }
 }
 
-
 export async function getTokenCookieOnServer() {
   const cookieStore = await cookies();
   const accessToken = cookieStore.get(CookiesKey.AccessToken)?.value || "";
@@ -85,4 +70,67 @@ export async function getProfileCookieOnServer() {
   const cookieStore = await cookies();
   const profile = cookieStore.get(CookiesKey.AuthUser)?.value || "";
   return profile ? JSON.parse(profile) : null;
+}
+
+export async function refreshTokenAction(refreshToken: string) {
+  try {
+    const response = await fetch(END_POINT_REFRESH_TOKEN, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ refreshToken: refreshToken }),
+    });
+
+    if (!response.ok) {
+      throw new Error("Failed to refresh token");
+    }
+
+    const res = await response.json();
+
+    const cookieStore = await cookies();
+    cookieStore.set({
+      name: CookiesKey.AccessToken,
+      value: JSON.stringify({
+        access_token: res.accessToken,
+        refresh_token: res.refreshToken,
+        expires_in: res.expiresIn,
+        isNewUser: res.isNewUser,
+        authMethod: res.authMethod,
+        expiry: Date.now() + (res.expiresIn ?? 60) * 1000,
+      }),
+      httpOnly: true,
+      secure: true,
+      path: "/",
+      expires: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
+    });
+
+    return {
+      success: true,
+      accessToken: res.accessToken,
+      data: res,
+    };
+  } catch (error) {
+    console.error("Refresh token failed:", error);
+    await deleteProfileCookie();
+    return {
+      success: false,
+      error: "Token refresh failed",
+    };
+  }
+}
+
+export async function refreshAccessToken(refreshToken: string) {
+  const data = await fetch(END_POINT_REFRESH_TOKEN, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ refreshToken: refreshToken }),
+  });
+
+  if (!data.ok) throw new Error("Failed to refresh token");
+  const res = await data.json();
+
+  return res;
 }

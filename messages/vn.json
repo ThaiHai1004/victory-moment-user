@@ -11,6 +11,10 @@
       "notification": "Thông báo"
     },
     "upload_avatar": "Tải ảnh đại diện",
+   "change_wallpaper": {
+      "title": "Thay đổi hình nền",
+      "description": "Chọn một hình nền hoặc tải lên từ ảnh của bạn"
+    },
     "filter": {
       "all": "Cả ngày",
       "today": "Hôm nay",

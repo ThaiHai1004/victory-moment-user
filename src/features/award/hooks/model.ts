@@ -4,6 +4,7 @@ import {
   GetAwardDetailDocument,
   GetAwardDetailForCheckDocument,
   RequestClaimAwardDocument,
+  SearchAwardDocument,
 } from "@/data-access/generated/controller-model-operations";
 import {
   GetAwardDetailForCheckQuery,
@@ -12,6 +13,8 @@ import {
   GetAwardDetailQueryVariables,
   RequestClaimAwardMutation,
   RequestClaimAwardMutationVariables,
+  SearchAwardQuery,
+  SearchAwardQueryVariables,
 } from "@/data-access/generated/controller-types";
 import { ApolloHookCustomOptions } from "@/graphql/graphql-utils";
 import * as Apollo from "@apollo/client";
@@ -39,4 +42,7 @@ export function useGetAwardDetailForCheckLazyQuery(
     GetAwardDetailForCheckDocument,
     options,
   );
+}
+export function useSearchAwardQuery(options: Apollo.QueryHookOptions<SearchAwardQuery, SearchAwardQueryVariables>) {
+  return Apollo.useQuery<SearchAwardQuery, SearchAwardQueryVariables>(SearchAwardDocument, options);
 }

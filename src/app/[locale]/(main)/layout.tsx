@@ -55,6 +55,13 @@ const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open }) => ({
   },
 }));
 
+const PanelContainer = styled(Box)(({ theme }) => ({
+  display: "none",
+  [theme.breakpoints.up("sm")]: {
+    display: "block",
+  },
+}));
+
 interface MainContentProps {
   sidebarOpen: boolean;
   open: boolean;
@@ -70,6 +77,16 @@ const MainContent = styled("main")<MainContentProps>(({ theme, sidebarOpen, open
   [theme.breakpoints.down("sm")]: {
     marginLeft: 0,
   },
+}));
+
+const Wrapper = styled("div")(({ theme }) => ({
+  // height: "calc(100vh -)",
+  [theme.breakpoints.down("sm")]: {
+    paddingBottom: "80px",
+  },
+  // "@media (max-width:390px)": {
+  //   paddingBottom: "100px",
+  // },
 }));
 
 export default function MainLayout({ children }: { children: ReactNode }) {
@@ -136,11 +153,11 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   };
 
   return (
-    <div>
+    <Wrapper>
       <LayoutContainer>
         <Box sx={{ display: "flex" }}>
           <Sidebar open={open} onToggle={handleToggle} />
-          <Box>
+          <PanelContainer>
             <Panel
               selectedItem={selectedItem}
               setSelectedItem={setSelectedItem}
@@ -149,7 +166,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
               menuItems={subMenuItems}
               onToggle={handleChangeOpen}
             />
-          </Box>
+          </PanelContainer>
         </Box>
         <MainContent sidebarOpen={sidebarOpen} open={open} selectedItem={selectedItem}>
           <Header />
@@ -157,6 +174,6 @@ export default function MainLayout({ children }: { children: ReactNode }) {
         </MainContent>
       </LayoutContainer>
       <BottomBar />
-    </div>
+    </Wrapper>
   );
 }
