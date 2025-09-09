@@ -33,12 +33,41 @@ query GetAwardDetail($id: uuid!, $receiverId: uuid!) {
       customerName
       year # nam giai thuong
     }
+    posts {
+      id
+      award {
+        name
+        imageUrl
+      }
+      userId
+      user {
+        firstName
+        lastName
+        displayName
+        avatarUrl
+      }
+      caption
+      updatedAt
+      media {
+        name
+        url
+        size
+        mimeType
+      }
+    }
   }
 }
 
 mutation RequestClaimAward($form: RequestClaimAwardInput!) {
   requestClaimAward(form: $form) {
     message
+  }
+}
+
+query GetAwardDetailForCheck($id: uuid!) {
+  awards_by_pk(id: $id) {
+    id
+    claimStatusId
   }
 }
 #Để tạm thời

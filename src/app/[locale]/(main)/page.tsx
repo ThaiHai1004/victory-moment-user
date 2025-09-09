@@ -1,4 +1,3 @@
-import ClientRefreshHomeWrapper from "@/components/layout/ClientRefreshHomeWrapper";
 import { GetPostPaginationQueryVariables, Posts } from "@/data-access/generated/controller-types";
 import HomeLayout from "@/features/post/components/HomeLayout";
 import { getPostPagination } from "@/utils/publicApi";
@@ -10,7 +9,7 @@ export const metadata = {
 
 export default async function HomePage() {
   const tokenInfo = await getTokenInfo();
-
+  console.log("tokenInfo ======>", tokenInfo);
   let posts = null;
   const createVariables = {
     where: {},
@@ -19,17 +18,14 @@ export default async function HomePage() {
     },
   } as GetPostPaginationQueryVariables;
 
-  if (tokenInfo.token) {
+  if (tokenInfo?.access_token) {
     try {
-      posts = await getPostPagination(createVariables, tokenInfo.token);
+      posts = await getPostPagination(createVariables, tokenInfo.access_token);
+      // await setCookieTokenOnServer(tokenInfo);
     } catch (error) {
       console.error("Failed to fetch posts:", error);
     }
   }
 
-  if (tokenInfo.needRefresh && tokenInfo.refreshToken) {
-    return <ClientRefreshHomeWrapper refreshToken={tokenInfo.refreshToken} createVariables={createVariables} />;
-  }
-
-  return posts && tokenInfo.token && <HomeLayout data={posts?.posts as Posts[]} />;
+  return posts && <HomeLayout data={posts?.posts as Posts[]} />;
 }

@@ -9404,7 +9404,19 @@ export type GetAwardDetailQuery = (
     )>, order: (
       { code: string, customerName: string, year: string }
       & { __typename?: 'orders' }
-    ) }
+    ), posts: Array<(
+      { id: string, userId: string, caption: string, updatedAt: string, award: (
+        { name: string, imageUrl?: string | null | undefined }
+        & { __typename?: 'awards' }
+      ), user: (
+        { firstName?: string | null | undefined, lastName?: string | null | undefined, displayName?: string | null | undefined, avatarUrl?: string | null | undefined }
+        & { __typename?: 'users' }
+      ), media: Array<(
+        { name?: string | null | undefined, url?: string | null | undefined, size?: number | null | undefined, mimeType?: string | null | undefined }
+        & { __typename?: 'reference_files' }
+      )> }
+      & { __typename?: 'posts' }
+    )> }
     & { __typename?: 'awards' }
   ) | null | undefined }
   & { __typename?: 'query_root' }
@@ -9421,6 +9433,19 @@ export type RequestClaimAwardMutation = (
     & { __typename?: 'MessageResponse' }
   ) }
   & { __typename?: 'mutation_root' }
+);
+
+export type GetAwardDetailForCheckQueryVariables = Exact<{
+  id: Scalars['uuid']['input'];
+}>;
+
+
+export type GetAwardDetailForCheckQuery = (
+  { awards_by_pk?: (
+    { id: string, claimStatusId?: string | null | undefined }
+    & { __typename?: 'awards' }
+  ) | null | undefined }
+  & { __typename?: 'query_root' }
 );
 
 export type SearchAwardQueryVariables = Exact<{

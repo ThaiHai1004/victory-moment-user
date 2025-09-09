@@ -12,15 +12,97 @@ import useError from "@/hooks/useError";
 import useUploadMultipleFiles from "@/hooks/useUploadFiles";
 import { RootState } from "@/store/store";
 import { ROUTER_HOME } from "@/types/models/path";
-import { COLOR_PRIMARY } from "@/utils/theme";
+import { COLOR_ICON_LAYOUT, COLOR_PRIMARY, COLOR_WHITE } from "@/utils/theme";
 import { EmojiEvents as TrophyIcon } from "@mui/icons-material";
-import { Box, Button, Container, Paper, styled, Theme, Typography } from "@mui/material";
+import { alpha, Box, Button, Container, Paper, styled, Theme, Typography } from "@mui/material";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
+
+const MainContainer = styled(Box)(({ theme }: { theme: Theme }) => ({
+  backgroundImage: `url(${"/images/Ribbon.svg"})`,
+  backgroundSize: "cover",
+  backgroundRepeat: "no-repeat",
+  backgroundPosition: "center",
+  width: "100%",
+  // height: "100vh",
+  // minHeight: "100vh",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  position: "relative",
+  overflow: "hidden",
+  [theme.breakpoints.down("sm")]: {
+    minHeight: "100vh",
+    ".ql-toolbar.ql-snow": {
+      border: "none !important",
+    },
+  },
+}));
+
+const StyledContainer = styled(Container)(({ theme }: { theme: Theme }) => ({
+  position: "relative",
+  zIndex: 1,
+  maxWidth: "800px !important",
+  [theme.breakpoints.down("lg")]: {
+    maxWidth: "600px !important",
+  },
+  [theme.breakpoints.down("md")]: {
+    maxWidth: "500px !important",
+  },
+  [theme.breakpoints.down("sm")]: {
+    maxWidth: "100% !important",
+    padding: 0,
+  },
+}));
+
+const SkipButton = styled(NxButton)(({ theme }: { theme: Theme }) => ({
+  position: "absolute",
+  top: 24,
+  right: 24,
+  zIndex: 10,
+  width: 120,
+  height: 48,
+  borderRadius: "24px",
+  fontSize: "20px",
+  backgroundColor: COLOR_WHITE,
+  color: COLOR_ICON_LAYOUT,
+  backdropFilter: "blur(10px)",
+  border: `1px solid #E0E2E5`,
+  transition: "all 0.3s ease",
+  "&:hover": {
+    backgroundColor: alpha("#000000", 0.6),
+    color: "white",
+    transform: "scale(1.05)",
+  },
+  [theme.breakpoints.down("sm")]: {
+    top: 16,
+    right: 16,
+    width: 90,
+    height: 40,
+  },
+}));
+
+const GlassCard = styled(Paper)(({ theme }: { theme: Theme }) => ({
+  backgroundColor: "#FFFFFF",
+  backdropFilter: "blur(3px)",
+  border: `1px solid #F4F5F6`,
+  borderRadius: "32px",
+  overflow: "hidden",
+  position: "relative",
+  boxShadow: `0px 2px 8px 0px #0000000A`,
+  [theme.breakpoints.down("md")]: {
+    borderRadius: "24px",
+  },
+  [theme.breakpoints.down("sm")]: {
+    borderRadius: "16px",
+    margin: theme.spacing(1),
+    marginBottom: "24px !important",
+  },
+}));
 
 const TrophyContainer = styled(Box)(({ theme }: { theme: Theme }) => ({
   position: "relative",
@@ -36,25 +118,29 @@ const GoldenRing = styled(Paper)(({ theme }: { theme: Theme }) => ({
   width: 320,
   height: 320,
   borderRadius: "50%",
-  background: "linear-gradient(135deg, #ffd700 0%, #ffb700 30%, #ffa000 70%, #ff8f00 100%)",
+  backgroundSize: "cover",
+  backgroundRepeat: "no-repeat",
+  backgroundImage: `url('/images/badge.png')`,
+  backgroundColor: "transparent",
+  // background: "linear-gradient(135deg, #ffd700 0%, #ffb700 30%, #ffa000 70%, #ff8f00 100%)",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
   position: "relative",
-  boxShadow: `
-    0 0 60px rgba(255, 215, 0, 0.4),
-    0 0 120px rgba(255, 215, 0, 0.2),
-    inset 0 4px 20px rgba(255, 255, 255, 0.3),
-    inset 0 -4px 20px rgba(0, 0, 0, 0.2)
-  `,
-  "&::before": {
-    content: '""',
-    position: "absolute",
-    inset: 12,
-    borderRadius: "50%",
-    background: "linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%)",
-    boxShadow: "inset 0 0 30px rgba(0, 0, 0, 0.5)",
-  },
+  // boxShadow: `
+  //   0 0 60px rgba(255, 215, 0, 0.4),
+  //   0 0 120px rgba(255, 215, 0, 0.2),
+  //   inset 0 4px 20px rgba(255, 255, 255, 0.3),
+  //   inset 0 -4px 20px rgba(0, 0, 0, 0.2)
+  // `,
+  // "&::before": {
+  //   content: '""',
+  //   position: "absolute",
+  //   inset: 12,
+  //   borderRadius: "50%",
+  //   background: "linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%)",
+  //   boxShadow: "inset 0 0 30px rgba(0, 0, 0, 0.5)",
+  // },
   [theme.breakpoints.down("md")]: {
     width: 280,
     height: 280,
@@ -184,7 +270,19 @@ export default function CongratulationsPage() {
   return (
     <>
       {isPreview ? (
-        <Box>
+        <Box
+          sx={{
+            width: "1300px",
+            marginLeft: "auto",
+            marginRight: "auto",
+            "@media (max-width:390px)": {
+              width: "100%",
+            },
+            "@media (max-width:600px)": {
+              width: "100%",
+            },
+          }}
+        >
           <PostPreview
             description={editorContent}
             thumbnail={images && images[0] ? window.URL.createObjectURL(images[0] as File) : ""}
@@ -200,6 +298,9 @@ export default function CongratulationsPage() {
                 borderRadius: "50px",
                 textTransform: "none",
                 "@media (max-width:390px)": {
+                  px: 9.2,
+                },
+                "@media (max-width:600px)": {
                   px: 9.2,
                 },
                 px: 10.5,
@@ -218,6 +319,11 @@ export default function CongratulationsPage() {
                 textTransform: "none",
                 "@media (max-width:390px)": {
                   px: 9.2,
+                  marginRight: "6px",
+                },
+                "@media (max-width:600px)": {
+                  px: 9.2,
+                  marginRight: "6px",
                 },
                 px: 10.5,
                 fontWeight: 600,
@@ -230,114 +336,140 @@ export default function CongratulationsPage() {
           </PostPreviewActions>
         </Box>
       ) : (
-        <Box
-          sx={{
-            minHeight: "100vh",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            bgcolor: "#f9fafc",
-          }}
-        >
-          <NxButton
+        <MainContainer>
+          <SkipButton
             variant="outlined"
             sx={{
               position: "absolute",
-              top: 16,
-              right: 16,
-              textTransform: "none",
+              top: 24,
+              right: 24,
             }}
             onClick={() => {
               router.push(`/`);
             }}
           >
             Skip
-          </NxButton>
-          <Container maxWidth="sm" sx={{ textAlign: "center" }}>
-            {/* Trophy */}
-            <TrophyContainer>
-              <GoldenRing elevation={0}>
-                <TrophyImageBox>
-                  {claimedAward?.awards_by_pk?.imageUrl ? (
-                    <Image
-                      src={claimedAward?.awards_by_pk?.imageUrl ?? "/images/cup.png"}
-                      alt="Trophy"
-                      width={200}
-                      height={200}
-                      style={{
-                        objectFit: "contain",
-                        filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
-                      }}
-                      priority
-                    />
-                  ) : (
-                    <TrophyIcon
-                      sx={{
-                        fontSize: { xs: 100, sm: 120, md: 140 },
-                        color: "#ffd700",
-                        filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
-                      }}
-                    />
-                  )}
-                </TrophyImageBox>
-              </GoldenRing>
-            </TrophyContainer>
-
-            {/* Title */}
-            <Typography variant="h4" fontWeight="bold" gutterBottom>
-              Congratulations
-            </Typography>
-            <Typography variant="subtitle1" color="text.secondary" sx={{ mb: 4 }}>
-              Let’s share this amazing moment!
-            </Typography>
-
-            <NxEditor initialContent={editorContent} onChange={handleContentChange} />
-            <UploadImages
-              values={images}
-              onChange={(values: (File | string)[]) => {
-                setImages(values);
-              }}
-            />
-
-            {/* Actions */}
-            <Box
+          </SkipButton>
+          <StyledContainer>
+            <Container
+              maxWidth="md"
               sx={{
-                display: "flex",
-                justifyContent: "space-between",
-                gap: 2,
-                mt: 4,
+                textAlign: "center",
+                px: 1,
+                pt: 12,
+                pb: 10,
+                "@media (max-width:390px)": {
+                  pt: 8,
+                  pb: 4,
+                },
+                "@media (max-width:600px)": {
+                  pt: 8,
+                  pb: 4,
+                },
               }}
             >
-              <Button
-                variant="outlined"
-                // startIcon={<img src="/ai-icon.png" alt="ai" style={{ width: 20, height: 20 }} />}
-                startIcon={<Image src="/images/AI_Chatbot.svg" alt="AI Chatbot" width={20} height={20} />}
-                sx={{
-                  borderRadius: "50px",
-                  textTransform: "none",
-                  px: 3,
-                  fontWeight: 500,
-                }}
-              >
-                Rewrite with AI
-              </Button>
+              {/* Trophy */}
+              <TrophyContainer>
+                <GoldenRing elevation={0}>
+                  <TrophyImageBox>
+                    {claimedAward?.awards_by_pk?.imageUrl ? (
+                      <Image
+                        src={claimedAward?.awards_by_pk?.imageUrl ?? "/images/cup.png"}
+                        alt="Trophy"
+                        width={200}
+                        height={200}
+                        style={{
+                          objectFit: "contain",
+                          filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
+                        }}
+                        priority
+                      />
+                    ) : (
+                      <TrophyIcon
+                        sx={{
+                          fontSize: { xs: 100, sm: 120, md: 140 },
+                          color: "#ffd700",
+                          filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
+                        }}
+                      />
+                    )}
+                  </TrophyImageBox>
+                </GoldenRing>
+              </TrophyContainer>
 
-              <Button
-                variant="contained"
-                color="primary"
-                sx={{
-                  borderRadius: "50px",
-                  textTransform: "none",
-                  px: 4,
-                  fontWeight: 600,
-                }}
-                onClick={handlePreview}
-              >
-                Preview
-              </Button>
-            </Box>
-          </Container>
-        </Box>
+              {/* Title */}
+              <Typography variant="h4" fontWeight="bold" gutterBottom>
+                Congratulations
+              </Typography>
+              <Typography variant="subtitle1" color="text.secondary" sx={{ mb: 4 }}>
+                Let’s share this amazing moment!
+              </Typography>
+
+              <GlassCard elevation={0}>
+                <NxEditor initialContent={editorContent} onChange={handleContentChange} isCustomerBg={true} />
+                <Box sx={{ padding: "10px 14px" }}>
+                  <UploadImages
+                    values={images}
+                    onChange={(values: (File | string)[]) => {
+                      setImages(values);
+                    }}
+                  />
+                </Box>
+
+                {/* Actions */}
+                <Box
+                  sx={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    gap: 2,
+                    mt: 4,
+                    mb: 1,
+                    padding: "10px 14px",
+                  }}
+                >
+                  <Button
+                    variant="outlined"
+                    startIcon={<Image src="/images/AI_Chatbot.svg" alt="AI Chatbot" width={20} height={20} />}
+                    sx={{
+                      borderRadius: "50px",
+                      textTransform: "none",
+                      "@media (max-width:390px)": {
+                        paddingLeft: "24px !important",
+                        paddingRight: "24px !important",
+                      },
+                      "@media (max-width:600px)": {
+                        px: 5,
+                      },
+                      px: 10.5,
+                      fontWeight: 500,
+                    }}
+                  >
+                    Rewrite with AI
+                  </Button>
+                  <Button
+                    variant="contained"
+                    sx={{
+                      borderRadius: "50px",
+                      textTransform: "none",
+                      "@media (max-width:390px)": {
+                        px: 1,
+                      },
+                      "@media (max-width:600px)": {
+                        px: 5,
+                      },
+                      px: 10.5,
+                      fontWeight: 600,
+                      backgroundColor: COLOR_PRIMARY,
+                    }}
+                    onClick={handlePreview}
+                  >
+                    {t("preview")}
+                  </Button>
+                </Box>
+              </GlassCard>
+            </Container>
+          </StyledContainer>
+        </MainContainer>
       )}
     </>
   );

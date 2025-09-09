@@ -68,6 +68,28 @@ export const GetAwardDetailDocument = gql`
       customerName
       year
     }
+    posts {
+      id
+      award {
+        name
+        imageUrl
+      }
+      userId
+      user {
+        firstName
+        lastName
+        displayName
+        avatarUrl
+      }
+      caption
+      updatedAt
+      media {
+        name
+        url
+        size
+        mimeType
+      }
+    }
   }
 }
     `;
@@ -82,6 +104,15 @@ export const RequestClaimAwardDocument = gql`
 export type RequestClaimAwardMutationFn = Apollo.MutationFunction<gqlTypes.RequestClaimAwardMutation, gqlTypes.RequestClaimAwardMutationVariables>;
 export type RequestClaimAwardMutationResult = Apollo.MutationResult<gqlTypes.RequestClaimAwardMutation>;
 export type RequestClaimAwardMutationOptions = Apollo.BaseMutationOptions<gqlTypes.RequestClaimAwardMutation, gqlTypes.RequestClaimAwardMutationVariables>;
+export const GetAwardDetailForCheckDocument = gql`
+    query GetAwardDetailForCheck($id: uuid!) {
+  awards_by_pk(id: $id) {
+    id
+    claimStatusId
+  }
+}
+    `;
+export type GetAwardDetailForCheckQueryResult = Apollo.QueryResult<gqlTypes.GetAwardDetailForCheckQuery, gqlTypes.GetAwardDetailForCheckQueryVariables>;
 export const SearchAwardDocument = gql`
     query SearchAward($where: awards_bool_exp!, $orderBy: [awards_order_by!], $limit: Int, $offset: Int) {
   awards(where: $where, order_by: $orderBy, limit: $limit, offset: $offset) {

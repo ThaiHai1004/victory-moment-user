@@ -1,8 +1,13 @@
 "use client";
 
+import { useGetAwardDetailForCheckLazyQuery, useGetAwardDetailLazyQuery } from "@/features/award/hooks/model";
+import { withLazyQuery } from "@/graphql/graphql-utils";
+import useError from "@/hooks/useError";
+import { ClaimStatus } from "@/types/models/claim";
 import { BrowserQRCodeReader } from "@zxing/browser";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { toast } from "react-toastify";
 
 export default function QrScanner() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -13,6 +18,9 @@ export default function QrScanner() {
   const streamRef = useRef<MediaStream | null>(null);
   const controlsRef = useRef<any>(null);
   const router = useRouter();
+
+  const [getQuery, { data: dataAward }] = useGetAwardDetailForCheckLazyQuery();
+  const { getGraphQLErrorMessage } = useError();
 
   const parseQRData = (data: string) => {
     try {
@@ -148,7 +156,24 @@ export default function QrScanner() {
                 const id = parts[parts.length - 1];
                 console.log("id ====>", id);
 
-                router.push(`/award/${id}`);
+                void withLazyQuery(getQuery)({
+                  variables: {
+                    id: id || "",
+                  },
+                })
+                  .then((result) => {
+                    if (result.awards_by_pk?.claimStatusId === ClaimStatus.Unclaimed) {
+                      router.push(`/award/${id}`);
+
+                      return;
+                    }
+                    router.push(`/corner/${id}`);
+
+                    return;
+                  })
+                  .catch((err) => {
+                    toast.error(getGraphQLErrorMessage(err));
+                  });
               }
 
               if (error && error.name !== "NotFoundException") {

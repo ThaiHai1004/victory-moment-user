@@ -39,7 +39,7 @@ const StyledDialogActions = styled(DialogActions)(({ theme }) => ({
   justifyContent: "center",
   padding: theme.spacing(2),
   gap: theme.spacing(2),
-  flexDirection: "column",
+  // flexDirection: "column",
   [theme.breakpoints.up("sm")]: {
     flexDirection: "row",
   },

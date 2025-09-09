@@ -8,13 +8,20 @@
       "personal": "Profile",
       "language": "Language",
       "terms": "Term & Policies",
-      "notification": "Notification"
+      "notification": "Notification",
+      "logout": "Log out"
     },
     "upload_avatar": "Upload avatar",
     "change_wallpaper": {
       "title": "Change wallpaper",
       "description": "Select a wallpaper or upload from your photos",
       "description_scale": "You can move and scale the image inside the frame"
+    },
+    "confirm_logout": {
+      "title": "Log out",
+      "description": "Are you sure you want to log out?",
+      "cancel": "Cancel",
+      "logout": "Log out"
     },
     "filter": {
       "all": "All day",
@@ -31,7 +38,17 @@
     "post": "Post",
     "edit": "Edit",
     "ago": "ago",
-    "default_ago": "Seconds ago"
+    "default_ago": "Seconds ago",
+    "minutes_ago": "minutes ago",
+    "hours_ago": "hours ago",
+    "days_ago": "days ago",
+    "months_ago": "months ago",
+    "years_ago": "years ago",
+    "close": "Close",
+    "verify_now": "Verify now",
+    "later": "Later",
+    "progress_verify_label": "Your award has been successfully claimed. To ensure your benefits and activate this award, please complete the verification process.",
+    "success": "Success"
   },
   "HomePage": {
     "title": "Home",

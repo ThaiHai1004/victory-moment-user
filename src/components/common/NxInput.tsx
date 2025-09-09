@@ -11,13 +11,25 @@ interface NxInputProps<T> {
   type?: string;
   placeholder?: string;
   disabled?: boolean;
+  required?: boolean;
+  bold?: boolean;
 }
 
-export default function NxInput<T>({ formik, name, label, labelColor, type = "text", placeholder, disabled = false }: NxInputProps<T>) {
+export default function NxInput<T>({
+  formik,
+  name,
+  label,
+  labelColor,
+  type = "text",
+  placeholder,
+  disabled = false,
+  required = false,
+  bold = false,
+}: NxInputProps<T>) {
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
-      <Typography variant="subtitle2" sx={{ fontWeight: 500, color: labelColor }}>
-        {label}
+      <Typography variant="subtitle2" sx={{ fontWeight: bold ? 600 : 500, color: labelColor }}>
+        {label} {required && <span className="text-danger">*</span>}
       </Typography>
       <InputBase
         name={name}
@@ -30,7 +42,7 @@ export default function NxInput<T>({ formik, name, label, labelColor, type = "te
         placeholder={placeholder}
         sx={{
           px: 2,
-          py: 1.2,
+          py: 0.9,
           borderRadius: "50px",
           border: "1px solid",
           borderColor: (theme) => alpha(theme.palette.grey[400], 0.8),

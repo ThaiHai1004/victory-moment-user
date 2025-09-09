@@ -1,6 +1,5 @@
 "use client";
 
-
 import { setProfileCookieOnServer } from "@/app/actions";
 import UserForm from "@/features/settings/components/UserForm";
 import { useGeneratedSignedUrlMutation, useUpdateMeMutation } from "@/features/settings/hooks/model";
@@ -14,7 +13,7 @@ import { Avatar, Box, Button, CircularProgress, Dialog, DialogActions, DialogCon
 import { styled } from "@mui/material/styles";
 import { omit } from "radash";
 import React, { ChangeEvent, useMemo, useState } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import avatarDefault from "../../../public/images/avatar-default.svg";
 import backgroundPersonal from "../../../public/images/background-personal.jpg";
@@ -32,11 +31,14 @@ import NotificationIcon from "../icon/NotificationIcon";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import ProfileCard from "@/features/settings/components/ProfileCard";
-import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
+import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
 import EditImageIcon from "../icon/EditImageIcon";
-import GalleryRoundIcon from "../icon/GalleryRoundIcon"
+import GalleryRoundIcon from "../icon/GalleryRoundIcon";
 import NxDialog from "../common/NxDialog";
 import Cropper from 'react-easy-crop';
+import LogoutIcon from "../icon/LogoutIcon";
+import WarningIcon from "../icon/WarningIcon";
+import { handleLogout } from "@/utils/logout";
 
 const PersonalSettingContainer = styled("div")(({ theme }) => ({
   position: "relative",
@@ -70,17 +72,17 @@ const UserFormContainer = styled("div")(({ theme }) => ({
   },
 }));
 const ImageContainer = styled(Box)({
-  position: 'relative',
+  position: "relative",
 });
 
 const EditImgButton = styled(IconButton)({
-  position: 'absolute',
-  top: '16px',
-  right: '16px',
-  backgroundColor: 'rgba(255, 255, 255, 0.2)',
-  backdropFilter: 'blur(4px)',
-  '&:hover': {
-    backgroundColor: 'rgba(255, 255, 255, 0.3)',
+  position: "absolute",
+  top: "16px",
+  right: "16px",
+  backgroundColor: "rgba(255, 255, 255, 0.2)",
+  backdropFilter: "blur(4px)",
+  "&:hover": {
+    backgroundColor: "rgba(255, 255, 255, 0.3)",
   },
 });
 const ProfileAvatar = styled(Avatar)(({ theme }) => ({
@@ -91,6 +93,7 @@ const ProfileAvatar = styled(Avatar)(({ theme }) => ({
 }));
 
 export default function PersonalSetting() {
+  const tConfirmLogout = useTranslations("common.confirm_logout");
   const t = useTranslations("common.bar");
   const tChangeWallpaper = useTranslations("common.change_wallpaper");
   const profile = useSelector((state: RootState) => state.authUser.current);
@@ -102,7 +105,9 @@ export default function PersonalSetting() {
     file: null,
     preview: "",
   });
+  const dispatch = useDispatch();
   const router = useRouter();
+  const [isLogoutDialogOpen, setLogoutDialogOpen] = useState(false);
   const [selectedItem, setSelectedItem] = useState<string | null>(null);
   const [selectedSubItem, setSelectedSubItem] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
@@ -150,6 +155,7 @@ export default function PersonalSetting() {
   const handleEditImg = () => {
     setOpenEditDialogImg(true);
   };
+
 
   const defaultValues = useMemo<IUserFormSubmit | undefined>(() => {
     if (profile) {
@@ -315,6 +321,19 @@ export default function PersonalSetting() {
     //   });
   };
 
+  const handleConfirmLogout = async () => {
+    setLogoutDialogOpen(false);
+    await handleLogout({
+      dispatch,
+      router,
+      profile,
+    });
+  };
+
+  const handleEdit = () => {
+    setOpenEditDialog(true);
+  }
+
   const subItems = [
     {
       id: "personal",
@@ -371,7 +390,7 @@ export default function PersonalSetting() {
 
         {/* Hiển thị cho màn hình mobile (xs đến sm) */}
         <Box sx={{ display: { xs: "block", md: "none" } }}>
-          <ProfileCard onEdit={handleEditImg} defaultValues={defaultValues} onEditImage={handleEditImg} src={wallpaperData.preview || defaultValues?.wallpaperUrl || backgroundPersonal.src} />
+          <ProfileCard onEdit={handleEdit} defaultValues={defaultValues} onEditImage={handleEditImg} src={wallpaperData.preview || defaultValues?.wallpaperUrl || backgroundPersonal.src} />
           <Box sx={{
             mt: "-20px",
             backgroundColor: '#fff',
@@ -388,6 +407,7 @@ export default function PersonalSetting() {
                     key={subItem.id}
                     disablePadding
                     sx={{
+                      alignItems: "center",
                       p: 1,
                       pl: 3,
                       mb: 1,
@@ -422,35 +442,51 @@ export default function PersonalSetting() {
                   <Box sx={{ borderBottom: "1px solid #F4F5F6", my: 1, mx: 3 }} />
                 </React.Fragment>
               ))}
+              <ListItem
+                sx={{
+                  alignItems: "center",
+                  p: 1,
+                  pl: 3,
+                  mb: 1,
+                  borderRadius: 6,
+                  transition: "background-color 0.3s ease",
+                  cursor: "pointer",
+                }}
+                onClick={() => setLogoutDialogOpen(true)}
+              >
+                  <LogoutIcon sx={{ paddingRight: 2, marginLeft:1 }} />
+                <ListItemText sx={{ color: "error.main" }}>Log out</ListItemText>
+              </ListItem>
             </List>
           </Box>
 
-          {/* Dialog để chỉnh sửa */}
           <Dialog
             open={openEditDialog}
             onClose={handleCloseDialog}
             fullScreen
             sx={{
-              '& .MuiDialog-paper': {
-                backgroundColor: '#fff',
-              }
+              "& .MuiDialog-paper": {
+                backgroundColor: "#fff",
+              },
             }}
           >
-            <DialogTitle sx={{ p: 0, borderBottom: '1px solid #f0f0f0' }}>
-              <Box sx={{
-                display: 'grid',
-                gridTemplateColumns: '40px 1fr 40px',
-                alignItems: 'center',
-                p: 2
-              }}>
+            <DialogTitle sx={{ p: 0, borderBottom: "1px solid #f0f0f0" }}>
+              <Box
+                sx={{
+                  display: "grid",
+                  gridTemplateColumns: "40px 1fr 40px",
+                  alignItems: "center",
+                  p: 2,
+                }}
+              >
                 <IconButton onClick={handleCloseDialog}>
                   <ArrowBackIosIcon />
                 </IconButton>
                 <Typography
                   variant="h6"
                   sx={{
-                    textAlign: 'center',
-                    fontWeight: 500
+                    textAlign: "center",
+                    fontWeight: 500,
                   }}
                 >
                   Personal info
@@ -470,7 +506,7 @@ export default function PersonalSetting() {
                     setAvatarData={setAvatarData}
                     onFinish={(values) => {
                       onSubmit(values);
-                      handleCloseDialog(); // Đóng dialog sau khi lưu
+                      handleCloseDialog();
                     }}
                     loading={loading}
                   />
@@ -489,8 +525,8 @@ export default function PersonalSetting() {
           onConfim={handleOnConfirm}
           slotProps={{
             dialogContent: {
-              sx: { pt: 0, pb: 1 }
-            }
+              sx: { pt: 0, pb: 1 },
+            },
           }}
           width={'15%'}
         >
@@ -668,6 +704,17 @@ export default function PersonalSetting() {
             )}
         </NxDialog>
       </PersonalSettingContainer>
+      <NxDialog
+        open={isLogoutDialogOpen}
+        onClose={() => setLogoutDialogOpen(false)}
+        onConfim={handleConfirmLogout}
+        icon={<WarningIcon active={false} width={80} height={80} />}
+        title={tConfirmLogout("title")}
+        confirmText={tConfirmLogout("logout")}
+        closeText={tConfirmLogout("cancel")}
+      >
+        <Typography>{tConfirmLogout("description")}</Typography>
+      </NxDialog>
     </Box>
   );
 }

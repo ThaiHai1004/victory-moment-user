@@ -33,7 +33,7 @@ function NotificationIcon({ active = false, badgeContent = 0, svgProps, ...props
     </SvgIcon>
   );
   return (
-    <IconButton color="inherit" {...props}>
+    <IconButton color="inherit" {...props} sx={{ padding: 0}}>
       {badgeContent > 0 ? (
         <Badge badgeContent={badgeContent} color="error">
           {CustomIcon}
