@@ -1,7 +1,13 @@
 "use client";
 
-import { GetAwardDetailDocument, RequestClaimAwardDocument } from "@/data-access/generated/controller-model-operations";
 import {
+  GetAwardDetailDocument,
+  GetAwardDetailForCheckDocument,
+  RequestClaimAwardDocument,
+} from "@/data-access/generated/controller-model-operations";
+import {
+  GetAwardDetailForCheckQuery,
+  GetAwardDetailForCheckQueryVariables,
   GetAwardDetailQuery,
   GetAwardDetailQueryVariables,
   RequestClaimAwardMutation,
@@ -23,4 +29,14 @@ export function useRequestClaimAwardMutation(
   return Apollo.useMutation<RequestClaimAwardMutation, RequestClaimAwardMutationVariables>(RequestClaimAwardDocument, {
     ...baseOptions,
   });
+}
+
+export function useGetAwardDetailForCheckLazyQuery(
+  options: Apollo.LazyQueryHookOptions<GetAwardDetailForCheckQuery, GetAwardDetailForCheckQueryVariables> &
+    ApolloHookCustomOptions = {},
+) {
+  return Apollo.useLazyQuery<GetAwardDetailForCheckQuery, GetAwardDetailForCheckQueryVariables>(
+    GetAwardDetailForCheckDocument,
+    options,
+  );
 }

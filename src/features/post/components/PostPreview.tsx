@@ -69,7 +69,7 @@ export default function PostPreview({ description, thumbnail, fullWidth = false,
           isPreview
           data={{
             id: "preview",
-            name: profile?.displayName || `${profile?.firstName} ${profile?.lastName}`,
+            name: profile?.displayName || `${profile?.firstName || "-"} ${profile?.lastName || "-"}`,
             avatarUrl: profile?.avatarUrl || "",
             description,
             thumbnail,

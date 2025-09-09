@@ -63,3 +63,10 @@ mutation RequestClaimAward($form: RequestClaimAwardInput!) {
     message
   }
 }
+
+query GetAwardDetailForCheck($id: uuid!) {
+  awards_by_pk(id: $id) {
+    id
+    claimStatusId
+  }
+}
