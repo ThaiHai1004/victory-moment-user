@@ -2,6 +2,7 @@
 
 import { GetAwardDetailQuery, RequestClaimAwardInput } from "@/data-access/generated/controller-types";
 import awardSlice from "@/features/award/awardSlice";
+import ProcessAwardDialog from "@/features/award/components/ProcessAwardDialog";
 import VerifyAwardDialog from "@/features/award/components/VerifyAwardDialog";
 import { useRequestClaimAwardMutation } from "@/features/award/hooks/model";
 import { useClaimAward } from "@/features/award/hooks/useClaimAward";
@@ -348,6 +349,7 @@ export default function AwardDetail({
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [imageError, setImageError] = useState<boolean>(false);
   const [isShowVerifyDialog, setIsShowVerifyDialog] = useState<boolean>(false);
+  const [isShowProcessDialog, setIsShowProcessDialog] = useState<boolean>(false);
   const router = useRouter();
   const dispatch = useDispatch();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
@@ -373,8 +375,17 @@ export default function AwardDetail({
     setIsShowVerifyDialog(true);
   };
 
+  const handleProcess = async () => {
+    setIsShowProcessDialog(true);
+  };
+
   const handleClose = () => {
     router.push(ROUTER_HOME);
+  };
+
+  const handleLater = () => {
+    setIsShowVerifyDialog(false);
+    router.push(`/award/${id}/award-congratulations`);
   };
 
   const handleRequestClaimAward = async (data: {
@@ -490,7 +501,7 @@ export default function AwardDetail({
               </StatusBox>
             </InfoCard>
 
-            <ClaimButton variant="contained" size="large" fullWidth onClick={handleClaimReward} disabled={isLoading}>
+            <ClaimButton variant="contained" size="large" fullWidth onClick={handleProcess} disabled={isLoading}>
               {isLoading ? <CircularProgress size={28} sx={{ color: "white" }} /> : "Claim reward"}
             </ClaimButton>
           </ContentBox>
@@ -499,6 +510,14 @@ export default function AwardDetail({
           open={isShowVerifyDialog}
           onClose={() => setIsShowVerifyDialog(false)}
           onConfirm={handleRequestClaimAward}
+        />
+        <ProcessAwardDialog
+          open={isShowProcessDialog}
+          onLater={handleLater}
+          onConfirm={handleClaimReward}
+          onClose={() => {
+            setIsShowProcessDialog(false);
+          }}
         />
       </StyledContainer>
     </MainContainer>

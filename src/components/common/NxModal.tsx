@@ -14,6 +14,7 @@ export interface ModalBaseProps {
   confirmText?: string;
   cancelText?: string;
   loading?: boolean;
+  maxWidth?: "xs" | "sm" | "md" | "lg";
 }
 
 export default function NxModal({
@@ -26,12 +27,13 @@ export default function NxModal({
   confirmText = "Confirm",
   cancelText = "Cancel",
   loading = false,
+  maxWidth = "sm",
 }: ModalBaseProps) {
   return (
     <Dialog
       open={open}
       onClose={onClose}
-      maxWidth="sm"
+      maxWidth={maxWidth}
       fullWidth
       aria-labelledby="dialog-title"
       sx={{ borderRadius: "16px !important" }}

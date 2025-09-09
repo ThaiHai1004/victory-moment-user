@@ -20,6 +20,7 @@ import { Box } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import { ReactNode, useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 const LayoutContainer = styled("div")(() => ({
   display: "flex",
@@ -79,18 +80,19 @@ const MainContent = styled("main")<MainContentProps>(({ theme, sidebarOpen, open
   },
 }));
 
-const Wrapper = styled("div")(({ theme }) => ({
-  // height: "calc(100vh -)",
+type WrapperProps = {
+  notAllowPadding: boolean;
+};
+
+const Wrapper = styled(Box)<WrapperProps>(({ theme, notAllowPadding }) => ({
   [theme.breakpoints.down("sm")]: {
-    paddingBottom: "80px",
+    ...(notAllowPadding ? {} : { paddingBottom: "80px" }),
   },
-  // "@media (max-width:390px)": {
-  //   paddingBottom: "100px",
-  // },
 }));
 
 export default function MainLayout({ children }: { children: ReactNode }) {
   const t = useTranslations("common.bar");
+  const pathname = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [selectedItem, setSelectedItem] = useState<string | undefined>();
   const [selectedSubItem, setSelectedSubItem] = useState<string | undefined>();
@@ -153,7 +155,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   };
 
   return (
-    <Wrapper>
+    <Wrapper notAllowPadding={pathname.includes("/award/")}>
       <LayoutContainer>
         <Box sx={{ display: "flex" }}>
           <Sidebar open={open} onToggle={handleToggle} />

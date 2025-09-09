@@ -90,6 +90,10 @@ export type CreateSystemUserInput = {
   roleId: Scalars['String']['input'];
 };
 
+export type DeleteAwardInput = {
+  id: Scalars['uuid']['input'];
+};
+
 export type DeleteOrderInput = {
   id: Scalars['uuid']['input'];
 };
@@ -2004,6 +2008,7 @@ export type Mutation_Root = {
   claimAward: MessageResponse;
   createOrder: CreateOrderOutput;
   createPost: MessageResponse;
+  deleteAward: MessageResponse;
   deleteMe: MessageResponse;
   deleteOrder: MessageResponse;
   /** delete data from the table: "auth_method" */
@@ -2360,6 +2365,12 @@ export type Mutation_RootCreateOrderArgs = {
 /** mutation root */
 export type Mutation_RootCreatePostArgs = {
   form: CreatePostInput;
+};
+
+
+/** mutation root */
+export type Mutation_RootDeleteAwardArgs = {
+  form: DeleteAwardInput;
 };
 
 
@@ -9422,6 +9433,19 @@ export type RequestClaimAwardMutation = (
     & { __typename?: 'MessageResponse' }
   ) }
   & { __typename?: 'mutation_root' }
+);
+
+export type GetAwardDetailForCheckQueryVariables = Exact<{
+  id: Scalars['uuid']['input'];
+}>;
+
+
+export type GetAwardDetailForCheckQuery = (
+  { awards_by_pk?: (
+    { id: string, claimStatusId?: string | null | undefined }
+    & { __typename?: 'awards' }
+  ) | null | undefined }
+  & { __typename?: 'query_root' }
 );
 
 export type SearchAwardQueryVariables = Exact<{
