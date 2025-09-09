@@ -1,4 +1,3 @@
-import ClientRefreshHomeWrapper from "@/components/layout/ClientRefreshHomeWrapper";
 import { GetPostPaginationQueryVariables, Posts } from "@/data-access/generated/controller-types";
 import HomeLayout from "@/features/post/components/HomeLayout";
 import { getPostPagination } from "@/utils/publicApi";
@@ -19,7 +18,7 @@ export default async function HomePage() {
     },
   } as GetPostPaginationQueryVariables;
 
-  if (tokenInfo.token) {
+  if (tokenInfo?.access_token) {
     try {
       posts = await getPostPagination(createVariables, tokenInfo.token);
     } catch (error) {
@@ -27,9 +26,5 @@ export default async function HomePage() {
     }
   }
 
-  if (tokenInfo.needRefresh && tokenInfo.refreshToken) {
-    return <ClientRefreshHomeWrapper refreshToken={tokenInfo.refreshToken} createVariables={createVariables} />;
-  }
-
-  return posts && tokenInfo.token && <HomeLayout data={posts?.posts as Posts[]} />;
+  return posts && tokenInfo.access_token ? <HomeLayout data={posts?.posts as Posts[]} /> : <></>;
 }
