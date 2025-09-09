@@ -126,7 +126,8 @@ const CloseButton = styled(IconButton)(({ theme }: { theme: Theme }) => ({
 }));
 
 const ContentBox = styled(Box)(({ theme }: { theme: Theme }) => ({
-  padding: theme.spacing(8),
+  padding: theme.spacing(5),
+  paddingBottom: "24px",
   textAlign: "center",
   [theme.breakpoints.down("md")]: {
     padding: theme.spacing(6),
@@ -221,10 +222,11 @@ const YearText = styled(Typography)(({ theme }: { theme: Theme }) => ({
   fontWeight: "bold",
   padding: "8px 28px",
   borderRadius: "24px",
+  fontSize: "14px",
   marginBottom: theme.spacing(1),
   textShadow: "0 0 20px rgba(255, 215, 0, 0.5)",
   [theme.breakpoints.down("sm")]: {
-    fontSize: "1.2rem",
+    fontSize: "14px",
   },
 }));
 
@@ -232,7 +234,8 @@ const TitleText = styled(Typography)(({ theme }: { theme: Theme }) => ({
   color: "#141718",
   fontWeight: "bold",
   marginBottom: theme.spacing(3),
-  lineHeight: 1.2,
+  lineHeight: "24px",
+  fontSize: "20px",
   [theme.breakpoints.down("md")]: {
     fontSize: "2rem",
   },
@@ -269,9 +272,9 @@ export const PostPreviewActions = styled(Box)(({ theme }) => ({
 const StatusText = styled(Typography)(({ theme }: { theme: Theme }) => ({
   color: "#141718",
   fontWeight: 600,
-  fontSize: "1.1rem",
+  fontSize: "14px",
   [theme.breakpoints.down("sm")]: {
-    fontSize: "1rem",
+    fontSize: "14px",
   },
 }));
 
@@ -443,8 +446,8 @@ export default function CornerDetail({ id = "" }: AwardDetailProps) {
                     <ImageCup
                       src={claimAwardData?.awards_by_pk?.imageUrl ?? "/images/cup.png"}
                       alt="Trophy"
-                      width={200}
-                      height={200}
+                      width={170}
+                      height={170}
                       style={{
                         objectFit: "contain",
                         filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",

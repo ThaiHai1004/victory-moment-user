@@ -94,7 +94,7 @@ export default function HomeLayout() {
               height: "70px",
               borderRadius: "24px",
               marginTop: "28px",
-              marginBottom: "12px",
+              marginBottom: "24px",
               "@media (max-width:600px)": {
                 height: "40px",
                 marginTop: "24px",
@@ -106,7 +106,7 @@ export default function HomeLayout() {
           <Box sx={{ marginBottom: "12px", paddingBottom: "12px" }} key={it}>
             <Box sx={{ display: "flex", justifyContent: "space-between" }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Skeleton variant="circular" width={40} height={40} />
+                <Skeleton variant="circular" width={48} height={48} />
                 <Box sx={{ ml: 1 }}>
                   <Skeleton variant="text" width={120} height={20} />
                   <Skeleton variant="text" width={80} height={16} />

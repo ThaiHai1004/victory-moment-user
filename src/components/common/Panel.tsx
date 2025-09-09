@@ -55,7 +55,7 @@ const Panel: React.FC<PanelProps> = ({ menuItems, onSelect, open }) => {
 
     if (currentItem?.subItems) {
       return (
-        <Box sx={{ p: 3, marginLeft: 8, borderRight: "1px solid #E5E7EB", height: "100vh" }}>
+        <Box sx={{ p: 3, marginLeft: 8, borderRight: "1px solid #EBEDF0", height: "100vh" }}>
           <Typography variant="h6">{currentItem.label}</Typography>
           <List>
             {currentItem.subItems.map((subItem) => (

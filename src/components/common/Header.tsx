@@ -24,7 +24,7 @@ import { handleLogout } from "@/utils/logout";
 
 const AppBarHeader = styled(AppBar)(({ theme }) => ({
   background: "#ffff",
-  borderBottom: "1px solid #E5E7EB",
+  borderBottom: "1px solid #EBEDF0",
   [theme.breakpoints.down("sm")]: {
     // display: "none",
   },
@@ -33,6 +33,7 @@ const AppBarHeader = styled(AppBar)(({ theme }) => ({
 const StyledToolbar = styled(Toolbar)(({ theme }) => ({
   display: "flex",
   justifyContent: "flex-end",
+  width: "100wh !important",
   [theme.breakpoints.down("sm")]: {
     justifyContent: "space-between",
     padding: "0 16px",
@@ -178,8 +179,8 @@ const Header: FC = () => {
       dispatch,
       router,
       profile,
-      handleProfileMenuClose
-    })
+      handleProfileMenuClose,
+    });
   };
 
   const handleMobileAvatarClick = () => {
@@ -210,8 +211,10 @@ const Header: FC = () => {
         <Box
           sx={{
             flexGrow: 1,
+            width: "100%",
             display: { xs: "none", sm: "flex" },
             justifyContent: "center",
+            marginLeft: "calc(215px + 96px + 24px)",
           }}
         >
           <SearchAppBar isMobileView={false} />

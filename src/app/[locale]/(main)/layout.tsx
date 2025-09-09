@@ -21,11 +21,10 @@ import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import { ReactNode, useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
 
 const LayoutContainer = styled("div")(() => ({
   display: "flex",
-  backgroundColor: "#f5f5f5",
+  backgroundColor: "#EBEDF0",
 }));
 
 // const LayoutContent = styled("div")(({ theme }) => ({
@@ -50,7 +49,7 @@ const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open }) => ({
   },
   ...(!open && {
     width: "calc(100wh - 240)",
-    marginLeft: 240,
+    marginLeft: 239.5,
   }),
   [theme.breakpoints.down("sm")]: {
     marginLeft: 0,
@@ -85,7 +84,7 @@ type WrapperProps = {
   notAllowPadding: boolean;
 };
 
-const Wrapper = styled(Box)<WrapperProps>(({ theme, notAllowPadding }) => ({
+const Wrapper = styled("div")<WrapperProps>(({ theme, notAllowPadding }) => ({
   [theme.breakpoints.down("sm")]: {
     ...(notAllowPadding ? {} : { paddingBottom: "80px" }),
   },
@@ -98,7 +97,6 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   const [selectedItem, setSelectedItem] = useState<string | undefined>();
   const [selectedSubItem, setSelectedSubItem] = useState<string | undefined>();
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
 
   const getCookieOnServer = async () => {
     const cookie = await getTokenCookieOnServer();

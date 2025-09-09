@@ -68,13 +68,13 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
   }, [data.thumbnail]);
 
   return (
-    <PostContainer>
+    <PostContainer sx={{ lineHeight: "24px" }}>
       <PostHeader className="data--between">
         <Box sx={{ display: "flex", alignItems: "center" }}>
           <Image
             src={data.avatarUrl || avatarDefault.src}
-            width={40}
-            height={40}
+            width={48}
+            height={48}
             alt="user-avatar"
             style={{ borderRadius: "50%" }}
           />

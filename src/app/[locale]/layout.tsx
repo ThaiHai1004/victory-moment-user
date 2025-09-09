@@ -158,6 +158,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         {/* Preconnect to external domains */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link href="https://fonts.googleapis.com/css?family=Inter" rel="stylesheet"></link>
 
         {/* Favicon */}
         <link rel="icon" href="/favicon.ico" sizes="any" />
