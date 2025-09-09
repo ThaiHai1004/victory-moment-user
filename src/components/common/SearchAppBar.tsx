@@ -281,6 +281,12 @@ export default function SearchAppBar({ showFullScreenSearch = false, onCloseFull
                 backgroundColor: '#FFFFFF'
               }
             }}
+            sx={{
+              "& .MuiDialog-paper": {
+                backgroundColor: "#fff",
+                borderRadius: "0px !important",
+              },
+            }}
           >
             <AppBar
               position="static"

@@ -12,7 +12,7 @@ import { IAvatarData, IUserFormSubmit } from "@/types/models/user";
 import { Avatar, Box, Button, CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle, Divider, IconButton, List, ListItem, ListItemIcon, ListItemText, Slider, Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { omit } from "radash";
-import React, { ChangeEvent, useMemo, useState } from "react";
+import React, { ChangeEvent, useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import avatarDefault from "../../../public/images/avatar-default.svg";
@@ -128,19 +128,19 @@ export default function PersonalSetting() {
   const [wallpaperFile, setWallpaperFile] = useState<File | String>();
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
+  const [wallpaperUrls, setWallpaperUrls] = useState<string[]>([]);
 
-  const getDefaultWallpaperUrls = () => {
+  useEffect(() => {
     const configurations = JSON.parse(localStorage.getItem("configurations") ?? "[]");
     const wallpaperConfig = configurations.find((item: any) => item.key === "default_wallpaper");
     if (wallpaperConfig && wallpaperConfig.value) {
       try {
-        return JSON.parse(wallpaperConfig.value);
+        setWallpaperUrls(JSON.parse(wallpaperConfig.value));
       } catch {
-        return [];
+        setWallpaperUrls([]);
       }
     }
-    return [];
-  };
+  }, []);
 
   const handleCancel = () => {
     setOpenEditDialogImg(false);
@@ -454,7 +454,7 @@ export default function PersonalSetting() {
                 }}
                 onClick={() => setLogoutDialogOpen(true)}
               >
-                  <LogoutIcon sx={{ paddingRight: 2, marginLeft:1 }} />
+                <LogoutIcon sx={{ paddingRight: 2, marginLeft: 1 }} />
                 <ListItemText sx={{ color: "error.main" }}>Log out</ListItemText>
               </ListItem>
             </List>
@@ -467,6 +467,7 @@ export default function PersonalSetting() {
             sx={{
               "& .MuiDialog-paper": {
                 backgroundColor: "#fff",
+                borderRadius: "0px !important",
               },
             }}
           >
@@ -528,7 +529,7 @@ export default function PersonalSetting() {
               sx: { pt: 0, pb: 1 },
             },
           }}
-          width={'15%'}
+          isModelWallpaper={true}
         >
           {loading ? (
             <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", py: 3 }}>
@@ -545,7 +546,7 @@ export default function PersonalSetting() {
                 mb: 2
               }}>
                 <Box
-                  onClick={() => setSelectedWallpaper({ index: 1, url: getDefaultWallpaperUrls()[0] })}
+                  onClick={() => setSelectedWallpaper({ index: 1, url: wallpaperUrls[0] })}
                   sx={{
                     position: 'relative',
                     width: '96px',
@@ -560,7 +561,7 @@ export default function PersonalSetting() {
                   }}
                 >
                   <img
-                    src={getDefaultWallpaperUrls()[0] || backgroundPersonal.src}
+                    src={wallpaperUrls[0] || backgroundPersonal.src}
                     alt="Wallpaper 1"
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
@@ -596,7 +597,7 @@ export default function PersonalSetting() {
                 </Box>
 
                 <Box
-                  onClick={() => setSelectedWallpaper({ index: 2, url: getDefaultWallpaperUrls()[1] })}
+                  onClick={() => setSelectedWallpaper({ index: 2, url: wallpaperUrls[1] })}
                   sx={{
                     position: 'relative',
                     width: '96px',
@@ -611,7 +612,7 @@ export default function PersonalSetting() {
                   }}
                 >
                   <img
-                    src={getDefaultWallpaperUrls()[1] || "/images/wallpaper-2.jpg"}
+                    src={wallpaperUrls[1] || "/images/wallpaper-2.jpg"}
                     alt="Wallpaper 2"
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />

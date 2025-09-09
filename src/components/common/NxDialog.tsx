@@ -4,7 +4,7 @@ import { Box, Button, CircularProgress, Dialog, DialogActions, DialogContent, Di
 import NxButton from "./NxButton";
 import { ReactNode } from "react";
 
-const StyledDialog = styled(Dialog)<{ $width?: string | number }>(({ theme }) => ({
+const StyledDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialog-paper": {
     borderRadius: theme.spacing(3),
     width: "90%",
@@ -19,7 +19,7 @@ const StyledDialog = styled(Dialog)<{ $width?: string | number }>(({ theme }) =>
     },
   },
 }));
-const StyledWallpaperDialog = styled(Dialog)<{ $width?: string | number }>(({ theme }) => ({
+const StyledWallpaperDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialog-paper": {
     borderRadius: theme.spacing(3),
     width: "80%",
@@ -30,7 +30,7 @@ const StyledWallpaperDialog = styled(Dialog)<{ $width?: string | number }>(({ th
       width: "50%",
     },
     [theme.breakpoints.up("lg")]: {
-      width: "15%",
+      width: "410px",
     },
   },
 }));
@@ -58,11 +58,13 @@ export interface MxDialogBaseProps {
   width?: string | number;
   height?: string | number;
   loading?: boolean;
+  isModelWallpaper?: boolean;
   slotProps?: {
     dialogContent?: any;
     dialogActions?: any;
     dialogTitle?: any;
   };
+
 }
 
 export default function NxDialog({
@@ -77,9 +79,10 @@ export default function NxDialog({
   loading = false,
   width = "30%",
   height = "auto",
+  isModelWallpaper,
   slotProps,
 }: MxDialogBaseProps) {
-  const DialogComponent = width === "15%" ? StyledWallpaperDialog : StyledDialog;
+  const DialogComponent = isModelWallpaper ? StyledWallpaperDialog : StyledDialog;
 
   return (
     <DialogComponent
@@ -88,11 +91,10 @@ export default function NxDialog({
       maxWidth={false}
       slotProps={{
         paper: {
-          sx: { borderRadius: 3, width: width, height: height },
+          sx: { borderRadius: 3, width, height },
         },
       }}
       aria-labelledby="dialog-title"
-      $width={width}
     >
       {icon && <Box sx={{ display: "flex", justifyContent: "center", pt: 3 }}>{icon}</Box>}
       {title && (
