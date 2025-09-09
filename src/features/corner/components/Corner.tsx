@@ -1,7 +1,6 @@
 "use client";
 
 import { Box, Typography } from "@mui/material";
-import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import CupImage from "../../../../public/images/cup.png";
@@ -11,18 +10,9 @@ import { useSelector } from "react-redux";
 import { RootState } from "@/store/store";
 import { Awards } from "@/data-access/generated/controller-types";
 import Loading from "@/components/common/Loading";
+import { CornerContainer } from "../components.style";
 
-const CornerContainer = styled("div")(({ theme }) => ({
-  width: "40%",
-  display: "block",
-  marginLeft: "auto",
-  marginRight: "auto",
-  padding: "14px 0px",
-  [theme.breakpoints.down("sm")]: {
-    width: "-webkit-fill-available",
-    padding: "0px 12px",
-  },
-}));
+
 
 export default function Corner() {
   const t = useTranslations("CornerPage");

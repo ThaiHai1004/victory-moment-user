@@ -6,17 +6,18 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import "./styles.css";
+import { FilterContainer } from "../components.style";
 
-const FilterContainer = styled("div")(({ theme }) => ({
-  display: "flex",
-  gap: 6,
-  [theme.breakpoints.down("sm")]: {
-    display: "flex",
-    gap: 8,
-    overflowX: "auto",
-    overflow: "auto",
-  },
-}));
+// const FilterContainer = styled("div")(({ theme }) => ({
+//   display: "flex",
+//   gap: 6,
+//   [theme.breakpoints.down("sm")]: {
+//     display: "flex",
+//     gap: 8,
+//     overflowX: "auto",
+//     overflow: "auto",
+//   },
+// }));
 
 export default function FilterSuggestionDate() {
   const t = useTranslations("common.filter");

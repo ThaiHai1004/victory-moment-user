@@ -78,11 +78,11 @@ import { Awards } from "@/data-access/generated/controller-types";
 import { FormatDateTime, textSliceLimit } from "@/utils/formatter";
 import Masonry from "@mui/lab/Masonry";
 import Box from "@mui/material/Box";
-import { styled } from "@mui/material/styles";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import * as React from "react";
 import CalenderIcon from "../../../../public/icons/calender_corner.svg";
+import { CornerGridBox } from "../components.style";
 
 type IProps = {
   data: Awards[];
@@ -91,9 +91,7 @@ type IProps = {
 const PAGE_HEIGHT = "calc(100vh - 64px - 130px)";
 const CAPTION_HEIGHT_PX = 72;
 
-const CornerGridBox = styled("div")(() => ({
-  width: "100%",
-}));
+
 
 export default function CornerGrid({ data }: IProps) {
   const router = useRouter();

@@ -2,83 +2,32 @@ import EditImageIcon from "@/components/icon/EditImageIcon";
 import { IUserForm } from "@/types/models/user";
 import { LocalPhoneOutlined, MailOutline } from "@mui/icons-material";
 import EditIcon from "@mui/icons-material/Edit";
-import { Avatar, Box, IconButton, styled, Typography } from "@mui/material";
-import backgroundPersonal from "../../../../public/images/background-personal.jpg";
-
-const BackgroundContainer = styled("div")({
-  backgroundImage: `url(${backgroundPersonal.src})`,
-  backgroundPosition: "center",
-  backgroundSize: "cover",
-  padding: "40px 20px",
-  // borderRadius: "20px",
-});
-
-const ContainerProfileCard = styled("div")(({ theme }) => ({
-  position: "relative",
-  padding: "60px 24px 24px 24px",
-  borderRadius: "20px",
-  backdropFilter: "blur(15px)",
-  border: "1px solid rgba(255, 255, 255, 0.3)",
-  color: "#fff",
-  backgroundPosition: "center",
-  backgroundColor: "#0000004D",
-  boxShadow: "0 4px 30px rgba(0, 0, 0, 0.1)",
-  marginTop: theme.spacing(10),
-}));
-
-const ProfileAvatar = styled(Avatar)(({ theme }) => ({
-  width: 80,
-  height: 80,
-  position: "absolute",
-  top: -40,
-  left: 24,
-  border: `2px solid ${theme.palette.background.paper}`,
-}));
-
-const InfoRow = styled("div")(({ theme }) => ({
-  display: "flex",
-  alignItems: "center",
-  gap: theme.spacing(1.5),
-  marginTop: theme.spacing(1),
-}));
-
-const EditImgButton = styled(IconButton)(({ theme }) => ({
-  color: "#fff",
-  backgroundColor: "rgba(255, 255, 255, 0.2)",
-  "&:hover": {
-    backgroundColor: "rgba(255, 255, 255, 0.3)",
-  },
-}));
-const EditButton = styled(IconButton)(({ theme }) => ({
-  position: "absolute",
-  top: 16,
-  right: 16,
-  color: "#fff",
-  // backgroundColor: "rgba(255, 255, 255, 0.2)",
-  "&:hover": {
-    backgroundColor: "rgba(255, 255, 255, 0.3)",
-  },
-}));
+import { Box, Typography } from "@mui/material";
+import {
+  BackgroundContainer,
+  ContainerProfileCard,
+  EditButton,
+  EditImgButton,
+  InfoRow,
+  MobileHeader,
+  ProfileAvatar,
+} from "../components.style";
+import { useTranslations } from "next-intl";
 
 interface ProfileCardProps {
   onEdit?: () => void;
   defaultValues?: IUserForm;
   onEditImage?: () => void;
 }
-const MobileHeader = styled("div")(({ theme }) => ({
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "space-between",
-  marginBottom: "24px",
-}));
 
 const ProfileCard = ({ onEdit, defaultValues, onEditImage }: ProfileCardProps) => {
+  const translate = useTranslations("PersonalSetting.titleProfilePage");
   return (
     <BackgroundContainer>
       <MobileHeader>
         <Box sx={{ width: 40, height: 40 }}></Box>
         <Typography textAlign="center" color="white" fontWeight={600} fontSize={20} sx={{ flexGrow: 1 }}>
-          Profile
+          {translate("profile")}
         </Typography>
         <EditImgButton onClick={onEditImage} sx={{ color: "white", width: 40, height: 40 }}>
           <EditImageIcon />

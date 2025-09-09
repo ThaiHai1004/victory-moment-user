@@ -1,17 +1,9 @@
 import { styled } from "@mui/material";
 import Image from "next/image";
+import { LeftPanel } from "../components.style";
 
 export default function AuthLeftPanel() {
-  const LeftPanel = styled("div")(({ theme }) => ({
-    display: "flex",
-    flexDirection: "column",
-    justifyContent: "center",
-    alignItems: "center",
-    width: "50%",
-    [theme.breakpoints.down("sm")]: {
-      display: "none",
-    },
-  }));
+
 
   return (
     <LeftPanel>

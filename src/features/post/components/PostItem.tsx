@@ -4,12 +4,12 @@ import { Awards } from "@/data-access/generated/controller-types";
 import { textSliceLimit, timeAgo } from "@/utils/formatter";
 import ShareIcon from "@mui/icons-material/Share";
 import { Box, Skeleton } from "@mui/material";
-import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import avatarDefault from "../../../../public/images/avatar-default.svg";
 import postDefault from "../../../../public/images/post-default.png";
+import { PostBody, PostContainer, PostHeader } from "../components.style";
 
 export type IDataPost = {
   id: string;
@@ -26,25 +26,6 @@ type IProps = {
   isPreview?: boolean;
   data: IDataPost;
 };
-
-const PostContainer = styled("div")(({}) => ({
-  width: "100%",
-  marginBottom: "12px",
-  paddingBottom: "12px",
-  borderBottom: "1px solid #F4F5F6",
-}));
-
-const PostHeader = styled("div")(({ theme }) => ({
-  width: "100%",
-  display: "flex",
-  justifyContent: "space-between",
-}));
-
-const PostBody = styled("div")(({ theme }) => ({
-  width: "100%",
-  marginTop: "12px",
-  marginBottom: "12px",
-}));
 
 const defaultData = {
   id: "default",

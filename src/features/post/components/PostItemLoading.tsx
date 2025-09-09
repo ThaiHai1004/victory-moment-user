@@ -2,26 +2,7 @@
 
 import ShareIcon from "@mui/icons-material/Share";
 import { Box, Skeleton } from "@mui/material";
-import { styled } from "@mui/material/styles";
-
-const PostContainerLoading = styled("div")(() => ({
-  width: "100%",
-  marginBottom: "12px",
-  paddingBottom: "12px",
-  borderBottom: "1px solid #F4F5F6",
-}));
-
-const PostHeaderLoading = styled("div")(() => ({
-  width: "100%",
-  display: "flex",
-  justifyContent: "space-between",
-}));
-
-const PostBodyLoading = styled("div")(() => ({
-  width: "100%",
-  marginTop: "12px",
-  marginBottom: "12px",
-}));
+import { PostBodyLoading, PostContainerLoading, PostHeaderLoading } from "../components.style";
 
 export default function PostItemLoading() {
   return (

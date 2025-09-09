@@ -75,6 +75,9 @@
       "displayName": "Enter display name",
       "email": "Enter email",
       "phoneNumber": "Enter phone number"
+    },
+    "titleProfilePage": {
+      "profile": "Profile"
     }
   },
   "LanguageSetting": {

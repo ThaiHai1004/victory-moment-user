@@ -8,14 +8,7 @@ import { useFormik } from "formik";
 import { useTranslations } from "next-intl";
 import * as Yup from "yup";
 import { userFormDefaultValues } from "../utils";
-
-const BorderInput = styled("div")(() => ({
-  border: "1px solid #ccc",
-  borderRadius: "999px",
-  display: "flex",
-  alignItems: "center",
-  padding: "6px 12px",
-}));
+import { BorderInput } from "../components.style";
 
 type IUserForm = {
   defaultValues?: IUserFormSubmit;

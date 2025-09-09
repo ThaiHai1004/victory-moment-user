@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 import { useSelector } from "react-redux";
 import Banner from "./Banner";
 import PostItem from "./PostItem";
+import { PostPreviewContainer } from "../components.style";
 
 type IProps = {
   description: string;
@@ -16,29 +17,6 @@ type IProps = {
   imgAward: string;
   awardName: string;
 };
-
-const PostPreviewContainer = styled("div")(({ theme }) => ({
-  position: "relative",
-  width: "60%",
-  [theme.breakpoints.down("sm")]: {
-    width: "100%",
-    padding: "10px 14px",
-  },
-}));
-
-export const PostPreviewActions = styled("div")(({ theme }) => ({
-  width: "95%",
-  display: "flex",
-  justifyContent: "center",
-  gap: 20,
-  padding: "10px 14px",
-  [theme.breakpoints.down("sm")]: {
-    display: "flex",
-    justifyContent: "space-between",
-    gap: 2,
-    padding: "10px 14px",
-  },
-}));
 
 export default function PostPreview({ description, thumbnail, fullWidth = false, imgAward, awardName }: IProps) {
   const t = useTranslations("common");

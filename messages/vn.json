@@ -12,10 +12,11 @@
       "logout": "Đăng xuất"
     },
     "upload_avatar": "Tải ảnh đại diện",
-   "change_wallpaper": {
+    "change_wallpaper": {
       "title": "Thay đổi hình nền",
       "description": "Chọn một hình nền hoặc tải lên từ ảnh của bạn"
     },
+
     "confirm_logout": {
       "title": "Đăng xuất",
       "description": "Bạn có chắc chắn muốn đăng xuất không?",
@@ -75,6 +76,9 @@
       "displayName": "Nhập tên hiển thị",
       "email": "Nhập email",
       "phoneNumber": "Nhập số điện thoại"
+    },
+    "titleProfilePage": {
+      "profile": "Hồ sơ"
     }
   },
   "LanguageSetting": {

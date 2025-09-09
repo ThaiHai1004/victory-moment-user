@@ -7,6 +7,7 @@ import Image from "next/image";
 import PhoneLoginForm from "./PhoneLoginForm";
 import SocialLoginButtons from "./SocialLoginButtons";
 import VerificationCode from "./VerificationCode";
+import { BoxLoading, ContentWrapper } from "../components.style";
 
 const RightPanel = styled(Box, { shouldForwardProp: (prop) => prop !== "isOtp" })<{ isOtp?: boolean }>(
   ({ theme, isOtp }) => ({
@@ -26,21 +27,7 @@ const RightPanel = styled(Box, { shouldForwardProp: (prop) => prop !== "isOtp" }
   }),
 );
 
-const ContentWrapper = styled("div")(() => ({
-  width: "90%",
-}));
 
-const BoxLoading = styled("div")(() => ({
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  position: "absolute",
-  zIndex: 1,
-  width: "45%",
-  height: "-webkit-fill-available",
-  top: 0,
-  marginTop: "-250px",
-}));
 
 interface AuthRightPanelProps {
   isOtp: boolean;

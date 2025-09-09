@@ -1,43 +1,12 @@
 "use client";
 
 import NxButton from "@/components/common/NxButton";
-import { styled, Typography } from "@mui/material";
+import {  Typography } from "@mui/material";
 import Image from "next/image";
 import { useState } from "react";
+import { InterestsContainer, InterestsContentWrapper, InterestsPanel } from "../components.style";
 
-const InterestesPanel = styled("div")(({ theme }) => ({
-  display: "flex",
-  flexDirection: "column",
-  justifyContent: "center",
-  alignItems: "center",
-  width: "100%",
-  backgroundColor: "#ffffff",
-  [theme.breakpoints.down("sm")]: {
-    width: "100%",
-    borderRadius: 0,
-  },
-}));
 
-const ContentWrapper = styled("div")(({ theme }) => ({
-  display: "flex",
-  flexDirection: "column",
-  justifyContent: "center",
-  alignItems: "center",
-  width: "70%",
-  [theme.breakpoints.down("sm")]: {
-    width: "50%",
-  },
-}));
-
-const InterestsContainer = styled("div")(({ theme }) => ({
-  width: "50%",
-  display: "flex",
-  flexWrap: "wrap",
-  gap: theme.spacing(1.5),
-  justifyContent: "center",
-  maxWidth: 600,
-  margin: `${theme.spacing(4)} 0`,
-}));
 
 const interestsList = [
   { name: "Football", icon: "⚽" },
@@ -87,8 +56,8 @@ export default function InterestedIn() {
   };
 
   return (
-    <InterestesPanel>
-      <ContentWrapper>
+    <InterestsPanel>
+      <InterestsContentWrapper>
         <Image src="/images/interestes.svg" alt="Login Illustration" width={200} height={200} />
         <Typography variant="h4" component="h1" fontWeight="bold" mt={3}>
           What are you interested in?
@@ -117,7 +86,7 @@ export default function InterestedIn() {
             Explore now
           </NxButton>
         </InterestsContainer>
-      </ContentWrapper>
-    </InterestesPanel>
+      </InterestsContentWrapper>
+    </InterestsPanel>
   );
 }

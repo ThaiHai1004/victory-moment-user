@@ -3,22 +3,9 @@
 import { RootState } from "@/store/store";
 import ShareIcon from "@mui/icons-material/Share";
 import { Box, Chip, Skeleton, Typography } from "@mui/material";
-import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import { useSelector } from "react-redux";
-
-const HomeLayoutContainer = styled("div")(({ theme }) => ({
-  width: "40%",
-  display: "block",
-  marginLeft: "auto",
-  marginRight: "auto",
-  padding: "14px 0px",
-  backgroundColor: "#FFFFFF",
-  [theme.breakpoints.down("sm")]: {
-    width: "-webkit-fill-available",
-    padding: "0px 12px",
-  },
-}));
+import { HomeLayoutContainer } from "../components.style";
 
 export default function HomeLayout() {
   const t = useTranslations("HomePage");
