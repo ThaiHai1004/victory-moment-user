@@ -1,6 +1,6 @@
 "use client";
 
-import { useGetAwardDetailForCheckLazyQuery, useGetAwardDetailLazyQuery } from "@/features/award/hooks/model";
+import { useGetAwardDetailForCheckLazyQuery } from "@/features/award/hooks/model";
 import { withLazyQuery } from "@/graphql/graphql-utils";
 import useError from "@/hooks/useError";
 import { ClaimStatus } from "@/types/models/claim";
@@ -19,7 +19,7 @@ export default function QrScanner() {
   const controlsRef = useRef<any>(null);
   const router = useRouter();
 
-  const [getQuery, { data: dataAward }] = useGetAwardDetailForCheckLazyQuery();
+  const [getQuery] = useGetAwardDetailForCheckLazyQuery();
   const { getGraphQLErrorMessage } = useError();
 
   const parseQRData = (data: string) => {

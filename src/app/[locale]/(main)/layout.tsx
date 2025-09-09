@@ -38,9 +38,10 @@ const LayoutContainer = styled("div")(() => ({
 
 type LayoutContentProps = {
   open: boolean;
+  isSetting: boolean;
 };
 
-const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open }) => ({
+const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open, isSetting }) => ({
   display: "flex",
   backgroundColor: "#f5f5f5",
   "& > div": {
@@ -49,17 +50,26 @@ const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open }) => ({
   },
   ...(!open && {
     width: "calc(100wh - 240)",
-    marginLeft: 239.5,
+    ...(isSetting
+      ? {
+          height: "100%",
+          marginLeft: 0,
+        }
+      : {
+          marginLeft: 239.5,
+        }),
   }),
   [theme.breakpoints.down("sm")]: {
     marginLeft: 0,
   },
 }));
 
-const PanelContainer = styled(Box)(({ theme }) => ({
+const PanelContainer = styled("div")(({ theme }) => ({
   display: "none",
   [theme.breakpoints.up("sm")]: {
     display: "block",
+    height: "100%",
+    borderRight: "1px solid #E5E7EB",
   },
 }));
 
@@ -92,11 +102,11 @@ const Wrapper = styled("div")<WrapperProps>(({ theme, notAllowPadding }) => ({
 
 export default function MainLayout({ children }: { children: ReactNode }) {
   const t = useTranslations("common.bar");
-  const pathname = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [selectedItem, setSelectedItem] = useState<string | undefined>();
   const [selectedSubItem, setSelectedSubItem] = useState<string | undefined>();
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   const getCookieOnServer = async () => {
     const cookie = await getTokenCookieOnServer();
@@ -175,7 +185,9 @@ export default function MainLayout({ children }: { children: ReactNode }) {
         </Box>
         <MainContent sidebarOpen={sidebarOpen} open={open} selectedItem={selectedItem}>
           {!shouldHideHeader && <Header />}
-          <LayoutContent open={open}>{children}</LayoutContent>
+          <LayoutContent open={open} isSetting={shouldHideHeader}>
+            {children}
+          </LayoutContent>
         </MainContent>
       </LayoutContainer>
       <BottomBar />

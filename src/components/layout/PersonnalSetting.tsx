@@ -1,6 +1,7 @@
 "use client";
 
 import { setProfileCookieOnServer } from "@/app/actions";
+import ProfileCard from "@/features/settings/components/ProfileCard";
 import UserForm from "@/features/settings/components/UserForm";
 import { useGeneratedSignedUrlMutation, useUpdateMeMutation } from "@/features/settings/hooks/model";
 import { setUserDataDefault } from "@/features/settings/utils";
@@ -8,52 +9,47 @@ import { withMutation } from "@/graphql/graphql-utils";
 import useError from "@/hooks/useError";
 import useUploadFile from "@/hooks/useUploadFile";
 import { RootState } from "@/store/store";
-import { IAvatarData, IUserFormSubmit } from "@/types/models/user";
-import {
-  Avatar,
-  Box,
-  Button,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  Divider,
-  IconButton,
-  List,
-  ListItem,
-  ListItemIcon,
-  ListItemText,
-  MenuItem,
-  Typography,
-} from "@mui/material";
-import { styled } from "@mui/material/styles";
-import { omit } from "radash";
-import React, { useMemo, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { toast } from "react-toastify";
-import avatarDefault from "../../../public/images/avatar-default.svg";
-import backgroundPersonal from "../../../public/images/background-personal.jpg";
-import "./styles.css";
-import ProfileIcon from "../icon/ProfileIcon";
 import {
   ROUTER_SETTING_LANGUAGE,
   ROUTER_SETTING_NOTIFICATION,
   ROUTER_SETTING_PERSONAL,
   ROUTER_SETTING_POLICY,
 } from "@/types/models/path";
-import TranslateIcon from "../icon/TranslateIcon";
-import PolicyIcon from "../icon/PolicyIcon";
-import NotificationIcon from "../icon/NotificationIcon";
+import { IAvatarData, IUserFormSubmit } from "@/types/models/user";
+import { handleLogout } from "@/utils/logout";
+import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
+import {
+  Avatar,
+  Box,
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  IconButton,
+  List,
+  ListItem,
+  ListItemIcon,
+  ListItemText,
+  Typography,
+} from "@mui/material";
+import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import ProfileCard from "@/features/settings/components/ProfileCard";
-import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
+import { omit } from "radash";
+import React, { useMemo, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { toast } from "react-toastify";
+import avatarDefault from "../../../public/images/avatar-default.svg";
+import backgroundPersonal from "../../../public/images/background-personal.jpg";
+import NxDialog from "../common/NxDialog";
 import EditImageIcon from "../icon/EditImageIcon";
 import GalleryRoundIcon from "../icon/GalleryRoundIcon";
-import NxDialog from "../common/NxDialog";
 import LogoutIcon from "../icon/LogoutIcon";
+import NotificationIcon from "../icon/NotificationIcon";
+import PolicyIcon from "../icon/PolicyIcon";
+import ProfileIcon from "../icon/ProfileIcon";
+import TranslateIcon from "../icon/TranslateIcon";
 import WarningIcon from "../icon/WarningIcon";
-import { handleLogout } from "@/utils/logout";
+import "./styles.css";
 
 const PersonalSettingContainer = styled("div")(({ theme }) => ({
   position: "relative",
@@ -83,7 +79,7 @@ const UserFormContainer = styled("div")(({ theme }) => ({
     padding: "10px 14px",
   },
 }));
-const ImageContainer = styled(Box)({
+const ImageContainer = styled("div")({
   position: "relative",
 });
 
@@ -336,7 +332,7 @@ export default function PersonalSetting() {
                 }}
                 onClick={() => setLogoutDialogOpen(true)}
               >
-                  <LogoutIcon />
+                <LogoutIcon sx={{ paddingRight: 2, marginLeft: 1 }} />
                 <ListItemText sx={{ color: "error.main" }}>Log out</ListItemText>
               </ListItem>
             </List>

@@ -1,9 +1,8 @@
-import { Box, styled, Typography } from "@mui/material";
+import { styled } from "@mui/material";
 import Image from "next/image";
 
 export default function AuthLeftPanel() {
-
-  const LeftPanel = styled(Box)(({ theme }) => ({
+  const LeftPanel = styled("div")(({ theme }) => ({
     display: "flex",
     flexDirection: "column",
     justifyContent: "center",
@@ -16,12 +15,7 @@ export default function AuthLeftPanel() {
 
   return (
     <LeftPanel>
-      <Image
-        src="/images/login-illustration1.svg"
-        alt="Login Illustration"
-        width={600}
-        height={380}
-      />
+      <Image src="/images/login-illustration1.svg" alt="Login Illustration" width={600} height={380} />
     </LeftPanel>
   );
 }

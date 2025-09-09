@@ -1,12 +1,11 @@
 "use client";
 
 import { AccessToken } from "@/graphql/jwt/storage";
-import { Box, styled } from "@mui/material";
-import AuthLeftPanel from "../../features/auth/components/AuthLeftPanel";
+import { styled } from "@mui/material";
 import CreateNewUserRightPanel from "./CreateNewUserRightPanel";
 
 export default function CreateNewUser({ accessToken }: { accessToken: AccessToken }) {
-  const WrapperLogin = styled(Box)(({ theme }) => {
+  const WrapperLogin = styled("div")(({ theme }) => {
     return {
       display: "flex",
       height: "100vh",

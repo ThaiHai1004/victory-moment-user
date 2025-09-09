@@ -6,9 +6,8 @@ import { Box, Chip, Skeleton, Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import { useSelector } from "react-redux";
-import BannerLoading from "./BannerLoading";
 
-const HomeLayoutContainer = styled(Box)(({ theme }) => ({
+const HomeLayoutContainer = styled("div")(({ theme }) => ({
   width: "40%",
   display: "block",
   marginLeft: "auto",

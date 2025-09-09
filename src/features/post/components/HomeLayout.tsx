@@ -1,5 +1,6 @@
 "use client";
 
+import { Posts as PostType } from "@/data-access/generated/controller-types";
 import { RootState } from "@/store/store";
 import { Box, Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
@@ -7,13 +8,12 @@ import { useTranslations } from "next-intl";
 import { useSelector } from "react-redux";
 import FilterSuggestionDate from "./FilterSuggestionDate";
 import Posts from "./Posts";
-import { Posts as PostType } from "@/data-access/generated/controller-types";
 
 type IProps = {
   data: PostType[];
 };
 
-const HomeContainer = styled(Box)(({ theme }) => ({
+const HomeContainer = styled("div")(({ theme }) => ({
   width: "40%",
   display: "block",
   marginLeft: "auto",
