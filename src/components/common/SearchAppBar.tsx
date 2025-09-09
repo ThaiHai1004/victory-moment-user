@@ -1,19 +1,33 @@
-import * as React from 'react';
-import { useState, useEffect } from 'react';
-import { styled, alpha, useTheme } from '@mui/material/styles';
-import InputBase from '@mui/material/InputBase';
-import { AppBar, Avatar, Box, Chip, CircularProgress, ClickAwayListener, Dialog, IconButton, List, ListItem, ListItemAvatar, ListItemText, Menu, MenuItem, Paper, Toolbar, Typography, useMediaQuery } from '@mui/material';
-import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
-import CloseIcon from '@mui/icons-material/Close';
-import { SearchAwardQuery, SearchAwardQueryVariables } from '@/data-access/generated/controller-types';
-import { useSearchAwardQuery } from '@/features/award/hooks/model';
-import { useRouter } from 'next/navigation';
-import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
-import SearchEditIcon from '../icon/SearchEditIcon';
+import { SearchAwardQuery, SearchAwardQueryVariables } from "@/data-access/generated/controller-types";
+import { useSearchAwardQuery } from "@/features/award/hooks/model";
+import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
+import CloseIcon from "@mui/icons-material/Close";
+import {
+  AppBar,
+  Avatar,
+  Box,
+  CircularProgress,
+  ClickAwayListener,
+  Dialog,
+  IconButton,
+  List,
+  ListItem,
+  ListItemAvatar,
+  ListItemText,
+  Paper,
+  Toolbar,
+  Typography,
+  useMediaQuery,
+} from "@mui/material";
+import InputBase from "@mui/material/InputBase";
+import { alpha, styled, useTheme } from "@mui/material/styles";
+import { useRouter } from "next/navigation";
+import * as React from "react";
+import { useEffect, useState } from "react";
+import SearchEditIcon from "../icon/SearchEditIcon";
 
-
-const SEARCH_WIDTH = '496px';
-const LOCAL_STORAGE_KEY = 'searchHistory';
+const SEARCH_WIDTH = "496px";
+const LOCAL_STORAGE_KEY = "searchHistory";
 const MAX_HISTORY_ITEMS = 10;
 
 // const YEAR_OPTIONS = [
@@ -25,42 +39,42 @@ const MAX_HISTORY_ITEMS = 10;
 //   { value: '2020', label: '2020' },
 // ];
 
-const Search = styled('div')(({ theme }) => ({
-  position: 'relative',
+const Search = styled("div")(({ theme }) => ({
+  position: "relative",
   borderRadius: "99px",
   backgroundColor: "white",
   border: "1px solid #E0E2E5",
-  '&:hover': {
+  "&:hover": {
     backgroundColor: alpha(theme.palette.common.white, 0.25),
   },
   width: SEARCH_WIDTH,
-  [theme.breakpoints.down('sm')]: {
-    width: 'none',
+  [theme.breakpoints.down("sm")]: {
+    width: "none",
   },
   color: "#878FA3",
-  display: 'flex',
-  alignItems: 'center',
+  display: "flex",
+  alignItems: "center",
   paddingRight: theme.spacing(1),
 }));
 
-const SearchIconWrapper = styled('div')(({ theme }) => ({
+const SearchIconWrapper = styled("div")(({ theme }) => ({
   padding: theme.spacing(0, 2),
-  height: '100%',
-  position: 'absolute',
-  pointerEvents: 'none',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
+  height: "100%",
+  position: "absolute",
+  pointerEvents: "none",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
 }));
 
 const StyledInputBase = styled(InputBase)(({ theme }) => ({
-  color: 'inherit',
-  width: '100%',
-  '& .MuiInputBase-input': {
+  color: "inherit",
+  width: "100%",
+  "& .MuiInputBase-input": {
     padding: theme.spacing(1, 1, 1, 0),
     paddingLeft: `calc(1em + ${theme.spacing(4)})`,
-    transition: theme.transitions.create('width'),
-    width: '100%',
+    transition: theme.transitions.create("width"),
+    width: "100%",
   },
 }));
 // const YearFilterChip = styled(Chip)(({ theme }) => ({
@@ -84,37 +98,37 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
 // }));
 
 const SearchResults = styled(Paper)(({ theme }) => ({
-  position: 'absolute',
-  top: '100%',
+  position: "absolute",
+  top: "100%",
   left: 0,
   zIndex: 999,
-  borderRadius: '8px',
-  maxHeight: '350px',
-  overflow: 'auto',
-  marginTop: '4px',
-  boxShadow: '0px 2px 8px rgba(0, 0, 0, 0.15)',
+  borderRadius: "8px",
+  maxHeight: "350px",
+  overflow: "auto",
+  marginTop: "4px",
+  boxShadow: "0px 2px 8px rgba(0, 0, 0, 0.15)",
   width: SEARCH_WIDTH,
-  [theme.breakpoints.down('sm')]: {
-    width: '100%',
+  [theme.breakpoints.down("sm")]: {
+    width: "100%",
   },
 }));
 
-const EmptyResults = styled(Box)(({ theme }) => ({
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'center',
-  justifyContent: 'center',
+const EmptyResults = styled("div")(({ theme }) => ({
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  justifyContent: "center",
   padding: theme.spacing(4),
-  textAlign: 'center',
+  textAlign: "center",
 }));
-const FullScreenSearchBar = styled(Box)(({ theme }) => ({
-  display: 'flex',
-  alignItems: 'center',
-  width: '100%',
-  height: '38px',
-  backgroundColor: '#F5F5F5',
-  borderRadius: '20px',
-  margin: '8px',
+const FullScreenSearchBar = styled("div")(({ theme }) => ({
+  display: "flex",
+  alignItems: "center",
+  width: "100%",
+  height: "38px",
+  backgroundColor: "#F5F5F5",
+  borderRadius: "20px",
+  margin: "8px",
 }));
 interface SearchAppBarProps {
   showFullScreenSearch?: boolean;
@@ -124,20 +138,25 @@ interface SearchAppBarProps {
   sx?: any;
 }
 
-
-export default function SearchAppBar({ showFullScreenSearch = false, onCloseFullScreen, openFullScreenSearch, isMobileView = false, sx }: SearchAppBarProps) {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [debouncedSearchQuery, setDebouncedSearchQuery] = useState('');
+export default function SearchAppBar({
+  showFullScreenSearch = false,
+  onCloseFullScreen,
+  openFullScreenSearch,
+  isMobileView = false,
+  sx,
+}: SearchAppBarProps) {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [debouncedSearchQuery, setDebouncedSearchQuery] = useState("");
   // const [selectedYear, setSelectedYear] = useState('');
   const [showResults, setShowResults] = useState(false);
-  const [searchResults, setSearchResults] = useState<SearchAwardQuery['awards']>([]);
+  const [searchResults, setSearchResults] = useState<SearchAwardQuery["awards"]>([]);
   const [searchHistory, setSearchHistory] = useState<string[]>([]);
   const [showHistory, setShowHistory] = useState(false);
   // const [yearMenuAnchor, setYearMenuAnchor] = useState<null | HTMLElement>(null);
   const timeoutRef = React.useRef<NodeJS.Timeout | null>(null);
   const router = useRouter();
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [fullScreenOpen, setFullScreenOpen] = useState(false);
 
   useEffect(() => {
@@ -162,26 +181,29 @@ export default function SearchAppBar({ showFullScreenSearch = false, onCloseFull
     };
   }, [searchQuery]);
 
-
   const searchAwardVariables: SearchAwardQueryVariables = {
     where: {
       searchKeywords: {
-        _ilike: `%${debouncedSearchQuery}%`
+        _ilike: `%${debouncedSearchQuery}%`,
       },
     },
     orderBy: [
       {
-        createdAt: "desc"
-      }
+        createdAt: "desc",
+      },
     ],
     limit: 20,
-    offset: 0
+    offset: 0,
   };
 
-  const { data: SearchAwardData, loading, error } = useSearchAwardQuery({
+  const {
+    data: SearchAwardData,
+    loading,
+    error,
+  } = useSearchAwardQuery({
     variables: searchAwardVariables,
     fetchPolicy: "cache-and-network",
-    skip: !debouncedSearchQuery
+    skip: !debouncedSearchQuery,
   });
   //Load history
   useEffect(() => {
@@ -225,7 +247,7 @@ export default function SearchAppBar({ showFullScreenSearch = false, onCloseFull
   // };
 
   const handleSearchSubmit = () => {
-    if (searchQuery.trim() === '') return;
+    if (searchQuery.trim() === "") return;
 
     if (!searchHistory.includes(searchQuery)) {
       const newHistory = [searchQuery, ...searchHistory.slice(0, MAX_HISTORY_ITEMS - 1)];
@@ -234,7 +256,7 @@ export default function SearchAppBar({ showFullScreenSearch = false, onCloseFull
   };
 
   const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') {
+    if (e.key === "Enter") {
       handleSearchSubmit();
     }
   };
@@ -246,7 +268,7 @@ export default function SearchAppBar({ showFullScreenSearch = false, onCloseFull
 
   const handleRemoveHistoryItem = (e: React.MouseEvent, item: string) => {
     e.stopPropagation();
-    const newHistory = searchHistory.filter(historyItem => historyItem !== item);
+    const newHistory = searchHistory.filter((historyItem) => historyItem !== item);
     setSearchHistory(newHistory);
   };
 
@@ -278,8 +300,8 @@ export default function SearchAppBar({ showFullScreenSearch = false, onCloseFull
             onClose={handleCloseFullScreen}
             PaperProps={{
               style: {
-                backgroundColor: '#FFFFFF'
-              }
+                backgroundColor: "#FFFFFF",
+              },
             }}
           >
             <AppBar
@@ -287,22 +309,17 @@ export default function SearchAppBar({ showFullScreenSearch = false, onCloseFull
               color="transparent"
               elevation={0}
               sx={{
-                borderBottom: '1px solid #E0E2E5',
-                backgroundColor: '#ffffff'
+                borderBottom: "1px solid #E0E2E5",
+                backgroundColor: "#ffffff",
               }}
             >
-              <Toolbar sx={{ padding: '0px', display: 'flex', alignItems: 'center' }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', width: '100%', px: 1 }}>
-                  <IconButton
-                    edge="start"
-                    color="inherit"
-                    onClick={handleCloseFullScreen}
-                    sx={{ mr: 0.5, ml: 0.5 }}
-                  >
-                    <ArrowBackIosIcon sx={{ fontSize: '18px' }} />
+              <Toolbar sx={{ padding: "0px", display: "flex", alignItems: "center" }}>
+                <Box sx={{ display: "flex", alignItems: "center", width: "100%", px: 1 }}>
+                  <IconButton edge="start" color="inherit" onClick={handleCloseFullScreen} sx={{ mr: 0.5, ml: 0.5 }}>
+                    <ArrowBackIosIcon sx={{ fontSize: "18px" }} />
                   </IconButton>
                   <FullScreenSearchBar>
-                    <SearchEditIcon sx={{ color: '#878FA3', ml: 1, fontSize: '20px' }} />
+                    <SearchEditIcon sx={{ color: "#878FA3", ml: 1, fontSize: "20px" }} />
                     <InputBase
                       autoFocus
                       placeholder="Search awards by name, year or recipient"
@@ -312,18 +329,14 @@ export default function SearchAppBar({ showFullScreenSearch = false, onCloseFull
                       fullWidth
                       sx={{
                         ml: 0.5,
-                        fontSize: '14px',
-                        '& .MuiInputBase-input': {
-                          padding: '8px 0'
-                        }
+                        fontSize: "14px",
+                        "& .MuiInputBase-input": {
+                          padding: "8px 0",
+                        },
                       }}
                     />
                     {searchQuery && (
-                      <IconButton
-                        size="small"
-                        onClick={() => setSearchQuery('')}
-                        sx={{ p: 0.5, mr: 0.5 }}
-                      >
+                      <IconButton size="small" onClick={() => setSearchQuery("")} sx={{ p: 0.5, mr: 0.5 }}>
                         <CloseIcon fontSize="small" />
                       </IconButton>
                     )}
@@ -334,31 +347,33 @@ export default function SearchAppBar({ showFullScreenSearch = false, onCloseFull
 
             <Box sx={{ mt: 1, px: 2 }}>
               {loading && searchQuery && (
-                <Box sx={{ display: 'flex', justifyContent: 'center', p: 2 }}>
+                <Box sx={{ display: "flex", justifyContent: "center", p: 2 }}>
                   <CircularProgress size={24} />
                 </Box>
               )}
               {!loading && showHistory && searchHistory.length > 0 ? (
                 <>
-                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', py: 1 }}>
-                    <Typography variant="subtitle2" sx={{ fontWeight: 500 }}>Recent</Typography>
+                  <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", py: 1 }}>
+                    <Typography variant="subtitle2" sx={{ fontWeight: 500 }}>
+                      Recent
+                    </Typography>
                     <Typography
                       variant="body2"
-                      sx={{ cursor: 'pointer', fontSize: '12px', color: "#DE2C00" }}
+                      sx={{ cursor: "pointer", fontSize: "12px", color: "#DE2C00" }}
                       onClick={handleClearAllHistory}
                     >
                       Clear all
                     </Typography>
                   </Box>
-                  <List sx={{ width: '100%', bgcolor: 'background.paper', padding: 0 }}>
+                  <List sx={{ width: "100%", bgcolor: "background.paper", padding: 0 }}>
                     {/* History items */}
                     {searchHistory.map((item, index) => (
                       <ListItem
                         key={index}
                         sx={{
-                          cursor: 'pointer',
+                          cursor: "pointer",
                           py: 0.75,
-                          '&:hover': { bgcolor: 'rgba(0, 0, 0, 0.04)' }
+                          "&:hover": { bgcolor: "rgba(0, 0, 0, 0.04)" },
                         }}
                         onClick={() => handleHistoryItemClick(item)}
                         secondaryAction={
@@ -367,28 +382,31 @@ export default function SearchAppBar({ showFullScreenSearch = false, onCloseFull
                           </IconButton>
                         }
                       >
-                        <SearchEditIcon fontSize="small" sx={{ mr: 2, color: 'text.secondary', opacity: 0.6 }} />
+                        <SearchEditIcon fontSize="small" sx={{ mr: 2, color: "text.secondary", opacity: 0.6 }} />
                         <ListItemText primary={item} />
                       </ListItem>
                     ))}
                   </List>
                 </>
               ) : !loading && searchResults.length > 0 ? (
-                <List sx={{ width: '100%', bgcolor: 'background.paper', padding: 0 }}>
+                <List sx={{ width: "100%", bgcolor: "background.paper", padding: 0 }}>
                   {searchResults.map((result) => (
                     <React.Fragment key={result.id}>
-                      <ListItem sx={{ cursor: 'pointer', py: 1.5, '&:hover': { bgcolor: 'rgba(0, 0, 0, 0.04)' } }} onClick={() => {
-                        router.push(`/corner/${result.id}`);
-                        handleSearchSubmit();
-                        handleCloseFullScreen();
-                      }}>
+                      <ListItem
+                        sx={{ cursor: "pointer", py: 1.5, "&:hover": { bgcolor: "rgba(0, 0, 0, 0.04)" } }}
+                        onClick={() => {
+                          router.push(`/corner/${result.id}`);
+                          handleSearchSubmit();
+                          handleCloseFullScreen();
+                        }}
+                      >
                         <ListItemAvatar>
                           <Avatar
-                            src={result?.imageUrl || '/icons/award-logo.svg'}
+                            src={result?.imageUrl || "/icons/award-logo.svg"}
                             alt="Trophy"
                             sx={{
-                              backgroundColor: '#F8F4DE',
-                              border: '1px solid #E8D064',
+                              backgroundColor: "#F8F4DE",
+                              border: "1px solid #E8D064",
                             }}
                           />
                         </ListItemAvatar>
@@ -396,49 +414,50 @@ export default function SearchAppBar({ showFullScreenSearch = false, onCloseFull
                           primary={result.name}
                           secondary={
                             <Typography variant="body2" color="text.secondary" component="span">
-                              {result.receiverName} · {result.order?.year || 'N/A'}
+                              {result.receiverName} · {result.order?.year || "N/A"}
                             </Typography>
                           }
                         />
                       </ListItem>
-                      <Box sx={{ height: '1px', bgcolor: 'divider' }} />
+                      <Box sx={{ height: "1px", bgcolor: "divider" }} />
                     </React.Fragment>
                   ))}
                 </List>
-              ) : !loading && (
-                <EmptyResults>
-                  <img
-                    src="/icons/no_search.svg"
-                    alt="No search results"
-                    width={180}
-                    height={180}
-                  />
-                  <Typography color="text.secondary" style={{ fontWeight: '400', fontSize: '14px' }}>
-                    {searchQuery
-                      ? <>No results. Try a different name, year,<br />or recipient</>
-                      : "No search history yet"
-                    }
-                  </Typography>
-                </EmptyResults>
+              ) : (
+                !loading && (
+                  <EmptyResults>
+                    <img src="/icons/no_search.svg" alt="No search results" width={180} height={180} />
+                    <Typography color="text.secondary" style={{ fontWeight: "400", fontSize: "14px" }}>
+                      {searchQuery ? (
+                        <>
+                          No results. Try a different name, year,
+                          <br />
+                          or recipient
+                        </>
+                      ) : (
+                        "No search history yet"
+                      )}
+                    </Typography>
+                  </EmptyResults>
+                )
               )}
             </Box>
-          </Dialog >
-        )
-        }
+          </Dialog>
+        )}
       </>
     );
   }
 
   return (
     <ClickAwayListener onClickAway={handleClickAway}>
-      <Box position="relative" sx={{ display: 'flex', justifyContent: 'center' }}>
+      <Box position="relative" sx={{ display: "flex", justifyContent: "center" }}>
         <Search>
           <SearchIconWrapper>
             <SearchEditIcon />
           </SearchIconWrapper>
           <StyledInputBase
             placeholder="Search awards by name, year or recipient"
-            inputProps={{ 'aria-label': 'search' }}
+            inputProps={{ "aria-label": "search" }}
             value={searchQuery}
             onChange={handleSearch}
             onKeyUp={handleKeyPress}
@@ -489,32 +508,34 @@ export default function SearchAppBar({ showFullScreenSearch = false, onCloseFull
         {showResults && (
           <SearchResults>
             {loading && searchQuery && (
-              <Box sx={{ display: 'flex', justifyContent: 'center', p: 2 }}>
+              <Box sx={{ display: "flex", justifyContent: "center", p: 2 }}>
                 <CircularProgress size={24} />
               </Box>
             )}
             {!loading && showHistory && searchHistory.length > 0 ? (
               <>
-                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', px: 2, py: 1 }}>
-                  <Typography variant="subtitle2" sx={{ fontWeight: 500 }}>Recent</Typography>
+                <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", px: 2, py: 1 }}>
+                  <Typography variant="subtitle2" sx={{ fontWeight: 500 }}>
+                    Recent
+                  </Typography>
                   <Typography
                     variant="body2"
                     color="primary"
-                    sx={{ cursor: 'pointer', fontSize: '12px', color: "#DE2C00" }}
+                    sx={{ cursor: "pointer", fontSize: "12px", color: "#DE2C00" }}
                     onClick={handleClearAllHistory}
                   >
                     Clear all
                   </Typography>
                 </Box>
-                <List sx={{ width: '100%', bgcolor: 'background.paper', padding: 0 }}>
+                <List sx={{ width: "100%", bgcolor: "background.paper", padding: 0 }}>
                   {searchHistory.map((item, index) => (
                     <ListItem
                       key={index}
                       sx={{
-                        cursor: 'pointer',
+                        cursor: "pointer",
                         py: 0.75,
                         px: 2,
-                        '&:hover': { bgcolor: 'rgba(0, 0, 0, 0.04)' }
+                        "&:hover": { bgcolor: "rgba(0, 0, 0, 0.04)" },
                       }}
                       onClick={() => handleHistoryItemClick(item)}
                       secondaryAction={
@@ -523,28 +544,31 @@ export default function SearchAppBar({ showFullScreenSearch = false, onCloseFull
                         </IconButton>
                       }
                     >
-                      <SearchEditIcon fontSize="small" sx={{ mr: 2, color: 'text.secondary', opacity: 0.6 }} />
+                      <SearchEditIcon fontSize="small" sx={{ mr: 2, color: "text.secondary", opacity: 0.6 }} />
                       <ListItemText primary={item} />
                     </ListItem>
                   ))}
                 </List>
               </>
             ) : !loading && searchResults.length > 0 ? (
-              <List sx={{ width: '100%', bgcolor: 'background.paper', padding: 0 }}>
+              <List sx={{ width: "100%", bgcolor: "background.paper", padding: 0 }}>
                 {searchResults.map((result) => (
                   <React.Fragment key={result.id}>
-                    <ListItem sx={{ cursor: 'pointer', padding: '10px 24px', '&:hover': { bgcolor: 'rgba(0, 0, 0, 0.04)' } }} onClick={() => {
-                      router.push(`/corner/${result.id}`);
-                      handleSearchSubmit();
-                      setShowResults(false);
-                    }}>
+                    <ListItem
+                      sx={{ cursor: "pointer", padding: "10px 24px", "&:hover": { bgcolor: "rgba(0, 0, 0, 0.04)" } }}
+                      onClick={() => {
+                        router.push(`/corner/${result.id}`);
+                        handleSearchSubmit();
+                        setShowResults(false);
+                      }}
+                    >
                       <ListItemAvatar>
                         <Avatar
-                          src={result?.imageUrl || '/icons/award-logo.svg'}
+                          src={result?.imageUrl || "/icons/award-logo.svg"}
                           alt="Trophy"
                           sx={{
-                            backgroundColor: '#F8F4DE',
-                            border: '1px solid #E8D064',
+                            backgroundColor: "#F8F4DE",
+                            border: "1px solid #E8D064",
                           }}
                         />
                       </ListItemAvatar>
@@ -557,25 +581,27 @@ export default function SearchAppBar({ showFullScreenSearch = false, onCloseFull
                         }
                       />
                     </ListItem>
-                    <Box sx={{ height: '1px', bgcolor: 'divider', mx: '24px' }} />
+                    <Box sx={{ height: "1px", bgcolor: "divider", mx: "24px" }} />
                   </React.Fragment>
                 ))}
               </List>
-            ) : !loading && (
-              <EmptyResults>
-                <img
-                  src="/icons/no_search.svg"
-                  alt="No search results"
-                  width={200}
-                  height={200}
-                />
-                <Typography color="text.secondary" style={{ fontWeight: '400', fontSize: '14px' }}>
-                  {searchQuery
-                    ? <>No results. Try a different name, year,<br />or recipient</>
-                    : "No search history yet"
-                  }
-                </Typography>
-              </EmptyResults>
+            ) : (
+              !loading && (
+                <EmptyResults>
+                  <img src="/icons/no_search.svg" alt="No search results" width={200} height={200} />
+                  <Typography color="text.secondary" style={{ fontWeight: "400", fontSize: "14px" }}>
+                    {searchQuery ? (
+                      <>
+                        No results. Try a different name, year,
+                        <br />
+                        or recipient
+                      </>
+                    ) : (
+                      "No search history yet"
+                    )}
+                  </Typography>
+                </EmptyResults>
+              )
             )}
           </SearchResults>
         )}

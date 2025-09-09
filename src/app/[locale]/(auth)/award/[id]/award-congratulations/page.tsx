@@ -22,7 +22,7 @@ import { useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 
-const MainContainer = styled(Box)(({ theme }: { theme: Theme }) => ({
+const MainContainer = styled("div")(({ theme }: { theme: Theme }) => ({
   backgroundImage: `url(${"/images/Ribbon.svg"})`,
   backgroundSize: "cover",
   backgroundRepeat: "no-repeat",
@@ -104,7 +104,7 @@ const GlassCard = styled(Paper)(({ theme }: { theme: Theme }) => ({
   },
 }));
 
-const TrophyContainer = styled(Box)(({ theme }: { theme: Theme }) => ({
+const TrophyContainer = styled("div")(({ theme }: { theme: Theme }) => ({
   position: "relative",
   display: "flex",
   justifyContent: "center",
@@ -154,7 +154,7 @@ const GoldenRing = styled(Paper)(({ theme }: { theme: Theme }) => ({
   },
 }));
 
-const TrophyImageBox = styled(Box)(({ theme }: { theme: Theme }) => ({
+const TrophyImageBox = styled("div")(({ theme }: { theme: Theme }) => ({
   position: "relative",
   zIndex: 1,
   width: 220,

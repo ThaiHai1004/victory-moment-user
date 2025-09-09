@@ -22,7 +22,6 @@ import { useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import { ReactNode, useEffect, useState } from "react";
 
-
 const LayoutContainer = styled("div")(() => ({
   display: "flex",
 }));
@@ -57,7 +56,7 @@ const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open }) => ({
   },
 }));
 
-const PanelContainer = styled(Box)(({ theme }) => ({
+const PanelContainer = styled("div")(({ theme }) => ({
   display: "none",
   [theme.breakpoints.up("sm")]: {
     display: "block",
@@ -87,7 +86,7 @@ type WrapperProps = {
   notAllowPadding: boolean;
 };
 
-const Wrapper = styled(Box)<WrapperProps>(({ theme, notAllowPadding }) => ({
+const Wrapper = styled("div")<WrapperProps>(({ theme, notAllowPadding }) => ({
   [theme.breakpoints.down("sm")]: {
     ...(notAllowPadding ? {} : { paddingBottom: "80px" }),
   },

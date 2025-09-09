@@ -1,4 +1,4 @@
-import { Box, InputBase, MenuItem, Select, SelectChangeEvent, styled } from "@mui/material";
+import { InputBase, MenuItem, Select, SelectChangeEvent, styled } from "@mui/material";
 import Image from "next/image";
 import React from "react";
 
@@ -14,7 +14,7 @@ const phonePrefixes = [
   { code: "+1", flag: "/images/en-flag.svg" },
 ];
 
-const BorderBox = styled(Box)(() => ({
+const BorderBox = styled("div")(() => ({
   border: "1px solid #ccc",
   borderRadius: "999px",
   display: "flex",

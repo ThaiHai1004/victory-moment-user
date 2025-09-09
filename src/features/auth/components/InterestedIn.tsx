@@ -1,11 +1,11 @@
 "use client";
 
 import NxButton from "@/components/common/NxButton";
-import { Box, styled, Typography } from "@mui/material";
+import { styled, Typography } from "@mui/material";
 import Image from "next/image";
 import { useState } from "react";
 
-const InterestesPanel = styled(Box)(({ theme }) => ({
+const InterestesPanel = styled("div")(({ theme }) => ({
   display: "flex",
   flexDirection: "column",
   justifyContent: "center",
@@ -18,7 +18,7 @@ const InterestesPanel = styled(Box)(({ theme }) => ({
   },
 }));
 
-const ContentWrapper = styled(Box)(({ theme }) => ({
+const ContentWrapper = styled("div")(({ theme }) => ({
   display: "flex",
   flexDirection: "column",
   justifyContent: "center",
@@ -29,7 +29,7 @@ const ContentWrapper = styled(Box)(({ theme }) => ({
   },
 }));
 
-const InterestsContainer = styled(Box)(({ theme }) => ({
+const InterestsContainer = styled("div")(({ theme }) => ({
   width: "50%",
   display: "flex",
   flexWrap: "wrap",

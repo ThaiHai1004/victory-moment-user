@@ -1,3 +1,4 @@
+import { ROUTER_HOME, ROUTER_MY_CORNER, ROUTER_SCAN } from "@/types/models/path";
 import { COLOR_ICON_LAYOUT, COLOR_PRIMARY, COLOR_WHITE } from "@/utils/theme";
 import { Home as HomeIcon, Try as TryIcon } from "@mui/icons-material";
 import QrCodeScannerIcon from "@mui/icons-material/QrCodeScanner";
@@ -5,10 +6,9 @@ import BottomNavigation from "@mui/material/BottomNavigation";
 import BottomNavigationAction from "@mui/material/BottomNavigationAction";
 import Box from "@mui/material/Box";
 import { styled } from "@mui/material/styles";
-import * as React from "react";
-import { usePathname, useRouter } from "next/navigation";
-import { ROUTER_HOME, ROUTER_MY_CORNER, ROUTER_SCAN } from "@/types/models/path";
 import { useTranslations } from "next-intl";
+import { usePathname, useRouter } from "next/navigation";
+import * as React from "react";
 import bg from "../../../public/images/bottom-bg.svg";
 
 // const BottomBarContainer = styled("div")(({ theme }) => ({
@@ -47,7 +47,7 @@ const BottomBarContainer = styled("div")(({ theme }) => ({
   },
 }));
 
-const FloatingBtn = styled(Box)(({}) => ({
+const FloatingBtn = styled("div")(({}) => ({
   position: "absolute",
   top: 0,
   left: "50%",
