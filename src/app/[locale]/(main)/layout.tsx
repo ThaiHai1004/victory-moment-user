@@ -69,6 +69,16 @@ const MainContent = styled("main")<MainContentProps>(({ theme, sidebarOpen, open
   },
 }));
 
+const Wrapper = styled("div")(({ theme }) => ({
+  // height: "calc(100vh -)",
+  [theme.breakpoints.down("sm")]: {
+    paddingBottom: "80px",
+  },
+  // "@media (max-width:390px)": {
+  //   paddingBottom: "100px",
+  // },
+}));
+
 export default function MainLayout({ children }: { children: ReactNode }) {
   const t = useTranslations("common.bar");
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -133,7 +143,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   };
 
   return (
-    <div>
+    <Wrapper>
       <LayoutContainer>
         <Box sx={{ display: "flex" }}>
           <Sidebar open={open} onToggle={handleToggle} />
@@ -154,6 +164,6 @@ export default function MainLayout({ children }: { children: ReactNode }) {
         </MainContent>
       </LayoutContainer>
       <BottomBar />
-    </div>
+    </Wrapper>
   );
 }

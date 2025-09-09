@@ -9,6 +9,7 @@ export const metadata = {
 
 export default async function HomePage() {
   const tokenInfo = await getTokenInfo();
+  console.log("tokenInfo ======>", tokenInfo);
   let posts = null;
   const createVariables = {
     where: {},
@@ -26,5 +27,5 @@ export default async function HomePage() {
     }
   }
 
-  return posts && tokenInfo.access_token ? <HomeLayout data={posts?.posts as Posts[]} /> : <></>;
+  return posts && <HomeLayout data={posts?.posts as Posts[]} />;
 }
