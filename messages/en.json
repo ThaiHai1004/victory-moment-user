@@ -30,7 +30,13 @@
     "post": "Post",
     "edit": "Edit",
     "ago": "ago",
-    "default_ago": "Seconds ago"
+    "default_ago": "Seconds ago",
+    "minutes_ago": "minutes ago",
+    "hours_ago": "hours ago",
+    "days_ago": "days ago",
+    "months_ago": "months ago",
+    "years_ago": "years ago",
+    "close": "Close"
   },
   "HomePage": {
     "title": "Home",

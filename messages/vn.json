@@ -30,7 +30,13 @@
     "post": "Đăng",
     "edit": "Chỉnh sửa",
     "ago": "trước",
-    "default_ago": "Vài giây trước"
+    "default_ago": "Vài giây trước",
+    "minutes_ago": "phút trước",
+    "hours_ago": "giờ trước",
+    "days_ago": "ngày trước",
+    "months_ago": "tháng trước",
+    "years_ago": "năm trước",
+    "close": "Đóng"
   },
   "HomePage": {
     "title": "Trang chủ",
