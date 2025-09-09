@@ -14,7 +14,7 @@
 //   data: Awards[];
 // };
 
-// const CornerGridBox = styled(Box)(({ theme }) => ({
+// const CornerGridBox = styled("div")(({ theme }) => ({
 //   width: "100%",
 //   minHeight: "830px",
 // }));
@@ -74,15 +74,15 @@
 
 "use client";
 
-import * as React from "react";
-import Box from "@mui/material/Box";
-import Masonry from "@mui/lab/Masonry";
-import { styled } from "@mui/material/styles";
-import Image from "next/image";
-import CalenderIcon from "../../../../public/icons/calender_corner.svg";
 import { Awards } from "@/data-access/generated/controller-types";
 import { FormatDateTime, textSliceLimit } from "@/utils/formatter";
+import Masonry from "@mui/lab/Masonry";
+import Box from "@mui/material/Box";
+import { styled } from "@mui/material/styles";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
+import * as React from "react";
+import CalenderIcon from "../../../../public/icons/calender_corner.svg";
 
 type IProps = {
   data: Awards[];
@@ -91,7 +91,7 @@ type IProps = {
 const PAGE_HEIGHT = "calc(100vh - 64px - 130px)";
 const CAPTION_HEIGHT_PX = 72;
 
-const CornerGridBox = styled(Box)(() => ({
+const CornerGridBox = styled("div")(() => ({
   width: "100%",
 }));
 

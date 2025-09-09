@@ -1,27 +1,27 @@
 "use client";
 
+import { GetAwardDetailQuery, ReferenceFile } from "@/data-access/generated/controller-types";
 import { useClaimAward } from "@/features/award/hooks/useClaimAward";
+import Banner from "@/features/post/components/Banner";
+import PostItem, { IDataPost } from "@/features/post/components/PostItem";
+import PostPreview from "@/features/post/components/PostPreview";
+import { useCreatePostMutation } from "@/features/post/hooks/model";
+import { useGeneratedSignedUrlMutation } from "@/features/settings/hooks/model";
+import { withMutation } from "@/graphql/graphql-utils";
 import useError from "@/hooks/useError";
+import useUploadMultipleFiles from "@/hooks/useUploadFiles";
 import { ClaimStatus } from "@/types/models/claim";
+import { ROUTER_HOME, ROUTER_MY_CORNER } from "@/types/models/path";
+import { COLOR_PRIMARY } from "@/utils/theme";
 import { Close as CloseIcon, EmojiEvents as TrophyIcon } from "@mui/icons-material";
 import { alpha, Box, Button, Container, IconButton, Paper, styled, Theme, Tooltip, Typography } from "@mui/material";
 import { useLocale, useTranslations } from "next-intl";
-import Image from "next/image";
-import { useMemo, useState } from "react";
 import dynamic from "next/dynamic";
-import UploadImages from "../common/UploadImages";
-import { COLOR_PRIMARY } from "@/utils/theme";
-import PostPreview from "@/features/post/components/PostPreview";
-import { toast } from "react-toastify";
-import { ROUTER_HOME, ROUTER_MY_CORNER } from "@/types/models/path";
-import { useCreatePostMutation } from "@/features/post/hooks/model";
-import { useGeneratedSignedUrlMutation } from "@/features/settings/hooks/model";
-import useUploadMultipleFiles from "@/hooks/useUploadFiles";
-import { withMutation } from "@/graphql/graphql-utils";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { GetAwardDetailQuery, ReferenceFile } from "@/data-access/generated/controller-types";
-import PostItem, { IDataPost } from "@/features/post/components/PostItem";
-import Banner from "@/features/post/components/Banner";
+import { useMemo, useState } from "react";
+import { toast } from "react-toastify";
+import UploadImages from "../common/UploadImages";
 
 const NxEditor = dynamic(() => import("../common/NxEditor"), {
   ssr: false,
@@ -44,7 +44,7 @@ interface AwardDetailProps {
 }
 
 // Styled Components
-const MainContainer = styled(Box)(({ theme }: { theme: Theme }) => ({
+const MainContainer = styled("div")(({ theme }: { theme: Theme }) => ({
   backgroundImage: `url(${"/images/corner-bg.svg"})`,
   backgroundSize: "cover",
   backgroundRepeat: "no-repeat",
@@ -126,7 +126,8 @@ const CloseButton = styled(IconButton)(({ theme }: { theme: Theme }) => ({
 }));
 
 const ContentBox = styled(Box)(({ theme }: { theme: Theme }) => ({
-  padding: theme.spacing(8),
+  padding: theme.spacing(5),
+  paddingBottom: "24px",
   textAlign: "center",
   [theme.breakpoints.down("md")]: {
     padding: theme.spacing(6),
@@ -136,7 +137,7 @@ const ContentBox = styled(Box)(({ theme }: { theme: Theme }) => ({
   },
 }));
 
-const TrophyContainer = styled(Box)(({ theme }: { theme: Theme }) => ({
+const TrophyContainer = styled("div")(({ theme }: { theme: Theme }) => ({
   position: "relative",
   display: "flex",
   justifyContent: "center",
@@ -186,7 +187,7 @@ const GoldenRing = styled(Paper)(({ theme }: { theme: Theme }) => ({
   },
 }));
 
-const TrophyImageBox = styled(Box)(({ theme }: { theme: Theme }) => ({
+const TrophyImageBox = styled("div")(({ theme }: { theme: Theme }) => ({
   position: "relative",
   zIndex: 1,
   width: 220,
@@ -221,10 +222,11 @@ const YearText = styled(Typography)(({ theme }: { theme: Theme }) => ({
   fontWeight: "bold",
   padding: "8px 28px",
   borderRadius: "24px",
+  fontSize: "14px",
   marginBottom: theme.spacing(1),
   textShadow: "0 0 20px rgba(255, 215, 0, 0.5)",
   [theme.breakpoints.down("sm")]: {
-    fontSize: "1.2rem",
+    fontSize: "14px",
   },
 }));
 
@@ -232,7 +234,8 @@ const TitleText = styled(Typography)(({ theme }: { theme: Theme }) => ({
   color: "#141718",
   fontWeight: "bold",
   marginBottom: theme.spacing(3),
-  lineHeight: 1.2,
+  lineHeight: "24px",
+  fontSize: "20px",
   [theme.breakpoints.down("md")]: {
     fontSize: "2rem",
   },
@@ -242,7 +245,7 @@ const TitleText = styled(Typography)(({ theme }: { theme: Theme }) => ({
   },
 }));
 
-const StatusBox = styled(Box)(({ theme }: { theme: Theme }) => ({
+const StatusBox = styled("div")(({ theme }: { theme: Theme }) => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
@@ -253,7 +256,7 @@ const StatusBox = styled(Box)(({ theme }: { theme: Theme }) => ({
   },
 }));
 
-export const PostPreviewActions = styled(Box)(({ theme }) => ({
+export const PostPreviewActions = styled("div")(({ theme }) => ({
   display: "flex",
   justifyContent: "center",
   gap: 20,
@@ -269,9 +272,9 @@ export const PostPreviewActions = styled(Box)(({ theme }) => ({
 const StatusText = styled(Typography)(({ theme }: { theme: Theme }) => ({
   color: "#141718",
   fontWeight: 600,
-  fontSize: "1.1rem",
+  fontSize: "14px",
   [theme.breakpoints.down("sm")]: {
-    fontSize: "1rem",
+    fontSize: "14px",
   },
 }));
 
@@ -443,8 +446,8 @@ export default function CornerDetail({ id = "" }: AwardDetailProps) {
                     <ImageCup
                       src={claimAwardData?.awards_by_pk?.imageUrl ?? "/images/cup.png"}
                       alt="Trophy"
-                      width={200}
-                      height={200}
+                      width={170}
+                      height={170}
                       style={{
                         objectFit: "contain",
                         filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",

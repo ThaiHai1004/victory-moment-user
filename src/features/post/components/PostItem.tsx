@@ -1,15 +1,14 @@
 "use client";
 
-import { styled } from "@mui/material/styles";
-import postDefault from "../../../../public/images/post-default.png";
-import avatarDefault from "../../../../public/images/avatar-default.svg";
-import Image from "next/image";
-import { Box, Skeleton } from "@mui/material";
-import ShareIcon from "@mui/icons-material/Share";
-import { useEffect, useRef, useState } from "react";
-import { textSliceLimit, timeAgo } from "@/utils/formatter";
-import { useTranslations } from "next-intl";
 import { Awards } from "@/data-access/generated/controller-types";
+import { textSliceLimit, timeAgo } from "@/utils/formatter";
+import { Box, Skeleton } from "@mui/material";
+import { styled } from "@mui/material/styles";
+import { useTranslations } from "next-intl";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import avatarDefault from "../../../../public/images/avatar-default.svg";
+import postDefault from "../../../../public/images/post-default.png";
 
 export type IDataPost = {
   id: string;
@@ -27,20 +26,20 @@ type IProps = {
   data: IDataPost;
 };
 
-const PostContainer = styled(Box)(({}) => ({
+const PostContainer = styled("div")(({}) => ({
   width: "100%",
   marginBottom: "12px",
   paddingBottom: "12px",
   borderBottom: "1px solid #F4F5F6",
 }));
 
-const PostHeader = styled(Box)(({ theme }) => ({
+const PostHeader = styled("div")(({ theme }) => ({
   width: "100%",
   display: "flex",
   justifyContent: "space-between",
 }));
 
-const PostBody = styled(Box)(({ theme }) => ({
+const PostBody = styled("div")(({ theme }) => ({
   width: "100%",
   marginTop: "12px",
   marginBottom: "12px",
@@ -68,13 +67,13 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
   }, [data.thumbnail]);
 
   return (
-    <PostContainer>
+    <PostContainer sx={{ lineHeight: "24px" }}>
       <PostHeader className="data--between">
         <Box sx={{ display: "flex", alignItems: "center" }}>
           <Image
             src={data.avatarUrl || avatarDefault.src}
-            width={40}
-            height={40}
+            width={48}
+            height={48}
             alt="user-avatar"
             style={{ borderRadius: "50%" }}
           />
@@ -83,7 +82,7 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
             <p className="text-muted m-0">{isPreview ? t("default_ago") : timeAgo(data.updatedAt ?? "")}</p>
           </Box>
         </Box>
-        <ShareIcon sx={{ fontSize: 18, cursor: "pointer" }} />
+        <img src="/icons/share.svg" alt="share-icon" style={{ height: "26px", width: "26px", cursor: "pointer" }} />
       </PostHeader>
       <PostBody>
         {!loaded && <Skeleton variant="rectangular" sx={{ width: "100%", height: "150px", borderRadius: "12px" }} />}

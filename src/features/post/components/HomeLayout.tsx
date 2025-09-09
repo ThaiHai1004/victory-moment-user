@@ -1,5 +1,6 @@
 "use client";
 
+import { Posts as PostType } from "@/data-access/generated/controller-types";
 import { RootState } from "@/store/store";
 import { Box, Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
@@ -7,13 +8,12 @@ import { useTranslations } from "next-intl";
 import { useSelector } from "react-redux";
 import FilterSuggestionDate from "./FilterSuggestionDate";
 import Posts from "./Posts";
-import { Posts as PostType } from "@/data-access/generated/controller-types";
 
 type IProps = {
   data: PostType[];
 };
 
-const HomeContainer = styled(Box)(({ theme }) => ({
+const HomeContainer = styled("div")(({ theme }) => ({
   width: "40%",
   display: "block",
   marginLeft: "auto",
@@ -33,21 +33,34 @@ export default function HomeLayout({ data }: IProps) {
   return (
     <Box sx={{ backgroundColor: "#fff" }}>
       <HomeContainer>
-        <Typography
-          variant="h4"
+        <Box
           sx={{
-            fontWeight: 550,
-            fontSize: "34px",
+            display: "flex",
+            alignItems: "center",
             mb: 4,
             mt: {
               sm: 2,
               xs: 2,
             },
-            wordBreak: "break-word",
           }}
         >
-          {`${t("welcome")}${Boolean(profile?.displayName) ? `, ${profile?.displayName}` : ""}`}
-        </Typography>
+          <Typography
+            variant="h4"
+            sx={{
+              fontWeight: 550,
+              fontSize: "40px",
+              wordBreak: "break-word",
+              mr: 1.5,
+            }}
+          >
+            {`${t("welcome")}${Boolean(profile?.displayName) ? `, ${profile?.displayName}` : ""}`}
+          </Typography>
+          <img
+            src="/icons/hand_welcome.jpg"
+            alt="hand"
+            style={{ height: "36px", width: "36px", marginBottom: "5px" }}
+          />
+        </Box>
         <FilterSuggestionDate />
         {/* <Box sx={{ display: "flex" }}>
           <Banner />

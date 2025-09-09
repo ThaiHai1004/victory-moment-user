@@ -1,7 +1,7 @@
 "use client";
 
 import AuthRightPanel from "@/features/auth/components/AuthRightPanel";
-import { Box, styled } from "@mui/material";
+import { styled } from "@mui/material";
 
 import { setCookieTokenOnServer, setProfileCookieOnServer } from "@/app/actions";
 import { useAuthenticate } from "@/features/auth/hooks/useAuthentication";
@@ -16,7 +16,7 @@ import { useState } from "react";
 import { toast } from "react-toastify";
 import AuthLeftPanel from "../../features/auth/components/AuthLeftPanel";
 
-const WrapperLogin = styled(Box)(({ theme }) => {
+const WrapperLogin = styled("div")(({ theme }) => {
   return {
     display: "flex",
     height: "100vh",

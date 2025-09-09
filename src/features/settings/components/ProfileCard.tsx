@@ -1,14 +1,14 @@
-import { Avatar, Box, IconButton, styled, SvgIcon, Typography } from "@mui/material";
-import backgroundPersonal from "../../../../public/images/background-personal.jpg";
-import { LocalPhoneOutlined, MailOutline, BorderColorOutlined } from "@mui/icons-material";
-import { IUserForm } from "@/types/models/user";
-import EditIcon from '@mui/icons-material/Edit';
 import EditImageIcon from "@/components/icon/EditImageIcon";
+import { IUserForm } from "@/types/models/user";
+import { LocalPhoneOutlined, MailOutline } from "@mui/icons-material";
+import EditIcon from "@mui/icons-material/Edit";
+import { Avatar, Box, IconButton, styled, Typography } from "@mui/material";
+import backgroundPersonal from "../../../../public/images/background-personal.jpg";
 
 interface BackgroundContainerProps {
   src?: string;
 }
-const BackgroundContainer = styled(Box)<BackgroundContainerProps>(({ src }) => ({
+const BackgroundContainer = styled("div")<BackgroundContainerProps>(({ src }) => ({
   backgroundImage: `url(${src})`,
   backgroundPosition: "center",
   backgroundSize: "cover",
@@ -16,7 +16,7 @@ const BackgroundContainer = styled(Box)<BackgroundContainerProps>(({ src }) => (
   // borderRadius: "20px",
 }));
 
-const ContainerProfileCard = styled(Box)(({ theme }) => ({
+const ContainerProfileCard = styled("div")(({ theme }) => ({
   position: "relative",
   padding: "60px 24px 24px 24px",
   borderRadius: "20px",
@@ -38,7 +38,7 @@ const ProfileAvatar = styled(Avatar)(({ theme }) => ({
   border: `2px solid ${theme.palette.background.paper}`,
 }));
 
-const InfoRow = styled(Box)(({ theme }) => ({
+const InfoRow = styled("div")(({ theme }) => ({
   display: "flex",
   alignItems: "center",
   gap: theme.spacing(1.5),
@@ -69,7 +69,7 @@ interface ProfileCardProps {
   onEditImage?: () => void;
   src?: string;
 }
-const MobileHeader = styled(Box)(({ theme }) => ({
+const MobileHeader = styled("div")(({ theme }) => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
@@ -81,18 +81,11 @@ const ProfileCard = ({ onEdit, defaultValues, onEditImage, src }: ProfileCardPro
   return (
     <BackgroundContainer src={src}>
       <MobileHeader>
-        <Box sx={{ width: 40, height: 40 }}>
-        </Box>
-        <Typography
-          textAlign="center"
-          color="white"
-          fontWeight={600}
-          fontSize={20}
-          sx={{ flexGrow: 1 }}
-        >
+        <Box sx={{ width: 40, height: 40 }}></Box>
+        <Typography textAlign="center" color="white" fontWeight={600} fontSize={20} sx={{ flexGrow: 1 }}>
           Profile
         </Typography>
-        <EditImgButton onClick={onEditImage} sx={{ color: 'white', width: 40, height: 40 }}>
+        <EditImgButton onClick={onEditImage} sx={{ color: "white", width: 40, height: 40 }}>
           <EditImageIcon />
         </EditImgButton>
       </MobileHeader>
@@ -106,11 +99,15 @@ const ProfileCard = ({ onEdit, defaultValues, onEditImage, src }: ProfileCardPro
         </Typography>
         <InfoRow>
           <MailOutline />
-          <Typography variant="body1" sx={{ opacity: 0.9 }}>{defaultValues?.email}</Typography>
+          <Typography variant="body1" sx={{ opacity: 0.9 }}>
+            {defaultValues?.email}
+          </Typography>
         </InfoRow>
         <InfoRow>
           <LocalPhoneOutlined />
-          <Typography variant="body1" sx={{ opacity: 0.9 }}>{defaultValues?.phoneNumber}</Typography>
+          <Typography variant="body1" sx={{ opacity: 0.9 }}>
+            {defaultValues?.phoneNumber}
+          </Typography>
         </InfoRow>
       </ContainerProfileCard>
     </BackgroundContainer>

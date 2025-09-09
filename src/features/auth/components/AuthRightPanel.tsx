@@ -1,12 +1,12 @@
 "use client";
 
+import Loading from "@/components/common/Loading";
 import { Box, Divider, Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
-import Loading from "@/components/common/Loading";
+import Image from "next/image";
 import PhoneLoginForm from "./PhoneLoginForm";
 import SocialLoginButtons from "./SocialLoginButtons";
 import VerificationCode from "./VerificationCode";
-import Image from "next/image";
 
 const RightPanel = styled(Box, { shouldForwardProp: (prop) => prop !== "isOtp" })<{ isOtp?: boolean }>(
   ({ theme, isOtp }) => ({
@@ -26,7 +26,7 @@ const RightPanel = styled(Box, { shouldForwardProp: (prop) => prop !== "isOtp" }
   }),
 );
 
-const ContentWrapper = styled(Box)(() => ({
+const ContentWrapper = styled("div")(() => ({
   width: "90%",
 }));
 

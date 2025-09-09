@@ -1,23 +1,23 @@
 "use client";
 
-import { styled } from "@mui/material/styles";
-import { Box, Skeleton } from "@mui/material";
 import ShareIcon from "@mui/icons-material/Share";
+import { Box, Skeleton } from "@mui/material";
+import { styled } from "@mui/material/styles";
 
-const PostContainerLoading = styled(Box)(() => ({
+const PostContainerLoading = styled("div")(() => ({
   width: "100%",
   marginBottom: "12px",
   paddingBottom: "12px",
   borderBottom: "1px solid #F4F5F6",
 }));
 
-const PostHeaderLoading = styled(Box)(() => ({
+const PostHeaderLoading = styled("div")(() => ({
   width: "100%",
   display: "flex",
   justifyContent: "space-between",
 }));
 
-const PostBodyLoading = styled(Box)(() => ({
+const PostBodyLoading = styled("div")(() => ({
   width: "100%",
   marginTop: "12px",
   marginBottom: "12px",

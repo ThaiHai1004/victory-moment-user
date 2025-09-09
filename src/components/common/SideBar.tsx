@@ -120,8 +120,8 @@ const Sidebar: React.FC<SidebarProps> = ({ onSelect, onToggle }) => {
     <ExpandedDrawer variant="permanent" open={open}>
       <Box
         sx={{
-          border: "1px solid #E5E7EB",
-          height: "62px",
+          borderBottom: "1px solid #EBEDF0",
+          height: "64px",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",

@@ -15,7 +15,6 @@ import { COLOR_BLACK, COLOR_ICON_LAYOUT, COLOR_WHITE } from "@/utils/theme";
 import { Close as CloseIcon, EmojiEvents as TrophyIcon } from "@mui/icons-material";
 import {
   alpha,
-  Box,
   Button,
   Chip,
   CircularProgress,
@@ -25,8 +24,8 @@ import {
   styled,
   Theme,
   Typography,
-  useTheme,
   useMediaQuery,
+  useTheme,
 } from "@mui/material";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
@@ -52,7 +51,7 @@ interface AwardDetailProps {
 }
 
 // Styled Components
-const MainContainer = styled(Box)(({ theme }: { theme: Theme }) => ({
+const MainContainer = styled("div")(({ theme }: { theme: Theme }) => ({
   backgroundImage: `url(${"/images/award-bg.png"})`,
   backgroundSize: "cover",
   backgroundRepeat: "no-repeat",
@@ -128,7 +127,7 @@ const CloseButton = styled(IconButton)(({ theme }: { theme: Theme }) => ({
   },
 }));
 
-const ContentBox = styled(Box)(({ theme }: { theme: Theme }) => ({
+const ContentBox = styled("div")(({ theme }: { theme: Theme }) => ({
   padding: theme.spacing(8),
   textAlign: "center",
   [theme.breakpoints.down("md")]: {
@@ -156,7 +155,7 @@ const ClaimChip = styled(Chip)(({ theme }: { theme: Theme }) => ({
   },
 }));
 
-const TrophyContainer = styled(Box)(({ theme }: { theme: Theme }) => ({
+const TrophyContainer = styled("div")(({ theme }: { theme: Theme }) => ({
   position: "relative",
   display: "flex",
   justifyContent: "center",
@@ -206,7 +205,7 @@ const GoldenRing = styled(Paper)(({ theme }: { theme: Theme }) => ({
   },
 }));
 
-const TrophyImageBox = styled(Box)(({ theme }: { theme: Theme }) => ({
+const TrophyImageBox = styled("div")(({ theme }: { theme: Theme }) => ({
   position: "relative",
   zIndex: 1,
   width: 220,
@@ -237,7 +236,7 @@ const ImageCup = styled(Image)(({ theme }: { theme: Theme }) => ({
   },
 }));
 
-const InfoCard = styled(Box)(({ theme }: { theme: Theme }) => ({
+const InfoCard = styled("div")(({ theme }: { theme: Theme }) => ({
   borderRadius: "16px",
   backgroundColor: "rgba(255, 255, 255, 0.6)",
   border: "1px solid rgba(255, 255, 255, 1)",
@@ -279,7 +278,7 @@ const TitleText = styled(Typography)(({ theme }: { theme: Theme }) => ({
   },
 }));
 
-const StatusBox = styled(Box)(({ theme }: { theme: Theme }) => ({
+const StatusBox = styled("div")(({ theme }: { theme: Theme }) => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",

@@ -1,13 +1,13 @@
 "use client";
 
+import { Awards } from "@/data-access/generated/controller-types";
+import { RootState } from "@/store/store";
 import { Box, Divider, Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
+import { useSelector } from "react-redux";
 import Banner from "./Banner";
 import PostItem from "./PostItem";
-import { useSelector } from "react-redux";
-import { RootState } from "@/store/store";
-import { Awards } from "@/data-access/generated/controller-types";
 
 type IProps = {
   description: string;
@@ -17,7 +17,7 @@ type IProps = {
   awardName: string;
 };
 
-const PostPreviewContainer = styled(Box)(({ theme }) => ({
+const PostPreviewContainer = styled("div")(({ theme }) => ({
   position: "relative",
   width: "60%",
   [theme.breakpoints.down("sm")]: {
@@ -26,7 +26,7 @@ const PostPreviewContainer = styled(Box)(({ theme }) => ({
   },
 }));
 
-export const PostPreviewActions = styled(Box)(({ theme }) => ({
+export const PostPreviewActions = styled("div")(({ theme }) => ({
   width: "95%",
   display: "flex",
   justifyContent: "center",

@@ -3,13 +3,13 @@ import NxButton from "@/components/common/NxButton";
 import UploadAvatar from "@/components/common/UploadAvatar";
 import { IAvatarData, IUserFormSubmit } from "@/types/models/user";
 import { Box, InputBase } from "@mui/material";
-import { styled, useTheme } from "@mui/material/styles";
+import { styled } from "@mui/material/styles";
 import { useFormik } from "formik";
 import { useTranslations } from "next-intl";
 import * as Yup from "yup";
 import { userFormDefaultValues } from "../utils";
 
-const BorderInput = styled(Box)(() => ({
+const BorderInput = styled("div")(() => ({
   border: "1px solid #ccc",
   borderRadius: "999px",
   display: "flex",

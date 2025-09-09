@@ -1,26 +1,26 @@
 "use client";
 
 import { deleteProfileCookie, getProfileCookieOnServer, setProfileCookieOnServer } from "@/app/actions";
-import { UpdateMeInput, UserSetting } from "@/data-access/generated/controller-types";
+import { UpdateMeInput } from "@/data-access/generated/controller-types";
+import authSlice from "@/features/auth/authSlice";
 import { useUpdateMeMutation } from "@/features/auth/hooks/model";
 import { AccessToken, setAccessToken } from "@/graphql/jwt/storage";
 import useError from "@/hooks/useError";
-import { Box, Button, CircularProgress, Stack, styled, TextField, Typography } from "@mui/material";
+import { Box, CircularProgress, Stack, styled, Typography } from "@mui/material";
+import { useFormik } from "formik";
+import { signOut } from "next-auth/react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
-import Image from "next/image";
+import * as Yup from "yup";
 import NxButton from "../common/NxButton";
 import NxDialog from "../common/NxDialog";
-import WarningIcon from "../icon/WarningIcon";
-import * as Yup from "yup";
-import { useFormik } from "formik";
 import NxInput from "../common/NxInput";
-import { signOut } from "next-auth/react";
-import { useDispatch } from "react-redux";
-import authSlice from "@/features/auth/authSlice";
+import WarningIcon from "../icon/WarningIcon";
 
-const RightPanel = styled(Box)(({ theme }) => ({
+const RightPanel = styled("div")(({ theme }) => ({
   display: "flex",
   flexDirection: "column",
   justifyContent: "center",
@@ -33,7 +33,7 @@ const RightPanel = styled(Box)(({ theme }) => ({
   },
 }));
 
-const ContentWrapper = styled(Box)(({ theme }) => ({
+const ContentWrapper = styled("div")(({ theme }) => ({
   alignItems: "center",
   width: "30%",
   [theme.breakpoints.down("sm")]: {

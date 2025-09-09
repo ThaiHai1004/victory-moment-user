@@ -1,15 +1,15 @@
 "use client";
 
-import { Box, Paper, styled, Theme, Typography, useMediaQuery, useTheme } from "@mui/material";
+import { textSliceLimit } from "@/utils/formatter";
+import { EmojiEvents as TrophyIcon } from "@mui/icons-material";
+import { Box, styled, Theme, Typography, useMediaQuery, useTheme } from "@mui/material";
+import Image from "next/image";
+import { useEffect, useState } from "react";
 import bannerBg from "../../../../public/images/Award.svg";
 import cupBg from "../../../../public/images/Badge.svg";
-import { useEffect, useState } from "react";
 import BannerLoading from "./BannerLoading";
-import { EmojiEvents as TrophyIcon } from "@mui/icons-material";
-import Image from "next/image";
-import { textSliceLimit } from "@/utils/formatter";
 
-const GoldenRing = styled(Box)(({ theme }: { theme: Theme }) => ({
+const GoldenRing = styled("div")(({ theme }: { theme: Theme }) => ({
   width: 52,
   height: 52,
   display: "flex",
