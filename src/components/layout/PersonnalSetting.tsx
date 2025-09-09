@@ -1,5 +1,6 @@
 "use client";
 
+
 import { setProfileCookieOnServer } from "@/app/actions";
 import UserForm from "@/features/settings/components/UserForm";
 import { useGeneratedSignedUrlMutation, useUpdateMeMutation } from "@/features/settings/hooks/model";
@@ -214,7 +215,6 @@ export default function PersonalSetting() {
   return (
     <Box sx={{ backgroundColor: "#fff", display: "flex", justifyContent: "center" }}>
       <PersonalSettingContainer>
-<<<<<<< HEAD
         {/* <Box sx={{ display: { xs: "block", md: "none" } }}>
           <ProfileCard />
         </Box>
@@ -345,8 +345,6 @@ export default function PersonalSetting() {
             </>
           )}
         </Box> */}
-=======
->>>>>>> f512778a6d2ffe00fb1537c3a3d352a97102a5fa
         <Box sx={{ display: { xs: "block", md: "none" } }}>
           <ProfileCard onEdit={handleEdit} defaultValues={defaultValues} onEditImage={handleEditImg} />
           <Box sx={{
@@ -641,9 +639,6 @@ export default function PersonalSetting() {
               </List>
             </>
           )}
-<<<<<<< HEAD
-        </Box> */}
-=======
         </Box>
         <Box sx={{ display: { xs: "none", md: "block" } }}>
           <Image />
@@ -705,7 +700,6 @@ export default function PersonalSetting() {
             </ListItem>
           ))}
         </List> */}
->>>>>>> f512778a6d2ffe00fb1537c3a3d352a97102a5fa
       </PersonalSettingContainer>
     </Box>
   );
