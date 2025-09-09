@@ -144,3 +144,9 @@ a {
 .w-webkit {
   width: -webkit-fill-available !important;
 }
+
+.MuiDialog-container {
+  .MuiPaper-elevation {
+    border-radius: 16px !important;
+  }
+}

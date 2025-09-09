@@ -41,6 +41,11 @@ export interface MxDialogBaseProps {
   confirmText?: string;
   closeText?: string;
   loading?: boolean;
+  slotProps?: {
+    dialogContent?: any;
+    dialogActions?: any;
+    dialogTitle?: any;
+  };
 }
 
 export default function NxDialog({
@@ -53,6 +58,7 @@ export default function NxDialog({
   closeText = "Later",
   confirmText = "Verify now",
   loading = false,
+  slotProps,
 }: MxDialogBaseProps) {
   return (
     <StyledDialog

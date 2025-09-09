@@ -42,13 +42,23 @@ type LayoutContentProps = {
 const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open }) => ({
   display: "flex",
   backgroundColor: "#f5f5f5",
-  height: "100vh",
   "& > div": {
     width: "100%",
     boxSizing: "border-box",
   },
+  ...(!open && {
+    width: "calc(100wh - 240)",
+    marginLeft: 240,
+  }),
   [theme.breakpoints.down("sm")]: {
     marginLeft: 0,
+  },
+}));
+
+const PanelContainer = styled(Box)(({ theme }) => ({
+  display: "none",
+  [theme.breakpoints.up("sm")]: {
+    display: "block",
   },
 }));
 
@@ -147,7 +157,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
       <LayoutContainer>
         <Box sx={{ display: "flex" }}>
           <Sidebar open={open} onToggle={handleToggle} />
-          <Box>
+          <PanelContainer>
             <Panel
               selectedItem={selectedItem}
               setSelectedItem={setSelectedItem}
@@ -156,7 +166,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
               menuItems={subMenuItems}
               onToggle={handleChangeOpen}
             />
-          </Box>
+          </PanelContainer>
         </Box>
         <MainContent sidebarOpen={sidebarOpen} open={open} selectedItem={selectedItem}>
           <Header />

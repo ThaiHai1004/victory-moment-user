@@ -3,11 +3,13 @@
 import NxInput from "@/components/common/NxInput";
 import CloseIcon from "@mui/icons-material/Close";
 import PhotoCamera from "@mui/icons-material/PhotoCamera";
-import { Box, Button, IconButton, Typography } from "@mui/material";
+import { Box, Button, CircularProgress, DialogActions, IconButton, Typography } from "@mui/material";
 import { useFormik } from "formik";
 import { ChangeEvent, useState } from "react";
 import * as Yup from "yup";
 import NxModal from "@/components/common/NxModal";
+import { useTranslations } from "next-intl";
+import { COLOR_PRIMARY } from "@/utils/theme";
 
 interface VerifyAwardProps {
   open: boolean;
@@ -16,7 +18,9 @@ interface VerifyAwardProps {
 }
 
 export default function VerifyAwardDialog({ open, onClose, onConfirm }: VerifyAwardProps) {
+  const t = useTranslations("PersonalSetting");
   const [photos, setPhotos] = useState<File[]>([]);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const formik = useFormik({
     initialValues: {
@@ -25,11 +29,11 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm }: VerifyAw
       phone: "",
     },
     validationSchema: Yup.object({
-      // firstName: Yup.string().required("First name is required"),
-      // lastName: Yup.string().required("Last name is required"),
-      // phone: Yup.string()
-      //   .required("Phone is required")
-      //   .matches(/^[0-9]+$/, "Phone must be numbers"),
+      firstName: Yup.string().required("First name is required"),
+      lastName: Yup.string().required("Last name is required"),
+      phone: Yup.string()
+        .required("Phone is required")
+        .matches(/^[0-9]+$/, "Phone must be numbers"),
     }),
     onSubmit: async (values, { setSubmitting }) => {
       try {
@@ -60,17 +64,44 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm }: VerifyAw
       title="Verify the award"
       confirmText="Confirm"
       cancelText="Skip"
+      childrenAction={
+        <DialogActions sx={{ px: 3, py: 2 }}>
+          <Button
+            sx={{
+              background: "linear-gradient(135deg, #dc004e 0%, #b8003d 100%)",
+              color: "white",
+              fontWeight: "bold",
+              textTransform: "capitalize",
+              borderRadius: "99px",
+              padding: "14px 0px",
+              "@media (max-width:390px)": {
+                padding: "10px 0px",
+              },
+            }}
+            variant="contained"
+            size="large"
+            fullWidth
+            disabled={isLoading}
+            onClick={formik.submitForm}
+          >
+            {isLoading ? <CircularProgress size={28} sx={{ color: "white" }} /> : "Confirm"}
+          </Button>
+        </DialogActions>
+      }
     >
+      <Typography variant="subtitle2" sx={{ pb: 2 }}>
+        Please enter information in the form below:
+      </Typography>
       <form onSubmit={formik.handleSubmit}>
         <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-          <NxInput formik={formik} name="firstName" label="First name" />
-          <NxInput formik={formik} name="lastName" label="Last name" />
-          <NxInput formik={formik} name="phone" label="Phone number" />
+          <NxInput formik={formik} required name="firstName" label="First name" />
+          <NxInput formik={formik} required name="lastName" label="Last name" />
+          <NxInput formik={formik} required name="phone" label="Phone number" />
 
           {/* photos */}
           <Box>
             <Typography variant="subtitle2" fontWeight={500} gutterBottom>
-              Photos
+              Photos {<span className="text-danger">*</span>}
             </Typography>
             <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
               {photos.map((photo, index) => (
@@ -117,12 +148,16 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm }: VerifyAw
                   flexDirection: "column",
                   justifyContent: "center",
                   alignItems: "center",
-                  color: "text.secondary",
+                  color: COLOR_PRIMARY,
+                  borderColor: COLOR_PRIMARY,
                 }}
               >
                 <PhotoCamera fontSize="large" />
                 <input type="file" hidden multiple accept="image/*" onChange={handlePhotoUpload} />
               </Button>
+              <Typography variant="subtitle2" className="text-muted" sx={{ pb: 2 }}>
+                The photo can be of the award itself, you with the award, or a screenshot of the confirmation email.
+              </Typography>
             </Box>
           </Box>
         </Box>

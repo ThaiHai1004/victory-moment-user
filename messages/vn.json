@@ -11,6 +11,10 @@
       "notification": "Thông báo"
     },
     "upload_avatar": "Tải ảnh đại diện",
+   "change_wallpaper": {
+      "title": "Thay đổi hình nền",
+      "description": "Chọn một hình nền hoặc tải lên từ ảnh của bạn"
+    },
     "filter": {
       "all": "Cả ngày",
       "today": "Hôm nay",
@@ -26,7 +30,13 @@
     "post": "Đăng",
     "edit": "Chỉnh sửa",
     "ago": "trước",
-    "default_ago": "Vài giây trước"
+    "default_ago": "Vài giây trước",
+    "minutes_ago": "phút trước",
+    "hours_ago": "giờ trước",
+    "days_ago": "ngày trước",
+    "months_ago": "tháng trước",
+    "years_ago": "năm trước",
+    "close": "Đóng"
   },
   "HomePage": {
     "title": "Trang chủ",
