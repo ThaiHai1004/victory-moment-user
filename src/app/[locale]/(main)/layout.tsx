@@ -21,7 +21,7 @@ import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import { ReactNode, useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+
 
 const LayoutContainer = styled("div")(() => ({
   display: "flex",
@@ -95,7 +95,6 @@ const Wrapper = styled(Box)<WrapperProps>(({ theme, notAllowPadding }) => ({
 
 export default function MainLayout({ children }: { children: ReactNode }) {
   const t = useTranslations("common.bar");
-  const pathname = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [selectedItem, setSelectedItem] = useState<string | undefined>();
   const [selectedSubItem, setSelectedSubItem] = useState<string | undefined>();
