@@ -5,13 +5,16 @@ import { IUserForm } from "@/types/models/user";
 import EditIcon from '@mui/icons-material/Edit';
 import EditImageIcon from "@/components/icon/EditImageIcon";
 
-const BackgroundContainer = styled(Box)({
-  backgroundImage: `url(${backgroundPersonal.src})`,
+interface BackgroundContainerProps {
+  src?: string;
+}
+const BackgroundContainer = styled(Box)<BackgroundContainerProps>(({ src }) => ({
+  backgroundImage: `url(${src})`,
   backgroundPosition: "center",
   backgroundSize: "cover",
   padding: "40px 20px",
   // borderRadius: "20px",
-});
+}));
 
 const ContainerProfileCard = styled(Box)(({ theme }) => ({
   position: "relative",
@@ -64,6 +67,7 @@ interface ProfileCardProps {
   onEdit?: () => void;
   defaultValues?: IUserForm;
   onEditImage?: () => void;
+  src?: string;
 }
 const MobileHeader = styled(Box)(({ theme }) => ({
   display: "flex",
@@ -73,9 +77,9 @@ const MobileHeader = styled(Box)(({ theme }) => ({
 }));
 
 
-const ProfileCard = ({ onEdit, defaultValues, onEditImage }: ProfileCardProps) => {
+const ProfileCard = ({ onEdit, defaultValues, onEditImage, src }: ProfileCardProps) => {
   return (
-    <BackgroundContainer>
+    <BackgroundContainer src={src}>
       <MobileHeader>
         <Box sx={{ width: 40, height: 40 }}>
         </Box>

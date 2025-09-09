@@ -4,7 +4,7 @@ import { Box, Button, CircularProgress, Dialog, DialogActions, DialogContent, Di
 import NxButton from "./NxButton";
 import { ReactNode } from "react";
 
-const StyledDialog = styled(Dialog)(({ theme }) => ({
+const StyledDialog = styled(Dialog)<{ $width?: string | number }>(({ theme }) => ({
   "& .MuiDialog-paper": {
     borderRadius: theme.spacing(3),
     width: "90%",
@@ -16,6 +16,21 @@ const StyledDialog = styled(Dialog)(({ theme }) => ({
     },
     [theme.breakpoints.up("lg")]: {
       width: "30%",
+    },
+  },
+}));
+const StyledWallpaperDialog = styled(Dialog)<{ $width?: string | number }>(({ theme }) => ({
+  "& .MuiDialog-paper": {
+    borderRadius: theme.spacing(3),
+    width: "80%",
+    [theme.breakpoints.up("sm")]: {
+      width: "70%",
+    },
+    [theme.breakpoints.up("md")]: {
+      width: "50%",
+    },
+    [theme.breakpoints.up("lg")]: {
+      width: "15%",
     },
   },
 }));
@@ -40,6 +55,8 @@ export interface MxDialogBaseProps {
   onConfim?: () => void;
   confirmText?: string;
   closeText?: string;
+  width?: string | number;
+  height?: string | number;
   loading?: boolean;
   slotProps?: {
     dialogContent?: any;
@@ -58,19 +75,24 @@ export default function NxDialog({
   closeText = "Later",
   confirmText = "Verify now",
   loading = false,
+  width = "30%",
+  height = "auto",
   slotProps,
 }: MxDialogBaseProps) {
+  const DialogComponent = width === "15%" ? StyledWallpaperDialog : StyledDialog;
+
   return (
-    <StyledDialog
+    <DialogComponent
       open={open}
       onClose={onClose}
       maxWidth={false}
       slotProps={{
         paper: {
-          sx: { borderRadius: 3, width: "30%" },
+          sx: { borderRadius: 3, width: width, height: height },
         },
       }}
       aria-labelledby="dialog-title"
+      $width={width}
     >
       {icon && <Box sx={{ display: "flex", justifyContent: "center", pt: 3 }}>{icon}</Box>}
       {title && (
@@ -96,6 +118,6 @@ export default function NxDialog({
           {confirmText}
         </NxButton>
       </StyledDialogActions>
-    </StyledDialog>
+    </DialogComponent>
   );
 }

@@ -30,6 +30,7 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm
   const onSubmit = (values: IUserFormSubmit) => {
     onFinish(values);
   };
+  
 
   const validation = useFormik({
     initialValues: userFormDefaultValues(defaultValues),

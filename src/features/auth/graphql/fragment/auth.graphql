@@ -16,4 +16,5 @@ fragment Me on user_profile {
   facebookId
   linkedInId
   googleId
+  wallpaperUrl
 }

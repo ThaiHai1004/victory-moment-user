@@ -90,6 +90,10 @@ export type CreateSystemUserInput = {
   roleId: Scalars['String']['input'];
 };
 
+export type DeleteAwardInput = {
+  id: Scalars['uuid']['input'];
+};
+
 export type DeleteOrderInput = {
   id: Scalars['uuid']['input'];
 };
@@ -220,6 +224,7 @@ export type UpdateMeInput = {
   lastName?: InputMaybe<Scalars['String']['input']>;
   phoneNumber?: InputMaybe<Scalars['String']['input']>;
   settings?: InputMaybe<UserSetting>;
+  wallpaperUrl?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type UpdateOrderInput = {
@@ -1134,7 +1139,11 @@ export type Awards = {
   /** An object relationship */
   order: Orders;
   orderId: Scalars['uuid']['output'];
-  qrCodeUrl?: Maybe<Scalars['Boolean']['output']>;
+  /** An array relationship */
+  posts: Array<Posts>;
+  /** An aggregate relationship */
+  posts_aggregate: Posts_Aggregate;
+  qrCodeUrl?: Maybe<Scalars['String']['output']>;
   receiverName?: Maybe<Scalars['String']['output']>;
   /** An array relationship */
   receivers: Array<Award_Receivers>;
@@ -1146,6 +1155,26 @@ export type Awards = {
   updatedBy?: Maybe<Scalars['uuid']['output']>;
   /** An object relationship */
   updatedUser?: Maybe<System_Users>;
+};
+
+
+/** columns and relationships of "awards" */
+export type AwardsPostsArgs = {
+  distinct_on?: InputMaybe<Array<Posts_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Posts_Order_By>>;
+  where?: InputMaybe<Posts_Bool_Exp>;
+};
+
+
+/** columns and relationships of "awards" */
+export type AwardsPosts_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Posts_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Posts_Order_By>>;
+  where?: InputMaybe<Posts_Bool_Exp>;
 };
 
 
@@ -1176,23 +1205,7 @@ export type Awards_Aggregate = {
 };
 
 export type Awards_Aggregate_Bool_Exp = {
-  bool_and?: InputMaybe<Awards_Aggregate_Bool_Exp_Bool_And>;
-  bool_or?: InputMaybe<Awards_Aggregate_Bool_Exp_Bool_Or>;
   count?: InputMaybe<Awards_Aggregate_Bool_Exp_Count>;
-};
-
-export type Awards_Aggregate_Bool_Exp_Bool_And = {
-  arguments: Awards_Select_Column_Awards_Aggregate_Bool_Exp_Bool_And_Arguments_Columns;
-  distinct?: InputMaybe<Scalars['Boolean']['input']>;
-  filter?: InputMaybe<Awards_Bool_Exp>;
-  predicate: Boolean_Comparison_Exp;
-};
-
-export type Awards_Aggregate_Bool_Exp_Bool_Or = {
-  arguments: Awards_Select_Column_Awards_Aggregate_Bool_Exp_Bool_Or_Arguments_Columns;
-  distinct?: InputMaybe<Scalars['Boolean']['input']>;
-  filter?: InputMaybe<Awards_Bool_Exp>;
-  predicate: Boolean_Comparison_Exp;
 };
 
 export type Awards_Aggregate_Bool_Exp_Count = {
@@ -1247,7 +1260,9 @@ export type Awards_Bool_Exp = {
   name?: InputMaybe<String_Comparison_Exp>;
   order?: InputMaybe<Orders_Bool_Exp>;
   orderId?: InputMaybe<Uuid_Comparison_Exp>;
-  qrCodeUrl?: InputMaybe<Boolean_Comparison_Exp>;
+  posts?: InputMaybe<Posts_Bool_Exp>;
+  posts_aggregate?: InputMaybe<Posts_Aggregate_Bool_Exp>;
+  qrCodeUrl?: InputMaybe<String_Comparison_Exp>;
   receiverName?: InputMaybe<String_Comparison_Exp>;
   receivers?: InputMaybe<Award_Receivers_Bool_Exp>;
   receivers_aggregate?: InputMaybe<Award_Receivers_Aggregate_Bool_Exp>;
@@ -1276,7 +1291,8 @@ export type Awards_Insert_Input = {
   name?: InputMaybe<Scalars['String']['input']>;
   order?: InputMaybe<Orders_Obj_Rel_Insert_Input>;
   orderId?: InputMaybe<Scalars['uuid']['input']>;
-  qrCodeUrl?: InputMaybe<Scalars['Boolean']['input']>;
+  posts?: InputMaybe<Posts_Arr_Rel_Insert_Input>;
+  qrCodeUrl?: InputMaybe<Scalars['String']['input']>;
   receiverName?: InputMaybe<Scalars['String']['input']>;
   receivers?: InputMaybe<Award_Receivers_Arr_Rel_Insert_Input>;
   searchKeywords?: InputMaybe<Scalars['String']['input']>;
@@ -1297,6 +1313,7 @@ export type Awards_Max_Fields = {
   imageUrl?: Maybe<Scalars['String']['output']>;
   name?: Maybe<Scalars['String']['output']>;
   orderId?: Maybe<Scalars['uuid']['output']>;
+  qrCodeUrl?: Maybe<Scalars['String']['output']>;
   receiverName?: Maybe<Scalars['String']['output']>;
   searchKeywords?: Maybe<Scalars['String']['output']>;
   status?: Maybe<Scalars['String']['output']>;
@@ -1314,6 +1331,7 @@ export type Awards_Max_Order_By = {
   imageUrl?: InputMaybe<Order_By>;
   name?: InputMaybe<Order_By>;
   orderId?: InputMaybe<Order_By>;
+  qrCodeUrl?: InputMaybe<Order_By>;
   receiverName?: InputMaybe<Order_By>;
   searchKeywords?: InputMaybe<Order_By>;
   status?: InputMaybe<Order_By>;
@@ -1332,6 +1350,7 @@ export type Awards_Min_Fields = {
   imageUrl?: Maybe<Scalars['String']['output']>;
   name?: Maybe<Scalars['String']['output']>;
   orderId?: Maybe<Scalars['uuid']['output']>;
+  qrCodeUrl?: Maybe<Scalars['String']['output']>;
   receiverName?: Maybe<Scalars['String']['output']>;
   searchKeywords?: Maybe<Scalars['String']['output']>;
   status?: Maybe<Scalars['String']['output']>;
@@ -1349,6 +1368,7 @@ export type Awards_Min_Order_By = {
   imageUrl?: InputMaybe<Order_By>;
   name?: InputMaybe<Order_By>;
   orderId?: InputMaybe<Order_By>;
+  qrCodeUrl?: InputMaybe<Order_By>;
   receiverName?: InputMaybe<Order_By>;
   searchKeywords?: InputMaybe<Order_By>;
   status?: InputMaybe<Order_By>;
@@ -1392,6 +1412,7 @@ export type Awards_Order_By = {
   name?: InputMaybe<Order_By>;
   order?: InputMaybe<Orders_Order_By>;
   orderId?: InputMaybe<Order_By>;
+  posts_aggregate?: InputMaybe<Posts_Aggregate_Order_By>;
   qrCodeUrl?: InputMaybe<Order_By>;
   receiverName?: InputMaybe<Order_By>;
   receivers_aggregate?: InputMaybe<Award_Receivers_Aggregate_Order_By>;
@@ -1438,16 +1459,6 @@ export type Awards_Select_Column =
   /** column name */
   | 'updatedBy';
 
-/** select "awards_aggregate_bool_exp_bool_and_arguments_columns" columns of table "awards" */
-export type Awards_Select_Column_Awards_Aggregate_Bool_Exp_Bool_And_Arguments_Columns =
-  /** column name */
-  | 'qrCodeUrl';
-
-/** select "awards_aggregate_bool_exp_bool_or_arguments_columns" columns of table "awards" */
-export type Awards_Select_Column_Awards_Aggregate_Bool_Exp_Bool_Or_Arguments_Columns =
-  /** column name */
-  | 'qrCodeUrl';
-
 /** input type for updating data in table "awards" */
 export type Awards_Set_Input = {
   claimStatusId?: InputMaybe<Scalars['String']['input']>;
@@ -1458,7 +1469,7 @@ export type Awards_Set_Input = {
   imageUrl?: InputMaybe<Scalars['String']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
   orderId?: InputMaybe<Scalars['uuid']['input']>;
-  qrCodeUrl?: InputMaybe<Scalars['Boolean']['input']>;
+  qrCodeUrl?: InputMaybe<Scalars['String']['input']>;
   receiverName?: InputMaybe<Scalars['String']['input']>;
   searchKeywords?: InputMaybe<Scalars['String']['input']>;
   status?: InputMaybe<Scalars['String']['input']>;
@@ -1484,7 +1495,7 @@ export type Awards_Stream_Cursor_Value_Input = {
   imageUrl?: InputMaybe<Scalars['String']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
   orderId?: InputMaybe<Scalars['uuid']['input']>;
-  qrCodeUrl?: InputMaybe<Scalars['Boolean']['input']>;
+  qrCodeUrl?: InputMaybe<Scalars['String']['input']>;
   receiverName?: InputMaybe<Scalars['String']['input']>;
   searchKeywords?: InputMaybe<Scalars['String']['input']>;
   status?: InputMaybe<Scalars['String']['input']>;
@@ -1997,6 +2008,7 @@ export type Mutation_Root = {
   claimAward: MessageResponse;
   createOrder: CreateOrderOutput;
   createPost: MessageResponse;
+  deleteAward: MessageResponse;
   deleteMe: MessageResponse;
   deleteOrder: MessageResponse;
   /** delete data from the table: "auth_method" */
@@ -2353,6 +2365,12 @@ export type Mutation_RootCreateOrderArgs = {
 /** mutation root */
 export type Mutation_RootCreatePostArgs = {
   form: CreatePostInput;
+};
+
+
+/** mutation root */
+export type Mutation_RootDeleteAwardArgs = {
+  form: DeleteAwardInput;
 };
 
 
@@ -5079,9 +5097,9 @@ export type Query_Root = {
   orders_aggregate: Orders_Aggregate;
   /** fetch data from the table: "orders" using primary key columns */
   orders_by_pk?: Maybe<Orders>;
-  /** fetch data from the table: "posts" */
+  /** An array relationship */
   posts: Array<Posts>;
-  /** fetch aggregated fields from the table: "posts" */
+  /** An aggregate relationship */
   posts_aggregate: Posts_Aggregate;
   /** fetch data from the table: "posts" using primary key columns */
   posts_by_pk?: Maybe<Posts>;
@@ -6292,9 +6310,9 @@ export type Subscription_Root = {
   orders_by_pk?: Maybe<Orders>;
   /** fetch data from the table in a streaming manner: "orders" */
   orders_stream: Array<Orders>;
-  /** fetch data from the table: "posts" */
+  /** An array relationship */
   posts: Array<Posts>;
-  /** fetch aggregated fields from the table: "posts" */
+  /** An aggregate relationship */
   posts_aggregate: Posts_Aggregate;
   /** fetch data from the table: "posts" using primary key columns */
   posts_by_pk?: Maybe<Posts>;
@@ -8507,6 +8525,7 @@ export type User_Profile = {
   status?: Maybe<Scalars['String']['output']>;
   updatedAt?: Maybe<Scalars['timestamptz']['output']>;
   updatedBy?: Maybe<Scalars['uuid']['output']>;
+  wallpaperUrl?: Maybe<Scalars['String']['output']>;
 };
 
 
@@ -8563,6 +8582,7 @@ export type User_Profile_Bool_Exp = {
   status?: InputMaybe<String_Comparison_Exp>;
   updatedAt?: InputMaybe<Timestamptz_Comparison_Exp>;
   updatedBy?: InputMaybe<Uuid_Comparison_Exp>;
+  wallpaperUrl?: InputMaybe<String_Comparison_Exp>;
 };
 
 /** delete the field or element with specified path (for JSON arrays, negative integers count from the end) */
@@ -8598,6 +8618,7 @@ export type User_Profile_Insert_Input = {
   status?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
   updatedBy?: InputMaybe<Scalars['uuid']['input']>;
+  wallpaperUrl?: InputMaybe<Scalars['String']['input']>;
 };
 
 /** aggregate max on columns */
@@ -8618,6 +8639,7 @@ export type User_Profile_Max_Fields = {
   status?: Maybe<Scalars['String']['output']>;
   updatedAt?: Maybe<Scalars['timestamptz']['output']>;
   updatedBy?: Maybe<Scalars['uuid']['output']>;
+  wallpaperUrl?: Maybe<Scalars['String']['output']>;
 };
 
 /** aggregate min on columns */
@@ -8638,6 +8660,7 @@ export type User_Profile_Min_Fields = {
   status?: Maybe<Scalars['String']['output']>;
   updatedAt?: Maybe<Scalars['timestamptz']['output']>;
   updatedBy?: Maybe<Scalars['uuid']['output']>;
+  wallpaperUrl?: Maybe<Scalars['String']['output']>;
 };
 
 /** response of any mutation on the table "user_profile" */
@@ -8667,6 +8690,7 @@ export type User_Profile_Order_By = {
   status?: InputMaybe<Order_By>;
   updatedAt?: InputMaybe<Order_By>;
   updatedBy?: InputMaybe<Order_By>;
+  wallpaperUrl?: InputMaybe<Order_By>;
 };
 
 /** prepend existing jsonb value of filtered columns with new jsonb value */
@@ -8707,7 +8731,9 @@ export type User_Profile_Select_Column =
   /** column name */
   | 'updatedAt'
   /** column name */
-  | 'updatedBy';
+  | 'updatedBy'
+  /** column name */
+  | 'wallpaperUrl';
 
 /** input type for updating data in table "user_profile" */
 export type User_Profile_Set_Input = {
@@ -8727,6 +8753,7 @@ export type User_Profile_Set_Input = {
   status?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
   updatedBy?: InputMaybe<Scalars['uuid']['input']>;
+  wallpaperUrl?: InputMaybe<Scalars['String']['input']>;
 };
 
 /** Streaming cursor of the table "user_profile" */
@@ -8755,6 +8782,7 @@ export type User_Profile_Stream_Cursor_Value_Input = {
   status?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
   updatedBy?: InputMaybe<Scalars['uuid']['input']>;
+  wallpaperUrl?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type User_Profile_Updates = {
@@ -8809,6 +8837,7 @@ export type Users = {
   /** An object relationship */
   updatedUser?: Maybe<Users>;
   usedTokens?: Maybe<Scalars['Int']['output']>;
+  wallpaperUrl?: Maybe<Scalars['String']['output']>;
 };
 
 
@@ -8892,6 +8921,7 @@ export type Users_Bool_Exp = {
   updatedSystemUser?: InputMaybe<System_Users_Bool_Exp>;
   updatedUser?: InputMaybe<Users_Bool_Exp>;
   usedTokens?: InputMaybe<Int_Comparison_Exp>;
+  wallpaperUrl?: InputMaybe<String_Comparison_Exp>;
 };
 
 /** unique or primary key constraints on table "users" */
@@ -8952,6 +8982,7 @@ export type Users_Insert_Input = {
   updatedSystemUser?: InputMaybe<System_Users_Obj_Rel_Insert_Input>;
   updatedUser?: InputMaybe<Users_Obj_Rel_Insert_Input>;
   usedTokens?: InputMaybe<Scalars['Int']['input']>;
+  wallpaperUrl?: InputMaybe<Scalars['String']['input']>;
 };
 
 /** aggregate max on columns */
@@ -8980,6 +9011,7 @@ export type Users_Max_Fields = {
   updatedAt?: Maybe<Scalars['timestamptz']['output']>;
   updatedBy?: Maybe<Scalars['uuid']['output']>;
   usedTokens?: Maybe<Scalars['Int']['output']>;
+  wallpaperUrl?: Maybe<Scalars['String']['output']>;
 };
 
 /** aggregate min on columns */
@@ -9008,6 +9040,7 @@ export type Users_Min_Fields = {
   updatedAt?: Maybe<Scalars['timestamptz']['output']>;
   updatedBy?: Maybe<Scalars['uuid']['output']>;
   usedTokens?: Maybe<Scalars['Int']['output']>;
+  wallpaperUrl?: Maybe<Scalars['String']['output']>;
 };
 
 /** response of any mutation on the table "users" */
@@ -9063,6 +9096,7 @@ export type Users_Order_By = {
   updatedSystemUser?: InputMaybe<System_Users_Order_By>;
   updatedUser?: InputMaybe<Users_Order_By>;
   usedTokens?: InputMaybe<Order_By>;
+  wallpaperUrl?: InputMaybe<Order_By>;
 };
 
 /** primary key columns input for table: users */
@@ -9124,7 +9158,9 @@ export type Users_Select_Column =
   /** column name */
   | 'updatedBy'
   /** column name */
-  | 'usedTokens';
+  | 'usedTokens'
+  /** column name */
+  | 'wallpaperUrl';
 
 /** input type for updating data in table "users" */
 export type Users_Set_Input = {
@@ -9152,6 +9188,7 @@ export type Users_Set_Input = {
   updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
   updatedBy?: InputMaybe<Scalars['uuid']['input']>;
   usedTokens?: InputMaybe<Scalars['Int']['input']>;
+  wallpaperUrl?: InputMaybe<Scalars['String']['input']>;
 };
 
 /** aggregate stddev on columns */
@@ -9209,6 +9246,7 @@ export type Users_Stream_Cursor_Value_Input = {
   updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
   updatedBy?: InputMaybe<Scalars['uuid']['input']>;
   usedTokens?: InputMaybe<Scalars['Int']['input']>;
+  wallpaperUrl?: InputMaybe<Scalars['String']['input']>;
 };
 
 /** aggregate sum on columns */
@@ -9267,7 +9305,9 @@ export type Users_Update_Column =
   /** column name */
   | 'updatedBy'
   /** column name */
-  | 'usedTokens';
+  | 'usedTokens'
+  /** column name */
+  | 'wallpaperUrl';
 
 export type Users_Updates = {
   /** append existing jsonb value of filtered columns with new jsonb value */
@@ -9323,7 +9363,7 @@ export type Uuid_Comparison_Exp = {
 };
 
 export type MeFragment = (
-  { id?: string | null | undefined, firstName?: string | null | undefined, lastName?: string | null | undefined, displayName?: string | null | undefined, phoneNumber?: string | null | undefined, email?: string | null | undefined, avatarUrl?: string | null | undefined, settings?: any | null | undefined, status?: string | null | undefined, createdAt?: string | null | undefined, createdBy?: string | null | undefined, updatedAt?: string | null | undefined, updatedBy?: string | null | undefined, facebookId?: string | null | undefined, linkedInId?: string | null | undefined, googleId?: string | null | undefined }
+  { id?: string | null | undefined, firstName?: string | null | undefined, lastName?: string | null | undefined, displayName?: string | null | undefined, phoneNumber?: string | null | undefined, email?: string | null | undefined, avatarUrl?: string | null | undefined, settings?: any | null | undefined, status?: string | null | undefined, createdAt?: string | null | undefined, createdBy?: string | null | undefined, updatedAt?: string | null | undefined, updatedBy?: string | null | undefined, facebookId?: string | null | undefined, linkedInId?: string | null | undefined, googleId?: string | null | undefined, wallpaperUrl?: string | null | undefined }
   & { __typename?: 'user_profile' }
 );
 
@@ -9332,7 +9372,7 @@ export type GetMeQueryVariables = Exact<{ [key: string]: never; }>;
 
 export type GetMeQuery = (
   { user_profile: Array<(
-    { id?: string | null | undefined, firstName?: string | null | undefined, lastName?: string | null | undefined, displayName?: string | null | undefined, phoneNumber?: string | null | undefined, email?: string | null | undefined, avatarUrl?: string | null | undefined, settings?: any | null | undefined, status?: string | null | undefined, createdAt?: string | null | undefined, createdBy?: string | null | undefined, updatedAt?: string | null | undefined, updatedBy?: string | null | undefined, facebookId?: string | null | undefined, linkedInId?: string | null | undefined, googleId?: string | null | undefined }
+    { id?: string | null | undefined, firstName?: string | null | undefined, lastName?: string | null | undefined, displayName?: string | null | undefined, phoneNumber?: string | null | undefined, email?: string | null | undefined, avatarUrl?: string | null | undefined, settings?: any | null | undefined, status?: string | null | undefined, createdAt?: string | null | undefined, createdBy?: string | null | undefined, updatedAt?: string | null | undefined, updatedBy?: string | null | undefined, facebookId?: string | null | undefined, linkedInId?: string | null | undefined, googleId?: string | null | undefined, wallpaperUrl?: string | null | undefined }
     & { __typename?: 'user_profile' }
   )> }
   & { __typename?: 'query_root' }
@@ -9515,6 +9555,17 @@ export type GetPostPaginationQuery = (
     ) | null | undefined }
     & { __typename?: 'posts_aggregate' }
   ) }
+  & { __typename?: 'query_root' }
+);
+
+export type GetConfigurationQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetConfigurationQuery = (
+  { configurations: Array<(
+    { key: string, name: string, value?: string | null | undefined }
+    & { __typename?: 'configurations' }
+  )> }
   & { __typename?: 'query_root' }
 );
 

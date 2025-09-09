@@ -1,7 +1,9 @@
-import { GeneratedSignedUrlDocument, UpdateMeDocument } from "@/data-access/generated/controller-model-operations";
+import { GeneratedSignedUrlDocument, GetConfigurationDocument, UpdateMeDocument } from "@/data-access/generated/controller-model-operations";
 import {
   GeneratedSignedUrlMutation,
   GeneratedSignedUrlMutationVariables,
+  GetConfigurationQuery,
+  GetConfigurationQueryVariables,
   UpdateMeMutation,
   UpdateMeMutationVariables,
 } from "@/data-access/generated/controller-types";
@@ -30,4 +32,9 @@ export function useGeneratedSignedUrlMutation(
       ...baseOptions,
     },
   );
+}
+export function useGetConfigurationQuery(
+  options: Apollo.QueryHookOptions<GetConfigurationQuery, GetConfigurationQueryVariables>,
+) {
+  return Apollo.useQuery<GetConfigurationQuery, GetConfigurationQueryVariables>(GetConfigurationDocument, options);
 }
