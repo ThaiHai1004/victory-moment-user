@@ -24,7 +24,6 @@ import { ReactNode, useEffect, useState } from "react";
 
 const LayoutContainer = styled("div")(() => ({
   display: "flex",
-  backgroundColor: "#f5f5f5",
 }));
 
 // const LayoutContent = styled("div")(({ theme }) => ({
@@ -49,7 +48,8 @@ const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open }) => ({
   },
   ...(!open && {
     width: "calc(100wh - 240)",
-    marginLeft: 240,
+    height: "100%",
+    marginLeft: 0,
   }),
   [theme.breakpoints.down("sm")]: {
     marginLeft: 0,
@@ -60,6 +60,8 @@ const PanelContainer = styled(Box)(({ theme }) => ({
   display: "none",
   [theme.breakpoints.up("sm")]: {
     display: "block",
+    height: "100%",
+    borderRight: "1px solid #E5E7EB",
   },
 }));
 

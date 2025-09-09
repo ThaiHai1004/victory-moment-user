@@ -336,7 +336,7 @@ export default function PersonalSetting() {
                 }}
                 onClick={() => setLogoutDialogOpen(true)}
               >
-                  <LogoutIcon />
+                  <LogoutIcon sx={{ paddingRight: 2, marginLeft:1 }} />
                 <ListItemText sx={{ color: "error.main" }}>Log out</ListItemText>
               </ListItem>
             </List>
