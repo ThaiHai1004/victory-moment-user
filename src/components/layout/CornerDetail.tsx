@@ -69,7 +69,7 @@ const MainContainer = styled(Box)(({ theme }: { theme: Theme }) => ({
 const StyledContainer = styled(Container)(({ theme }: { theme: Theme }) => ({
   position: "relative",
   zIndex: 1,
-  maxWidth: "800px !important",
+  maxWidth: "45% !important",
   [theme.breakpoints.down("lg")]: {
     maxWidth: "600px !important",
   },
@@ -140,7 +140,7 @@ const TrophyContainer = styled(Box)(({ theme }: { theme: Theme }) => ({
   position: "relative",
   display: "flex",
   justifyContent: "center",
-  marginBottom: theme.spacing(6),
+  marginBottom: theme.spacing(3),
   [theme.breakpoints.down("sm")]: {
     marginBottom: theme.spacing(4),
   },
