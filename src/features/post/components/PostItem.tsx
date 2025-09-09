@@ -7,7 +7,7 @@ import Image from "next/image";
 import { Box, Skeleton } from "@mui/material";
 import ShareIcon from "@mui/icons-material/Share";
 import { useEffect, useRef, useState } from "react";
-import { textSliceLimit } from "@/utils/formatter";
+import { textSliceLimit, timeAgo } from "@/utils/formatter";
 import { useTranslations } from "next-intl";
 import { Awards } from "@/data-access/generated/controller-types";
 
@@ -17,6 +17,7 @@ export type IDataPost = {
   avatarUrl?: string;
   description: string;
   thumbnail: string;
+  updatedAt?: string;
   award: Awards;
 };
 
@@ -79,7 +80,7 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
           />
           <Box sx={{ ml: 1 }}>
             <p className="fw-600 m-0 pb-2">{data.name || defaultData.name}</p>
-            <p className="text-muted m-0">{isPreview ? t("default_ago") : t("ago")}</p>
+            <p className="text-muted m-0">{isPreview ? t("default_ago") : timeAgo(data.updatedAt ?? "")}</p>
           </Box>
         </Box>
         <ShareIcon sx={{ fontSize: 18, cursor: "pointer" }} />

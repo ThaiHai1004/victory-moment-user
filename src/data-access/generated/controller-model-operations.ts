@@ -67,6 +67,28 @@ export const GetAwardDetailDocument = gql`
       customerName
       year
     }
+    posts {
+      id
+      award {
+        name
+        imageUrl
+      }
+      userId
+      user {
+        firstName
+        lastName
+        displayName
+        avatarUrl
+      }
+      caption
+      updatedAt
+      media {
+        name
+        url
+        size
+        mimeType
+      }
+    }
   }
 }
     `;
