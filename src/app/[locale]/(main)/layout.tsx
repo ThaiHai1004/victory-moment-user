@@ -19,6 +19,7 @@ import {
 import { Box } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
+import { usePathname } from "next/navigation";
 import { ReactNode, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
@@ -97,6 +98,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   const [selectedItem, setSelectedItem] = useState<string | undefined>();
   const [selectedSubItem, setSelectedSubItem] = useState<string | undefined>();
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   const getCookieOnServer = async () => {
     const cookie = await getTokenCookieOnServer();
@@ -153,6 +155,9 @@ export default function MainLayout({ children }: { children: ReactNode }) {
       setSelectedItem(undefined);
     }
   };
+  const hideHeaderPaths = ["/settings/personal", "/settings/language", "/settings/policies", "/settings/notification"];
+
+  const shouldHideHeader = hideHeaderPaths.some((path) => pathname.includes(path));
 
   return (
     <Wrapper notAllowPadding={pathname.includes("/award/")}>
@@ -171,7 +176,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
           </PanelContainer>
         </Box>
         <MainContent sidebarOpen={sidebarOpen} open={open} selectedItem={selectedItem}>
-          <Header />
+          {!shouldHideHeader && <Header />}
           <LayoutContent open={open}>{children}</LayoutContent>
         </MainContent>
       </LayoutContainer>
