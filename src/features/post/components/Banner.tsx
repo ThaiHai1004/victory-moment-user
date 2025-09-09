@@ -10,13 +10,13 @@ import Image from "next/image";
 import { textSliceLimit } from "@/utils/formatter";
 
 const GoldenRing = styled(Box)(({ theme }: { theme: Theme }) => ({
-  width: 60,
-  height: 60,
+  width: 52,
+  height: 52,
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
   position: "absolute",
-  top: 22,
+  top: 28,
   left: 34,
   backgroundSize: "cover",
   backgroundRepeat: "no-repeat",

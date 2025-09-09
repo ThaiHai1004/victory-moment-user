@@ -43,7 +43,11 @@
     "days_ago": "days ago",
     "months_ago": "months ago",
     "years_ago": "years ago",
-    "close": "Close"
+    "close": "Close",
+    "verify_now": "Verify now",
+    "later": "Later",
+    "progress_verify_label": "Your award has been successfully claimed. To ensure your benefits and activate this award, please complete the verification process.",
+    "success": "Success"
   },
   "HomePage": {
     "title": "Home",

@@ -270,7 +270,19 @@ export default function CongratulationsPage() {
   return (
     <>
       {isPreview ? (
-        <Box sx={{ width: "1300px", marginLeft: "auto", marginRight: "auto" }}>
+        <Box
+          sx={{
+            width: "1300px",
+            marginLeft: "auto",
+            marginRight: "auto",
+            "@media (max-width:390px)": {
+              width: "100%",
+            },
+            "@media (max-width:600px)": {
+              width: "100%",
+            },
+          }}
+        >
           <PostPreview
             description={editorContent}
             thumbnail={images && images[0] ? window.URL.createObjectURL(images[0] as File) : ""}
@@ -286,6 +298,9 @@ export default function CongratulationsPage() {
                 borderRadius: "50px",
                 textTransform: "none",
                 "@media (max-width:390px)": {
+                  px: 9.2,
+                },
+                "@media (max-width:600px)": {
                   px: 9.2,
                 },
                 px: 10.5,
@@ -304,6 +319,11 @@ export default function CongratulationsPage() {
                 textTransform: "none",
                 "@media (max-width:390px)": {
                   px: 9.2,
+                  marginRight: "6px",
+                },
+                "@media (max-width:600px)": {
+                  px: 9.2,
+                  marginRight: "6px",
                 },
                 px: 10.5,
                 fontWeight: 600,
