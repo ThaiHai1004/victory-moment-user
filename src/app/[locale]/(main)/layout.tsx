@@ -56,7 +56,7 @@ const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open, isSettin
           marginLeft: 0,
         }
       : {
-          marginLeft: 239.5,
+          marginLeft: 239,
         }),
   }),
   [theme.breakpoints.down("sm")]: {

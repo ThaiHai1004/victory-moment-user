@@ -2,7 +2,6 @@
 
 import { Awards } from "@/data-access/generated/controller-types";
 import { textSliceLimit, timeAgo } from "@/utils/formatter";
-import ShareIcon from "@mui/icons-material/Share";
 import { Box, Skeleton } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
@@ -83,7 +82,7 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
             <p className="text-muted m-0">{isPreview ? t("default_ago") : timeAgo(data.updatedAt ?? "")}</p>
           </Box>
         </Box>
-        <ShareIcon sx={{ fontSize: 18, cursor: "pointer" }} />
+        <img src="/icons/share.svg" alt="share-icon" style={{ height: "26px", width: "26px", cursor: "pointer" }} />
       </PostHeader>
       <PostBody>
         {!loaded && <Skeleton variant="rectangular" sx={{ width: "100%", height: "150px", borderRadius: "12px" }} />}
