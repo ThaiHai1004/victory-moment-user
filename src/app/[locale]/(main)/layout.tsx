@@ -9,6 +9,7 @@ import NotificationIcon from "@/components/icon/NotificationIcon";
 import PolicyIcon from "@/components/icon/PolicyIcon";
 import ProfileIcon from "@/components/icon/ProfileIcon";
 import TranslateIcon from "@/components/icon/TranslateIcon";
+import { useGetConfigurationQuery } from "@/features/settings/hooks/model";
 import { setAccessToken } from "@/graphql/jwt/storage";
 import {
   ROUTER_SETTING_LANGUAGE,
@@ -112,6 +113,12 @@ export default function MainLayout({ children }: { children: ReactNode }) {
     const cookie = await getTokenCookieOnServer();
     setAccessToken(cookie);
   };
+  const config = useGetConfigurationQuery({});
+  useEffect(() => {
+  if (config.data?.configurations) {
+    localStorage.setItem("configurations", JSON.stringify(config.data.configurations));
+  }
+}, [config.data?.configurations]);
 
   useEffect(() => {
     getCookieOnServer();

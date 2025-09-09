@@ -19,6 +19,21 @@ const StyledDialog = styled(Dialog)(({ theme }) => ({
     },
   },
 }));
+const StyledWallpaperDialog = styled(Dialog)(({ theme }) => ({
+  "& .MuiDialog-paper": {
+    borderRadius: theme.spacing(3),
+    width: "80%",
+    [theme.breakpoints.up("sm")]: {
+      width: "70%",
+    },
+    [theme.breakpoints.up("md")]: {
+      width: "50%",
+    },
+    [theme.breakpoints.up("lg")]: {
+      width: "410px",
+    },
+  },
+}));
 
 const StyledDialogActions = styled(DialogActions)(({ theme }) => ({
   justifyContent: "center",
@@ -40,12 +55,16 @@ export interface MxDialogBaseProps {
   onConfim?: () => void;
   confirmText?: string;
   closeText?: string;
+  width?: string | number;
+  height?: string | number;
   loading?: boolean;
+  isModelWallpaper?: boolean;
   slotProps?: {
     dialogContent?: any;
     dialogActions?: any;
     dialogTitle?: any;
   };
+
 }
 
 export default function NxDialog({
@@ -58,16 +77,21 @@ export default function NxDialog({
   closeText = "Later",
   confirmText = "Verify now",
   loading = false,
+  width = "30%",
+  height = "auto",
+  isModelWallpaper,
   slotProps,
 }: MxDialogBaseProps) {
+  const DialogComponent = isModelWallpaper ? StyledWallpaperDialog : StyledDialog;
+
   return (
-    <StyledDialog
+    <DialogComponent
       open={open}
       onClose={onClose}
       maxWidth={false}
       slotProps={{
         paper: {
-          sx: { borderRadius: 3, width: "30%" },
+          sx: { borderRadius: 3, width, height },
         },
       }}
       aria-labelledby="dialog-title"
@@ -96,6 +120,6 @@ export default function NxDialog({
           {confirmText}
         </NxButton>
       </StyledDialogActions>
-    </StyledDialog>
+    </DialogComponent>
   );
 }

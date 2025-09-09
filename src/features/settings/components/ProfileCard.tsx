@@ -5,13 +5,16 @@ import EditIcon from "@mui/icons-material/Edit";
 import { Avatar, Box, IconButton, styled, Typography } from "@mui/material";
 import backgroundPersonal from "../../../../public/images/background-personal.jpg";
 
-const BackgroundContainer = styled("div")({
-  backgroundImage: `url(${backgroundPersonal.src})`,
+interface BackgroundContainerProps {
+  src?: string;
+}
+const BackgroundContainer = styled("div")<BackgroundContainerProps>(({ src }) => ({
+  backgroundImage: `url(${src})`,
   backgroundPosition: "center",
   backgroundSize: "cover",
   padding: "40px 20px",
   // borderRadius: "20px",
-});
+}));
 
 const ContainerProfileCard = styled("div")(({ theme }) => ({
   position: "relative",
@@ -64,6 +67,7 @@ interface ProfileCardProps {
   onEdit?: () => void;
   defaultValues?: IUserForm;
   onEditImage?: () => void;
+  src?: string;
 }
 const MobileHeader = styled("div")(({ theme }) => ({
   display: "flex",
@@ -72,9 +76,10 @@ const MobileHeader = styled("div")(({ theme }) => ({
   marginBottom: "24px",
 }));
 
-const ProfileCard = ({ onEdit, defaultValues, onEditImage }: ProfileCardProps) => {
+
+const ProfileCard = ({ onEdit, defaultValues, onEditImage, src }: ProfileCardProps) => {
   return (
-    <BackgroundContainer>
+    <BackgroundContainer src={src}>
       <MobileHeader>
         <Box sx={{ width: 40, height: 40 }}></Box>
         <Typography textAlign="center" color="white" fontWeight={600} fontSize={20} sx={{ flexGrow: 1 }}>

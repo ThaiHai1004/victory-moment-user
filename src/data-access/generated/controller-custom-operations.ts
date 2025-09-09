@@ -20,5 +20,6 @@ export const MeFragmentCustomDoc = gql`
   facebookId
   linkedInId
   googleId
+  wallpaperUrl
 }
     `;
