@@ -43,11 +43,14 @@ type LayoutContentProps = {
 const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open }) => ({
   display: "flex",
   backgroundColor: "#f5f5f5",
-  height: "100vh",
   "& > div": {
     width: "100%",
     boxSizing: "border-box",
   },
+  ...(!open && {
+    width: "calc(100wh - 240)",
+    marginLeft: 240,
+  }),
   [theme.breakpoints.down("sm")]: {
     marginLeft: 0,
   },
@@ -75,6 +78,16 @@ const MainContent = styled("main")<MainContentProps>(({ theme, sidebarOpen, open
   [theme.breakpoints.down("sm")]: {
     marginLeft: 0,
   },
+}));
+
+const Wrapper = styled("div")(({ theme }) => ({
+  // height: "calc(100vh -)",
+  [theme.breakpoints.down("sm")]: {
+    paddingBottom: "80px",
+  },
+  // "@media (max-width:390px)": {
+  //   paddingBottom: "100px",
+  // },
 }));
 
 export default function MainLayout({ children }: { children: ReactNode }) {
@@ -145,7 +158,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   const shouldHideHeader = hideHeaderPaths.some((path) => pathname.includes(path));
 
   return (
-    <div>
+    <Wrapper>
       <LayoutContainer>
         <Box sx={{ display: "flex" }}>
           <Sidebar open={open} onToggle={handleToggle} />
@@ -166,6 +179,6 @@ export default function MainLayout({ children }: { children: ReactNode }) {
         </MainContent>
       </LayoutContainer>
       <BottomBar />
-    </div>
+    </Wrapper>
   );
 }

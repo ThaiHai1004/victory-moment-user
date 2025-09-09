@@ -3,26 +3,28 @@
 import { setProfileCookieOnServer } from "@/app/actions";
 import { useAuthenticate } from "@/features/auth/hooks/useAuthentication";
 import { getAccessToken } from "@/graphql/jwt/storage";
-import { SessionProvider } from "next-auth/react";
-import React, { useEffect } from "react";
 import { styled } from "@mui/material/styles";
+import { SessionProvider } from "next-auth/react";
+import { usePathname } from "next/navigation";
+import React, { useEffect } from "react";
 
 interface AuthProviderProps {
   children: React.ReactNode;
 }
 
-const LayoutContainer = styled("div")(({ theme }) => ({
-  // height: "calc(100vh -)",
+type LayoutContainerProps = {
+  notAllowPadding: boolean;
+};
+
+const LayoutContainer = styled("div")<LayoutContainerProps>(({ theme, notAllowPadding }) => ({
   [theme.breakpoints.down("sm")]: {
-    paddingBottom: "80px",
+    ...(notAllowPadding ? {} : { paddingBottom: "80px" }),
   },
-  // "@media (max-width:390px)": {
-  //   paddingBottom: "100px",
-  // },
 }));
 
 export function AuthProvider({ children }: AuthProviderProps) {
   const { authenticate } = useAuthenticate();
+  const pathname = usePathname();
   const tokenData = getAccessToken();
 
   const reGetMe = async () => {
@@ -38,9 +40,5 @@ export function AuthProvider({ children }: AuthProviderProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return (
-    <SessionProvider>
-      <LayoutContainer>{children}</LayoutContainer>
-    </SessionProvider>
-  );
+  return <SessionProvider>{children}</SessionProvider>;
 }

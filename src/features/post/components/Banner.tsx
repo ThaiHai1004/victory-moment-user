@@ -1,8 +1,8 @@
 "use client";
 
 import { Box, Paper, styled, Theme, Typography, useMediaQuery, useTheme } from "@mui/material";
-import bannerBg from "../../../../public/images/banner-bg.svg";
-import cupBg from "../../../../public/images/banner-cup.svg";
+import bannerBg from "../../../../public/images/Award.svg";
+import cupBg from "../../../../public/images/Badge.svg";
 import { useEffect, useState } from "react";
 import BannerLoading from "./BannerLoading";
 import { EmojiEvents as TrophyIcon } from "@mui/icons-material";

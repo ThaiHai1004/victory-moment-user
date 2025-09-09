@@ -13,7 +13,7 @@ import { Awards } from "@/data-access/generated/controller-types";
 import Loading from "@/components/common/Loading";
 
 const CornerContainer = styled("div")(({ theme }) => ({
-  width: "30%",
+  width: "40%",
   display: "block",
   marginLeft: "auto",
   marginRight: "auto",
@@ -33,9 +33,6 @@ export default function Corner() {
       where: {
         receivers: {
           receiverId: { _eq: profile?.id },
-        },
-        order: {
-          year: { _eq: "2025" },
         },
       },
       receiverId: profile?.id || "",

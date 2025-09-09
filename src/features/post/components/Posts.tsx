@@ -18,6 +18,7 @@ export default function Posts({ data }: IProps) {
       avatarUrl: it.user?.avatarUrl || "",
       description: it.caption,
       thumbnail: it.media && it.media.length && it.media[0] && it.media[0].url ? it.media[0].url : "",
+      updatedAt: it.updatedAt,
       award: it.award,
     }));
   }, [data]);

@@ -4,19 +4,7 @@ import { useClaimAward } from "@/features/award/hooks/useClaimAward";
 import useError from "@/hooks/useError";
 import { ClaimStatus } from "@/types/models/claim";
 import { Close as CloseIcon, EmojiEvents as TrophyIcon } from "@mui/icons-material";
-import {
-  alpha,
-  Box,
-  Button,
-  Chip,
-  Container,
-  IconButton,
-  Paper,
-  styled,
-  Theme,
-  Tooltip,
-  Typography,
-} from "@mui/material";
+import { alpha, Box, Button, Container, IconButton, Paper, styled, Theme, Tooltip, Typography } from "@mui/material";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { useMemo, useState } from "react";
@@ -31,7 +19,9 @@ import { useGeneratedSignedUrlMutation } from "@/features/settings/hooks/model";
 import useUploadMultipleFiles from "@/hooks/useUploadFiles";
 import { withMutation } from "@/graphql/graphql-utils";
 import { useRouter } from "next/navigation";
-import { ReferenceFile } from "@/data-access/generated/controller-types";
+import { GetAwardDetailQuery, ReferenceFile } from "@/data-access/generated/controller-types";
+import PostItem, { IDataPost } from "@/features/post/components/PostItem";
+import Banner from "@/features/post/components/Banner";
 
 const NxEditor = dynamic(() => import("../common/NxEditor"), {
   ssr: false,
@@ -160,25 +150,29 @@ const GoldenRing = styled(Paper)(({ theme }: { theme: Theme }) => ({
   width: 320,
   height: 320,
   borderRadius: "50%",
-  background: "linear-gradient(135deg, #ffd700 0%, #ffb700 30%, #ffa000 70%, #ff8f00 100%)",
+  backgroundSize: "cover",
+  backgroundRepeat: "no-repeat",
+  backgroundImage: `url('/images/badge.png')`,
+  backgroundColor: "transparent",
+  // background: "linear-gradient(135deg, #ffd700 0%, #ffb700 30%, #ffa000 70%, #ff8f00 100%)",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
   position: "relative",
-  boxShadow: `
-    0 0 60px rgba(255, 215, 0, 0.4),
-    0 0 120px rgba(255, 215, 0, 0.2),
-    inset 0 4px 20px rgba(255, 255, 255, 0.3),
-    inset 0 -4px 20px rgba(0, 0, 0, 0.2)
-  `,
-  "&::before": {
-    content: '""',
-    position: "absolute",
-    inset: 12,
-    borderRadius: "50%",
-    background: "linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%)",
-    boxShadow: "inset 0 0 30px rgba(0, 0, 0, 0.5)",
-  },
+  // boxShadow: `
+  //   0 0 60px rgba(255, 215, 0, 0.4),
+  //   0 0 120px rgba(255, 215, 0, 0.2),
+  //   inset 0 4px 20px rgba(255, 255, 255, 0.3),
+  //   inset 0 -4px 20px rgba(0, 0, 0, 0.2)
+  // `,
+  // "&::before": {
+  //   content: '""',
+  //   position: "absolute",
+  //   inset: 12,
+  //   borderRadius: "50%",
+  //   background: "linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%)",
+  //   boxShadow: "inset 0 0 30px rgba(0, 0, 0, 0.5)",
+  // },
   [theme.breakpoints.down("md")]: {
     width: 280,
     height: 280,
@@ -327,17 +321,37 @@ export default function CornerDetail({ id = "" }: AwardDetailProps) {
   const [generatedSignedUrl] = useGeneratedSignedUrlMutation();
   const { uploadFiles } = useUploadMultipleFiles();
   const { catchError, getGraphQLErrorMessage } = useError();
+
+  const onComplete = (result: GetAwardDetailQuery) => {
+    console.log("onComplete", result);
+  };
   const { data: claimAwardData } = useClaimAward({
     awardId: id,
+    onComplete,
   });
 
   const getClaimStatus = useMemo(() => {
     const isVi = currentLocale === "vi" ? true : false;
 
     return isVi
-      ? claimAwardData?.awards_by_pk?.receivers[0].claimStatus?.name.vi
-      : claimAwardData?.awards_by_pk?.receivers[0].claimStatus?.name.en;
+      ? claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatus?.name.vi
+      : claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatus?.name.en;
   }, [claimAwardData?.awards_by_pk]);
+
+  const dataPost = useMemo<IDataPost[]>(() => {
+    return (claimAwardData?.awards_by_pk?.posts || []).map(
+      (it) =>
+        ({
+          id: it.id,
+          name: it.user?.displayName || `${it.user?.firstName ?? "-"} ${it.user?.lastName ?? "-"}`,
+          avatarUrl: it.user?.avatarUrl || "",
+          description: it.caption || "",
+          thumbnail: it.media && it.media.length && it.media[0] && it.media[0].url ? it.media[0].url : "",
+          updatedAt: it.updatedAt || "",
+          award: it.award,
+        } as IDataPost),
+    );
+  }, [claimAwardData?.awards_by_pk?.posts]);
 
   const handleContentChange = (content: string) => {
     setEditorContent(content);
@@ -458,8 +472,8 @@ export default function CornerDetail({ id = "" }: AwardDetailProps) {
             <StatusBox>
               <img
                 src={`${
-                  Boolean(claimAwardData?.awards_by_pk?.receivers[0].receiver.avatarUrl)
-                    ? claimAwardData?.awards_by_pk?.receivers[0].receiver.avatarUrl
+                  Boolean(claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.avatarUrl)
+                    ? claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.avatarUrl
                     : "/images/avatar-default.png"
                 }`}
                 width={32}
@@ -467,9 +481,9 @@ export default function CornerDetail({ id = "" }: AwardDetailProps) {
                 style={{ borderRadius: "50%" }}
                 alt="avatar-default"
               />
-              <StatusText>{claimAwardData?.awards_by_pk?.receivers[0].receiver.displayName}</StatusText>
+              <StatusText>{claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.displayName}</StatusText>
               <Tooltip title={getClaimStatus} placement="top">
-                {claimAwardData?.awards_by_pk?.receivers[0].claimStatusId === ClaimStatus.Claimed ? (
+                {claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatusId === ClaimStatus.Claimed ? (
                   <img src="/icons/claimed.svg" width={20} height={20} className="avatar-img" alt="icon-verify" />
                 ) : (
                   <img src="/icons/unclaimed.svg" width={20} height={20} className="avatar-img" alt="icon-un-verify" />
@@ -494,6 +508,15 @@ export default function CornerDetail({ id = "" }: AwardDetailProps) {
                 imgAward={claimAwardData?.awards_by_pk?.imageUrl || ""}
                 awardName={claimAwardData?.awards_by_pk?.name || ""}
               />
+            </Box>
+          ) : Boolean(dataPost?.length) ? (
+            <Box sx={{ padding: "10px 14px" }}>
+              {dataPost.map((post) => (
+                <Box key={post.id}>
+                  <Banner imgAward={post?.award?.imageUrl || ""} awardName={post?.award?.name || ""} />
+                  <PostItem data={post} isHtml />
+                </Box>
+              ))}
             </Box>
           ) : (
             <Box>
