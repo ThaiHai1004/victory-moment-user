@@ -8,12 +8,19 @@
       "personal": "Profile",
       "language": "Language",
       "terms": "Term & Policies",
-      "notification": "Notification"
+      "notification": "Notification",
+      "logout": "Log out"
     },
     "upload_avatar": "Upload avatar",
     "change_wallpaper": {
       "title": "Change wallpaper",
       "description": "Select a wallpaper or upload from your photos"
+    },
+    "confirm_logout": {
+      "title": "Log out",
+      "description": "Are you sure you want to log out?",
+      "cancel": "Cancel",
+      "logout": "Log out"
     },
     "filter": {
       "all": "All day",

@@ -19,6 +19,8 @@ import SearchAppBar from "./SearchAppBar";
 import NxDialog from "./NxDialog";
 import WarningIcon from "../icon/WarningIcon";
 import SearchEditIcon from "../icon/SearchEditIcon";
+import { useTranslations } from "next-intl";
+import { handleLogout } from "@/utils/logout";
 
 const AppBarHeader = styled(AppBar)(({ theme }) => ({
   background: "#ffff",
@@ -87,6 +89,7 @@ const MobileSearchIconButton = styled(IconButton)(({ theme }) => ({
 const PAGE_SIZE = 6;
 
 const Header: FC = () => {
+  const tConfirmLogout = useTranslations("common.confirm_logout");
   const dispatch = useDispatch();
   const router = useRouter();
   const profile = useSelector((state: RootState) => state.authUser.current);
@@ -150,27 +153,33 @@ const Header: FC = () => {
 
   const handleConfirmLogout = async () => {
     setLogoutDialogOpen(false);
-    const handleLocalLogout = async () => {
-      dispatch(authSlice.actions.logout());
-      await deleteProfileCookie();
-      router.push("/login");
-    };
+    // const handleLocalLogout = async () => {
+    //   dispatch(authSlice.actions.logout());
+    //   await deleteProfileCookie();
+    //   router.push("/login");
+    // };
 
-    const handleSocialLogout = async () => {
-      dispatch(authSlice.actions.logout());
-      await deleteProfileCookie();
-      await signOut({
-        redirect: true,
-        callbackUrl: "/login",
-      });
-    };
+    // const handleSocialLogout = async () => {
+    //   dispatch(authSlice.actions.logout());
+    //   await deleteProfileCookie();
+    //   await signOut({
+    //     redirect: true,
+    //     callbackUrl: "/login",
+    //   });
+    // };
 
-    if (profile?.linkedInId || profile?.facebookId || profile?.googleId) {
-      await handleSocialLogout();
-    } else {
-      await handleLocalLogout();
-    }
-    handleProfileMenuClose();
+    // if (profile?.linkedInId || profile?.facebookId || profile?.googleId) {
+    //   await handleSocialLogout();
+    // } else {
+    //   await handleLocalLogout();
+    // }
+    // handleProfileMenuClose();
+    await handleLogout({
+      dispatch,
+      router,
+      profile,
+      handleProfileMenuClose
+    })
   };
 
   const handleMobileAvatarClick = () => {
@@ -198,14 +207,14 @@ const Header: FC = () => {
             isMobileView={isMobile}
           />
         </SearchContainer> */}
-        <Box sx={{
-          flexGrow: 1,
-          display: { xs: 'none', sm: 'flex' },
-          justifyContent: 'center'
-        }}>
-          <SearchAppBar
-            isMobileView={false}
-          />
+        <Box
+          sx={{
+            flexGrow: 1,
+            display: { xs: "none", sm: "flex" },
+            justifyContent: "center",
+          }}
+        >
+          <SearchAppBar isMobileView={false} />
         </Box>
         {/* <Search>
           <SearchIconWrapper>
@@ -229,32 +238,28 @@ const Header: FC = () => {
           <MobileSearchIconButton
             onClick={handleMobileSearchClick}
             sx={{
-              border: '1px solid #E0E2E5',
-              borderRadius: '50%',
-              width: '32px',
-              height: '32px',
+              border: "1px solid #E0E2E5",
+              borderRadius: "50%",
+              width: "32px",
+              height: "32px",
               padding: 0,
-              display: { sm: 'none' }
+              display: { sm: "none" },
             }}
           >
-            <SearchEditIcon sx={{ fontSize: '18px' }} />
+            <SearchEditIcon sx={{ fontSize: "18px" }} />
           </MobileSearchIconButton>
-          <IconButton
+          <Box
             onClick={handleNotificationClick}
-            sx={{
-              border: '1px solid #E0E2E5',
-              borderRadius: '50%',
-              width: '32px',
-              height: '32px',
-              padding: 0
-            }}
+            // sx={{
+            //   border: '1px solid #E0E2E5',
+            //   borderRadius: '50%',
+            //   width: '32px',
+            //   height: '32px',
+            //   padding: 0
+            // }}
           >
-            <NotificationIcon
-              active={false}
-              badgeContent={notifications.length}
-              sx={{ fontSize: '18px' }}
-            />
-          </IconButton>
+            <NotificationIcon active={false} badgeContent={notifications.length} sx={{ fontSize: "18px" }} />
+          </Box>
 
           <DesktopBox>
             <IconButton color="inherit" sx={{ ml: 1 }} onClick={handleAvatarClick}>
@@ -292,12 +297,12 @@ const Header: FC = () => {
         open={isLogoutDialogOpen}
         onClose={() => setLogoutDialogOpen(false)}
         onConfim={handleConfirmLogout}
-        icon={<WarningIcon active={false} width={100} height={100} />}
-        title="Log out"
-        confirmText="Log out"
-        closeText="Cancel"
+        icon={<WarningIcon active={false} width={80} height={80} />}
+        title={tConfirmLogout("title")}
+        confirmText={tConfirmLogout("logout")}
+        closeText={tConfirmLogout("cancel")}
       >
-        <Typography>Are you sure you want to logout?</Typography>
+        <Typography>{tConfirmLogout("description")}</Typography>
       </NxDialog>
     </AppBarHeader>
   );

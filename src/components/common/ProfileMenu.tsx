@@ -2,8 +2,8 @@
 
 import { AccountCircle } from "@mui/icons-material";
 import { ListItemIcon, ListItemText, Menu, MenuItem } from "@mui/material";
-import LogoutIcon from "@mui/icons-material/Logout";
 import { FC } from "react";
+import LogoutIcon from "../icon/LogoutIcon";
 
 
 interface ProfileMenuProps {
@@ -40,7 +40,7 @@ const ProfileMenu: FC<ProfileMenuProps> = ({ anchorEl, open, onClose, onProfileC
       </MenuItem>
       <MenuItem onClick={onLogoutClick}>
         <ListItemIcon>
-          <LogoutIcon fontSize="small" color="error" />
+          <LogoutIcon />
         </ListItemIcon>
         <ListItemText sx={{ color: "error.main" }}>Log out</ListItemText>
       </MenuItem>
