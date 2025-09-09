@@ -27,7 +27,6 @@ export async function getValidAccessToken() {
 
 export async function getTokenInfo() {
   const token = await getTokenCookieOnServer();
-  console.log("token =====>", token);
   const isExpired = Date.now() > token?.expiry;
   if (isExpired) {
     const result = await refreshAccessToken(token.refresh_token);

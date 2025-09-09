@@ -9,7 +9,6 @@ export const metadata = {
 
 export default async function HomePage() {
   const tokenInfo = await getTokenInfo();
-
   let posts = null;
   const createVariables = {
     where: {},
@@ -20,7 +19,8 @@ export default async function HomePage() {
 
   if (tokenInfo?.access_token) {
     try {
-      posts = await getPostPagination(createVariables, tokenInfo.token);
+      posts = await getPostPagination(createVariables, tokenInfo.access_token);
+      // await setCookieTokenOnServer(tokenInfo);
     } catch (error) {
       console.error("Failed to fetch posts:", error);
     }
