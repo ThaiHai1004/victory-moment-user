@@ -9,20 +9,6 @@ import { withMutation } from "@/graphql/graphql-utils";
 import useError from "@/hooks/useError";
 import useUploadFile from "@/hooks/useUploadFile";
 import { RootState } from "@/store/store";
-<<<<<<< HEAD
-import { IAvatarData, IUserFormSubmit } from "@/types/models/user";
-import { Avatar, Box, Button, CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle, Divider, IconButton, List, ListItem, ListItemIcon, ListItemText, Slider, Typography } from "@mui/material";
-import { styled } from "@mui/material/styles";
-import { omit } from "radash";
-import React, { ChangeEvent, useEffect, useMemo, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { toast } from "react-toastify";
-import avatarDefault from "../../../public/images/avatar-default.svg";
-import backgroundPersonal from "../../../public/images/background-personal.jpg";
-import "./styles.css";
-import ProfileIcon from "../icon/ProfileIcon";
-=======
->>>>>>> main
 import {
   ROUTER_SETTING_LANGUAGE,
   ROUTER_SETTING_NOTIFICATION,
@@ -35,6 +21,7 @@ import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
 import {
   Avatar,
   Box,
+  CircularProgress,
   Dialog,
   DialogContent,
   DialogTitle,
@@ -43,13 +30,14 @@ import {
   ListItem,
   ListItemIcon,
   ListItemText,
+  Slider,
   Typography,
 } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { omit } from "radash";
-import React, { useMemo, useState } from "react";
+import React, { ChangeEvent, useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import avatarDefault from "../../../public/images/avatar-default.svg";
@@ -57,11 +45,6 @@ import backgroundPersonal from "../../../public/images/background-personal.jpg";
 import NxDialog from "../common/NxDialog";
 import EditImageIcon from "../icon/EditImageIcon";
 import GalleryRoundIcon from "../icon/GalleryRoundIcon";
-<<<<<<< HEAD
-import NxDialog from "../common/NxDialog";
-import Cropper from 'react-easy-crop';
-=======
->>>>>>> main
 import LogoutIcon from "../icon/LogoutIcon";
 import NotificationIcon from "../icon/NotificationIcon";
 import PolicyIcon from "../icon/PolicyIcon";
@@ -69,6 +52,8 @@ import ProfileIcon from "../icon/ProfileIcon";
 import TranslateIcon from "../icon/TranslateIcon";
 import WarningIcon from "../icon/WarningIcon";
 import "./styles.css";
+
+import Cropper from "react-easy-crop";
 
 const PersonalSettingContainer = styled("div")(({ theme }) => ({
   position: "relative",
@@ -244,12 +229,15 @@ export default function PersonalSetting() {
     const dataSend = {
       ...(wallpaperUrl ? { wallpaperUrl } : {}),
     };
+            console.log("aaaaaaaaa");
     await withMutation(updateMeMutation)({
       variables: {
         form: dataSend,
       },
     })
       .then(async (result) => {
+        console.log("aaaaaaaaa");
+        
         toast.success(result.updateMe.message);
         setWallpaperData({ file: null, preview: wallpaperUrl ?? "" });
         await setProfileCookieOnServer({
