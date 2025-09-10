@@ -60,10 +60,6 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
 
   const isSocialLogin = accessToken?.authMethod !== "local";
 
-  console.log("🚀 ~ file: CreateNewUserRightPanel.tsx:57 ~ CreateNewUserRightPanel ~ profile:", profile);
-  
-
-
   const formik = useFormik<UpdateMeInput>({
     initialValues: {
       firstName: "",
@@ -91,7 +87,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
 
         if (result.data?.updateMe?.message) {
           toast.success(result.data.updateMe.message);
-          await setProfileCookieOnServer({...profile, form});
+          await setProfileCookieOnServer({ ...profile, form });
           setTimeout(() => {
             router.push("/");
           }, 300);
