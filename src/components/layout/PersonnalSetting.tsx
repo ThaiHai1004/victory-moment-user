@@ -138,7 +138,7 @@ export default function PersonalSetting() {
   const [scaleDialogImg, setScaleDialogImg] = useState(false);
   const [selectedWallpaper, setSelectedWallpaper] = useState({
     index: 1,
-    url: backgroundPersonal.src
+    url: backgroundPersonal.src,
   });
   const [wallpaperFile, setWallpaperFile] = useState<File | String>();
   const [crop, setCrop] = useState({ x: 0, y: 0 });
@@ -171,7 +171,6 @@ export default function PersonalSetting() {
     setOpenEditDialogImg(true);
   };
 
-
   const defaultValues = useMemo<IUserFormSubmit | undefined>(() => {
     if (profile) {
       return setUserDataDefault(profile) as IUserFormSubmit;
@@ -191,7 +190,6 @@ export default function PersonalSetting() {
         await uploadFile(download_url!, imgData.file!)
           .then((result) => {
             urlAvatar = result ?? "";
-            // console.log("result", result);
           })
           .catch((err) => {
             toast.error(catchError(err));
@@ -200,7 +198,7 @@ export default function PersonalSetting() {
       }
     }
     return urlAvatar;
-  }
+  };
   const handleImageChange = (event: ChangeEvent<HTMLInputElement>) => {
     setSelectedWallpaper({ index: 0, url: "" });
     if (!event.target.files) {
@@ -222,22 +220,18 @@ export default function PersonalSetting() {
 
     if (selectedWallpaper.index === 1 || selectedWallpaper.index === 2) {
       wallpaperUrl = selectedWallpaper.url;
-    }
-    else if (wallpaperData.file) {
+    } else if (wallpaperData.file) {
       wallpaperUrl = await generateUrlAndUpload(wallpaperData);
     }
     const dataSend = {
       ...(wallpaperUrl ? { wallpaperUrl } : {}),
     };
-            console.log("aaaaaaaaa");
     await withMutation(updateMeMutation)({
       variables: {
         form: dataSend,
       },
     })
       .then(async (result) => {
-        console.log("aaaaaaaaa");
-        
         toast.success(result.updateMe.message);
         setWallpaperData({ file: null, preview: wallpaperUrl ?? "" });
         await setProfileCookieOnServer({
@@ -255,8 +249,7 @@ export default function PersonalSetting() {
     setSelectedWallpaper({ index: 1, url: backgroundPersonal.src });
     setWallpaperFile(undefined);
     setLoading(false);
-  }
-
+  };
 
   const onSubmit = async (values: IUserFormSubmit) => {
     setLoading(true);
@@ -266,8 +259,8 @@ export default function PersonalSetting() {
         ...omit(values, ["avatarUrl", "phoneNumber"]),
         ...(urlAvatar || values.avatarUrl
           ? {
-            avatarUrl: urlAvatar || values.avatarUrl,
-          }
+              avatarUrl: urlAvatar || values.avatarUrl,
+            }
           : {}),
       };
       await withMutation(updateMeMutation)({
@@ -350,7 +343,7 @@ export default function PersonalSetting() {
 
   const handleEdit = () => {
     setOpenEditDialog(true);
-  }
+  };
 
   const subItems = [
     {
@@ -385,7 +378,7 @@ export default function PersonalSetting() {
         <Box sx={{ display: { xs: "none", md: "block" } }}>
           <ImageContainer>
             <Image src={wallpaperData.preview || defaultValues?.wallpaperUrl || backgroundPersonal.src} />
-            <EditImgButton onClick={handleEditImg} sx={{ color: 'white' }}>
+            <EditImgButton onClick={handleEditImg} sx={{ color: "white" }}>
               <EditImageIcon />
             </EditImgButton>
           </ImageContainer>
@@ -408,16 +401,23 @@ export default function PersonalSetting() {
 
         {/* Hiển thị cho màn hình mobile (xs đến sm) */}
         <Box sx={{ display: { xs: "block", md: "none" } }}>
-          <ProfileCard onEdit={handleEdit} defaultValues={defaultValues} onEditImage={handleEditImg} src={wallpaperData.preview || defaultValues?.wallpaperUrl || backgroundPersonal.src} />
-          <Box sx={{
-            mt: "-20px",
-            backgroundColor: '#fff',
-            borderTopLeftRadius: 16,
-            borderTopRightRadius: 16,
-            boxShadow: '0px -4px 10px rgba(0, 0, 0, 0.05)',
-            position: 'relative',
-            zIndex: 2,
-          }}>
+          <ProfileCard
+            onEdit={handleEdit}
+            defaultValues={defaultValues}
+            onEditImage={handleEditImg}
+            src={wallpaperData.preview || defaultValues?.wallpaperUrl || backgroundPersonal.src}
+          />
+          <Box
+            sx={{
+              mt: "-20px",
+              backgroundColor: "#fff",
+              borderTopLeftRadius: 16,
+              borderTopRightRadius: 16,
+              boxShadow: "0px -4px 10px rgba(0, 0, 0, 0.05)",
+              position: "relative",
+              zIndex: 2,
+            }}
+          >
             <List>
               {subItems.map((subItem) => (
                 <React.Fragment key={subItem.id}>
@@ -553,62 +553,67 @@ export default function PersonalSetting() {
             <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", py: 3 }}>
               <CircularProgress />
             </Box>
-          ) :
-            !scaleDialogImg ? (<Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', flexDirection: 'column' }}><Typography variant="body2" color="text.secondary" sx={{ mb: 2, textAlign: 'left' }}>
-              {tChangeWallpaper("description")}
-            </Typography>
+          ) : !scaleDialogImg ? (
+            <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", flexDirection: "column" }}>
+              <Typography variant="body2" color="text.secondary" sx={{ mb: 2, textAlign: "left" }}>
+                {tChangeWallpaper("description")}
+              </Typography>
 
-              <Box sx={{
-                display: 'flex',
-                gap: 2,
-                mb: 2
-              }}>
+              <Box
+                sx={{
+                  display: "flex",
+                  gap: 2,
+                  mb: 2,
+                }}
+              >
                 <Box
                   onClick={() => setSelectedWallpaper({ index: 1, url: wallpaperUrls[0] })}
                   sx={{
-                    position: 'relative',
-                    width: '96px',
-                    height: '96px',
-                    borderRadius: '8px',
-                    overflow: 'hidden',
-                    border: selectedWallpaper.index === 1 ? '2px solid #BB2649' : '2px solid transparent',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
+                    position: "relative",
+                    width: "96px",
+                    height: "96px",
+                    borderRadius: "8px",
+                    overflow: "hidden",
+                    border: selectedWallpaper.index === 1 ? "2px solid #BB2649" : "2px solid transparent",
+                    cursor: "pointer",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
                   }}
                 >
                   <img
                     src={wallpaperUrls[0] || backgroundPersonal.src}
                     alt="Wallpaper 1"
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
                   />
                   {selectedWallpaper.index === 1 && (
                     <Box
                       sx={{
-                        position: 'absolute',
+                        position: "absolute",
                         top: 0,
                         left: 0,
-                        width: '100%',
-                        height: '100%',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        pointerEvents: 'none',
+                        width: "100%",
+                        height: "100%",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        pointerEvents: "none",
                       }}
                     >
                       <Box
                         sx={{
-                          width: '32px',
-                          height: '32px',
-                          borderRadius: '50%',
-                          backgroundColor: '#BB2649',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
+                          width: "32px",
+                          height: "32px",
+                          borderRadius: "50%",
+                          backgroundColor: "#BB2649",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
                         }}
                       >
-                        <Box component="span" sx={{ color: 'white', fontSize: '18px' }}>✓</Box>
+                        <Box component="span" sx={{ color: "white", fontSize: "18px" }}>
+                          ✓
+                        </Box>
                       </Box>
                     </Box>
                   )}
@@ -617,49 +622,51 @@ export default function PersonalSetting() {
                 <Box
                   onClick={() => setSelectedWallpaper({ index: 2, url: wallpaperUrls[1] })}
                   sx={{
-                    position: 'relative',
-                    width: '96px',
-                    height: '96px',
-                    borderRadius: '8px',
-                    overflow: 'hidden',
-                    border: selectedWallpaper.index === 2 ? '2px solid #BB2649' : '2px solid transparent',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
+                    position: "relative",
+                    width: "96px",
+                    height: "96px",
+                    borderRadius: "8px",
+                    overflow: "hidden",
+                    border: selectedWallpaper.index === 2 ? "2px solid #BB2649" : "2px solid transparent",
+                    cursor: "pointer",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
                   }}
                 >
                   <img
                     src={wallpaperUrls[1] || "/images/wallpaper-2.jpg"}
                     alt="Wallpaper 2"
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
                   />
                   {selectedWallpaper.index === 2 && (
                     <Box
                       sx={{
-                        position: 'absolute',
+                        position: "absolute",
                         top: 0,
                         left: 0,
-                        width: '100%',
-                        height: '100%',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        pointerEvents: 'none',
+                        width: "100%",
+                        height: "100%",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        pointerEvents: "none",
                       }}
                     >
                       <Box
                         sx={{
-                          width: '32px',
-                          height: '32px',
-                          borderRadius: '50%',
-                          backgroundColor: '#BB2649',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
+                          width: "32px",
+                          height: "32px",
+                          borderRadius: "50%",
+                          backgroundColor: "#BB2649",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
                         }}
                       >
-                        <Box component="span" sx={{ color: 'white', fontSize: '18px' }}>✓</Box>
+                        <Box component="span" sx={{ color: "white", fontSize: "18px" }}>
+                          ✓
+                        </Box>
                       </Box>
                     </Box>
                   )}
@@ -668,16 +675,16 @@ export default function PersonalSetting() {
                   component="label"
                   htmlFor="upload-wallpaper"
                   sx={{
-                    height: '96px',
-                    width: '96px',
-                    borderRadius: '8px',
-                    border: '1px solid #E0E2E5',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    cursor: 'pointer',
-                    backgroundColor: '#FFFFFF'
+                    height: "96px",
+                    width: "96px",
+                    borderRadius: "8px",
+                    border: "1px solid #E0E2E5",
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    cursor: "pointer",
+                    backgroundColor: "#FFFFFF",
                   }}
                 >
                   <GalleryRoundIcon sx={{ fontSize: 32, mb: 1 }} />
@@ -688,39 +695,34 @@ export default function PersonalSetting() {
                     id="upload-wallpaper"
                     type="file"
                     accept="image/png, image/gif, image/jpeg"
-                    style={{ display: 'none' }}
+                    style={{ display: "none" }}
                     onChange={handleImageChange}
                   />
                 </Box>
               </Box>
-            </Box>) : (
-              <>
-                <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-                  {tChangeWallpaper("description_scale")}
-                </Typography>
-                <Box sx={{ width: '100%', height: 300, position: 'relative', mb: 2 }}>
-                  <Cropper
-                    image={wallpaperData.preview}
-                    crop={crop}
-                    zoom={zoom}
-                    aspect={1}
-                    cropShape="rect"
-                    showGrid={false}
-                    onCropChange={setCrop}
-                    onZoomChange={setZoom}
-                  />
-                </Box>
-                <Box sx={{ px: 2, mb: 2 }}>
-                  <Slider
-                    min={1}
-                    max={3}
-                    step={0.01}
-                    value={zoom}
-                    onChange={(_, value) => setZoom(value as number)}
-                  />
-                </Box>
-              </>
-            )}
+            </Box>
+          ) : (
+            <>
+              <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                {tChangeWallpaper("description_scale")}
+              </Typography>
+              <Box sx={{ width: "100%", height: 300, position: "relative", mb: 2 }}>
+                <Cropper
+                  image={wallpaperData.preview}
+                  crop={crop}
+                  zoom={zoom}
+                  aspect={1}
+                  cropShape="rect"
+                  showGrid={false}
+                  onCropChange={setCrop}
+                  onZoomChange={setZoom}
+                />
+              </Box>
+              <Box sx={{ px: 2, mb: 2 }}>
+                <Slider min={1} max={3} step={0.01} value={zoom} onChange={(_, value) => setZoom(value as number)} />
+              </Box>
+            </>
+          )}
         </NxDialog>
       </PersonalSettingContainer>
       <NxDialog
