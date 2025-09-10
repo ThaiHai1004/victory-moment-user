@@ -27,7 +27,6 @@ export default async function middleware(request: NextRequest) {
 
   let isNewUser = accessToken?.value ? JSON.parse(accessToken?.value ?? "").isNewUser : "";
   let authMethod = accessToken?.value ? JSON.parse(accessToken?.value ?? "").authMethod : "";
-
   if (isNewUser && authMethod) {
     const updatedToken = {
       ...JSON.parse(accessToken?.value ?? ""),
@@ -46,6 +45,8 @@ export default async function middleware(request: NextRequest) {
   }
   // Check auth router
   const user = JSON.parse(request.cookies.get(CookiesKey.AuthUser)?.value || "{}");
+  console.log("🚀 ~ file: middleware.ts:45 ~ middleware ~ user:", user);
+
   const isAuthenticated = Boolean(user?.id);
 
   const isPublicRoute = PUBLIC_ROUTES.some((route) => pathname.startsWith(route));
