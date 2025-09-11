@@ -14,7 +14,8 @@
     "upload_avatar": "Upload avatar",
     "change_wallpaper": {
       "title": "Change wallpaper",
-      "description": "Select a wallpaper or upload from your photos"
+      "description": "Select a wallpaper or upload from your photos",
+      "description_scale": "You can move and scale the image inside the frame"
     },
     "confirm_logout": {
       "title": "Log out",

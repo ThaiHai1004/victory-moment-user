@@ -163,6 +163,7 @@ export type PostResponse = {
   __typename?: 'PostResponse';
   avatarUrl?: Maybe<Scalars['String']['output']>;
   awardId: Scalars['uuid']['output'];
+  awardImageUrl: Scalars['String']['output'];
   awardName: Scalars['String']['output'];
   caption: Scalars['String']['output'];
   createdAt: Scalars['timestamptz']['output'];
@@ -9418,7 +9419,7 @@ export type Uuid_Comparison_Exp = {
 };
 
 export type MeFragment = (
-  { id?: string | null | undefined, firstName?: string | null | undefined, lastName?: string | null | undefined, displayName?: string | null | undefined, phoneNumber?: string | null | undefined, email?: string | null | undefined, avatarUrl?: string | null | undefined, settings?: any | null | undefined, status?: string | null | undefined, createdAt?: string | null | undefined, createdBy?: string | null | undefined, updatedAt?: string | null | undefined, updatedBy?: string | null | undefined, facebookId?: string | null | undefined, linkedInId?: string | null | undefined, googleId?: string | null | undefined }
+  { id?: string | null | undefined, firstName?: string | null | undefined, lastName?: string | null | undefined, displayName?: string | null | undefined, phoneNumber?: string | null | undefined, email?: string | null | undefined, avatarUrl?: string | null | undefined, settings?: any | null | undefined, status?: string | null | undefined, createdAt?: string | null | undefined, createdBy?: string | null | undefined, updatedAt?: string | null | undefined, updatedBy?: string | null | undefined, facebookId?: string | null | undefined, linkedInId?: string | null | undefined, googleId?: string | null | undefined, wallpaperUrl?: string | null | undefined }
   & { __typename?: 'user_profile' }
 );
 
@@ -9427,7 +9428,7 @@ export type GetMeQueryVariables = Exact<{ [key: string]: never; }>;
 
 export type GetMeQuery = (
   { user_profile: Array<(
-    { id?: string | null | undefined, firstName?: string | null | undefined, lastName?: string | null | undefined, displayName?: string | null | undefined, phoneNumber?: string | null | undefined, email?: string | null | undefined, avatarUrl?: string | null | undefined, settings?: any | null | undefined, status?: string | null | undefined, createdAt?: string | null | undefined, createdBy?: string | null | undefined, updatedAt?: string | null | undefined, updatedBy?: string | null | undefined, facebookId?: string | null | undefined, linkedInId?: string | null | undefined, googleId?: string | null | undefined }
+    { id?: string | null | undefined, firstName?: string | null | undefined, lastName?: string | null | undefined, displayName?: string | null | undefined, phoneNumber?: string | null | undefined, email?: string | null | undefined, avatarUrl?: string | null | undefined, settings?: any | null | undefined, status?: string | null | undefined, createdAt?: string | null | undefined, createdBy?: string | null | undefined, updatedAt?: string | null | undefined, updatedBy?: string | null | undefined, facebookId?: string | null | undefined, linkedInId?: string | null | undefined, googleId?: string | null | undefined, wallpaperUrl?: string | null | undefined }
     & { __typename?: 'user_profile' }
   )> }
   & { __typename?: 'query_root' }
@@ -9651,6 +9652,17 @@ export type GetNewsFeedQuery = (
     ) | null | undefined> | null | undefined }
     & { __typename?: 'PostResponse' }
   ) | null | undefined> | null | undefined }
+  & { __typename?: 'query_root' }
+);
+
+export type GetConfigurationQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetConfigurationQuery = (
+  { configurations: Array<(
+    { key: string, name: string, value?: string | null | undefined }
+    & { __typename?: 'configurations' }
+  )> }
   & { __typename?: 'query_root' }
 );
 

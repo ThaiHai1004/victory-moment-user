@@ -12,13 +12,14 @@ import { signOut } from "next-auth/react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import * as Yup from "yup";
 import NxButton from "../common/NxButton";
 import NxDialog from "../common/NxDialog";
 import NxInput from "../common/NxInput";
 import WarningIcon from "../icon/WarningIcon";
+import { RootState } from "@/store/store";
 
 const RightPanel = styled("div")(({ theme }) => ({
   display: "flex",
@@ -54,7 +55,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
   const dispatch = useDispatch();
   const { getGraphQLErrorMessage } = useError();
   const [isCancelDialogOpen, setCancelDialogOpen] = useState(false);
-
+  const profile = useSelector((state: RootState) => state.authUser.current);
   const [updateMe, { loading }] = useUpdateMeMutation();
 
   const isSocialLogin = accessToken?.authMethod !== "local";
@@ -86,8 +87,10 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
 
         if (result.data?.updateMe?.message) {
           toast.success(result.data.updateMe.message);
-          await setProfileCookieOnServer(form);
-          router.push("/");
+          await setProfileCookieOnServer({ ...profile, form });
+          setTimeout(() => {
+            router.push("/");
+          }, 300);
         }
       } catch (error) {
         toast.error(getGraphQLErrorMessage(error as any));

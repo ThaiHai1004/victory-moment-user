@@ -3,6 +3,7 @@ import { AuthProvider } from "@/components/common/Provider";
 import { ProviderStore } from "@/components/common/ProviderStore";
 import { createDynamicRouting } from "@/i18n/routing";
 import { CookiesKey } from "@/types/models";
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 import { Metadata } from "next";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { cookies } from "next/headers";
@@ -172,14 +173,16 @@ export default async function LocaleLayout({ children, params }: Props) {
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
       </head>
       <body className="antialiased bg-gray-50 dark:bg-gray-900">
-        <NextIntlClientProvider locale={locale}>
-          <ProviderStore preloadedState={preloadedState}>
-            <ProviderApollo>
-              <ToastContainer />
-              <AuthProvider>{children}</AuthProvider>
-            </ProviderApollo>
-          </ProviderStore>
-        </NextIntlClientProvider>
+        <AppRouterCacheProvider>
+          <NextIntlClientProvider locale={locale}>
+            <ProviderStore preloadedState={preloadedState}>
+              <ProviderApollo>
+                <ToastContainer />
+                <AuthProvider>{children}</AuthProvider>
+              </ProviderApollo>
+            </ProviderStore>
+          </NextIntlClientProvider>
+        </AppRouterCacheProvider>
       </body>
     </html>
   );

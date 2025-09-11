@@ -21,6 +21,7 @@ export const MeFragmentDoc = gql`
   facebookId
   linkedInId
   googleId
+  wallpaperUrl
 }
     `;
 export const GetMeDocument = gql`
@@ -288,6 +289,16 @@ export const GetNewsFeedDocument = gql`
 }
     `;
 export type GetNewsFeedQueryResult = Apollo.QueryResult<gqlTypes.GetNewsFeedQuery, gqlTypes.GetNewsFeedQueryVariables>;
+export const GetConfigurationDocument = gql`
+    query GetConfiguration {
+  configurations {
+    key
+    name
+    value
+  }
+}
+    `;
+export type GetConfigurationQueryResult = Apollo.QueryResult<gqlTypes.GetConfigurationQuery, gqlTypes.GetConfigurationQueryVariables>;
 export const UpdateMeDocument = gql`
     mutation UpdateMe($form: UpdateMeInput!) {
   updateMe(form: $form) {
