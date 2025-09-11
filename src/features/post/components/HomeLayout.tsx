@@ -1,15 +1,14 @@
 "use client";
 
-import { Posts as PostType } from "@/data-access/generated/controller-types";
 import { RootState } from "@/store/store";
+import { INewFeed } from "@/types/models/post";
 import { Box, Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import { useSelector } from "react-redux";
+import { useGetNewsFeedQuery } from "../hooks/model";
 import FilterSuggestionDate from "./FilterSuggestionDate";
 import Posts from "./Posts";
-import { useGetNewsFeedQuery } from "../hooks/model";
-import { INewFeed } from "@/types/models/post";
 
 const HomeContainer = styled("div")(({ theme }) => ({
   width: "40%",
@@ -56,7 +55,7 @@ export default function HomeLayout() {
           <Typography
             variant="h4"
             sx={{
-              fontWeight: 550,
+              fontWeight: 700,
               fontSize: "40px",
               wordBreak: "break-word",
               mr: 1.5,
@@ -71,10 +70,17 @@ export default function HomeLayout() {
           />
         </Box>
         <FilterSuggestionDate />
-        {/* <Box sx={{ display: "flex" }}>
-          <Banner />
-        </Box> */}
-        <Posts data={data?.getNewsFeed as unknown as INewFeed[]} />
+        <Box
+          sx={{
+            mt: {
+              lg: 3,
+              sm: 2.5,
+              xs: 2.5,
+            },
+          }}
+        >
+          <Posts data={data?.getNewsFeed as unknown as INewFeed[]} loading={loading} />
+        </Box>
       </HomeContainer>
     </Box>
   );

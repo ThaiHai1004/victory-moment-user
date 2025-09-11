@@ -8,9 +8,10 @@ import { INewFeed } from "@/types/models/post";
 
 type IProps = {
   data: INewFeed[];
+  loading: boolean;
 };
 
-export default function Posts({ data }: IProps) {
+export default function Posts({ data, loading }: IProps) {
   const dataPost = useMemo<IDataPost[]>(() => {
     return (data || []).map((it) => ({
       id: it.id,
@@ -25,15 +26,22 @@ export default function Posts({ data }: IProps) {
       },
     }));
   }, [data]);
+  console.log("loading", loading);
 
   return (
     <Box>
-      {dataPost.map((post) => (
-        <Box key={post.id}>
-          <Banner imgAward={post?.award.imageUrl || ""} awardName={post?.award?.name || ""} />
-          <PostItem data={post} isHtml />
-        </Box>
-      ))}
+      {dataPost.map((post) => {
+        return loading ? (
+          <Box key={post.id}>
+            <Box sx={{ height: 40, width: 200, backgroundColor: "red" }}>loading</Box>
+          </Box>
+        ) : (
+          <Box key={post.id}>
+            <Banner imgAward={post?.award.imageUrl || ""} awardName={post?.award?.name || ""} />
+            <PostItem data={post} isHtml />
+          </Box>
+        );
+      })}
     </Box>
   );
 }

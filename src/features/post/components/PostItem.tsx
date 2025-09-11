@@ -30,6 +30,7 @@ type IProps = {
 
 const PostContainer = styled("div")(({}) => ({
   width: "100%",
+  marginTop: "20px",
   marginBottom: "12px",
   paddingBottom: "12px",
   borderBottom: "1px solid #F4F5F6",
@@ -43,8 +44,8 @@ const PostHeader = styled("div")(({ theme }) => ({
 
 const PostBody = styled("div")(({ theme }) => ({
   width: "100%",
-  marginTop: "12px",
-  marginBottom: "12px",
+  marginTop: "16px",
+  marginBottom: "24px",
 }));
 
 const defaultData = {
@@ -79,12 +80,16 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
             alt="user-avatar"
             style={{ borderRadius: "50%" }}
           />
-          <Box sx={{ ml: 1 }}>
-            <p className="fw-600 m-0 pb-2">{data.name || defaultData.name}</p>
-            <p className="text-muted m-0">{isPreview ? t("default_ago") : timeAgo(data.updatedAt ?? "")}</p>
+          <Box sx={{ ml: 1.5, py: "3px" }}>
+            <p className="fw-600 m-0 pb-2 fs-base">{data.name || defaultData.name}</p>
+            <p className="text-muted fs-medium m-0">{isPreview ? t("default_ago") : timeAgo(data.updatedAt ?? "")}</p>
           </Box>
         </Box>
-        <img src="/icons/share.svg" alt="share-icon" style={{ height: "26px", width: "26px", cursor: "pointer" }} />
+        <img
+          src="/icons/share.svg"
+          alt="share-icon"
+          style={{ height: "22px", width: "22px", cursor: "pointer", marginRight: "3px" }}
+        />
       </PostHeader>
       <PostBody>
         {!loaded && <Skeleton variant="rectangular" sx={{ width: "100%", height: "150px", borderRadius: "12px" }} />}

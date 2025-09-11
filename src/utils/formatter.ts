@@ -72,3 +72,9 @@ export function timeAgo(dateString: string): string {
   const years = Math.floor(months / 12);
   return `${years} ${t("years_ago")}`;
 }
+
+export function capitalizeWords(str: string): string {
+  return str.toLocaleLowerCase("vi").replace(/(^|\s|[-–—/\\(){}\[\].,;:!?])(\p{L})/gu, (_match, sep, ch) => {
+    return sep + ch.toLocaleUpperCase("vi");
+  });
+}

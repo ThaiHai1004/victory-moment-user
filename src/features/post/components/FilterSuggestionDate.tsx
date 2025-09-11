@@ -10,6 +10,23 @@ import "./styles.css";
 const FilterContainer = styled("div")(({ theme }) => ({
   display: "flex",
   gap: 6,
+  overflowX: "auto",
+  overflow: "auto",
+  scrollbarWidth: "thin",
+  scrollbarColor: "#bbb transparent",
+  "&::-webkit-scrollbar": {
+    height: 6,
+  },
+  "&::-webkit-scrollbar-track": {
+    background: "transparent",
+  },
+  "&::-webkit-scrollbar-thumb": {
+    background: "#bbb",
+    borderRadius: 8,
+  },
+  "&::-webkit-scrollbar-thumb:hover": {
+    background: "#999",
+  },
   [theme.breakpoints.down("sm")]: {
     display: "flex",
     gap: 8,
