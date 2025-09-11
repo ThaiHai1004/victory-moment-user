@@ -96,6 +96,7 @@ type WrapperProps = {
 };
 
 const Wrapper = styled("div")<WrapperProps>(({ theme, notAllowPadding }) => ({
+  fontFamily: "Inter !important",
   [theme.breakpoints.down("sm")]: {
     ...(notAllowPadding ? {} : { paddingBottom: "80px" }),
   },

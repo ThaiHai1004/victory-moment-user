@@ -1,7 +1,13 @@
-import { CreatePostDocument, GetPostPaginationDocument } from "@/data-access/generated/controller-model-operations";
+import {
+  CreatePostDocument,
+  GetNewsFeedDocument,
+  GetPostPaginationDocument,
+} from "@/data-access/generated/controller-model-operations";
 import {
   CreatePostMutation,
   CreatePostMutationVariables,
+  GetNewsFeedQuery,
+  GetNewsFeedQueryVariables,
   GetPostPaginationQuery,
   GetPostPaginationQueryVariables,
 } from "@/data-access/generated/controller-types";
@@ -22,4 +28,8 @@ export function useGetPostPaginationQuery(
   options: Apollo.QueryHookOptions<GetPostPaginationQuery, GetPostPaginationQueryVariables>,
 ) {
   return Apollo.useQuery<GetPostPaginationQuery, GetPostPaginationQueryVariables>(GetPostPaginationDocument, options);
+}
+
+export function useGetNewsFeedQuery(options: Apollo.QueryHookOptions<GetNewsFeedQuery, GetNewsFeedQueryVariables>) {
+  return Apollo.useQuery<GetNewsFeedQuery, GetNewsFeedQueryVariables>(GetNewsFeedDocument, options);
 }

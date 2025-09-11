@@ -52,5 +52,5 @@ export default function ClientRefreshHomeWrapper({ refreshToken, createVariables
     return <></>;
   }
 
-  return <HomeLayout data={posts} />;
+  return <HomeLayout />;
 }

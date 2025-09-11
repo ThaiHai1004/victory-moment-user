@@ -10,14 +10,14 @@ import cupBg from "../../../../public/images/Badge.svg";
 import BannerLoading from "./BannerLoading";
 
 const GoldenRing = styled("div")(({ theme }: { theme: Theme }) => ({
-  width: 52,
-  height: 52,
+  width: 42,
+  height: 42,
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
   position: "absolute",
-  top: 28,
-  left: 34,
+  top: "3%",
+  left: "6%",
   backgroundSize: "cover",
   backgroundRepeat: "no-repeat",
   backgroundImage: `url(${cupBg.src})`,
@@ -32,16 +32,12 @@ const GoldenRing = styled("div")(({ theme }: { theme: Theme }) => ({
 const ImageBg = styled("img")(({ theme }) => ({
   display: "block",
   width: "100%",
-  height: "108px",
+  minWidth: "100%",
+  height: "48px",
+  objectFit: "cover",
   margin: "12px 0px",
-  objectFit: "fill",
-  borderRadius: "24px",
-  // backgroundSize: "cover",
-  // backgroundRepeat: "no-repeat",
-  // backgroundImage: `url(${bannerBg.src})`,
   [theme.breakpoints.down("sm")]: {
     height: "60px",
-    backgroundSize: "contain",
     marginBottom: "0px",
   },
 }));
@@ -56,8 +52,9 @@ const ImageCup = styled(Image)(({ theme }) => ({
 const TextAwardName = styled(Typography)(({ theme }) => ({
   fontWeight: 500,
   position: "absolute",
-  top: 42,
-  left: 105,
+  top: "26%",
+  left: "15%",
+  fontSize: "14px",
   [theme.breakpoints.down("sm")]: {
     top: 18,
     left: 72,
@@ -86,8 +83,8 @@ export default function Banner({ imgAward, awardName }: { imgAward: string; awar
               <ImageCup
                 src={imgAward ?? "/images/cup.png"}
                 alt="Trophy"
-                width={30}
-                height={30}
+                width={43}
+                height={38}
                 style={{
                   objectFit: "contain",
                   filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
@@ -97,7 +94,7 @@ export default function Banner({ imgAward, awardName }: { imgAward: string; awar
             ) : (
               <TrophyIcon
                 sx={{
-                  fontSize: { xs: 20, sm: 20, md: 30 },
+                  fontSize: { xs: 20, sm: 20, md: 24 },
                   color: "#ffd700",
                   filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
                 }}

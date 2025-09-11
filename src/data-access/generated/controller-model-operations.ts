@@ -265,6 +265,30 @@ export const GetPostPaginationDocument = gql`
 }
     `;
 export type GetPostPaginationQueryResult = Apollo.QueryResult<gqlTypes.GetPostPaginationQuery, gqlTypes.GetPostPaginationQueryVariables>;
+export const GetNewsFeedDocument = gql`
+    query GetNewsFeed($form: FilterNewFeed!) {
+  getNewsFeed(form: $form) {
+    id
+    userId
+    displayName
+    avatarUrl
+    caption
+    privacyId
+    privacy
+    media {
+      name
+      url
+      mimeType
+      size
+    }
+    awardId
+    awardName
+    createdAt
+    duration
+  }
+}
+    `;
+export type GetNewsFeedQueryResult = Apollo.QueryResult<gqlTypes.GetNewsFeedQuery, gqlTypes.GetNewsFeedQueryVariables>;
 export const GetConfigurationDocument = gql`
     query GetConfiguration {
   configurations {

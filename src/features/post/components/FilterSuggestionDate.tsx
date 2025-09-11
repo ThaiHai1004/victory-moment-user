@@ -58,23 +58,32 @@ export default function FilterSuggestionDate() {
         <Chip
           label={item.name}
           key={item.id}
+          className="font-primary"
           variant="outlined"
           onClick={() => {
             setActive(item.id);
           }}
           sx={{
             cursor: "pointer",
-            borderRadius: "12px",
+            borderRadius: "99px",
+            fontSize: "14px",
+            height: "34px",
+            marginRight: "2px",
             span: {
-              padding: "0px 11px",
+              padding: "1px 12px",
             },
             ...(active === item.id && {
-              color: "#BB2649",
-              backgroundColor: "#E61D571A",
+              color: "#E61D57",
+              backgroundColor: "rgba(230, 29, 87, 0.1)",
               fontWeight: 600,
-              border: "1px solid #BB2649",
+              border: "1px solid #E61D57",
             }),
-            "&:hover": { color: "#BB2649", backgroundColor: "#E61D571A", fontWeight: 600, border: "1px solid #BB2649" },
+            "&:hover": {
+              color: "#E61D57",
+              backgroundColor: "rgba(230, 29, 87, 0.1) !important",
+              fontWeight: 600,
+              border: "1px solid #E61D57 !important",
+            },
           }}
         />
       ))}

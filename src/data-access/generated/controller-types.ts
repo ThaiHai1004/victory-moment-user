@@ -106,6 +106,19 @@ export type DeleteUserInput = {
   id: Scalars['uuid']['input'];
 };
 
+export type DurationFilter =
+  | 'all'
+  | 'last_week'
+  | 'this_week'
+  | 'today'
+  | 'yesterday';
+
+export type FilterNewFeed = {
+  duration?: InputMaybe<DurationFilter>;
+  limit: Scalars['Int']['input'];
+  offset: Scalars['Int']['input'];
+};
+
 export type GenerateAiStoryInput = {
   request: Scalars['String']['input'];
 };
@@ -133,9 +146,34 @@ export type Int_Comparison_Exp = {
   _nin?: InputMaybe<Array<Scalars['Int']['input']>>;
 };
 
+export type MediaFile = {
+  __typename?: 'MediaFile';
+  mimeType?: Maybe<Scalars['String']['output']>;
+  name?: Maybe<Scalars['String']['output']>;
+  size?: Maybe<Scalars['Float']['output']>;
+  url?: Maybe<Scalars['String']['output']>;
+};
+
 export type MessageResponse = {
   __typename?: 'MessageResponse';
   message: Scalars['String']['output'];
+};
+
+export type PostResponse = {
+  __typename?: 'PostResponse';
+  avatarUrl?: Maybe<Scalars['String']['output']>;
+  awardId: Scalars['uuid']['output'];
+  awardImageUrl: Scalars['String']['output'];
+  awardName: Scalars['String']['output'];
+  caption: Scalars['String']['output'];
+  createdAt: Scalars['timestamptz']['output'];
+  displayName: Scalars['String']['output'];
+  duration: Scalars['String']['output'];
+  id: Scalars['uuid']['output'];
+  media?: Maybe<Array<Maybe<MediaFile>>>;
+  privacy: Scalars['String']['output'];
+  privacyId: Scalars['String']['output'];
+  userId: Scalars['uuid']['output'];
 };
 
 export type ReferenceFile = {
@@ -3620,9 +3658,10 @@ export type Notification_Users = {
   isPush: Scalars['Boolean']['output'];
   metadata?: Maybe<Scalars['jsonb']['output']>;
   notificationType: Scalars['String']['output'];
+  platform?: Maybe<Scalars['String']['output']>;
   receiverIds: Scalars['jsonb']['output'];
   referenceId: Scalars['uuid']['output'];
-  referenceTo: Scalars['String']['output'];
+  referenceTo?: Maybe<Scalars['String']['output']>;
   sendTime: Scalars['timestamptz']['output'];
   senderId?: Maybe<Scalars['uuid']['output']>;
   status: Scalars['String']['output'];
@@ -3705,6 +3744,7 @@ export type Notification_Users_Bool_Exp = {
   isPush?: InputMaybe<Boolean_Comparison_Exp>;
   metadata?: InputMaybe<Jsonb_Comparison_Exp>;
   notificationType?: InputMaybe<String_Comparison_Exp>;
+  platform?: InputMaybe<String_Comparison_Exp>;
   receiverIds?: InputMaybe<Jsonb_Comparison_Exp>;
   referenceId?: InputMaybe<Uuid_Comparison_Exp>;
   referenceTo?: InputMaybe<String_Comparison_Exp>;
@@ -3762,6 +3802,7 @@ export type Notification_Users_Insert_Input = {
   isPush?: InputMaybe<Scalars['Boolean']['input']>;
   metadata?: InputMaybe<Scalars['jsonb']['input']>;
   notificationType?: InputMaybe<Scalars['String']['input']>;
+  platform?: InputMaybe<Scalars['String']['input']>;
   receiverIds?: InputMaybe<Scalars['jsonb']['input']>;
   referenceId?: InputMaybe<Scalars['uuid']['input']>;
   referenceTo?: InputMaybe<Scalars['String']['input']>;
@@ -3788,6 +3829,7 @@ export type Notification_Users_Max_Fields = {
   id?: Maybe<Scalars['uuid']['output']>;
   image?: Maybe<Scalars['String']['output']>;
   notificationType?: Maybe<Scalars['String']['output']>;
+  platform?: Maybe<Scalars['String']['output']>;
   referenceId?: Maybe<Scalars['uuid']['output']>;
   referenceTo?: Maybe<Scalars['String']['output']>;
   sendTime?: Maybe<Scalars['timestamptz']['output']>;
@@ -3812,6 +3854,7 @@ export type Notification_Users_Min_Fields = {
   id?: Maybe<Scalars['uuid']['output']>;
   image?: Maybe<Scalars['String']['output']>;
   notificationType?: Maybe<Scalars['String']['output']>;
+  platform?: Maybe<Scalars['String']['output']>;
   referenceId?: Maybe<Scalars['uuid']['output']>;
   referenceTo?: Maybe<Scalars['String']['output']>;
   sendTime?: Maybe<Scalars['timestamptz']['output']>;
@@ -3861,6 +3904,7 @@ export type Notification_Users_Order_By = {
   isPush?: InputMaybe<Order_By>;
   metadata?: InputMaybe<Order_By>;
   notificationType?: InputMaybe<Order_By>;
+  platform?: InputMaybe<Order_By>;
   receiverIds?: InputMaybe<Order_By>;
   referenceId?: InputMaybe<Order_By>;
   referenceTo?: InputMaybe<Order_By>;
@@ -3914,6 +3958,8 @@ export type Notification_Users_Select_Column =
   /** column name */
   | 'notificationType'
   /** column name */
+  | 'platform'
+  /** column name */
   | 'receiverIds'
   /** column name */
   | 'referenceId'
@@ -3953,6 +3999,7 @@ export type Notification_Users_Set_Input = {
   isPush?: InputMaybe<Scalars['Boolean']['input']>;
   metadata?: InputMaybe<Scalars['jsonb']['input']>;
   notificationType?: InputMaybe<Scalars['String']['input']>;
+  platform?: InputMaybe<Scalars['String']['input']>;
   receiverIds?: InputMaybe<Scalars['jsonb']['input']>;
   referenceId?: InputMaybe<Scalars['uuid']['input']>;
   referenceTo?: InputMaybe<Scalars['String']['input']>;
@@ -3989,6 +4036,7 @@ export type Notification_Users_Stream_Cursor_Value_Input = {
   isPush?: InputMaybe<Scalars['Boolean']['input']>;
   metadata?: InputMaybe<Scalars['jsonb']['input']>;
   notificationType?: InputMaybe<Scalars['String']['input']>;
+  platform?: InputMaybe<Scalars['String']['input']>;
   receiverIds?: InputMaybe<Scalars['jsonb']['input']>;
   referenceId?: InputMaybe<Scalars['uuid']['input']>;
   referenceTo?: InputMaybe<Scalars['String']['input']>;
@@ -4028,6 +4076,8 @@ export type Notification_Users_Update_Column =
   | 'metadata'
   /** column name */
   | 'notificationType'
+  /** column name */
+  | 'platform'
   /** column name */
   | 'receiverIds'
   /** column name */
@@ -5079,6 +5129,7 @@ export type Query_Root = {
   configurations_aggregate: Configurations_Aggregate;
   /** fetch data from the table: "configurations" using primary key columns */
   configurations_by_pk?: Maybe<Configurations>;
+  getNewsFeed?: Maybe<Array<Maybe<PostResponse>>>;
   /** fetch data from the table: "notification_user_reads" */
   notification_user_reads: Array<Notification_User_Reads>;
   /** fetch aggregated fields from the table: "notification_user_reads" */
@@ -5303,6 +5354,11 @@ export type Query_RootConfigurations_AggregateArgs = {
 
 export type Query_RootConfigurations_By_PkArgs = {
   key: Scalars['String']['input'];
+};
+
+
+export type Query_RootGetNewsFeedArgs = {
+  form: FilterNewFeed;
 };
 
 
@@ -9527,7 +9583,7 @@ export type GetNotificationUserPaginationQueryVariables = Exact<{
 
 export type GetNotificationUserPaginationQuery = (
   { notification_users: Array<(
-    { id: string, status: string, title: string, subtitle: string, image?: string | null | undefined, content: string, target: string, notificationType: string, senderId?: string | null | undefined, referenceId: string, referenceTo: string, sendTime: string, icon?: string | null | undefined, metadata?: any | null | undefined }
+    { id: string, status: string, title: string, subtitle: string, image?: string | null | undefined, content: string, target: string, notificationType: string, senderId?: string | null | undefined, referenceId: string, referenceTo?: string | null | undefined, sendTime: string, icon?: string | null | undefined, metadata?: any | null | undefined }
     & { __typename?: 'notification_users' }
   )>, notification_users_aggregate: (
     { aggregate?: (
@@ -9580,6 +9636,22 @@ export type GetPostPaginationQuery = (
     ) | null | undefined }
     & { __typename?: 'posts_aggregate' }
   ) }
+  & { __typename?: 'query_root' }
+);
+
+export type GetNewsFeedQueryVariables = Exact<{
+  form: FilterNewFeed;
+}>;
+
+
+export type GetNewsFeedQuery = (
+  { getNewsFeed?: Array<(
+    { id: string, userId: string, displayName: string, avatarUrl?: string | null | undefined, caption: string, privacyId: string, privacy: string, awardId: string, awardName: string, createdAt: string, duration: string, media?: Array<(
+      { name?: string | null | undefined, url?: string | null | undefined, mimeType?: string | null | undefined, size?: number | null | undefined }
+      & { __typename?: 'MediaFile' }
+    ) | null | undefined> | null | undefined }
+    & { __typename?: 'PostResponse' }
+  ) | null | undefined> | null | undefined }
   & { __typename?: 'query_root' }
 );
 
