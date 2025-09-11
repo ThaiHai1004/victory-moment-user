@@ -5,7 +5,7 @@ import { Button, ButtonProps, styled } from "@mui/material";
 import React from "react";
 
 export interface NxButtonProps extends Omit<ButtonProps, "variant"> {
-  variant?: "primary" | "secondary" | "social" | "outlined" | "text";
+  variant?: "primary" | "secondary" | "social" | "outlined" | "text" | "interest";
   socialProvider?: "facebook" | "google" | "linkedin" | "github" | "apple";
   loading?: boolean;
   fullWidth?: boolean;
@@ -147,6 +147,24 @@ const StyledNxButton: any = styled(Button, {
         color: theme.palette.grey[600],
       },
     },
+    interest: {
+      ...baseStyles,
+      display: "inline-flex",
+      alignItems: "center",
+      padding: "4px 8px",
+      borderRadius: "999px",
+      backgroundColor: "#F4F5F6",
+      color: "#141718",
+      fontWeight: 400,
+      fontSize: 14,
+      boxShadow: "none",
+      minHeight: "unset",
+      lineHeight: "normal",
+      "&:hover": {
+        backgroundColor: "#E0E2E5",
+        boxShadow: "none",
+      },
+    },
   };
 
   return variantStyles[variant] || baseStyles;
@@ -200,7 +218,7 @@ const NxButton: React.FC<NxButtonProps> = ({
   nxColor,
   nxBackgroundColor,
   nxBorderColor,
-  // sx,
+  sx,
   ...props
 }) => {
   // Determine the icon to display based on socialProvider or custom icons
@@ -219,12 +237,19 @@ const NxButton: React.FC<NxButtonProps> = ({
       startIcon={buttonStartIcon}
       endIcon={buttonEndIcon}
       disableRipple={variant === "social"}
+      // sx={{
+      //   py: 1.5,
+      //   fontSize: "1rem",
+      //   backgroundColor: nxBackgroundColor,
+      //   color: nxColor,
+      //   border: nxBorderColor ? `1px solid ${nxBorderColor}` : undefined,
+      // }}
       sx={{
-        py: 1.5,
-        fontSize: "1rem",
-        backgroundColor: nxBackgroundColor,
-        color: nxColor,
-        border: nxBorderColor ? `1px solid ${nxBorderColor}` : undefined,
+        // Chỉ áp dụng các style này nếu chúng được truyền vào, nếu không sẽ dùng style của variant
+        ...(nxBackgroundColor && { backgroundColor: nxBackgroundColor }),
+        ...(nxColor && { color: nxColor }),
+        ...(nxBorderColor && { border: `1px solid ${nxBorderColor}` }),
+        ...sx, // Hợp nhất với sx được truyền từ bên ngoài
       }}
       // sx={{
       //   ...sx,

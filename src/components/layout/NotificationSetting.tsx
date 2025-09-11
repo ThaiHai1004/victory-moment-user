@@ -13,14 +13,23 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
+import { StyledTitle } from "./LanguageSetting";
 
 const NotificationSettingContainer = styled("div")(({ theme }) => ({
   position: "relative",
-  width: "500px",
+  width: "472px",
   [theme.breakpoints.down("sm")]: {
     width: "100%",
     padding: "10px 14px",
   },
+}));
+
+const StyledDescTypography = styled(Typography)(({ theme }) => ({
+  fontWeight: 400,
+  fontSize: "14px",
+  lineHeight: "24px",
+  paddingTop: "16px",
+  paddingBottom: "16px",
 }));
 
 export default function NotificationSetting() {
@@ -59,30 +68,46 @@ export default function NotificationSetting() {
   return (
     <Box sx={{ backgroundColor: "#fff", display: "flex", justifyContent: "center" }}>
       <NotificationSettingContainer>
-        <Typography
+        <StyledTitle
           variant="h5"
-          sx={{
-            fontWeight: 550,
-            mt: {
-              sm: 1,
-              lg: 2,
-            },
-            "@media (max-width:600px)": {
-              textAlign: "center",
-            },
-          }}
+          // variant="h5"
+          // sx={{
+          //   fontWeight: 550,
+          //   mt: {
+          //     sm: 1,
+          //     lg: 2,
+          //   },
+          //   "@media (max-width:600px)": {
+          //     textAlign: "center",
+          //   },
+          // }}
         >
           {t("title")}
-        </Typography>
+        </StyledTitle>
         <Divider sx={{ mt: 1, mb: 1 }} />
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <Typography variant="body1" sx={{ mt: 1 }}>
-            {t("desc")}
-          </Typography>
+          <StyledDescTypography>{t("desc")}</StyledDescTypography>
           <Switch
             disabled={loading}
             defaultChecked={Boolean(profile?.settings.notificationEnabled)}
             onChange={handleChange}
+            sx={{
+              "& .MuiSwitch-switchBase.Mui-checked": {
+                color: "#1C943A",
+                "&:hover": {
+                  backgroundColor: "rgba(20, 168, 0, 0.08)",
+                },
+              },
+              "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track": {
+                backgroundColor: "#1C943A",
+              },
+              "& .MuiSwitch-track": {
+                backgroundColor: "gray",
+              },
+              "& .MuiSwitch-thumb": {
+                backgroundColor: "#fff",
+              },
+            }}
           />
         </Box>
       </NotificationSettingContainer>

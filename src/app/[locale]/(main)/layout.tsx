@@ -25,7 +25,6 @@ import { ReactNode, useEffect, useState } from "react";
 
 const LayoutContainer = styled("div")(() => ({
   display: "flex",
-  backgroundColor: "#EBEDF0",
 }));
 
 // const LayoutContent = styled("div")(({ theme }) => ({
@@ -98,6 +97,7 @@ type WrapperProps = {
 const Wrapper = styled("div")<WrapperProps>(({ theme, notAllowPadding }) => ({
   [theme.breakpoints.down("sm")]: {
     ...(notAllowPadding ? {} : { paddingBottom: "80px" }),
+    marginBottom: "100px",
   },
 }));
 

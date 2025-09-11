@@ -15,7 +15,9 @@
    "change_wallpaper": {
       "title": "Thay đổi hình nền",
       "description": "Chọn một hình nền hoặc tải lên từ ảnh của bạn",
-      "description_scale": "Bạn có thể di chuyển và thay đổi kích thước hình ảnh bên trong khung"
+      "description_scale": "Bạn có thể di chuyển và thay đổi kích thước hình ảnh bên trong khung",
+      "cancel": "Hủy",
+      "apply": "Áp dụng"
     },
     "confirm_logout": {
       "title": "Đăng xuất",
@@ -67,7 +69,8 @@
       "name": "Tên",
       "displayName": "Tên hiển thị",
       "email": "Email",
-      "phoneNumber": "Số điện thoại"
+      "phoneNumber": "Số điện thoại",
+      "interests": "Sở thích"
     },
     "placeholder": {
       "firstName": "Nhập họ",
@@ -76,6 +79,15 @@
       "displayName": "Nhập tên hiển thị",
       "email": "Nhập email",
       "phoneNumber": "Nhập số điện thoại"
+    },
+    "button": {
+      "save": "Lưu"
+    },
+    "interestsModal": {
+      "title": "Sở thích",
+      "description": "Chọn tối đa năm chủ đề bạn muốn",
+      "cancel": "Hủy",
+      "save": "Lưu"
     }
   },
   "LanguageSetting": {
@@ -89,7 +101,7 @@
   },
   "NotificationSetting": {
     "title": "Thông báo",
-    "desc": "Thông báo mặc định"
+    "desc": "Thông báo đẩy"
   },
   "CornerPage": {
     "title": "Giải thưởng của tôi"

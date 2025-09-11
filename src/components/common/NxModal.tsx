@@ -15,6 +15,7 @@ export interface ModalBaseProps {
   cancelText?: string;
   loading?: boolean;
   maxWidth?: "xs" | "sm" | "md" | "lg";
+  centerTitle?: boolean;
 }
 
 export default function NxModal({
@@ -28,6 +29,7 @@ export default function NxModal({
   cancelText = "Cancel",
   loading = false,
   maxWidth = "sm",
+  centerTitle = false,
 }: ModalBaseProps) {
   return (
     <Dialog
@@ -39,7 +41,10 @@ export default function NxModal({
       sx={{ borderRadius: "16px !important" }}
     >
       {title && (
-        <DialogTitle id="dialog-title" sx={{ m: 0, p: 2, fontWeight: "600" }}>
+        <DialogTitle
+          id="dialog-title"
+          sx={{ m: 0, p: 2, fontWeight: "600", textAlign: centerTitle ? "center" : "left" }}
+        >
           {title}
           <IconButton
             aria-label="close"

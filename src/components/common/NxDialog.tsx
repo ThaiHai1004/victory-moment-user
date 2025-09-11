@@ -1,6 +1,15 @@
 "use client";
 
-import { Box, Button, CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle, styled } from "@mui/material";
+import {
+  Box,
+  Button,
+  CircularProgress,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  styled,
+} from "@mui/material";
 import NxButton from "./NxButton";
 import { ReactNode } from "react";
 
@@ -45,6 +54,21 @@ const StyledDialogActions = styled(DialogActions)(({ theme }) => ({
   },
 }));
 
+const StyledDialogTitle = styled(DialogTitle)(({ theme }) => ({
+  textAlign: "center",
+  fontWeight: "600",
+  fontSize: "20px",
+  lineHeight: "28px",
+  padding: 0,
+  marginBottom: theme.spacing(1),
+}));
+
+const StyledIconBox = styled(Box)(({ theme }) => ({
+  display: "flex",
+  justifyContent: "center",
+  paddingTop: theme.spacing(3),
+  marginBottom: theme.spacing(3),
+}));
 
 export interface MxDialogBaseProps {
   open: boolean;
@@ -64,7 +88,6 @@ export interface MxDialogBaseProps {
     dialogActions?: any;
     dialogTitle?: any;
   };
-
 }
 
 export default function NxDialog({
@@ -96,12 +119,8 @@ export default function NxDialog({
       }}
       aria-labelledby="dialog-title"
     >
-      {icon && <Box sx={{ display: "flex", justifyContent: "center", pt: 3 }}>{icon}</Box>}
-      {title && (
-        <DialogTitle id="dialog-title" sx={{ textAlign: "center", fontWeight: "bold", fontSize: "1.5rem" }}>
-          {title}
-        </DialogTitle>
-      )}
+      {icon && <StyledIconBox>{icon}</StyledIconBox>}
+      {title && <StyledDialogTitle id="dialog-title">{title}</StyledDialogTitle>}
       <DialogContent sx={{ textAlign: "center" }}>{children}</DialogContent>
       <StyledDialogActions sx={{ justifyContent: "center", p: 2, gap: 2 }}>
         <NxButton variant="outlined" type="submit" size="large" nxColor="black" fullWidth onClick={onClose}>

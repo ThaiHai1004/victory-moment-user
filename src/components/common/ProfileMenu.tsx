@@ -1,10 +1,11 @@
 "use client";
 
-import { AccountCircle } from "@mui/icons-material";
-import { ListItemIcon, ListItemText, Menu, MenuItem } from "@mui/material";
+import { AccountCircle, Padding } from "@mui/icons-material";
+import { ListItemIcon, ListItemText, Menu, MenuItem, styled, Typography } from "@mui/material";
 import { FC } from "react";
 import LogoutIcon from "../icon/LogoutIcon";
-
+import { useTranslations } from "next-intl";
+import ProfileIcon from "../icon/ProfileIcon";
 
 interface ProfileMenuProps {
   anchorEl: null | HTMLElement;
@@ -14,7 +15,16 @@ interface ProfileMenuProps {
   onLogoutClick: () => void;
 }
 
+const StyledListItemText = styled(ListItemText)(({ theme }) => ({
+  cursor: "pointer",
+  "& .MuiTypography-root": {
+    fontSize: 14,
+    lineHeight: "20px",
+  },
+}));
+
 const ProfileMenu: FC<ProfileMenuProps> = ({ anchorEl, open, onClose, onProfileClick, onLogoutClick }) => {
+  const t = useTranslations("common.bar");
   return (
     <Menu
       anchorEl={anchorEl}
@@ -30,23 +40,27 @@ const ProfileMenu: FC<ProfileMenuProps> = ({ anchorEl, open, onClose, onProfileC
             width: 200,
           },
         },
+        list: {
+          sx: {
+            p: 0,
+          },
+        },
       }}
     >
-      <MenuItem onClick={onProfileClick}>
+      <MenuItem onClick={onProfileClick} sx={{ p: "12px"}}>
         <ListItemIcon>
-          <AccountCircle fontSize="small" />
+          <ProfileIcon />
         </ListItemIcon>
-        <ListItemText>Profile</ListItemText>
+        <StyledListItemText>{t("personal")}</StyledListItemText>
       </MenuItem>
-      <MenuItem onClick={onLogoutClick}>
+      <MenuItem onClick={onLogoutClick} sx={{ p: "12px"}}>
         <ListItemIcon>
           <LogoutIcon />
         </ListItemIcon>
-        <ListItemText sx={{ color: "error.main" }}>Log out</ListItemText>
+        <StyledListItemText sx={{ color: "#DE2C00" }}>{t("logout")}</StyledListItemText>
       </MenuItem>
     </Menu>
   );
 };
-
 
 export default ProfileMenu;
