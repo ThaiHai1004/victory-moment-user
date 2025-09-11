@@ -1,6 +1,5 @@
 "use client";
 
-import { Awards } from "@/data-access/generated/controller-types";
 import { textSliceLimit, timeAgo } from "@/utils/formatter";
 import { Box, Skeleton } from "@mui/material";
 import { styled } from "@mui/material/styles";
@@ -17,7 +16,10 @@ export type IDataPost = {
   description: string;
   thumbnail: string;
   updatedAt?: string;
-  award: Awards;
+  award: {
+    imageUrl: string;
+    name: string;
+  };
 };
 
 type IProps = {

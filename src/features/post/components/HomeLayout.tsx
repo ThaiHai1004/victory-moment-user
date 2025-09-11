@@ -8,10 +8,8 @@ import { useTranslations } from "next-intl";
 import { useSelector } from "react-redux";
 import FilterSuggestionDate from "./FilterSuggestionDate";
 import Posts from "./Posts";
-
-type IProps = {
-  data: PostType[];
-};
+import { useGetNewsFeedQuery } from "../hooks/model";
+import { INewFeed } from "@/types/models/post";
 
 const HomeContainer = styled("div")(({ theme }) => ({
   width: "40%",
@@ -26,9 +24,20 @@ const HomeContainer = styled("div")(({ theme }) => ({
   },
 }));
 
-export default function HomeLayout({ data }: IProps) {
+export default function HomeLayout() {
   const t = useTranslations("HomePage");
   const profile = useSelector((state: RootState) => state.authUser.current);
+
+  const { data, loading, error, refetch } = useGetNewsFeedQuery({
+    variables: {
+      form: {
+        duration: "all",
+        limit: 20,
+        offset: 0,
+      },
+    },
+    fetchPolicy: "cache-and-network",
+  });
 
   return (
     <Box sx={{ backgroundColor: "#fff" }}>
@@ -65,7 +74,7 @@ export default function HomeLayout({ data }: IProps) {
         {/* <Box sx={{ display: "flex" }}>
           <Banner />
         </Box> */}
-        <Posts data={data} />
+        <Posts data={data?.getNewsFeed as unknown as INewFeed[]} />
       </HomeContainer>
     </Box>
   );
