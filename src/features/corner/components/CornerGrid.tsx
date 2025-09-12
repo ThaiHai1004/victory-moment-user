@@ -248,7 +248,7 @@ export default function CornerGrid({ data }: IProps) {
 
   return (
     <CornerGridBox>
-      <Masonry columns={colCount} spacing={2}>
+      <Masonry columns={colCount} spacing={0}>
         {data.map((item) => (
           <div key={item.id} onClick={() => handleDetail(item.id)} style={{ cursor: "pointer" }}>
             <img
@@ -256,10 +256,9 @@ export default function CornerGrid({ data }: IProps) {
               alt={item.id}
               loading="lazy"
               style={{
-                borderRadius: 12,
+                borderRadius: "16px",
                 display: "block",
                 width: "100%",
-                border: "1px solid #F4F5F6",
                 objectFit: "cover",
               }}
             />

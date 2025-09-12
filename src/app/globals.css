@@ -162,3 +162,32 @@ a {
     border-radius: 16px !important;
   }
 }
+
+.br-16 {
+  border-radius: 16px !important;
+}
+
+/* swiper */
+.swiper {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.swiper-wrapper {
+  width: 100% !important;
+}
+
+.swiper-slide {
+  width: 100% !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.swiper-slide img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  object-fit: cover;
+}
+/* swiper */

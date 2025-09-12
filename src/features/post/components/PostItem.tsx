@@ -8,6 +8,11 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import avatarDefault from "../../../../public/images/avatar-default.svg";
 import postDefault from "../../../../public/images/post-default.png";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Pagination, Navigation } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/pagination";
+import "swiper/css/navigation";
 
 export type IDataPost = {
   id: string;
@@ -15,6 +20,7 @@ export type IDataPost = {
   avatarUrl?: string;
   description: string;
   thumbnail: string;
+  images: string[];
   updatedAt?: string;
   award: {
     imageUrl: string;
@@ -46,6 +52,47 @@ const PostBody = styled("div")(({ theme }) => ({
   width: "100%",
   marginTop: "16px",
   marginBottom: "24px",
+  ".swiper-pagination": {
+    height: "16px",
+    width: "fit-content",
+    bottom: "10px",
+    position: "absolute",
+    left: "50%",
+    transform: "translateX(-50%)",
+    backgroundColor: "rgba(0, 0, 0, 0.4)",
+    borderRadius: "24px",
+  },
+  ".swiper-pagination-bullet": {
+    backgroundColor: "rgba(255, 255, 255, 0.5)",
+    marginBottom: "6px !important",
+  },
+  ".swiper-pagination-bullet-active": {
+    backgroundColor: "rgba(255, 255, 255, 1) !important",
+  },
+  ".swiper-button-next": {
+    width: "24px",
+    height: "24px",
+    borderRadius: "50%",
+    color: "rgba(255, 255, 255, 1) !important",
+    backgroundColor: "rgba(0, 0, 0, 0.4)",
+    svg: {
+      width: "60%",
+      height: "60%",
+    },
+    marginRight: "4px",
+  },
+  ".swiper-button-prev": {
+    width: "24px",
+    height: "24px",
+    borderRadius: "50%",
+    color: "rgba(255, 255, 255, 1) !important",
+    backgroundColor: "rgba(0, 0, 0, 0.4)",
+    svg: {
+      width: "60%",
+      height: "60%",
+    },
+    marginLeft: "4px",
+  },
 }));
 
 const defaultData = {
@@ -92,7 +139,12 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
         />
       </PostHeader>
       <PostBody>
-        {!loaded && <Skeleton variant="rectangular" sx={{ width: "100%", height: "150px", borderRadius: "12px" }} />}
+        {!loaded && (
+          <Skeleton
+            variant="rectangular"
+            sx={{ width: "100%", height: "150px", borderRadius: "12px", marginTop: "-5px" }}
+          />
+        )}
         {data.thumbnail && (
           <img
             ref={imgRef}
@@ -104,8 +156,28 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
             onError={() => {
               setLoaded(true);
             }}
-            style={{ width: "100%", borderRadius: "20px" }}
+            style={{
+              width: "100%",
+              borderRadius: "16px",
+              display: data.images.length !== 1 && data.images.length !== 0 ? "none" : "block",
+            }}
           />
+        )}
+        {data.images.length !== 1 && data.images.length !== 0 && (
+          <Swiper
+            spaceBetween={10}
+            slidesPerView={1}
+            loop={true}
+            navigation={true}
+            pagination={{ clickable: true }}
+            modules={[Pagination, Navigation]}
+          >
+            {data.images.map((item, index) => (
+              <SwiperSlide key={`slider_${index}`}>
+                <img src={item} alt={`post-img_${index}`} className="br-16" />
+              </SwiperSlide>
+            ))}
+          </Swiper>
         )}
         {show ? (
           <Box sx={{ wordBreak: "break-word" }}>

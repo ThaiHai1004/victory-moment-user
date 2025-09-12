@@ -288,6 +288,7 @@ export default function CongratulationsPage() {
             thumbnail={images && images[0] ? window.URL.createObjectURL(images[0] as File) : ""}
             imgAward={claimedAward?.awards_by_pk?.imageUrl || ""}
             awardName={claimedAward?.awards_by_pk?.name || ""}
+            images={images.map((it) => window.URL.createObjectURL(it as File))}
           />
           <PostPreviewActions>
             <Button

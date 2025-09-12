@@ -1,6 +1,5 @@
 "use client";
 
-import { Awards } from "@/data-access/generated/controller-types";
 import { RootState } from "@/store/store";
 import { Box, Divider, Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
@@ -12,6 +11,7 @@ import PostItem from "./PostItem";
 type IProps = {
   description: string;
   thumbnail: string;
+  images: string[];
   fullWidth?: boolean;
   imgAward: string;
   awardName: string;
@@ -40,7 +40,14 @@ export const PostPreviewActions = styled("div")(({ theme }) => ({
   },
 }));
 
-export default function PostPreview({ description, thumbnail, fullWidth = false, imgAward, awardName }: IProps) {
+export default function PostPreview({
+  description,
+  thumbnail,
+  fullWidth = false,
+  imgAward,
+  awardName,
+  images,
+}: IProps) {
   const t = useTranslations("common");
   const profile = useSelector((state: RootState) => state.authUser.current);
 
@@ -73,7 +80,8 @@ export default function PostPreview({ description, thumbnail, fullWidth = false,
             avatarUrl: profile?.avatarUrl || "",
             description,
             thumbnail,
-            award: undefined as unknown as Awards,
+            images,
+            award: { imageUrl: "", name: "" },
           }}
         />
       </PostPreviewContainer>

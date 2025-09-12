@@ -13,7 +13,7 @@ import { Awards } from "@/data-access/generated/controller-types";
 import Loading from "@/components/common/Loading";
 
 const CornerContainer = styled("div")(({ theme }) => ({
-  width: "40%",
+  width: "65%",
   display: "block",
   marginLeft: "auto",
   marginRight: "auto",
@@ -61,8 +61,9 @@ export default function Corner() {
             <Typography
               variant="h4"
               sx={{
-                fontWeight: 550,
+                fontWeight: 700,
                 lineHeight: 1,
+                fontSize: "40px",
                 mr: 3,
                 wordBreak: "break-word",
               }}

@@ -6,6 +6,7 @@ import { styled } from "@mui/material/styles";
 
 const PostContainerLoading = styled("div")(() => ({
   width: "100%",
+  marginTop: "12px",
   marginBottom: "12px",
   paddingBottom: "12px",
   borderBottom: "1px solid #F4F5F6",
@@ -19,8 +20,8 @@ const PostHeaderLoading = styled("div")(() => ({
 
 const PostBodyLoading = styled("div")(() => ({
   width: "100%",
-  marginTop: "12px",
-  marginBottom: "12px",
+  marginTop: "16px",
+  marginBottom: "24px",
 }));
 
 export default function PostItemLoading() {
@@ -28,7 +29,7 @@ export default function PostItemLoading() {
     <PostContainerLoading>
       <PostHeaderLoading>
         <Box sx={{ display: "flex", alignItems: "center" }}>
-          <Skeleton variant="circular" width={40} height={40} />
+          <Skeleton variant="circular" width={48} height={48} />
           <Box sx={{ ml: 1 }}>
             <Skeleton variant="text" width={120} height={20} />
             <Skeleton variant="text" width={80} height={16} />

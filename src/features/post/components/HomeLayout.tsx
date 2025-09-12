@@ -31,7 +31,7 @@ export default function HomeLayout() {
     variables: {
       form: {
         duration: "all",
-        limit: 20,
+        limit: 100,
         offset: 0,
       },
     },

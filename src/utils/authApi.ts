@@ -16,6 +16,7 @@ const GET_ME_QUERY = `
     firstName
     lastName
     displayName
+    phoneNumber
     email
     avatarUrl
     status
