@@ -3,6 +3,7 @@
 import { setProfileCookieOnServer } from "@/app/actions";
 import ProfileCard from "@/features/settings/components/ProfileCard";
 import UserForm from "@/features/settings/components/UserForm";
+import WallpaperEditor from "@/features/settings/components/WallpaperEditor";
 import { useGeneratedSignedUrlMutation, useUpdateMeMutation } from "@/features/settings/hooks/model";
 import { setUserDataDefault } from "@/features/settings/utils";
 import { withMutation } from "@/graphql/graphql-utils";
@@ -21,7 +22,6 @@ import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
 import {
   Avatar,
   Box,
-  CircularProgress,
   Dialog,
   DialogContent,
   DialogTitle,
@@ -30,21 +30,19 @@ import {
   ListItem,
   ListItemIcon,
   ListItemText,
-  Slider,
   Typography,
 } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { omit } from "radash";
-import React, { ChangeEvent, useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import avatarDefault from "../../../public/images/avatar-default.svg";
 import backgroundPersonal from "../../../public/images/background-personal.jpg";
 import NxDialog from "../common/NxDialog";
 import EditImageIcon from "../icon/EditImageIcon";
-import GalleryRoundIcon from "../icon/GalleryRoundIcon";
 import LogoutIcon from "../icon/LogoutIcon";
 import NotificationIcon from "../icon/NotificationIcon";
 import PolicyIcon from "../icon/PolicyIcon";
@@ -53,7 +51,19 @@ import TranslateIcon from "../icon/TranslateIcon";
 import WarningIcon from "../icon/WarningIcon";
 import "./styles.css";
 
-import Cropper from "react-easy-crop";
+
+interface ImageProps {
+  src: string;
+}
+
+interface DataSend {
+  email: string;
+  firstName: string;
+  lastName: string;
+  displayName?: string;
+  wallpaperUrl?: string;
+  avatarUrl?: string;
+}
 
 const PersonalSettingContainer = styled("div")(({ theme }) => ({
   position: "relative",
@@ -63,9 +73,7 @@ const PersonalSettingContainer = styled("div")(({ theme }) => ({
   },
 }));
 
-interface ImageProps {
-  src: string;
-}
+
 const Image = styled("div")<ImageProps>(({ theme, src }) => ({
   width: "500px",
   height: "250px",
@@ -110,7 +118,6 @@ const ProfileAvatar = styled(Avatar)(({ theme }) => ({
 export default function PersonalSetting() {
   const tConfirmLogout = useTranslations("common.confirm_logout");
   const t = useTranslations("common.bar");
-  const tChangeWallpaper = useTranslations("common.change_wallpaper");
   const profile = useSelector((state: RootState) => state.authUser.current);
   const [avatarData, setAvatarData] = useState<IAvatarData>({
     file: null,
@@ -131,53 +138,15 @@ export default function PersonalSetting() {
   const [updateMeMutation] = useUpdateMeMutation();
   const { catchError } = useError();
   const { uploadFile } = useUploadFile();
-
-  const [isEditing, setIsEditing] = useState(false);
   const [openEditDialog, setOpenEditDialog] = useState(false);
   const [openEditDialogImg, setOpenEditDialogImg] = useState(false);
-  const [scaleDialogImg, setScaleDialogImg] = useState(false);
-
-  
-  const [wallpaperUrls, setWallpaperUrls] = useState<string[]>([]);
-  const [selectedWallpaper, setSelectedWallpaper] = useState({
-    index: 1,
-    url: wallpaperUrls[0],
-  });
-  const [wallpaperFile, setWallpaperFile] = useState<File | String>();
-  const [crop, setCrop] = useState({ x: 0, y: 0 });
-  const [zoom, setZoom] = useState(1);
-
-  useEffect(() => {
-    const configurations = JSON.parse(localStorage.getItem("configurations") ?? "[]");
-    const wallpaperConfig = configurations.find((item: any) => item.key === "default_wallpaper");
-    if (wallpaperConfig && wallpaperConfig.value) {
-      try {
-        setWallpaperUrls(JSON.parse(wallpaperConfig.value));
-      } catch {
-        setWallpaperUrls([]);
-      }
-    }
-  }, []);
-
-  const handleCancel = () => {
-    setOpenEditDialogImg(false);
-    setScaleDialogImg(false);
-    setSelectedWallpaper({ index: 1, url: wallpaperUrls[0] });
-    setWallpaperFile(undefined);
-    setWallpaperData({ file: null, preview: "" });
-  };
-  const handleCloseDialog = () => {
-    setOpenEditDialog(false);
-  };
-  const handleEditImg = () => {
-    setOpenEditDialogImg(true);
-  };
 
   const defaultValues = useMemo<IUserFormSubmit | undefined>(() => {
     if (profile) {
       return setUserDataDefault(profile) as IUserFormSubmit;
     }
   }, [profile]);
+
   const generateUrlAndUpload = async (imgData: IAvatarData) => {
     let urlAvatar: string = "";
     if (imgData.file) {
@@ -201,33 +170,22 @@ export default function PersonalSetting() {
     }
     return urlAvatar;
   };
-  const handleImageChange = (event: ChangeEvent<HTMLInputElement>) => {
-    setSelectedWallpaper({ index: 0, url: "" });
-    if (!event.target.files) {
-      return;
-    }
-    const file = event.target.files[0];
-    const reader = new FileReader();
-    reader.onload = (e: ProgressEvent<FileReader>) => {
-      setWallpaperFile(file);
-      setWallpaperData({ file: file, preview: window.URL.createObjectURL(file) });
-    };
-    reader.readAsDataURL(file);
-    setScaleDialogImg(true);
-  };
 
-  const handleOnConfirm = async () => {
+  const handleOnConfirmWallpaper = async (selectedWallpaperData: IAvatarData) => {
     setLoading(true);
     let wallpaperUrl = defaultValues?.wallpaperUrl;
 
-    if (selectedWallpaper.index === 1 || selectedWallpaper.index === 2) {
-      wallpaperUrl = selectedWallpaper.url;
-    } else if (wallpaperData.file) {
-      wallpaperUrl = await generateUrlAndUpload(wallpaperData);
+    if (selectedWallpaperData.file) {
+      wallpaperUrl = await generateUrlAndUpload(selectedWallpaperData);
+    } else if (selectedWallpaperData.preview) {
+      wallpaperUrl = selectedWallpaperData.preview;
     }
+
     const dataSend = {
       ...(wallpaperUrl ? { wallpaperUrl } : {}),
     };
+    console.log("dataSend", dataSend);
+
     await withMutation(updateMeMutation)({
       variables: {
         form: dataSend,
@@ -238,100 +196,47 @@ export default function PersonalSetting() {
         setWallpaperData({ file: null, preview: wallpaperUrl ?? "" });
         await setProfileCookieOnServer({
           ...profile,
-          dataSend,
+          ...dataSend,
         });
-        setLoading(false);
       })
       .catch((err) => {
         toast.error(getGraphQLErrorMessage(err));
-        setLoading(false);
       });
     setOpenEditDialogImg(false);
-    setScaleDialogImg(false);
-    setSelectedWallpaper({ index: 1, url: wallpaperUrls[0] });
-    setWallpaperFile(undefined);
     setLoading(false);
   };
 
   const onSubmit = async (values: IUserFormSubmit) => {
     setLoading(true);
-    const urlAvatar = await generateUrlAndUpload(avatarData);
-    if (urlAvatar) {
-      const dataSend = {
+    try {
+      const dataSend: DataSend = {
         ...omit(values, ["avatarUrl", "phoneNumber"]),
-        ...(urlAvatar || values.avatarUrl
-          ? {
-              avatarUrl: urlAvatar || values.avatarUrl,
-            }
-          : {}),
       };
-      await withMutation(updateMeMutation)({
+
+      if (avatarData.file) {
+        const urlAvatar = await generateUrlAndUpload(avatarData);
+        if (urlAvatar) {
+          dataSend.avatarUrl = urlAvatar;
+        }
+      }
+
+      const result = await withMutation(updateMeMutation)({
         variables: {
           form: dataSend,
         },
-      })
-        .then(async (result) => {
-          toast.success(result.updateMe.message);
-          setAvatarData({ ...avatarData, file: null });
-          await setProfileCookieOnServer({
-            ...profile,
-            dataSend,
-          });
-          setLoading(false);
-        })
-        .catch((err) => {
-          toast.error(getGraphQLErrorMessage(err));
-          setLoading(false);
-        });
+      });
+
+      toast.success(result.updateMe.message);
+      setAvatarData({ ...avatarData, file: null });
+      await setProfileCookieOnServer({
+        ...profile,
+        ...dataSend,
+      });
+    } catch (err) {
+      toast.error(getGraphQLErrorMessage(err as any));
+    } finally {
+      setLoading(false);
     }
-    // let urlAvatar: string = "";
-    // if (avatarData.file) {
-    //   const results = await withMutation(generatedSignedUrl)({
-    //     variables: {
-    //       data: { objects: [`user/${avatarData.file.name}`] },
-    //     },
-    //   });
-
-    //   if (results.generateSignedUrl?.urls?.[0]) {
-    //     const download_url = results.generateSignedUrl.urls[0].download;
-    //     await uploadFile(download_url!, avatarData.file!)
-    //       .then((result) => {
-    //         urlAvatar = result ?? "";
-    //         console.log("result", result);
-    //       })
-    //       .catch((err) => {
-    //         toast.error(catchError(err));
-
-    //         return;
-    //       });
-    //   }
-    // }
-    // const dataSend = {
-    //   ...omit(values, ["avatarUrl", "phoneNumber"]),
-    //   ...(urlAvatar || values.avatarUrl
-    //     ? {
-    //       avatarUrl: urlAvatar || values.avatarUrl,
-    //     }
-    //     : {}),
-    // };
-    // await withMutation(updateMeMutation)({
-    //   variables: {
-    //     form: dataSend,
-    //   },
-    // })
-    //   .then(async (result) => {
-    //     toast.success(result.updateMe.message);
-    //     setAvatarData({ ...avatarData, file: null });
-    //     await setProfileCookieOnServer({
-    //       ...profile,
-    //       dataSend,
-    //     });
-    //     setLoading(false);
-    //   })
-    //   .catch((err) => {
-    //     toast.error(getGraphQLErrorMessage(err));
-    //     setLoading(false);
-    //   });
   };
 
   const handleConfirmLogout = async () => {
@@ -345,6 +250,14 @@ export default function PersonalSetting() {
 
   const handleEdit = () => {
     setOpenEditDialog(true);
+  };
+
+  const handleEditImg = () => {
+    setOpenEditDialogImg(true);
+  };
+
+  const handleCloseDialog = () => {
+    setOpenEditDialog(false);
   };
 
   const subItems = [
@@ -536,201 +449,20 @@ export default function PersonalSetting() {
             </DialogContent>
           </Dialog>
         </Box>
-        <NxDialog
+
+        {/* Wallpaper Editor Component */}
+        <WallpaperEditor
           open={openEditDialogImg}
-          onClose={handleCancel}
-          title={tChangeWallpaper("title")}
-          confirmText="Apply"
-          closeText="Cancel"
+          onClose={() => setOpenEditDialogImg(false)}
+          onConfirm={handleOnConfirmWallpaper}
+          defaultWallpaper={defaultValues?.wallpaperUrl}
           loading={loading}
-          onConfim={handleOnConfirm}
-          slotProps={{
-            dialogContent: {
-              sx: { pt: 0, pb: 1 },
-            },
-          }}
-          isModelWallpaper={true}
-        >
-          {loading ? (
-            <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", py: 3 }}>
-              <CircularProgress />
-            </Box>
-          ) : !scaleDialogImg ? (
-            <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", flexDirection: "column" }}>
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 2, textAlign: "left" }}>
-                {tChangeWallpaper("description")}
-              </Typography>
-
-              <Box
-                sx={{
-                  display: "flex",
-                  gap: 2,
-                  mb: 2,
-                }}
-              >
-                <Box
-                  onClick={() => setSelectedWallpaper({ index: 1, url: wallpaperUrls[0] })}
-                  sx={{
-                    position: "relative",
-                    width: "96px",
-                    height: "96px",
-                    borderRadius: "8px",
-                    overflow: "hidden",
-                    border: selectedWallpaper.index === 1 ? "2px solid #BB2649" : "2px solid transparent",
-                    cursor: "pointer",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <img
-                    src={wallpaperUrls[0] || backgroundPersonal.src}
-                    alt="Wallpaper 1"
-                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                  />
-                  {selectedWallpaper.index === 1 && (
-                    <Box
-                      sx={{
-                        position: "absolute",
-                        top: 0,
-                        left: 0,
-                        width: "100%",
-                        height: "100%",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        pointerEvents: "none",
-                      }}
-                    >
-                      <Box
-                        sx={{
-                          width: "32px",
-                          height: "32px",
-                          borderRadius: "50%",
-                          backgroundColor: "#BB2649",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                        }}
-                      >
-                        <Box component="span" sx={{ color: "white", fontSize: "18px" }}>
-                          ✓
-                        </Box>
-                      </Box>
-                    </Box>
-                  )}
-                </Box>
-
-                <Box
-                  onClick={() => setSelectedWallpaper({ index: 2, url: wallpaperUrls[1] })}
-                  sx={{
-                    position: "relative",
-                    width: "96px",
-                    height: "96px",
-                    borderRadius: "8px",
-                    overflow: "hidden",
-                    border: selectedWallpaper.index === 2 ? "2px solid #BB2649" : "2px solid transparent",
-                    cursor: "pointer",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <img
-                    src={wallpaperUrls[1] || "/images/wallpaper-2.jpg"}
-                    alt="Wallpaper 2"
-                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                  />
-                  {selectedWallpaper.index === 2 && (
-                    <Box
-                      sx={{
-                        position: "absolute",
-                        top: 0,
-                        left: 0,
-                        width: "100%",
-                        height: "100%",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        pointerEvents: "none",
-                      }}
-                    >
-                      <Box
-                        sx={{
-                          width: "32px",
-                          height: "32px",
-                          borderRadius: "50%",
-                          backgroundColor: "#BB2649",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                        }}
-                      >
-                        <Box component="span" sx={{ color: "white", fontSize: "18px" }}>
-                          ✓
-                        </Box>
-                      </Box>
-                    </Box>
-                  )}
-                </Box>
-                <Box
-                  component="label"
-                  htmlFor="upload-wallpaper"
-                  sx={{
-                    height: "96px",
-                    width: "96px",
-                    borderRadius: "8px",
-                    border: "1px solid #E0E2E5",
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    cursor: "pointer",
-                    backgroundColor: "#FFFFFF",
-                  }}
-                >
-                  <GalleryRoundIcon sx={{ fontSize: 32, mb: 1 }} />
-                  <Typography variant="caption" color="text.secondary">
-                    Upload photo
-                  </Typography>
-                  <input
-                    id="upload-wallpaper"
-                    type="file"
-                    accept="image/png, image/gif, image/jpeg"
-                    style={{ display: "none" }}
-                    onChange={handleImageChange}
-                  />
-                </Box>
-              </Box>
-            </Box>
-          ) : (
-            <>
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-                {tChangeWallpaper("description_scale")}
-              </Typography>
-              <Box sx={{ width: "100%", height: 300, position: "relative", mb: 2 }}>
-                <Cropper
-                  image={wallpaperData.preview}
-                  crop={crop}
-                  zoom={zoom}
-                  aspect={1}
-                  cropShape="rect"
-                  showGrid={false}
-                  onCropChange={setCrop}
-                  onZoomChange={setZoom}
-                />
-              </Box>
-              <Box sx={{ px: 2, mb: 2 }}>
-                <Slider min={1} max={3} step={0.01} value={zoom} onChange={(_, value) => setZoom(value as number)} />
-              </Box>
-            </>
-          )}
-        </NxDialog>
+        />
       </PersonalSettingContainer>
       <NxDialog
         open={isLogoutDialogOpen}
         onClose={() => setLogoutDialogOpen(false)}
-        onConfim={handleConfirmLogout}
+        onConfirm={handleConfirmLogout}
         icon={<WarningIcon active={false} width={80} height={80} />}
         title={tConfirmLogout("title")}
         confirmText={tConfirmLogout("logout")}

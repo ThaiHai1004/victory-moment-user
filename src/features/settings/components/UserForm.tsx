@@ -2,49 +2,17 @@ import FormItem from "@/components/common/FormItem";
 import NxButton from "@/components/common/NxButton";
 import UploadAvatar from "@/components/common/UploadAvatar";
 import { IAvatarData, IUserFormSubmit } from "@/types/models/user";
-import { Box, InputBase, Typography } from "@mui/material";
-import { styled } from "@mui/material/styles";
+import { Box } from "@mui/material";
 import { useFormik } from "formik";
 import { useTranslations } from "next-intl";
 import * as Yup from "yup";
 import { userFormDefaultValues } from "../utils";
-import { Edit } from "@mui/icons-material";
 import EditInterestIcon from "@/components/icon/EditInterestIcon";
 import { useState } from "react";
 import NxModal from "@/components/common/NxModal";
+import { BorderInput, StyledAvatarBox, StyledForm, StyledInputBase, StyledInterestListBox, StyledModalActionBox, StyledTitleModal } from "./components.style";
 
-const StyledForm = styled("form")(({ theme }) => ({
-  marginTop: "100px",
-  [theme.breakpoints.down("sm")]: {
-    marginTop: "10px",
-    marginBottom: "100px",
-  },
-}));
 
-const BorderInput = styled("div")(() => ({
-  border: "1px solid #E0E2E5",
-  borderRadius: "999px",
-  display: "flex",
-  alignItems: "center",
-  padding: "12px 20px",
-}));
-
-const StyledAvatarBox = styled(Box)(({ theme }) => ({
-  textAlign: "center",
-  [theme.breakpoints.down("sm")]: {},
-}));
-
-const StyledInputBase = styled(InputBase)(({ theme }) => ({
-  flex: 1,
-  lineHeight: "24px",
-  "& .MuiInputBase-input": {
-    color: "#141718",
-    fontSize: "14px",
-    lineHeight: "24px",
-    paddingTop: 0,
-    paddingBottom: 0,
-  },
-}));
 
 type IUserForm = {
   defaultValues?: IUserFormSubmit;
@@ -53,30 +21,6 @@ type IUserForm = {
   loading: boolean;
 };
 
-const StyledInterestListBox = styled(Box)(({ theme }) => ({
-  display: "flex",
-  gap: theme.spacing(1.5),
-  flexWrap: "wrap",
-  [theme.breakpoints.down("sm")]: {
-    gap: theme.spacing(1),
-  },
-}));
-
-const StyledTitleModal = styled(Typography)(({ theme }) => ({
-  fontWeight: 400,
-  fontSize: 14,
-  lineHeight: "24px",
-  color: "#141718",
-  letterSpacing: "0px",
-  marginBottom: theme.spacing(1),
-}));
-
-const StyledModalActionBox = styled(Box)(({ theme }) => ({
-  display: "flex",
-  justifyContent: "space-between",
-  padding: "24px",
-  gap: theme.spacing(2),
-}));
 
 const interestsList = [
   { icon: "⚽", name: "Football" },

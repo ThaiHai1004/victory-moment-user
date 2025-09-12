@@ -88,6 +88,12 @@
       "description": "Chọn tối đa năm chủ đề bạn muốn",
       "cancel": "Hủy",
       "save": "Lưu"
+    },
+    "scaleAvatar": {
+      "title": "Điều chỉnh ảnh đại diện",
+      "description": "Bạn có thể di chuyển và thay đổi kích thước hình ảnh bên trong khung",
+      "cancel": "Hủy",
+      "apply": "Áp dụng"
     }
   },
   "LanguageSetting": {

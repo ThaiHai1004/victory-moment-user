@@ -201,7 +201,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
       <NxDialog
         open={isCancelDialogOpen}
         onClose={() => setCancelDialogOpen(false)}
-        onConfim={handleConfirmCancel}
+        onConfirm={handleConfirmCancel}
         icon={<WarningIcon active={false} width={100} height={100} />}
         title="Cancel Account Creation?"
         confirmText="Confirm"

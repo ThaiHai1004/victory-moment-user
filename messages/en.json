@@ -88,6 +88,12 @@
       "description": "Choose up to five topics you want",
       "cancel": "Cancel",
       "save": "Save"
+    },
+    "scaleAvatar": {
+      "title": "Adjust Profile Picture",
+      "description": "You can move and scale the image inside the frame",
+      "cancel": "Cancel",
+      "apply": "Apply"
     }
   },
   "LanguageSetting": {

@@ -154,27 +154,6 @@ const Header: FC = () => {
 
   const handleConfirmLogout = async () => {
     setLogoutDialogOpen(false);
-    // const handleLocalLogout = async () => {
-    //   dispatch(authSlice.actions.logout());
-    //   await deleteProfileCookie();
-    //   router.push("/login");
-    // };
-
-    // const handleSocialLogout = async () => {
-    //   dispatch(authSlice.actions.logout());
-    //   await deleteProfileCookie();
-    //   await signOut({
-    //     redirect: true,
-    //     callbackUrl: "/login",
-    //   });
-    // };
-
-    // if (profile?.linkedInId || profile?.facebookId || profile?.googleId) {
-    //   await handleSocialLogout();
-    // } else {
-    //   await handleLocalLogout();
-    // }
-    // handleProfileMenuClose();
     await handleLogout({
       dispatch,
       router,
@@ -199,15 +178,6 @@ const Header: FC = () => {
           </IconButton>
         </MobileBox>
 
-        {/* Search */}
-        {/* <SearchContainer>
-          <SearchAppBar
-            showFullScreenSearch={showMobileSearch}
-            onCloseFullScreen={() => setShowMobileSearch(false)}
-            openFullScreenSearch={handleMobileSearchClick}
-            isMobileView={isMobile}
-          />
-        </SearchContainer> */}
         <Box
           sx={{
             flexGrow: 1,
@@ -219,23 +189,7 @@ const Header: FC = () => {
         >
           <SearchAppBar isMobileView={false} />
         </Box>
-        {/* <Search>
-          <SearchIconWrapper>
-            <SearchIcon />
-          </SearchIconWrapper>
-          <StyledInputBase
-            placeholder="Input keyword"
-            inputProps={{ "aria-label": "search" }}
-          />
-        </Search>
-        <IconButton
-          color="inherit"
-          sx={{ ml: 2 }}
-          onClick={() => console.log("Menu clicked")}
-        >
-          <div style={{ width: "24px", height: "24px", background: "#000" }} />{" "}
-        </IconButton> */}
-        {/* <div style={{ flexGrow: 1 }} /> */}
+
 
         <RightIconsContainer>
           <MobileSearchIconButton
@@ -253,13 +207,6 @@ const Header: FC = () => {
           </MobileSearchIconButton>
           <Box
             onClick={handleNotificationClick}
-            // sx={{
-            //   border: '1px solid #E0E2E5',
-            //   borderRadius: '50%',
-            //   width: '32px',
-            //   height: '32px',
-            //   padding: 0
-            // }}
           >
             <NotificationIcon active={false} badgeContent={notifications.length} sx={{ fontSize: "18px" }} />
           </Box>
@@ -299,7 +246,7 @@ const Header: FC = () => {
       <NxDialog
         open={isLogoutDialogOpen}
         onClose={() => setLogoutDialogOpen(false)}
-        onConfim={handleConfirmLogout}
+        onConfirm={handleConfirmLogout}
         icon={<WarningIcon active={false} width={80} height={80} />}
         title={tConfirmLogout("title")}
         confirmText={tConfirmLogout("logout")}

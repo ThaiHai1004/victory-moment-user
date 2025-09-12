@@ -76,7 +76,7 @@ export interface MxDialogBaseProps {
   title?: string;
   children?: ReactNode;
   onClose: () => void;
-  onConfim?: () => void;
+  onConfirm?: () => void;
   confirmText?: string;
   closeText?: string;
   width?: string | number;
@@ -96,7 +96,7 @@ export default function NxDialog({
   title,
   children,
   onClose,
-  onConfim,
+  onConfirm,
   closeText = "Later",
   confirmText = "Verify now",
   loading = false,
@@ -133,7 +133,7 @@ export default function NxDialog({
           nxColor="white"
           nxBackgroundColor="#BB2649"
           fullWidth
-          onClick={onConfim}
+          onClick={onConfirm}
           disabled={loading}
         >
           {confirmText}

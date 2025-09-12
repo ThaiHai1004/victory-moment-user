@@ -35,11 +35,13 @@ const StyledNxButton: any = styled(Button, {
     borderRadius: theme.spacing(6),
     textTransform: "none" as const,
     fontWeight: 500,
-    padding: theme.spacing(1, 2),
+    padding: "14px 24px",
     transition: theme.transitions.create(["background-color", "transform", "box-shadow"], {
       duration: theme.transitions.duration.standard,
     }),
     ...(fullWidth && { width: "100%" }),
+    [theme.breakpoints.down("sm")]: {
+    },
   };
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
