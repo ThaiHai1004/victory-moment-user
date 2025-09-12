@@ -9,7 +9,6 @@ export const metadata = {
 
 export default async function HomePage() {
   const tokenInfo = await getTokenInfo();
-  console.log("tokenInfo ======>", tokenInfo);
   let posts = null;
   const createVariables = {
     where: {},

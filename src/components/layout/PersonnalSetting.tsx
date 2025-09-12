@@ -21,7 +21,6 @@ import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
 import {
   Avatar,
   Box,
-  BoxProps,
   CircularProgress,
   Dialog,
   DialogContent,
@@ -58,7 +57,7 @@ import Cropper from "react-easy-crop";
 
 const PersonalSettingContainer = styled("div")(({ theme }) => ({
   position: "relative",
-  width: "472px",
+  width: "500px",
   [theme.breakpoints.down("sm")]: {
     width: "100%",
   },
@@ -68,8 +67,8 @@ interface ImageProps {
   src: string;
 }
 const Image = styled("div")<ImageProps>(({ theme, src }) => ({
-  width: "100%",
-  height: "236px",
+  width: "500px",
+  height: "250px",
   backgroundSize: "cover",
   backgroundRepeat: "no-repeat",
   backgroundImage: `url(${src})`,
@@ -92,89 +91,21 @@ const ImageContainer = styled("div")({
 });
 
 const EditImgButton = styled(IconButton)({
-  width: "32px",
-  height: "32px",
   position: "absolute",
   top: "16px",
   right: "16px",
-  backgroundColor: "#0000004D",
+  backgroundColor: "rgba(255, 255, 255, 0.2)",
   backdropFilter: "blur(4px)",
   "&:hover": {
-    backgroundColor: "#3f3f3f4d",
-  },
-  "& svg": {
-    padding: "3px",
-    boxSizing: "content-box",
+    backgroundColor: "rgba(255, 255, 255, 0.3)",
   },
 });
-
 const ProfileAvatar = styled(Avatar)(({ theme }) => ({
   width: 80,
   height: 80,
   border: "3px solid white",
   margin: "0 auto",
 }));
-
-export const WallpaperOption = styled(Box)<BoxProps>(({ theme }) => ({
-  position: "relative",
-  width: "96px",
-  height: "96px",
-  borderRadius: "8px",
-  overflow: "hidden",
-  cursor: "pointer",
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-}));
-
-export const CheckmarkContainer = styled(Box)({
-  position: "absolute",
-  top: 0,
-  left: 0,
-  width: "100%",
-  height: "100%",
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  pointerEvents: "none",
-});
-
-export const CheckmarkCircle = styled(Box)({
-  width: "32px",
-  height: "32px",
-  borderRadius: "50%",
-  backgroundColor: "#BB2649",
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-});
-
-export const WallpaperImage = styled("img")({
-  width: "100%",
-  height: "100%",
-  objectFit: "cover",
-});
-
-export const UploadButton = styled(Box, {
-  shouldForwardProp: (prop) => 
-    prop !== 'component' && prop !== 'htmlFor'
-})<BoxProps & { component?: string; htmlFor?: string }>({
-  height: "96px",
-  width: "96px",
-  borderRadius: "8px",
-  border: "1px solid #E0E2E5",
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "center",
-  justifyContent: "center",
-  cursor: "pointer",
-  backgroundColor: "#FFFFFF",
-});
-export const StyledListImageContainer = styled(Box)({
-  display: "flex",
-  gap: 16,
-  marginBottom: 16,
-});
 
 export default function PersonalSetting() {
   const tConfirmLogout = useTranslations("common.confirm_logout");
@@ -205,14 +136,16 @@ export default function PersonalSetting() {
   const [openEditDialog, setOpenEditDialog] = useState(false);
   const [openEditDialogImg, setOpenEditDialogImg] = useState(false);
   const [scaleDialogImg, setScaleDialogImg] = useState(false);
+
+  
+  const [wallpaperUrls, setWallpaperUrls] = useState<string[]>([]);
   const [selectedWallpaper, setSelectedWallpaper] = useState({
     index: 1,
-    url: backgroundPersonal.src,
+    url: wallpaperUrls[0],
   });
   const [wallpaperFile, setWallpaperFile] = useState<File | String>();
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
-  const [wallpaperUrls, setWallpaperUrls] = useState<string[]>([]);
 
   useEffect(() => {
     const configurations = JSON.parse(localStorage.getItem("configurations") ?? "[]");
@@ -229,7 +162,7 @@ export default function PersonalSetting() {
   const handleCancel = () => {
     setOpenEditDialogImg(false);
     setScaleDialogImg(false);
-    setSelectedWallpaper({ index: 1, url: backgroundPersonal.src });
+    setSelectedWallpaper({ index: 1, url: wallpaperUrls[0] });
     setWallpaperFile(undefined);
     setWallpaperData({ file: null, preview: "" });
   };
@@ -315,7 +248,7 @@ export default function PersonalSetting() {
       });
     setOpenEditDialogImg(false);
     setScaleDialogImg(false);
-    setSelectedWallpaper({ index: 1, url: backgroundPersonal.src });
+    setSelectedWallpaper({ index: 1, url: wallpaperUrls[0] });
     setWallpaperFile(undefined);
     setLoading(false);
   };
@@ -441,7 +374,7 @@ export default function PersonalSetting() {
     },
   ];
   return (
-    <Box sx={{ backgroundColor: "#fff", display: "flex", justifyContent: "center", pb: "40px" }}>
+    <Box sx={{ backgroundColor: "#fff", display: "flex", justifyContent: "center" }}>
       <PersonalSettingContainer>
         {/* Hiển thị cho màn hình desktop (md trở lên) */}
         <Box sx={{ display: { xs: "none", md: "block" } }}>
@@ -555,7 +488,6 @@ export default function PersonalSetting() {
               "& .MuiDialog-paper": {
                 backgroundColor: "#fff",
                 borderRadius: "0px !important",
-
               },
             }}
           >
@@ -608,8 +540,8 @@ export default function PersonalSetting() {
           open={openEditDialogImg}
           onClose={handleCancel}
           title={tChangeWallpaper("title")}
-          confirmText={tChangeWallpaper("apply")}
-          closeText={tChangeWallpaper("cancel")}
+          confirmText="Apply"
+          closeText="Cancel"
           loading={loading}
           onConfim={handleOnConfirm}
           slotProps={{
@@ -629,41 +561,133 @@ export default function PersonalSetting() {
                 {tChangeWallpaper("description")}
               </Typography>
 
-              <StyledListImageContainer>
-                <WallpaperOption
+              <Box
+                sx={{
+                  display: "flex",
+                  gap: 2,
+                  mb: 2,
+                }}
+              >
+                <Box
                   onClick={() => setSelectedWallpaper({ index: 1, url: wallpaperUrls[0] })}
                   sx={{
+                    position: "relative",
+                    width: "96px",
+                    height: "96px",
+                    borderRadius: "8px",
+                    overflow: "hidden",
                     border: selectedWallpaper.index === 1 ? "2px solid #BB2649" : "2px solid transparent",
+                    cursor: "pointer",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
                   }}
                 >
-                  <WallpaperImage src={wallpaperUrls[0] || backgroundPersonal.src} alt="Wallpaper 1" />
+                  <img
+                    src={wallpaperUrls[0] || backgroundPersonal.src}
+                    alt="Wallpaper 1"
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  />
                   {selectedWallpaper.index === 1 && (
-                    <CheckmarkContainer>
-                      <CheckmarkCircle>
-                        <span style={{ color: "white", fontSize: "18px" }}>✓</span>
-                      </CheckmarkCircle>
-                    </CheckmarkContainer>
+                    <Box
+                      sx={{
+                        position: "absolute",
+                        top: 0,
+                        left: 0,
+                        width: "100%",
+                        height: "100%",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        pointerEvents: "none",
+                      }}
+                    >
+                      <Box
+                        sx={{
+                          width: "32px",
+                          height: "32px",
+                          borderRadius: "50%",
+                          backgroundColor: "#BB2649",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                        }}
+                      >
+                        <Box component="span" sx={{ color: "white", fontSize: "18px" }}>
+                          ✓
+                        </Box>
+                      </Box>
+                    </Box>
                   )}
-                </WallpaperOption>
+                </Box>
 
-                <WallpaperOption
+                <Box
                   onClick={() => setSelectedWallpaper({ index: 2, url: wallpaperUrls[1] })}
                   sx={{
+                    position: "relative",
+                    width: "96px",
+                    height: "96px",
+                    borderRadius: "8px",
+                    overflow: "hidden",
                     border: selectedWallpaper.index === 2 ? "2px solid #BB2649" : "2px solid transparent",
+                    cursor: "pointer",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
                   }}
                 >
-                  <WallpaperImage src={wallpaperUrls[1] || "/images/wallpaper-2.jpg"} alt="Wallpaper 2" />
+                  <img
+                    src={wallpaperUrls[1] || "/images/wallpaper-2.jpg"}
+                    alt="Wallpaper 2"
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  />
                   {selectedWallpaper.index === 2 && (
-                    <CheckmarkContainer>
-                      <CheckmarkCircle>
-                        <span style={{ color: "white", fontSize: "18px" }}>✓</span>
-                      </CheckmarkCircle>
-                    </CheckmarkContainer>
+                    <Box
+                      sx={{
+                        position: "absolute",
+                        top: 0,
+                        left: 0,
+                        width: "100%",
+                        height: "100%",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        pointerEvents: "none",
+                      }}
+                    >
+                      <Box
+                        sx={{
+                          width: "32px",
+                          height: "32px",
+                          borderRadius: "50%",
+                          backgroundColor: "#BB2649",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                        }}
+                      >
+                        <Box component="span" sx={{ color: "white", fontSize: "18px" }}>
+                          ✓
+                        </Box>
+                      </Box>
+                    </Box>
                   )}
-                </WallpaperOption>
-                <UploadButton
+                </Box>
+                <Box
                   component="label"
                   htmlFor="upload-wallpaper"
+                  sx={{
+                    height: "96px",
+                    width: "96px",
+                    borderRadius: "8px",
+                    border: "1px solid #E0E2E5",
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    cursor: "pointer",
+                    backgroundColor: "#FFFFFF",
+                  }}
                 >
                   <GalleryRoundIcon sx={{ fontSize: 32, mb: 1 }} />
                   <Typography variant="caption" color="text.secondary">
@@ -676,8 +700,8 @@ export default function PersonalSetting() {
                     style={{ display: "none" }}
                     onChange={handleImageChange}
                   />
-                </UploadButton>
-              </StyledListImageContainer>
+                </Box>
+              </Box>
             </Box>
           ) : (
             <>
@@ -707,7 +731,7 @@ export default function PersonalSetting() {
         open={isLogoutDialogOpen}
         onClose={() => setLogoutDialogOpen(false)}
         onConfim={handleConfirmLogout}
-        icon={<WarningIcon active={false} width={52} height={52} />}
+        icon={<WarningIcon active={false} width={80} height={80} />}
         title={tConfirmLogout("title")}
         confirmText={tConfirmLogout("logout")}
         closeText={tConfirmLogout("cancel")}
