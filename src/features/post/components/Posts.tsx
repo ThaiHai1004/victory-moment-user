@@ -21,27 +21,20 @@ export default function Posts({ data, loading }: IProps) {
       thumbnail: it.media && it.media.length && it.media[0] && it.media[0].url ? it.media[0].url : "",
       updatedAt: it.createdAt,
       award: {
-        imageUrl: "",
+        imageUrl: it.awardImageUrl || "",
         name: it.awardName,
       },
     }));
   }, [data]);
-  console.log("loading", loading);
 
   return (
     <Box>
-      {dataPost.map((post) => {
-        return loading ? (
-          <Box key={post.id}>
-            <Box sx={{ height: 40, width: 200, backgroundColor: "red" }}>loading</Box>
-          </Box>
-        ) : (
-          <Box key={post.id}>
-            <Banner imgAward={post?.award.imageUrl || ""} awardName={post?.award?.name || ""} />
-            <PostItem data={post} isHtml />
-          </Box>
-        );
-      })}
+      {dataPost.map((post) => (
+        <Box key={post.id}>
+          <Banner imgAward={post?.award.imageUrl || ""} awardName={post?.award?.name || ""} />
+          <PostItem data={post} isHtml />
+        </Box>
+      ))}
     </Box>
   );
 }

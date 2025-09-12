@@ -252,6 +252,7 @@ export default function PersonalSetting() {
   };
 
   const onSubmit = async (values: IUserFormSubmit) => {
+    console.log("onSubmit");
     setLoading(true);
     const urlAvatar = await generateUrlAndUpload(avatarData);
     if (urlAvatar) {

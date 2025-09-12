@@ -9646,7 +9646,7 @@ export type GetNewsFeedQueryVariables = Exact<{
 
 export type GetNewsFeedQuery = (
   { getNewsFeed?: Array<(
-    { id: string, userId: string, displayName: string, avatarUrl?: string | null | undefined, caption: string, privacyId: string, privacy: string, awardId: string, awardName: string, createdAt: string, duration: string, media?: Array<(
+    { id: string, userId: string, displayName: string, avatarUrl?: string | null | undefined, caption: string, privacyId: string, privacy: string, awardId: string, awardName: string, awardImageUrl: string, createdAt: string, duration: string, media?: Array<(
       { name?: string | null | undefined, url?: string | null | undefined, mimeType?: string | null | undefined, size?: number | null | undefined }
       & { __typename?: 'MediaFile' }
     ) | null | undefined> | null | undefined }

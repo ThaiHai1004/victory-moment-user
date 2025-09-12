@@ -283,6 +283,7 @@ export const GetNewsFeedDocument = gql`
     }
     awardId
     awardName
+    awardImageUrl
     createdAt
     duration
   }

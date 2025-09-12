@@ -120,8 +120,8 @@ export default function Banner({ imgAward, awardName }: { imgAward: string; awar
               <ImageCup
                 src={imgAward ?? "/images/cup.png"}
                 alt="Trophy"
-                width={43}
-                height={38}
+                width={40}
+                height={20}
                 style={{
                   objectFit: "contain",
                   filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
