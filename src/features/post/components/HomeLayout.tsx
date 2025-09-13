@@ -9,6 +9,8 @@ import { useSelector } from "react-redux";
 import { useGetNewsFeedQuery } from "../hooks/model";
 import FilterSuggestionDate from "./FilterSuggestionDate";
 import Posts from "./Posts";
+import useError from "@/hooks/useError";
+import { toast } from "react-toastify";
 
 const HomeContainer = styled("div")(({ theme }) => ({
   width: "40%",
@@ -26,6 +28,7 @@ const HomeContainer = styled("div")(({ theme }) => ({
 export default function HomeLayout() {
   const t = useTranslations("HomePage");
   const profile = useSelector((state: RootState) => state.authUser.current);
+  const { getGraphQLErrorMessage } = useError();
 
   const { data, loading, error, refetch } = useGetNewsFeedQuery({
     variables: {
@@ -37,6 +40,10 @@ export default function HomeLayout() {
     },
     fetchPolicy: "cache-and-network",
   });
+
+  if (error) {
+    toast.error(getGraphQLErrorMessage(error));
+  }
 
   return (
     <Box sx={{ backgroundColor: "#fff" }}>

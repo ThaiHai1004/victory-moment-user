@@ -12,9 +12,9 @@ import useError from "@/hooks/useError";
 import useUploadMultipleFiles from "@/hooks/useUploadFiles";
 import { RootState } from "@/store/store";
 import { ROUTER_HOME } from "@/types/models/path";
-import { COLOR_ICON_LAYOUT, COLOR_PRIMARY, COLOR_WHITE } from "@/utils/theme";
+import { COLOR_BLACK, COLOR_ICON_LAYOUT, COLOR_PRIMARY, COLOR_WHITE } from "@/utils/theme";
 import { EmojiEvents as TrophyIcon } from "@mui/icons-material";
-import { alpha, Box, Button, Container, Paper, styled, Theme, Typography } from "@mui/material";
+import { alpha, Box, Button, Container, Paper, styled, Theme, Typography, } from "@mui/material";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
@@ -28,8 +28,8 @@ const MainContainer = styled("div")(({ theme }: { theme: Theme }) => ({
   backgroundRepeat: "no-repeat",
   backgroundPosition: "center",
   width: "100%",
-  // height: "100vh",
-  // minHeight: "100vh",
+  height: "100vh",
+  minHeight: "100vh",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
@@ -87,9 +87,11 @@ const SkipButton = styled(NxButton)(({ theme }: { theme: Theme }) => ({
 }));
 
 const GlassCard = styled(Paper)(({ theme }: { theme: Theme }) => ({
+  maxWidth: "468px",
+  margin: "0 auto",
   backgroundColor: "#FFFFFF",
   backdropFilter: "blur(3px)",
-  border: `1px solid #F4F5F6`,
+  border: `1px solid #E0E2E5`,
   borderRadius: "32px",
   overflow: "hidden",
   position: "relative",
@@ -115,8 +117,8 @@ const TrophyContainer = styled("div")(({ theme }: { theme: Theme }) => ({
 }));
 
 const GoldenRing = styled(Paper)(({ theme }: { theme: Theme }) => ({
-  width: 320,
-  height: 320,
+  width: 250,
+  height: 250,
   borderRadius: "50%",
   backgroundSize: "cover",
   backgroundRepeat: "no-repeat",
@@ -142,23 +144,43 @@ const GoldenRing = styled(Paper)(({ theme }: { theme: Theme }) => ({
   //   boxShadow: "inset 0 0 30px rgba(0, 0, 0, 0.5)",
   // },
   [theme.breakpoints.down("md")]: {
-    width: 280,
-    height: 280,
+    width: 172,
+    height: 172,
   },
   [theme.breakpoints.down("sm")]: {
-    width: 240,
-    height: 240,
+    width: 132,
+    height: 132,
     "&::before": {
       inset: 8,
     },
   },
 }));
 
+// const TrophyImageBox = styled("div")(({ theme }: { theme: Theme }) => ({
+//   position: "relative",
+//   zIndex: 1,
+//   width: 220,
+//   height: 220,
+//   display: "flex",
+//   alignItems: "center",
+//   justifyContent: "center",
+//   [theme.breakpoints.down("md")]: {
+//     width: 180,
+//     height: 180,
+//   },
+//   [theme.breakpoints.down("sm")]: {
+//     width: 160,
+//     height: 160,
+//   },
+// }));
 const TrophyImageBox = styled("div")(({ theme }: { theme: Theme }) => ({
-  position: "relative",
+  position: "absolute",
+  top: "50%",
+  left: "50%",
+  transform: "translate(-50%, -50%)",
   zIndex: 1,
-  width: 220,
-  height: 220,
+  width: 250,
+  height: 279,
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
@@ -167,8 +189,26 @@ const TrophyImageBox = styled("div")(({ theme }: { theme: Theme }) => ({
     height: 180,
   },
   [theme.breakpoints.down("sm")]: {
-    width: 160,
-    height: 160,
+    width: "160px !important",
+    height: "160px !important",
+  },
+}));
+const ImageCup = styled(Image)(({ theme }: { theme: Theme }) => ({
+  width: "auto",
+  height: "60%",
+  maxWidth: "60%",
+  maxHeight: "60%",
+  objectFit: "contain",
+  filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
+  [theme.breakpoints.down("md")]: {
+    height: "60%",
+    maxWidth: "60%",
+    maxHeight: "60%",
+  },
+  [theme.breakpoints.down("sm")]: {
+    height: "50%",
+    maxWidth: "50%",
+    maxHeight: "50%",
   },
 }));
 
@@ -374,8 +414,23 @@ export default function CongratulationsPage() {
                 <GoldenRing elevation={0}>
                   <TrophyImageBox>
                     {claimedAward?.awards_by_pk?.imageUrl ? (
-                      <Image
-                        src={claimedAward?.awards_by_pk?.imageUrl ?? "/images/cup.png"}
+                      <ImageCup
+                        src={claimedAward?.awards_by_pk?.imageUrl ?? "/images/bg_removal.svg"}
+                        alt="Trophy"
+                        width={200}
+                        height={200}
+                        priority
+                      />
+                    ) : (
+                      // <TrophyIcon
+                      //   sx={{
+                      //     fontSize: { xs: 100, sm: 120, md: 140 },
+                      //     color: "#ffd700",
+                      //     filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
+                      //   }}
+                      // />
+                      <ImageCup
+                        src={claimedAward?.awards_by_pk?.imageUrl ?? "/images/bg_removal.svg"}
                         alt="Trophy"
                         width={200}
                         height={200}
@@ -385,28 +440,20 @@ export default function CongratulationsPage() {
                         }}
                         priority
                       />
-                    ) : (
-                      <TrophyIcon
-                        sx={{
-                          fontSize: { xs: 100, sm: 120, md: 140 },
-                          color: "#ffd700",
-                          filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
-                        }}
-                      />
                     )}
                   </TrophyImageBox>
                 </GoldenRing>
               </TrophyContainer>
 
               {/* Title */}
-              <Typography variant="h4" fontWeight="bold" gutterBottom>
+              <Typography sx={{ fontSize: "32px", fontWeight: "600", lineHeight: "40px" }} gutterBottom>
                 Congratulations
               </Typography>
-              <Typography variant="subtitle1" color="text.secondary" sx={{ mb: 4 }}>
+              <Typography sx={{ fontSize: "14px", fontWeight: "400", lineHeight: "24px", color: COLOR_BLACK }} gutterBottom>
                 Let’s share this amazing moment!
               </Typography>
 
-              <GlassCard elevation={0}>
+              <GlassCard elevation={0} >
                 <NxEditor initialContent={editorContent} onChange={handleContentChange} isCustomerBg={true} />
                 <Box sx={{ padding: "10px 14px" }}>
                   <UploadImages

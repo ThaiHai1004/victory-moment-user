@@ -10,7 +10,6 @@ import { useGetPersonalAwardQuery } from "../hooks/model";
 import { useSelector } from "react-redux";
 import { RootState } from "@/store/store";
 import { Awards } from "@/data-access/generated/controller-types";
-import Loading from "@/components/common/Loading";
 import { useParams } from "next/navigation";
 import { useMemo } from "react";
 import useError from "@/hooks/useError";

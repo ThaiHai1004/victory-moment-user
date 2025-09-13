@@ -549,7 +549,12 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
             </Box>
           ) : (
             <Box>
-              <NxEditor initialContent={editorContent} onChange={handleContentChange} isCustomerBg={true} />
+              <NxEditor
+                initialContent={editorContent}
+                onChange={handleContentChange}
+                isCustomerBg={true}
+                sx={{ my: 4 }}
+              />
               <Box sx={{ padding: "10px 14px" }}>
                 <UploadImages
                   values={images}
