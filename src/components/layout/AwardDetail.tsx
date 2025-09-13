@@ -91,6 +91,8 @@ const GlassCard = styled(Paper)(({ theme }: { theme: Theme }) => ({
   borderRadius: "32px",
   overflow: "hidden",
   position: "relative",
+  maxWidth: "468px",
+  margin: "0 auto",
   [theme.breakpoints.down("md")]: {
     borderRadius: "24px",
   },
@@ -127,9 +129,25 @@ const CloseButton = styled(IconButton)(({ theme }: { theme: Theme }) => ({
   },
 }));
 
+// const ContentBox = styled("div")(({ theme }: { theme: Theme }) => ({
+//   maxWidth: "468px",
+//   textAlign: "center",
+//   [theme.breakpoints.down("md")]: {
+//     padding: theme.spacing(6),
+//   },
+//   [theme.breakpoints.down("sm")]: {
+//     padding: theme.spacing(2),
+//     paddingTop: "0px !important",
+//   },
+// }));
 const ContentBox = styled("div")(({ theme }: { theme: Theme }) => ({
-  padding: theme.spacing(8),
+  maxWidth: "468px",
   textAlign: "center",
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  justifyContent: "center",
+  // padding: theme.spacing(4),
   [theme.breakpoints.down("md")]: {
     padding: theme.spacing(6),
   },
@@ -138,6 +156,7 @@ const ContentBox = styled("div")(({ theme }: { theme: Theme }) => ({
     paddingTop: "0px !important",
   },
 }));
+
 
 const ClaimChip = styled(Chip)(({ theme }: { theme: Theme }) => ({
   marginBottom: theme.spacing(4),
@@ -158,16 +177,19 @@ const ClaimChip = styled(Chip)(({ theme }: { theme: Theme }) => ({
 const TrophyContainer = styled("div")(({ theme }: { theme: Theme }) => ({
   position: "relative",
   display: "flex",
+  width: "100%",
+  maxWidth: "388px",
   justifyContent: "center",
-  marginBottom: theme.spacing(6),
+  marginTop: theme.spacing(4),
+  marginBottom: theme.spacing(8),
   [theme.breakpoints.down("sm")]: {
     marginBottom: theme.spacing(4),
   },
 }));
 
 const GoldenRing = styled(Paper)(({ theme }: { theme: Theme }) => ({
-  width: 320,
-  height: 320,
+  width: 388,
+  height: 388,
   borderRadius: "50%",
   backgroundSize: "cover",
   backgroundRepeat: "no-repeat",
@@ -205,11 +227,31 @@ const GoldenRing = styled(Paper)(({ theme }: { theme: Theme }) => ({
   },
 }));
 
+// const TrophyImageBox = styled("div")(({ theme }: { theme: Theme }) => ({
+//   position: "relative",
+//   zIndex: 1,
+//   width: 312,
+//   height: 312,
+//   display: "flex",
+//   alignItems: "center",
+//   justifyContent: "center",
+//   [theme.breakpoints.down("md")]: {
+//     width: 180,
+//     height: 180,
+//   },
+//   [theme.breakpoints.down("sm")]: {
+//     width: "160px !important",
+//     height: "160px !important",
+//   },
+// }));
 const TrophyImageBox = styled("div")(({ theme }: { theme: Theme }) => ({
-  position: "relative",
+  position: "absolute", // Thay đổi từ relative thành absolute
+  top: "50%",
+  left: "50%",
+  transform: "translate(-50%, -50%)", 
   zIndex: 1,
-  width: 220,
-  height: 220,
+  width: 312,
+  height: 312,
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
@@ -223,52 +265,122 @@ const TrophyImageBox = styled("div")(({ theme }: { theme: Theme }) => ({
   },
 }));
 
+// const ImageCup = styled(Image)(({ theme }: { theme: Theme }) => ({
+//   width: 123,
+//   height: 260,
+//   [theme.breakpoints.down("md")]: {
+//     width: 180,
+//     height: 180,
+//   },
+//   [theme.breakpoints.down("sm")]: {
+//     width: "155px !important",
+//     height: "155px !important",
+//   },
+// }));
 const ImageCup = styled(Image)(({ theme }: { theme: Theme }) => ({
-  width: 200,
-  height: 200,
+  width: "auto", 
+  height: "75%",
+  maxWidth: "70%",
+  maxHeight: "75%",
+  objectFit: "contain",
   [theme.breakpoints.down("md")]: {
-    width: 180,
-    height: 180,
+    height: "65%",
+    maxWidth: "65%",
+    maxHeight: "65%",
   },
   [theme.breakpoints.down("sm")]: {
-    width: "155px !important",
-    height: "155px !important",
+    height: "60%",
+    maxWidth: "60%", 
+    maxHeight: "60%",
   },
 }));
 
+// const InfoCard = styled("div")(({ theme }: { theme: Theme }) => ({
+//   borderRadius: "16px",
+//   backgroundColor: "rgba(255, 255, 255, 0.6)",
+//   border: "1px solid rgba(255, 255, 255, 1)",
+//   boxShadow: " 0px 2px 8px 0px #0000000A",
+//   display: "grid",
+//   placeItems: "center",
+//   padding: "34px 20px",
+// }));
 const InfoCard = styled("div")(({ theme }: { theme: Theme }) => ({
   borderRadius: "16px",
+  maxWidth: "388px",
+  width: "100%",
   backgroundColor: "rgba(255, 255, 255, 0.6)",
   border: "1px solid rgba(255, 255, 255, 1)",
   boxShadow: " 0px 2px 8px 0px #0000000A",
-  display: "grid",
-  placeItems: "center",
-  padding: "34px 20px",
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  justifyContent: "center",
+  gap: "12px",
+  padding: "32px 0px",
+  marginBottom: theme.spacing(5),
 }));
 
+
+// const YearText = styled(Typography)(({ theme }: { theme: Theme }) => ({
+//   color: "#bb2649",
+//   backgroundColor: "#F8E9ED",
+//   width: "fit-content",
+//   display: "block",
+//   marginLeft: "auto",
+//   marginRight: "auto",
+//   fontWeight: "600",
+//   padding: "6px 16px",
+//   borderRadius: "24px",
+//   marginBottom: theme.spacing(3),
+//   textShadow: "0 0 20px rgba(255, 215, 0, 0.5)",
+//   fontSize: "14px",
+//   lineHeight: "20px",
+//   [theme.breakpoints.down("sm")]: {
+//     fontSize: "1.2rem",
+//   },
+// }));
 const YearText = styled(Typography)(({ theme }: { theme: Theme }) => ({
   color: "#bb2649",
   backgroundColor: "#F8E9ED",
   width: "fit-content",
   display: "block",
-  marginLeft: "auto",
-  marginRight: "auto",
-  fontWeight: "bold",
-  padding: "8px 28px",
+  margin: "0 auto",
+  fontWeight: "600",
+  padding: "6px 16px",
   borderRadius: "24px",
-  marginBottom: theme.spacing(3),
+  // marginBottom: theme.spacing(3),
   textShadow: "0 0 20px rgba(255, 215, 0, 0.5)",
+  fontSize: "14px",
+  lineHeight: "20px",
+  textAlign: "center",
   [theme.breakpoints.down("sm")]: {
     fontSize: "1.2rem",
   },
 }));
 
+// const TitleText = styled(Typography)(({ theme }: { theme: Theme }) => ({
+//   color: COLOR_BLACK,
+//   fontWeight: "700",
+//   fontSize: "20px",
+//   lineHeight: "28px",
+//   textAlign: "center",
+//   marginBottom: theme.spacing(3),
+//   [theme.breakpoints.down("md")]: {
+//     fontSize: "2rem",
+//   },
+//   [theme.breakpoints.down("sm")]: {
+//     fontSize: "1.5rem",
+//     marginBottom: theme.spacing(2),
+//   },
+// }));
 const TitleText = styled(Typography)(({ theme }: { theme: Theme }) => ({
   color: COLOR_BLACK,
-  fontWeight: "bold",
-  fontSize: "26px",
-  marginBottom: theme.spacing(3),
-  lineHeight: 1.2,
+  fontWeight: "700",
+  fontSize: "20px",
+  lineHeight: "28px",
+  textAlign: "center", 
+  // marginBottom: theme.spacing(3),
+  width: "100%",
   [theme.breakpoints.down("md")]: {
     fontSize: "2rem",
   },
@@ -278,10 +390,19 @@ const TitleText = styled(Typography)(({ theme }: { theme: Theme }) => ({
   },
 }));
 
+// const StatusBox = styled("div")(({ theme }: { theme: Theme }) => ({
+//   display: "flex",
+//   alignItems: "center",
+//   justifyContent: "center",
+//   [theme.breakpoints.down("sm")]: {
+//     marginBottom: theme.spacing(4),
+//   },
+// }));
 const StatusBox = styled("div")(({ theme }: { theme: Theme }) => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
+  width: "100%",
   [theme.breakpoints.down("sm")]: {
     marginBottom: theme.spacing(4),
   },
@@ -300,13 +421,17 @@ const StatusText = styled(Typography)(({ theme }: { theme: Theme }) => ({
 const ClaimButton = styled(Button)(({ theme }: { theme: Theme }) => ({
   background: "linear-gradient(135deg, #dc004e 0%, #b8003d 100%)",
   color: "white",
-  fontWeight: "bold",
-  fontSize: "1.2rem",
+  fontWeight: "600",
+  fontSize: "16px",
+  lineHeight: "24px",
   marginTop: "60px",
   padding: theme.spacing(1.8, 6),
   borderRadius: "99px",
   textTransform: "none",
   minHeight: "60px",
+  maxWidth: "388px",
+  width: "100%",
+  // boxShadow: "0 8px 30px rgba(220, 0, 78, 0.3)",
   // boxShadow: "0 12px 30px rgba(220, 0, 78, 0.4)",
   transition: "all 0.3s ease",
   "&:hover": {
@@ -495,12 +620,12 @@ export default function AwardDetail({
               <TitleText variant="h3">{claimAwardData?.awards_by_pk?.name}</TitleText>
 
               <StatusBox>
-                <img src="/icons/clock.svg" width={20} height={20} className="avatar-img" alt="icon-clock" />
+                <img src="/icons/clock.svg" width={24} height={24} className="avatar-img" alt="icon-clock" />
                 <StatusText>{getClaimStatus}</StatusText>
               </StatusBox>
             </InfoCard>
 
-            <ClaimButton variant="contained" size="large" fullWidth onClick={handleProcess} disabled={isLoading}>
+            <ClaimButton variant="contained" fullWidth onClick={handleProcess} disabled={isLoading}>
               {isLoading ? <CircularProgress size={28} sx={{ color: "white" }} /> : "Claim reward"}
             </ClaimButton>
           </ContentBox>

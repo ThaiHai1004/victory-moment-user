@@ -344,15 +344,15 @@ export default function CornerDetail({ id = "" }: AwardDetailProps) {
   const dataPost = useMemo<IDataPost[]>(() => {
     return (claimAwardData?.awards_by_pk?.posts || []).map(
       (it) =>
-        ({
-          id: it.id,
-          name: it.user?.displayName || `${it.user?.firstName ?? "-"} ${it.user?.lastName ?? "-"}`,
-          avatarUrl: it.user?.avatarUrl || "",
-          description: it.caption || "",
-          thumbnail: it.media && it.media.length && it.media[0] && it.media[0].url ? it.media[0].url : "",
-          updatedAt: it.updatedAt || "",
-          award: it.award,
-        } as IDataPost),
+      ({
+        id: it.id,
+        name: it.user?.displayName || `${it.user?.firstName ?? "-"} ${it.user?.lastName ?? "-"}`,
+        avatarUrl: it.user?.avatarUrl || "",
+        description: it.caption || "",
+        thumbnail: it.media && it.media.length && it.media[0] && it.media[0].url ? it.media[0].url : "",
+        updatedAt: it.updatedAt || "",
+        award: it.award,
+      } as IDataPost),
     );
   }, [claimAwardData?.awards_by_pk?.posts]);
 
@@ -474,11 +474,10 @@ export default function CornerDetail({ id = "" }: AwardDetailProps) {
 
             <StatusBox>
               <img
-                src={`${
-                  Boolean(claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.avatarUrl)
+                src={`${Boolean(claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.avatarUrl)
                     ? claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.avatarUrl
                     : "/images/avatar-default.png"
-                }`}
+                  }`}
                 width={32}
                 height={32}
                 style={{ borderRadius: "50%" }}
@@ -523,7 +522,7 @@ export default function CornerDetail({ id = "" }: AwardDetailProps) {
             </Box>
           ) : (
             <Box>
-              <NxEditor initialContent={editorContent} onChange={handleContentChange} isCustomerBg={true} />
+              <NxEditor initialContent={editorContent} onChange={handleContentChange} isCustomerBg={true} sx={{ my: 4 }} />
               <Box sx={{ padding: "10px 14px" }}>
                 <UploadImages
                   values={images}
