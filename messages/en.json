@@ -92,6 +92,7 @@
     "desc": "Default notification"
   },
   "CornerPage": {
-    "title": "My Corner"
+    "title": "My Corner",
+    "title_other": "'s Conner"
   }
 }

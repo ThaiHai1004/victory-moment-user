@@ -12,7 +12,7 @@
       "logout": "Đăng xuất"
     },
     "upload_avatar": "Tải ảnh đại diện",
-   "change_wallpaper": {
+    "change_wallpaper": {
       "title": "Thay đổi hình nền",
       "description": "Chọn một hình nền hoặc tải lên từ ảnh của bạn",
       "description_scale": "Bạn có thể di chuyển và thay đổi kích thước hình ảnh bên trong khung"
@@ -92,6 +92,7 @@
     "desc": "Thông báo mặc định"
   },
   "CornerPage": {
-    "title": "Giải thưởng của tôi"
+    "title": "Giải thưởng của tôi",
+    "title_other": "Giải thưởng của "
   }
 }

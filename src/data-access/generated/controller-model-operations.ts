@@ -32,6 +32,19 @@ export const GetMeDocument = gql`
 }
     ${MeFragmentDoc}`;
 export type GetMeQueryResult = Apollo.QueryResult<gqlTypes.GetMeQuery, gqlTypes.GetMeQueryVariables>;
+export const GetInfoUserByPkDocument = gql`
+    query GetInfoUserByPk($id: uuid!) {
+  users_by_pk(id: $id) {
+    id
+    firstName
+    lastName
+    displayName
+    phoneNumber
+    avatarUrl
+  }
+}
+    `;
+export type GetInfoUserByPkQueryResult = Apollo.QueryResult<gqlTypes.GetInfoUserByPkQuery, gqlTypes.GetInfoUserByPkQueryVariables>;
 export const GetAwardDetailDocument = gql`
     query GetAwardDetail($id: uuid!, $receiverId: uuid!) {
   awards_by_pk(id: $id) {

@@ -8,13 +8,13 @@ import { INewFeed } from "@/types/models/post";
 
 type IProps = {
   data: INewFeed[];
-  loading: boolean;
 };
 
-export default function Posts({ data, loading }: IProps) {
+export default function Posts({ data }: IProps) {
   const dataPost = useMemo<IDataPost[]>(() => {
     return (data || []).map((it) => ({
       id: it.id,
+      userId: it?.userId || "",
       name: it?.displayName || "--",
       avatarUrl: it?.avatarUrl || "",
       description: it?.caption,

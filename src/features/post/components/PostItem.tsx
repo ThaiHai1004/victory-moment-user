@@ -5,9 +5,11 @@ import { Box, Skeleton } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import avatarDefault from "../../../../public/images/avatar-default.svg";
 import postDefault from "../../../../public/images/post-default.png";
+import { ROUTER_SOMEONE_CORNER } from "@/types/models/path";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Navigation } from "swiper/modules";
 import "swiper/css";
@@ -16,6 +18,7 @@ import "swiper/css/navigation";
 
 export type IDataPost = {
   id: string;
+  userId: string;
   name: string;
   avatarUrl?: string;
   description: string;
@@ -109,6 +112,7 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
   const imgRef = useRef<HTMLImageElement | null>(null);
   const [show, setShow] = useState<boolean>(false);
   const [loaded, setLoaded] = useState(!data.thumbnail);
+  const router = useRouter();
 
   useEffect(() => {
     if (imgRef.current?.complete) {
@@ -116,10 +120,14 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
     }
   }, [data.thumbnail]);
 
+  const handleRedirectCorner = () => {
+    router.push(`${ROUTER_SOMEONE_CORNER}/${data.userId}`);
+  };
+
   return (
     <PostContainer sx={{ lineHeight: "24px" }}>
       <PostHeader className="data--between">
-        <Box sx={{ display: "flex", alignItems: "center" }}>
+        <Box onClick={handleRedirectCorner} sx={{ display: "flex", alignItems: "center", cursor: "pointer" }}>
           <Image
             src={data.avatarUrl || avatarDefault.src}
             width={48}
@@ -159,17 +167,17 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
             style={{
               width: "100%",
               borderRadius: "16px",
-              display: data.images.length !== 1 && data.images.length !== 0 ? "none" : "block",
+              display: data.images && data.images.length !== 1 && data.images.length !== 0 ? "none" : "block",
             }}
           />
         )}
-        {data.images.length !== 1 && data.images.length !== 0 && (
+        {data.images && data.images.length !== 1 && data.images.length !== 0 && (
           <Swiper
             spaceBetween={10}
             slidesPerView={1}
             loop={true}
-            navigation={true}
-            pagination={{ clickable: true }}
+            navigation={loaded}
+            pagination={loaded ? { clickable: true } : false}
             modules={[Pagination, Navigation]}
           >
             {data.images.map((item, index) => (

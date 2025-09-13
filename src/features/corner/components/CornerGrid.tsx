@@ -75,7 +75,7 @@
 "use client";
 
 import { Awards } from "@/data-access/generated/controller-types";
-import { FormatDateTime, textSliceLimit } from "@/utils/formatter";
+import { capitalizeWords, FormatDateTime, textSliceLimit } from "@/utils/formatter";
 import Masonry from "@mui/lab/Masonry";
 import Box from "@mui/material/Box";
 import { styled } from "@mui/material/styles";
@@ -83,9 +83,11 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import * as React from "react";
 import CalenderIcon from "../../../../public/icons/calender_corner.svg";
+import { COLOR_BLACK } from "@/utils/theme";
 
 type IProps = {
   data: Awards[];
+  idUser?: string;
 };
 
 const PAGE_HEIGHT = "calc(100vh - 64px - 130px)";
@@ -95,12 +97,16 @@ const CornerGridBox = styled("div")(() => ({
   width: "100%",
 }));
 
-export default function CornerGrid({ data }: IProps) {
+export default function CornerGrid({ data, idUser = "" }: IProps) {
   const router = useRouter();
   const length = data.length;
 
   const handleDetail = (id: string) => {
-    router.push(`/corner/${id}`);
+    if (idUser) {
+      router.push(`/corner/${id}/${idUser}`);
+    } else {
+      router.push(`/corner/${id}`);
+    }
   };
 
   const renderCardWithBackground = (item: Awards, extraOverlay?: string | null) => (
@@ -248,7 +254,7 @@ export default function CornerGrid({ data }: IProps) {
 
   return (
     <CornerGridBox>
-      <Masonry columns={colCount} spacing={0}>
+      <Masonry columns={colCount} spacing={2}>
         {data.map((item) => (
           <div key={item.id} onClick={() => handleDetail(item.id)} style={{ cursor: "pointer" }}>
             <img
@@ -262,12 +268,12 @@ export default function CornerGrid({ data }: IProps) {
                 objectFit: "cover",
               }}
             />
-            <p className="m-0 pt-10 pointer" style={{ fontWeight: 600 }}>
-              {item.name}
+            <p className="m-0 pt-10 pointer" style={{ fontWeight: 400, color: COLOR_BLACK, lineHeight: "24px" }}>
+              {capitalizeWords(item.name)}
             </p>
             <Box sx={{ display: "flex", alignItems: "center", mt: 0.7 }}>
               <Image src={CalenderIcon.src} width={15} height={15} alt="calender-icon" />
-              <p className="m-0 text-muted pl-6">
+              <p className="m-0 text-muted pl-6" style={{ fontWeight: 400 }}>
                 {item.receivers?.[0]?.createdAt ? FormatDateTime(item.receivers[0].createdAt) : "--"}
               </p>
             </Box>

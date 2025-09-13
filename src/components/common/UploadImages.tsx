@@ -111,11 +111,19 @@ const UploadImages = ({
         ))}
 
         {max > imagesList.length && !isView && (
-          <Button variant="outlined" sx={{ position: "relative", width: "80px", height: "80px" }}>
+          <Button variant="outlined" sx={{ position: "relative", width: "80px", height: "80px", cursor: "pointer" }}>
             <AddIcon />
             <input
               multiple={multiple}
-              style={{ width: "80px", height: "80px", position: "absolute", top: 0, left: 0, opacity: 0 }}
+              style={{
+                width: "80px !important",
+                height: "80px !important",
+                position: "absolute",
+                top: 0,
+                left: 0,
+                opacity: 0,
+                cursor: "pointer",
+              }}
               id="lead-image-input"
               type="file"
               accept="image/png, image/gif, image/jpeg"

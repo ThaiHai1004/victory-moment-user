@@ -49,6 +49,10 @@ a {
   color: #777e90;
 }
 
+.text-center {
+  text-align: center;
+}
+
 .text-capitalize {
   text-transform: capitalize;
 }
@@ -120,7 +124,7 @@ a {
 
 .data--content {
   line-height: 24px;
-  font-family: "Regular";
+  font-family: "Inter";
   letter-spacing: 0px;
 }
 
@@ -143,10 +147,11 @@ a {
   }
 
   .image-preview {
-    height: 80px;
-    width: 80px;
+    height: 80px !important;
+    width: 80px !important;
     border-radius: 4px;
     z-index: 1;
+    object-fit: cover !important;
   }
 }
 

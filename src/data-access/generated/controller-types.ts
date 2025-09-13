@@ -9434,6 +9434,19 @@ export type GetMeQuery = (
   & { __typename?: 'query_root' }
 );
 
+export type GetInfoUserByPkQueryVariables = Exact<{
+  id: Scalars['uuid']['input'];
+}>;
+
+
+export type GetInfoUserByPkQuery = (
+  { users_by_pk?: (
+    { id: string, firstName?: string | null | undefined, lastName?: string | null | undefined, displayName?: string | null | undefined, phoneNumber?: string | null | undefined, avatarUrl?: string | null | undefined }
+    & { __typename?: 'users' }
+  ) | null | undefined }
+  & { __typename?: 'query_root' }
+);
+
 export type GetAwardDetailQueryVariables = Exact<{
   id: Scalars['uuid']['input'];
   receiverId: Scalars['uuid']['input'];

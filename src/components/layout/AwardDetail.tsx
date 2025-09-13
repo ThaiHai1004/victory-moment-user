@@ -110,7 +110,7 @@ const CloseButton = styled(IconButton)(({ theme }: { theme: Theme }) => ({
   borderRadius: "24px",
   fontSize: "20px",
   backgroundColor: COLOR_WHITE,
-  color: COLOR_ICON_LAYOUT,
+  color: "#1B2A33",
   backdropFilter: "blur(10px)",
   border: `1px solid #E0E2E5`,
   transition: "all 0.3s ease",

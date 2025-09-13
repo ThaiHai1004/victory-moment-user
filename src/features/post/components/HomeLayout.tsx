@@ -138,7 +138,7 @@ export default function HomeLayout() {
               </Box>
             ))
           ) : (
-            <Posts data={data?.getNewsFeed as unknown as INewFeed[]} loading={loading} />
+            <Posts data={data?.getNewsFeed as unknown as INewFeed[]} />
           )}
         </Box>
       </HomeContainer>
