@@ -100,9 +100,9 @@ const GlassCard = styled(Paper)(({ theme }: { theme: Theme }) => ({
   position: "relative",
   // boxShadow: `0px 2px 8px 0px #0000000A`,
   boxShadow: "0px 8px 16px 0px #00000005",
-  [theme.breakpoints.down("md")]: {
-    borderRadius: "24px",
-  },
+  // [theme.breakpoints.down("md")]: {
+  //   borderRadius: "24px",
+  // },
   [theme.breakpoints.down("sm")]: {
     borderRadius: "12px",
     margin: "16px 16px",
@@ -147,8 +147,8 @@ const GoldenRing = styled(Paper)(({ theme }: { theme: Theme }) => ({
   //   boxShadow: "inset 0 0 30px rgba(0, 0, 0, 0.5)",
   // },
   [theme.breakpoints.down("md")]: {
-    width: 172,
-    height: 172,
+    width: 240,
+    height: 240,
   },
   [theme.breakpoints.down("sm")]: {
     width: 170,
@@ -188,8 +188,8 @@ const TrophyImageBox = styled("div")(({ theme }: { theme: Theme }) => ({
   alignItems: "center",
   justifyContent: "center",
   [theme.breakpoints.down("md")]: {
-    width: 180,
-    height: 180,
+    width: 230,
+    height: 230,
   },
   [theme.breakpoints.down("sm")]: {
     width: 180,

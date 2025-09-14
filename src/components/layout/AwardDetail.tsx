@@ -100,9 +100,9 @@ const GlassCard = styled(Paper)(({ theme }: { theme: Theme }) => ({
   position: "relative",
   maxWidth: "468px",
   margin: "0 auto",
-  [theme.breakpoints.down("md")]: {
-    borderRadius: "24px",
-  },
+  // [theme.breakpoints.down("md")]: {
+  //   borderRadius: "24px",
+  // },
   [theme.breakpoints.down("sm")]: {
     borderRadius: "16px",
     margin: theme.spacing(1),
@@ -222,8 +222,8 @@ const GoldenRing = styled(Paper)(({ theme }: { theme: Theme }) => ({
   //   boxShadow: "inset 0 0 30px rgba(0, 0, 0, 0.5)",
   // },
   [theme.breakpoints.down("md")]: {
-    width: 280,
-    height: 280,
+    width: 360,
+    height: 360,
   },
   [theme.breakpoints.down("sm")]: {
     width: 320,
@@ -262,10 +262,10 @@ const TrophyImageBox = styled("div")(({ theme }: { theme: Theme }) => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  [theme.breakpoints.down("md")]: {
-    width: 180,
-    height: 180,
-  },
+  // [theme.breakpoints.down("md")]: {
+  //   width: 300,
+  //   height: 300,
+  // },
   [theme.breakpoints.down("sm")]: {
     width: "270px !important",
     height: "270px !important",
@@ -291,9 +291,9 @@ const ImageCup = styled(Image)(({ theme }: { theme: Theme }) => ({
   maxHeight: "75%",
   objectFit: "contain",
   [theme.breakpoints.down("md")]: {
-    height: "65%",
-    maxWidth: "65%",
-    maxHeight: "65%",
+    height: "70%",
+    maxWidth: "70%",
+    maxHeight: "70%",
   },
   [theme.breakpoints.down("sm")]: {
     // height: "60%",
@@ -471,8 +471,8 @@ const ClaimButton = styled(Button)(({ theme }: { theme: Theme }) => ({
     boxShadow: "none",
   },
   [theme.breakpoints.down("md")]: {
-    fontSize: "1.1rem",
-    padding: theme.spacing(2, 4),
+    // fontSize: "1.1rem",
+    // padding: theme.spacing(2, 4),
     minHeight: "56px",
   },
   [theme.breakpoints.down("sm")]: {
@@ -684,7 +684,7 @@ export default function AwardDetail({
             </TrophyContainer>
 
             <InfoCard>
-              <YearText variant="h6">{claimAwardData?.awards_by_pk?.order.year || "--"}</YearText>
+              <YearText variant="h6">{claimAwardData?.awards_by_pk?.order?.year || "--"}</YearText>
 
               <TitleText variant="h6">{claimAwardData?.awards_by_pk?.name}</TitleText>
 
