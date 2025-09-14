@@ -1,6 +1,6 @@
 import { ChangeEvent, Fragment, useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import { Button } from "@mui/material";
+import { Box, Button } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import CancelIcon from "@mui/icons-material/Cancel";
 
@@ -74,7 +74,7 @@ const UploadImages = ({
 
   return (
     <Fragment>
-      <div className="upload-images data--flex">
+      <Box className="upload-images data--flex">
         {imagesList.map((file, index: number) => (
           <div key={index} className="upload-images__item-preview position-relative mr-5">
             <img
@@ -115,7 +115,16 @@ const UploadImages = ({
             <AddIcon />
             <input
               multiple={multiple}
-              style={{ width: "80px", height: "80px", position: "absolute", top: 0, left: 0, opacity: 0 }}
+              // style={{ width: "80px", height: "80px", position: "absolute", top: 0, left: 0, opacity: 0 }}
+              style={{
+                width: "80px",
+                height: "80px",
+                position: "absolute",
+                top: 0,
+                left: 0,
+                opacity: 0,
+                cursor: "pointer",
+              }}
               id="lead-image-input"
               type="file"
               accept="image/png, image/gif, image/jpeg"
@@ -123,7 +132,7 @@ const UploadImages = ({
             />
           </Button>
         )}
-      </div>
+      </Box>
     </Fragment>
   );
 };

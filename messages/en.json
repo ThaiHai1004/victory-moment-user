@@ -92,6 +92,11 @@
     "desc": "Default notification"
   },
   "CornerPage": {
-    "title": "My Corner"
+    "title": "My Corner",
+    "title_other": "'s Conner",
+    "empty_text": "Let’s unlock your first achievement!"
+  },
+  "AwardCongratulationsPage": {
+    "share_your_feelings": "Share your feelings...✍️"
   }
 }

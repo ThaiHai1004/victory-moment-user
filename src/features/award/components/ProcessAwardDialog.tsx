@@ -1,7 +1,7 @@
 "use client";
 
 import NxModal from "@/components/common/NxModal";
-import { COLOR_BLACK } from "@/utils/theme";
+import theme, { COLOR_BLACK } from "@/utils/theme";
 import { Box, Button, DialogActions, Typography } from "@mui/material";
 import { useTranslations } from "next-intl";
 
@@ -29,6 +29,9 @@ export default function ProcessAwardDialog({ open, onLater, onConfirm, onClose }
           width: "100%",
           padding: "16px",
           gap: "16px",
+          [theme.breakpoints.down("sm")]: {
+            padding: "24px",
+          },
         },
       }}
       contentSx={{
@@ -51,7 +54,7 @@ export default function ProcessAwardDialog({ open, onLater, onConfirm, onClose }
                 px: 8,
               },
               "@media (max-width:600px)": {
-                px: 8.7,
+                // px: 8.7,
               },
               // px: 10.5,
               width: "100%",

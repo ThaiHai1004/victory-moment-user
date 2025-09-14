@@ -12,7 +12,7 @@ import useError from "@/hooks/useError";
 import useUploadMultipleFiles from "@/hooks/useUploadFiles";
 import { RootState } from "@/store/store";
 import { ROUTER_HOME } from "@/types/models/path";
-import { COLOR_BLACK, COLOR_ICON_LAYOUT, COLOR_PRIMARY, COLOR_WHITE } from "@/utils/theme";
+import theme, { COLOR_BLACK, COLOR_ICON_LAYOUT, COLOR_PRIMARY, COLOR_WHITE } from "@/utils/theme";
 import { EmojiEvents as TrophyIcon } from "@mui/icons-material";
 import { alpha, Box, Button, Container, Paper, styled, Theme, Typography, } from "@mui/material";
 import { useTranslations } from "next-intl";
@@ -40,6 +40,7 @@ const MainContainer = styled("div")(({ theme }: { theme: Theme }) => ({
     ".ql-toolbar.ql-snow": {
       border: "none !important",
     },
+    padding: theme.spacing(4, 0),
   },
 }));
 
@@ -69,7 +70,7 @@ const SkipButton = styled(NxButton)(({ theme }: { theme: Theme }) => ({
   borderRadius: "24px",
   fontSize: "20px",
   backgroundColor: COLOR_WHITE,
-  color: COLOR_ICON_LAYOUT,
+  color: "#1B2A33",
   backdropFilter: "blur(10px)",
   border: `1px solid #E0E2E5`,
   transition: "all 0.3s ease",
@@ -79,10 +80,12 @@ const SkipButton = styled(NxButton)(({ theme }: { theme: Theme }) => ({
     transform: "scale(1.05)",
   },
   [theme.breakpoints.down("sm")]: {
-    top: 16,
-    right: 16,
-    width: 90,
-    height: 40,
+    width: 29,
+    height: 20,
+    padding: "14px 16px",
+    fontSize: "14px",
+    lineHeight: "20px",
+    fontWeight: 500,
   },
 }));
 
@@ -92,17 +95,17 @@ const GlassCard = styled(Paper)(({ theme }: { theme: Theme }) => ({
   backgroundColor: "#FFFFFF",
   backdropFilter: "blur(3px)",
   border: `1px solid #E0E2E5`,
-  borderRadius: "32px",
+  borderRadius: "16px",
   overflow: "hidden",
   position: "relative",
-  boxShadow: `0px 2px 8px 0px #0000000A`,
+  // boxShadow: `0px 2px 8px 0px #0000000A`,
+  boxShadow: "0px 8px 16px 0px #00000005",
   [theme.breakpoints.down("md")]: {
     borderRadius: "24px",
   },
   [theme.breakpoints.down("sm")]: {
-    borderRadius: "16px",
-    margin: theme.spacing(1),
-    marginBottom: "24px !important",
+    borderRadius: "12px",
+    margin: "16px 16px",
   },
 }));
 
@@ -112,7 +115,7 @@ const TrophyContainer = styled("div")(({ theme }: { theme: Theme }) => ({
   justifyContent: "center",
   marginBottom: theme.spacing(6),
   [theme.breakpoints.down("sm")]: {
-    marginBottom: theme.spacing(4),
+    marginBottom: theme.spacing(1.5),
   },
 }));
 
@@ -148,8 +151,8 @@ const GoldenRing = styled(Paper)(({ theme }: { theme: Theme }) => ({
     height: 172,
   },
   [theme.breakpoints.down("sm")]: {
-    width: 132,
-    height: 132,
+    width: 170,
+    height: 170,
     "&::before": {
       inset: 8,
     },
@@ -189,8 +192,8 @@ const TrophyImageBox = styled("div")(({ theme }: { theme: Theme }) => ({
     height: 180,
   },
   [theme.breakpoints.down("sm")]: {
-    width: "160px !important",
-    height: "160px !important",
+    width: 180,
+    height: 180,
   },
 }));
 const ImageCup = styled(Image)(({ theme }: { theme: Theme }) => ({
@@ -206,9 +209,9 @@ const ImageCup = styled(Image)(({ theme }: { theme: Theme }) => ({
     maxHeight: "60%",
   },
   [theme.breakpoints.down("sm")]: {
-    height: "50%",
-    maxWidth: "50%",
-    maxHeight: "50%",
+    height: "65%",
+    maxWidth: "65%",
+    maxHeight: "65%",
   },
 }));
 
@@ -221,7 +224,7 @@ export default function CongratulationsPage() {
   const [loading, setLoading] = useState<boolean>(false);
   const claimedAward = useSelector((state: RootState) => state.award.claimedAward);
   const router = useRouter();
-  const [editorContent, setEditorContent] = useState<string>("<p>Chào mừng bạn!</p>");
+  const [editorContent, setEditorContent] = useState<string>("");
   const [images, setImages] = useState<(File | string)[]>([]);
 
   const [createPostMutation] = useCreatePostMutation();
@@ -312,9 +315,12 @@ export default function CongratulationsPage() {
       {isPreview ? (
         <Box
           sx={{
-            width: "1300px",
-            marginLeft: "auto",
-            marginRight: "auto",
+            maxWidth: "1300px",
+            margin: "0 auto",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
             "@media (max-width:390px)": {
               width: "100%",
             },
@@ -337,14 +343,20 @@ export default function CongratulationsPage() {
               sx={{
                 borderRadius: "50px",
                 textTransform: "none",
-                "@media (max-width:390px)": {
-                  px: 9.2,
-                },
-                "@media (max-width:600px)": {
-                  px: 9.2,
-                },
-                px: 10.5,
+                // "@media (max-width:390px)": {
+                //   px: 9.2,
+                // },
+                // "@media (max-width:600px)": {
+                //   px: 9.2,
+                // },
+                px: 7,
+                py: "14px",
+                fontSize: "16px",
+                lineHeight: "24px",
                 fontWeight: 600,
+                // [theme.breakpoints.up("md")]: {
+                //   px: "24px"
+                // },   
               }}
               onClick={handleEdit}
             >
@@ -357,24 +369,30 @@ export default function CongratulationsPage() {
               sx={{
                 borderRadius: "50px",
                 textTransform: "none",
-                "@media (max-width:390px)": {
-                  px: 9.2,
-                  marginRight: "6px",
-                },
-                "@media (max-width:600px)": {
-                  px: 9.2,
-                  marginRight: "6px",
-                },
-                px: 10.5,
+                // "@media (max-width:390px)": {
+                //   px: 9.2,
+                //   marginRight: "6px",
+                // },
+                // "@media (max-width:600px)": {
+                //   px: 9.2,
+                //   marginRight: "6px",
+                // },
+                px: 7,
+                py: "14px",
                 fontWeight: 600,
+                fontSize: "16px",
+                lineHeight: "24px",
                 backgroundColor: COLOR_PRIMARY,
+                // [theme.breakpoints.down("md")]: {
+                //   px: "16px"
+                // },
               }}
               onClick={handlePost}
             >
               {t("post")}
             </Button>
           </PostPreviewActions>
-        </Box>
+        </Box >
       ) : (
         <MainContainer>
           <SkipButton
@@ -445,7 +463,7 @@ export default function CongratulationsPage() {
               </TrophyContainer>
 
               {/* Title */}
-              <Typography sx={{ fontSize: "32px", fontWeight: "600", lineHeight: "40px" }} gutterBottom>
+              <Typography sx={{ fontSize: "32px", fontWeight: "600", lineHeight: "40px", marginBottom: "4px" }} gutterBottom>
                 Congratulations
               </Typography>
               <Typography sx={{ fontSize: "14px", fontWeight: "400", lineHeight: "24px", color: COLOR_BLACK }} gutterBottom>
@@ -453,8 +471,10 @@ export default function CongratulationsPage() {
               </Typography>
 
               <GlassCard elevation={0} >
-                <NxEditor initialContent={editorContent} onChange={handleContentChange} isCustomerBg={true} />
-                <Box sx={{ padding: "10px 14px" }}>
+                <div style={{ textAlign: "left" }}>
+                  <NxEditor key={`editor-${id}`} initialContent={editorContent} onChange={handleContentChange} isCustomerBg={true} isAward={true} />
+                </div>
+                <Box sx={{ padding: "10px 14px", [theme.breakpoints.down("sm")]: { padding: "4px 14px" } }}>
                   <UploadImages
                     values={images}
                     onChange={(values: (File | string)[]) => {
@@ -470,25 +490,44 @@ export default function CongratulationsPage() {
                     justifyContent: "space-between",
                     gap: 2,
                     mt: 4,
-                    mb: 1,
-                    padding: "10px 14px",
+                    // mb: 1,
+                    // padding: "10px 14px",
+                    padding: "16px",
+                    borderTop: `1px solid #F4F5F6`,
+                    [theme.breakpoints.down("sm")]: {
+                      padding: "10px",
+                    },
+                    paddingBottom: "20px",
+                    marginTop: 1
                   }}
                 >
                   <Button
                     variant="outlined"
-                    startIcon={<Image src="/images/AI_Chatbot.svg" alt="AI Chatbot" width={20} height={20} />}
+                    startIcon={<Image src="/images/AI_Chatbot.svg" alt="AI Chatbot" width={24} height={22} />}
                     sx={{
+                      background: "linear-gradient(90deg, #C2DBF3 0%, #F5F9FF 106.63%) !important",
                       borderRadius: "50px",
                       textTransform: "none",
-                      "@media (max-width:390px)": {
-                        paddingLeft: "24px !important",
-                        paddingRight: "24px !important",
-                      },
+                      // "@media (max-width:390px)": {
+                      //   paddingLeft: "24px !important",
+                      //   paddingRight: "24px !important",
+                      // },
                       "@media (max-width:600px)": {
                         px: 5,
                       },
-                      px: 10.5,
-                      fontWeight: 500,
+                      // px: 10.5,
+                      py: 1.5,
+                      px: 2.5,
+                      fontWeight: 400,
+                      display: "flex",
+                      alignItems: "center",
+                      border: "1px solid #F4F5F6 !important",
+                      color: COLOR_BLACK,
+                      fontSize: "14px",
+                      lineHeight: "24px",
+                      [theme.breakpoints.down("sm")]: {
+                        padding: "4px 10px",
+                      },
                     }}
                   >
                     Rewrite with AI
@@ -498,15 +537,21 @@ export default function CongratulationsPage() {
                     sx={{
                       borderRadius: "50px",
                       textTransform: "none",
-                      "@media (max-width:390px)": {
-                        px: 1,
-                      },
+                      // "@media (max-width:390px)": {
+                      //   px: 1,
+                      // },
                       "@media (max-width:600px)": {
                         px: 5,
                       },
-                      px: 10.5,
+                      // px: 10.5,
+                      p: "8px 24px",
                       fontWeight: 600,
                       backgroundColor: COLOR_PRIMARY,
+                      fontSize: "14px",
+                      lineHeight: "20px",
+                      [theme.breakpoints.down("sm")]: {
+                        padding: "4px 10px",
+                      },
                     }}
                     onClick={handlePreview}
                   >
@@ -517,7 +562,8 @@ export default function CongratulationsPage() {
             </Container>
           </StyledContainer>
         </MainContainer>
-      )}
+      )
+      }
     </>
   );
 }

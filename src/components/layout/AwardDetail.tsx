@@ -12,7 +12,7 @@ import useError from "@/hooks/useError";
 import useUploadMultipleFiles from "@/hooks/useUploadFiles";
 import { ROUTER_HOME } from "@/types/models/path";
 import { COLOR_BLACK, COLOR_ICON_LAYOUT, COLOR_WHITE } from "@/utils/theme";
-import { Close as CloseIcon, EmojiEvents as TrophyIcon } from "@mui/icons-material";
+import { Close as CloseIcon, EmojiEvents as TrophyIcon, Widgets } from "@mui/icons-material";
 import {
   alpha,
   Button,
@@ -184,6 +184,7 @@ const TrophyContainer = styled("div")(({ theme }: { theme: Theme }) => ({
   marginBottom: theme.spacing(8),
   [theme.breakpoints.down("sm")]: {
     marginBottom: theme.spacing(4),
+    maxWidth: "327px",
   },
 }));
 
@@ -219,8 +220,8 @@ const GoldenRing = styled(Paper)(({ theme }: { theme: Theme }) => ({
     height: 280,
   },
   [theme.breakpoints.down("sm")]: {
-    width: 240,
-    height: 240,
+    width: 320,
+    height: 320,
     "&::before": {
       inset: 8,
     },
@@ -248,7 +249,7 @@ const TrophyImageBox = styled("div")(({ theme }: { theme: Theme }) => ({
   position: "absolute", // Thay đổi từ relative thành absolute
   top: "50%",
   left: "50%",
-  transform: "translate(-50%, -50%)", 
+  transform: "translate(-50%, -50%)",
   zIndex: 1,
   width: 312,
   height: 312,
@@ -260,8 +261,8 @@ const TrophyImageBox = styled("div")(({ theme }: { theme: Theme }) => ({
     height: 180,
   },
   [theme.breakpoints.down("sm")]: {
-    width: "160px !important",
-    height: "160px !important",
+    width: "270px !important",
+    height: "270px !important",
   },
 }));
 
@@ -278,7 +279,7 @@ const TrophyImageBox = styled("div")(({ theme }: { theme: Theme }) => ({
 //   },
 // }));
 const ImageCup = styled(Image)(({ theme }: { theme: Theme }) => ({
-  width: "auto", 
+  width: "auto",
   height: "75%",
   maxWidth: "70%",
   maxHeight: "75%",
@@ -289,9 +290,12 @@ const ImageCup = styled(Image)(({ theme }: { theme: Theme }) => ({
     maxHeight: "65%",
   },
   [theme.breakpoints.down("sm")]: {
-    height: "60%",
-    maxWidth: "60%", 
-    maxHeight: "60%",
+    // height: "60%",
+    // maxWidth: "60%", 
+    // maxHeight: "60%",
+    height: "75%",
+    maxWidth: "70%",
+    maxHeight: "75%",
   },
 }));
 
@@ -306,8 +310,8 @@ const ImageCup = styled(Image)(({ theme }: { theme: Theme }) => ({
 // }));
 const InfoCard = styled("div")(({ theme }: { theme: Theme }) => ({
   borderRadius: "16px",
-  maxWidth: "388px",
   width: "100%",
+  maxWidth: "388px",
   backgroundColor: "rgba(255, 255, 255, 0.6)",
   border: "1px solid rgba(255, 255, 255, 1)",
   boxShadow: " 0px 2px 8px 0px #0000000A",
@@ -316,8 +320,12 @@ const InfoCard = styled("div")(({ theme }: { theme: Theme }) => ({
   alignItems: "center",
   justifyContent: "center",
   gap: "12px",
-  padding: "32px 0px",
+  padding: "32px 20px",
   marginBottom: theme.spacing(5),
+  [theme.breakpoints.down("sm")]: {
+    maxWidth: "327px",
+    padding: "16px 0px",
+  },
 }));
 
 
@@ -353,9 +361,9 @@ const YearText = styled(Typography)(({ theme }: { theme: Theme }) => ({
   fontSize: "14px",
   lineHeight: "20px",
   textAlign: "center",
-  [theme.breakpoints.down("sm")]: {
-    fontSize: "1.2rem",
-  },
+  // [theme.breakpoints.down("sm")]: {
+  //   fontSize: "1.2rem",
+  // },
 }));
 
 // const TitleText = styled(Typography)(({ theme }: { theme: Theme }) => ({
@@ -378,15 +386,12 @@ const TitleText = styled(Typography)(({ theme }: { theme: Theme }) => ({
   fontWeight: "700",
   fontSize: "20px",
   lineHeight: "28px",
-  textAlign: "center", 
+  textAlign: "center",
+  fontFamily: "'Inter', sans-serif",
   // marginBottom: theme.spacing(3),
   width: "100%",
-  [theme.breakpoints.down("md")]: {
-    fontSize: "2rem",
-  },
   [theme.breakpoints.down("sm")]: {
-    fontSize: "1.5rem",
-    marginBottom: theme.spacing(2),
+    width: "85%",
   },
 }));
 
@@ -403,9 +408,9 @@ const StatusBox = styled("div")(({ theme }: { theme: Theme }) => ({
   alignItems: "center",
   justifyContent: "center",
   width: "100%",
-  [theme.breakpoints.down("sm")]: {
-    marginBottom: theme.spacing(4),
-  },
+  // [theme.breakpoints.down("sm")]: {
+  //   marginBottom: theme.spacing(4),
+  // },
 }));
 
 const StatusText = styled(Typography)(({ theme }: { theme: Theme }) => ({
@@ -419,7 +424,8 @@ const StatusText = styled(Typography)(({ theme }: { theme: Theme }) => ({
 }));
 
 const ClaimButton = styled(Button)(({ theme }: { theme: Theme }) => ({
-  background: "linear-gradient(135deg, #dc004e 0%, #b8003d 100%)",
+  // background: "linear-gradient(135deg, #dc004e 0%, #b8003d 100%)",
+  background: "#BB2649",
   color: "white",
   fontWeight: "600",
   fontSize: "16px",
@@ -450,10 +456,9 @@ const ClaimButton = styled(Button)(({ theme }: { theme: Theme }) => ({
     minHeight: "56px",
   },
   [theme.breakpoints.down("sm")]: {
-    fontSize: "1rem",
-    padding: theme.spacing(2, 3),
-    minHeight: "52px",
-    borderRadius: "99px",
+    padding: "14px 12px",
+    minHeight: "40px",
+    maxWidth: "327px",
   },
 }));
 
@@ -590,7 +595,7 @@ export default function AwardDetail({
                 <TrophyImageBox>
                   {claimAwardData?.awards_by_pk?.imageUrl && !imageError ? (
                     <ImageCup
-                      src={claimAwardData?.awards_by_pk?.imageUrl ?? "/images/cup.png"}
+                      src={claimAwardData?.awards_by_pk?.imageUrl ?? "/images/bg_removal.svg"}
                       alt="Trophy"
                       width={200}
                       height={200}
@@ -602,12 +607,23 @@ export default function AwardDetail({
                       priority
                     />
                   ) : (
-                    <TrophyIcon
-                      sx={{
-                        fontSize: { xs: 100, sm: 120, md: 140 },
-                        color: "#ffd700",
+                    // <TrophyIcon
+                    //   sx={{
+                    //     fontSize: { xs: 100, sm: 120, md: 140 },
+                    //     color: "#ffd700",
+                    //     filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
+                    //   }}
+                    // />
+                    <ImageCup
+                      src={claimAwardData?.awards_by_pk?.imageUrl ?? "/images/bg_removal.svg"}
+                      alt="Trophy"
+                      width={200}
+                      height={200}
+                      style={{
+                        objectFit: "contain",
                         filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
                       }}
+                      priority
                     />
                   )}
                 </TrophyImageBox>
