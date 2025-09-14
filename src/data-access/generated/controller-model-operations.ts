@@ -107,6 +107,70 @@ export const GetAwardDetailDocument = gql`
 }
     `;
 export type GetAwardDetailQueryResult = Apollo.QueryResult<gqlTypes.GetAwardDetailQuery, gqlTypes.GetAwardDetailQueryVariables>;
+export const GetAwardByPkDocument = gql`
+    query GetAwardByPk($id: uuid!) {
+  awards_by_pk(id: $id) {
+    id
+    name
+    imageUrl
+    receiverName
+    status
+    createdAt
+    updatedAt
+    createdBy
+    updatedBy
+    fileName
+    createdUser {
+      name
+    }
+    updatedUser {
+      name
+    }
+    receivers {
+      createdAt
+      claimStatusId
+      claimStatus {
+        id
+        name
+      }
+      receiverId
+      receiver {
+        id
+        displayName
+        avatarUrl
+      }
+    }
+    order {
+      code
+      customerName
+      year
+    }
+    posts {
+      id
+      award {
+        name
+        imageUrl
+      }
+      userId
+      user {
+        firstName
+        lastName
+        displayName
+        avatarUrl
+      }
+      caption
+      updatedAt
+      media {
+        name
+        url
+        size
+        mimeType
+      }
+    }
+  }
+}
+    `;
+export type GetAwardByPkQueryResult = Apollo.QueryResult<gqlTypes.GetAwardByPkQuery, gqlTypes.GetAwardByPkQueryVariables>;
 export const RequestClaimAwardDocument = gql`
     mutation RequestClaimAward($form: RequestClaimAwardInput!) {
   requestClaimAward(form: $form) {
@@ -117,6 +181,16 @@ export const RequestClaimAwardDocument = gql`
 export type RequestClaimAwardMutationFn = Apollo.MutationFunction<gqlTypes.RequestClaimAwardMutation, gqlTypes.RequestClaimAwardMutationVariables>;
 export type RequestClaimAwardMutationResult = Apollo.MutationResult<gqlTypes.RequestClaimAwardMutation>;
 export type RequestClaimAwardMutationOptions = Apollo.BaseMutationOptions<gqlTypes.RequestClaimAwardMutation, gqlTypes.RequestClaimAwardMutationVariables>;
+export const ClaimAwardDocument = gql`
+    mutation ClaimAward($form: ClaimAwardInput!) {
+  claimAward(form: $form) {
+    message
+  }
+}
+    `;
+export type ClaimAwardMutationFn = Apollo.MutationFunction<gqlTypes.ClaimAwardMutation, gqlTypes.ClaimAwardMutationVariables>;
+export type ClaimAwardMutationResult = Apollo.MutationResult<gqlTypes.ClaimAwardMutation>;
+export type ClaimAwardMutationOptions = Apollo.BaseMutationOptions<gqlTypes.ClaimAwardMutation, gqlTypes.ClaimAwardMutationVariables>;
 export const GetAwardDetailForCheckDocument = gql`
     query GetAwardDetailForCheck($id: uuid!) {
   awards_by_pk(id: $id) {

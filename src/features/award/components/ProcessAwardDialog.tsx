@@ -7,12 +7,13 @@ import { useTranslations } from "next-intl";
 
 interface ProcessAwardProps {
   open: boolean;
+  loading: boolean;
   onLater: () => void;
   onConfirm: () => void;
   onClose: () => void;
 }
 
-export default function ProcessAwardDialog({ open, onLater, onConfirm, onClose }: ProcessAwardProps) {
+export default function ProcessAwardDialog({ open, loading, onLater, onConfirm, onClose }: ProcessAwardProps) {
   const t = useTranslations("common");
 
   return (
@@ -36,8 +37,9 @@ export default function ProcessAwardDialog({ open, onLater, onConfirm, onClose }
         textAlign: "center",
       }}
       childrenAction={
-        <DialogActions sx={{ justifyContent: "center", gap: 2, pt: 2}}>
+        <DialogActions sx={{ justifyContent: "center", gap: 2, pt: 2 }}>
           <Button
+            loading={loading}
             variant="outlined"
             sx={{
               height: 48,
@@ -56,7 +58,7 @@ export default function ProcessAwardDialog({ open, onLater, onConfirm, onClose }
               // px: 10.5,
               width: "100%",
               fontWeight: 600,
-               "&:hover": {
+              "&:hover": {
                 backgroundColor: "#fafafa",
                 borderColor: "rgba(0,0,0,0.16)",
               },
@@ -66,6 +68,7 @@ export default function ProcessAwardDialog({ open, onLater, onConfirm, onClose }
             {t("later")}
           </Button>
           <Button
+            loading={loading}
             sx={{
               height: 48,
               width: "100%",
@@ -75,7 +78,7 @@ export default function ProcessAwardDialog({ open, onLater, onConfirm, onClose }
               fontWeight: "bold",
               textTransform: "none",
               borderRadius: "99px",
-             
+
               "@media (max-width:390px)": {
                 padding: "10px 0px",
               },
@@ -94,16 +97,19 @@ export default function ProcessAwardDialog({ open, onLater, onConfirm, onClose }
       }
     >
       <Box>
-      <Box sx={{ my: 1, textAlign: "center" }}>
-        <img src="/icons/verify.svg" width={60} height={60} className="verify-img" alt="icon-verify" />
-        <Typography variant="h5" sx={{ mt: 1, fontWeight: 600, fontSize: "20px", lineHeight: "28px", color: COLOR_BLACK }}>
-          {t("success")}!
+        <Box sx={{ my: 1, textAlign: "center" }}>
+          <img src="/icons/verify.svg" width={60} height={60} className="verify-img" alt="icon-verify" />
+          <Typography
+            variant="h5"
+            sx={{ mt: 1, fontWeight: 600, fontSize: "20px", lineHeight: "28px", color: COLOR_BLACK }}
+          >
+            {t("success")}!
+          </Typography>
+        </Box>
+        <Typography variant="subtitle2" sx={{ textAlign: "center", color: COLOR_BLACK }}>
+          {t("progress_verify_label")}
         </Typography>
       </Box>
-      <Typography variant="subtitle2" sx={{textAlign: "center", color: COLOR_BLACK }}>
-        {t("progress_verify_label")}
-        </Typography>
-        </Box> 
     </NxModal>
   );
 }

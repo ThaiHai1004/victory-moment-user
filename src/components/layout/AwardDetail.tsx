@@ -4,17 +4,23 @@ import { GetAwardDetailQuery, RequestClaimAwardInput } from "@/data-access/gener
 import awardSlice from "@/features/award/awardSlice";
 import ProcessAwardDialog from "@/features/award/components/ProcessAwardDialog";
 import VerifyAwardDialog from "@/features/award/components/VerifyAwardDialog";
-import { useRequestClaimAwardMutation } from "@/features/award/hooks/model";
-import { useClaimAward } from "@/features/award/hooks/useClaimAward";
+import {
+  useClaimAwardMutation,
+  useGetAwardByPkQuery,
+  useRequestClaimAwardMutation,
+} from "@/features/award/hooks/model";
 import { useGeneratedSignedUrlMutation } from "@/features/settings/hooks/model";
 import { withMutation } from "@/graphql/graphql-utils";
 import useError from "@/hooks/useError";
 import useUploadMultipleFiles from "@/hooks/useUploadFiles";
+import { RootState } from "@/store/store";
+import { ClaimStatus } from "@/types/models/claim";
 import { ROUTER_HOME } from "@/types/models/path";
 import { COLOR_BLACK, COLOR_ICON_LAYOUT, COLOR_WHITE } from "@/utils/theme";
 import { Close as CloseIcon, EmojiEvents as TrophyIcon } from "@mui/icons-material";
 import {
   alpha,
+  Box,
   Button,
   Chip,
   CircularProgress,
@@ -23,6 +29,7 @@ import {
   Paper,
   styled,
   Theme,
+  Tooltip,
   Typography,
   useMediaQuery,
   useTheme,
@@ -31,7 +38,7 @@ import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 
 // Define interface for rewardData prop
@@ -157,7 +164,6 @@ const ContentBox = styled("div")(({ theme }: { theme: Theme }) => ({
   },
 }));
 
-
 const ClaimChip = styled(Chip)(({ theme }: { theme: Theme }) => ({
   marginBottom: theme.spacing(4),
   background: "linear-gradient(135deg, #ffd700 0%, #ffb700 100%)",
@@ -248,7 +254,7 @@ const TrophyImageBox = styled("div")(({ theme }: { theme: Theme }) => ({
   position: "absolute", // Thay đổi từ relative thành absolute
   top: "50%",
   left: "50%",
-  transform: "translate(-50%, -50%)", 
+  transform: "translate(-50%, -50%)",
   zIndex: 1,
   width: 312,
   height: 312,
@@ -278,7 +284,7 @@ const TrophyImageBox = styled("div")(({ theme }: { theme: Theme }) => ({
 //   },
 // }));
 const ImageCup = styled(Image)(({ theme }: { theme: Theme }) => ({
-  width: "auto", 
+  width: "auto",
   height: "75%",
   maxWidth: "70%",
   maxHeight: "75%",
@@ -290,7 +296,7 @@ const ImageCup = styled(Image)(({ theme }: { theme: Theme }) => ({
   },
   [theme.breakpoints.down("sm")]: {
     height: "60%",
-    maxWidth: "60%", 
+    maxWidth: "60%",
     maxHeight: "60%",
   },
 }));
@@ -319,7 +325,6 @@ const InfoCard = styled("div")(({ theme }: { theme: Theme }) => ({
   padding: "32px 0px",
   marginBottom: theme.spacing(5),
 }));
-
 
 // const YearText = styled(Typography)(({ theme }: { theme: Theme }) => ({
 //   color: "#bb2649",
@@ -378,7 +383,7 @@ const TitleText = styled(Typography)(({ theme }: { theme: Theme }) => ({
   fontWeight: "700",
   fontSize: "20px",
   lineHeight: "28px",
-  textAlign: "center", 
+  textAlign: "center",
   // marginBottom: theme.spacing(3),
   width: "100%",
   [theme.breakpoints.down("md")]: {
@@ -398,7 +403,7 @@ const TitleText = styled(Typography)(({ theme }: { theme: Theme }) => ({
 //     marginBottom: theme.spacing(4),
 //   },
 // }));
-const StatusBox = styled("div")(({ theme }: { theme: Theme }) => ({
+const StatusBox = styled(Box)(({ theme }: { theme: Theme }) => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
@@ -416,6 +421,21 @@ const StatusText = styled(Typography)(({ theme }: { theme: Theme }) => ({
   [theme.breakpoints.down("sm")]: {
     fontSize: "1rem",
   },
+}));
+
+const StatusMultipleBox = styled(Box)(({ theme }: { theme: Theme }) => ({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  gap: 8,
+  [theme.breakpoints.down("sm")]: {},
+}));
+
+const StatusMultipleText = styled(Typography)(({ theme }: { theme: Theme }) => ({
+  color: "#141718",
+  fontWeight: 600,
+  fontSize: "16px",
+  [theme.breakpoints.down("sm")]: {},
 }));
 
 const ClaimButton = styled(Button)(({ theme }: { theme: Theme }) => ({
@@ -469,6 +489,7 @@ export default function AwardDetail({
 }: AwardDetailProps) {
   const t = useTranslations("common");
   const theme = useTheme();
+  const profile = useSelector((state: RootState) => state.authUser.current);
   const currentLocale = useLocale();
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [imageError, setImageError] = useState<boolean>(false);
@@ -477,12 +498,27 @@ export default function AwardDetail({
   const router = useRouter();
   const dispatch = useDispatch();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const [isClaimed, setIsClaimed] = useState<boolean>(false);
 
-  const { data: claimAwardData } = useClaimAward({
-    awardId: id,
+  // const { data: claimAwardData } = useClaimAward({
+  //   awardId: id,
+  // });
+
+  const { data: claimAwardData } = useGetAwardByPkQuery({
+    variables: {
+      id,
+    },
+    fetchPolicy: "cache-and-network",
+    onCompleted(result) {
+      const idsClaimed = (result.awards_by_pk?.receivers || []).map((it) => it.receiverId);
+      if (idsClaimed.includes(profile?.id || "")) {
+        setIsClaimed(true);
+      }
+    },
   });
 
-  const [requestClaimAwardMutation, { loading: requestClaimAwardMutationLoading }] = useRequestClaimAwardMutation();
+  const [requestClaimAwardMutation] = useRequestClaimAwardMutation();
+  const [claimAwardMutation, { loading: claimAwardMutationLoading }] = useClaimAwardMutation();
   const [generatedSignedUrl] = useGeneratedSignedUrlMutation();
   const { uploadFiles } = useUploadMultipleFiles();
   const { catchError, getGraphQLErrorMessage } = useError();
@@ -507,9 +543,22 @@ export default function AwardDetail({
     router.push(ROUTER_HOME);
   };
 
-  const handleLater = () => {
-    setIsShowVerifyDialog(false);
-    router.push(`/award/${id}/award-congratulations`);
+  const handleLater = async () => {
+    await withMutation(claimAwardMutation)({
+      variables: {
+        form: {
+          awardId: id,
+        },
+      },
+    })
+      .then(async (result) => {
+        toast.success(result.claimAward.message);
+        setIsShowVerifyDialog(false);
+        router.push(`/award/${id}/award-congratulations`);
+      })
+      .catch((err) => {
+        toast.error(getGraphQLErrorMessage(err));
+      });
   };
 
   const handleRequestClaimAward = async (data: {
@@ -518,6 +567,7 @@ export default function AwardDetail({
     phone: string;
     photos: File[];
   }) => {
+    setIsLoading(true);
     const form: RequestClaimAwardInput = {
       awardId: id,
       firstName: data.firstName,
@@ -548,6 +598,7 @@ export default function AwardDetail({
           return uploadFiles(download_url!, [selectedImage as File])
             .then(() => download_url)
             .catch((err) => {
+              setIsLoading(false);
               toast.error(catchError(err));
 
               return;
@@ -569,10 +620,12 @@ export default function AwardDetail({
               },
             },
           });
+          setIsLoading(false);
           dispatch(awardSlice.actions.setAward(claimAwardData as GetAwardDetailQuery));
           router.push(`/award/${id}/award-congratulations`);
         } catch (err) {
           toast.error(getGraphQLErrorMessage(err as any));
+          setIsLoading(false);
         }
       }
     }
@@ -615,18 +668,78 @@ export default function AwardDetail({
             </TrophyContainer>
 
             <InfoCard>
-              <YearText variant="h6">{"2025"}</YearText>
+              <YearText variant="h6">{claimAwardData?.awards_by_pk?.order.year || "--"}</YearText>
 
-              <TitleText variant="h3">{claimAwardData?.awards_by_pk?.name}</TitleText>
+              <TitleText variant="h6">{claimAwardData?.awards_by_pk?.name}</TitleText>
 
-              <StatusBox>
-                <img src="/icons/clock.svg" width={24} height={24} className="avatar-img" alt="icon-clock" />
-                <StatusText>{getClaimStatus}</StatusText>
-              </StatusBox>
+              {Boolean(claimAwardData?.awards_by_pk?.receivers?.length) && (
+                <Typography
+                  variant="subtitle2"
+                  sx={{
+                    textAlign: "center",
+                    fontSize: "14px",
+                    fontWeight: "400",
+                    color: "#4E5466",
+                    marginTop: "4px",
+                    "@media (max-width:390px)": {
+                      marginTop: "2px",
+                    },
+                    "@media (max-width:600px)": {
+                      marginTop: "-2px",
+                    },
+                  }}
+                >
+                  Claimed by
+                </Typography>
+              )}
+
+              {claimAwardData?.awards_by_pk?.receivers?.length ? (
+                claimAwardData?.awards_by_pk?.receivers.map((item, index) => (
+                  <StatusMultipleBox key={`claim_${index}`}>
+                    <img
+                      src={`${
+                        Boolean(item?.receiver?.avatarUrl) ? item?.receiver?.avatarUrl : "/images/avatar-default.png"
+                      }`}
+                      width={24}
+                      height={24}
+                      style={{ borderRadius: "50%" }}
+                      alt="avatar-default"
+                    />
+                    <StatusMultipleText>{item?.receiver?.displayName}</StatusMultipleText>
+                    <Tooltip title={getClaimStatus} placement="top">
+                      {item?.claimStatusId === ClaimStatus.Verified ? (
+                        <img src="/icons/claimed.svg" width={22} height={22} className="avatar-img" alt="icon-verify" />
+                      ) : (
+                        <img
+                          src="/icons/unclaimed.svg"
+                          width={22}
+                          height={22}
+                          className="avatar-img"
+                          alt="icon-un-verify"
+                        />
+                      )}
+                    </Tooltip>
+                  </StatusMultipleBox>
+                ))
+              ) : (
+                <StatusBox>
+                  <img src="/icons/clock.svg" width={24} height={24} className="avatar-img" alt="icon-clock" />
+                  <StatusText>{t("unclaimed")}</StatusText>
+                </StatusBox>
+              )}
             </InfoCard>
 
-            <ClaimButton variant="contained" fullWidth onClick={handleProcess} disabled={isLoading}>
-              {isLoading ? <CircularProgress size={28} sx={{ color: "white" }} /> : "Claim reward"}
+            <ClaimButton
+              variant="contained"
+              fullWidth
+              onClick={handleProcess}
+              disabled={isLoading || isClaimed || claimAwardMutationLoading}
+            >
+              {isLoading || claimAwardMutationLoading ? (
+                <CircularProgress size={28} sx={{ color: "white" }} />
+              ) : (
+                "Claim reward"
+              )}
             </ClaimButton>
           </ContentBox>
         </GlassCard>
@@ -642,6 +755,7 @@ export default function AwardDetail({
           onClose={() => {
             setIsShowProcessDialog(false);
           }}
+          loading={claimAwardMutationLoading}
         />
       </StyledContainer>
     </MainContainer>

@@ -116,9 +116,11 @@ export default function Corner() {
           {data?.awards?.length ? (
             <CornerGrid data={(data?.awards || []) as Awards[]} idUser={id as string} />
           ) : (
-            <ImageEmpty src="/images/corner_empty.svg" alt="empty" />
+            <Box>
+              <ImageEmpty src="/images/corner_empty.svg" alt="empty" />
+              <p className="text-muted fs-medium data--content text-center m-0">{t("empty_text")}</p>
+            </Box>
           )}
-          <p className="text-muted fs-medium data--content text-center m-0">Let’s unlock your first achievement!</p>
         </CornerContainer>
       )}
     </Box>

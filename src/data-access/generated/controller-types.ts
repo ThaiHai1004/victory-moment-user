@@ -9491,6 +9491,49 @@ export type GetAwardDetailQuery = (
   & { __typename?: 'query_root' }
 );
 
+export type GetAwardByPkQueryVariables = Exact<{
+  id: Scalars['uuid']['input'];
+}>;
+
+
+export type GetAwardByPkQuery = (
+  { awards_by_pk?: (
+    { id: string, name: string, imageUrl?: string | null | undefined, receiverName?: string | null | undefined, status: string, createdAt: string, updatedAt?: string | null | undefined, createdBy?: string | null | undefined, updatedBy?: string | null | undefined, fileName?: string | null | undefined, createdUser?: (
+      { name: string }
+      & { __typename?: 'system_users' }
+    ) | null | undefined, updatedUser?: (
+      { name: string }
+      & { __typename?: 'system_users' }
+    ) | null | undefined, receivers: Array<(
+      { createdAt: string, claimStatusId?: string | null | undefined, receiverId: string, claimStatus?: (
+        { id: string, name?: any | null | undefined }
+        & { __typename?: 'claim_status' }
+      ) | null | undefined, receiver: (
+        { id: string, displayName?: string | null | undefined, avatarUrl?: string | null | undefined }
+        & { __typename?: 'users' }
+      ) }
+      & { __typename?: 'award_receivers' }
+    )>, order: (
+      { code: string, customerName: string, year: string }
+      & { __typename?: 'orders' }
+    ), posts: Array<(
+      { id: string, userId: string, caption: string, updatedAt: string, award: (
+        { name: string, imageUrl?: string | null | undefined }
+        & { __typename?: 'awards' }
+      ), user: (
+        { firstName?: string | null | undefined, lastName?: string | null | undefined, displayName?: string | null | undefined, avatarUrl?: string | null | undefined }
+        & { __typename?: 'users' }
+      ), media: Array<(
+        { name?: string | null | undefined, url?: string | null | undefined, size?: number | null | undefined, mimeType?: string | null | undefined }
+        & { __typename?: 'reference_files' }
+      )> }
+      & { __typename?: 'posts' }
+    )> }
+    & { __typename?: 'awards' }
+  ) | null | undefined }
+  & { __typename?: 'query_root' }
+);
+
 export type RequestClaimAwardMutationVariables = Exact<{
   form: RequestClaimAwardInput;
 }>;
@@ -9498,6 +9541,19 @@ export type RequestClaimAwardMutationVariables = Exact<{
 
 export type RequestClaimAwardMutation = (
   { requestClaimAward: (
+    { message: string }
+    & { __typename?: 'MessageResponse' }
+  ) }
+  & { __typename?: 'mutation_root' }
+);
+
+export type ClaimAwardMutationVariables = Exact<{
+  form: ClaimAwardInput;
+}>;
+
+
+export type ClaimAwardMutation = (
+  { claimAward: (
     { message: string }
     & { __typename?: 'MessageResponse' }
   ) }

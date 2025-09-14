@@ -188,15 +188,16 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
       const item = data[i];
       if (!item) {
         return (
-          <Box
-            key={`empty-${i}`}
-            sx={{
-              borderRadius: 2,
-              border: "1px dashed #eee",
-              height: "100%",
-              backgroundColor: "#fafafa",
-            }}
-          />
+          <Box key={`empty-${i}`}></Box>
+          // <Box
+          //   key={`empty-${i}`}
+          //   sx={{
+          //     borderRadius: 2,
+          //     border: "1px dashed #eee",
+          //     height: "100%",
+          //     backgroundColor: "#fafafa",
+          //   }}
+          // />
         );
       }
       return renderCardWithBackground(item);

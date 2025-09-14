@@ -485,7 +485,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
               </GoldenRing>
             </TrophyContainer>
 
-            <YearText variant="h6">{"2025"}</YearText>
+            <YearText variant="h6">{claimAwardData?.awards_by_pk?.order.year || "--"}</YearText>
 
             <TitleText variant="h3">{capitalizeWords(claimAwardData?.awards_by_pk?.name || "")}</TitleText>
 
@@ -503,7 +503,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
               />
               <StatusText>{claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.displayName}</StatusText>
               <Tooltip title={getClaimStatus} placement="top">
-                {claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatusId === ClaimStatus.Claimed ? (
+                {claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatusId === ClaimStatus.Verified ? (
                   <img src="/icons/claimed.svg" width={22} height={22} className="avatar-img" alt="icon-verify" />
                 ) : (
                   <img src="/icons/unclaimed.svg" width={22} height={22} className="avatar-img" alt="icon-un-verify" />
