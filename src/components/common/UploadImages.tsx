@@ -111,7 +111,7 @@ const UploadImages = ({
         ))}
 
         {max > imagesList.length && !isView && (
-          <Button variant="outlined" sx={{ position: "relative", width: "80px", height: "80px" }}>
+          <Button variant="outlined" sx={{ position: "relative", width: "80px", height: "80px", cursor: "pointer" }}>
             <AddIcon />
             <input
               multiple={multiple}

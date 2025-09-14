@@ -5,6 +5,7 @@ import { Box, Skeleton } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import avatarDefault from "../../../../public/images/avatar-default.svg";
 import postDefault from "../../../../public/images/post-default.png";
@@ -18,10 +19,12 @@ import theme, { COLOR_BLACK } from "@/utils/theme";
 
 export type IDataPost = {
   id: string;
+  userId: string;
   name: string;
   avatarUrl?: string;
   description: string;
   thumbnail: string;
+  images: string[];
   updatedAt?: string;
   award: {
     imageUrl: string;
@@ -54,8 +57,49 @@ const PostHeader = styled("div")(({ theme }) => ({
 
 const PostBody = styled("div")(({ theme }) => ({
   width: "100%",
-  marginTop: "12px",
-  marginBottom: "12px",
+  marginTop: "16px",
+  marginBottom: "24px",
+  ".swiper-pagination": {
+    height: "16px",
+    width: "fit-content",
+    bottom: "10px",
+    position: "absolute",
+    left: "50%",
+    transform: "translateX(-50%)",
+    backgroundColor: "rgba(0, 0, 0, 0.4)",
+    borderRadius: "24px",
+  },
+  ".swiper-pagination-bullet": {
+    backgroundColor: "rgba(255, 255, 255, 0.5)",
+    marginBottom: "6px !important",
+  },
+  ".swiper-pagination-bullet-active": {
+    backgroundColor: "rgba(255, 255, 255, 1) !important",
+  },
+  ".swiper-button-next": {
+    width: "24px",
+    height: "24px",
+    borderRadius: "50%",
+    color: "rgba(255, 255, 255, 1) !important",
+    backgroundColor: "rgba(0, 0, 0, 0.4)",
+    svg: {
+      width: "60%",
+      height: "60%",
+    },
+    marginRight: "4px",
+  },
+  ".swiper-button-prev": {
+    width: "24px",
+    height: "24px",
+    borderRadius: "50%",
+    color: "rgba(255, 255, 255, 1) !important",
+    backgroundColor: "rgba(0, 0, 0, 0.4)",
+    svg: {
+      width: "60%",
+      height: "60%",
+    },
+    marginLeft: "4px",
+  },
 }));
 
 const defaultData = {
@@ -72,6 +116,7 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
   const imgRef = useRef<HTMLImageElement | null>(null);
   const [show, setShow] = useState<boolean>(false);
   const [loaded, setLoaded] = useState(!data.thumbnail);
+  const router = useRouter();
 
   useEffect(() => {
     if (imgRef.current?.complete) {
@@ -79,10 +124,14 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
     }
   }, [data.thumbnail]);
 
+  const handleRedirectCorner = () => {
+    router.push(`${ROUTER_SOMEONE_CORNER}/${data.userId}`);
+  };
+
   return (
     <PostContainer sx={{ lineHeight: "24px" }}>
       <PostHeader className="data--between">
-        <Box sx={{ display: "flex", alignItems: "center" }}>
+        <Box onClick={handleRedirectCorner} sx={{ display: "flex", alignItems: "center", cursor: "pointer" }}>
           <Image
             src={data.avatarUrl || avatarDefault.src}
             width={48}
@@ -90,15 +139,24 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
             alt="user-avatar"
             style={{ borderRadius: "50%" }}
           />
-          <Box sx={{ ml: 1 }}>
-            <p className="fw-600 m-0 pb-2">{data.name || defaultData.name}</p>
-            <p className="text-muted m-0">{isPreview ? t("default_ago") : timeAgo(data.updatedAt ?? "")}</p>
+          <Box sx={{ ml: 1.5, py: "3px" }}>
+            <p className="fw-600 m-0 pb-2 fs-base">{data.name || defaultData.name}</p>
+            <p className="text-muted fs-medium m-0">{isPreview ? t("default_ago") : timeAgo(data.updatedAt ?? "")}</p>
           </Box>
         </Box>
-        <img src="/icons/share.svg" alt="share-icon" style={{ height: "26px", width: "26px", cursor: "pointer" }} />
+        <img
+          src="/icons/share.svg"
+          alt="share-icon"
+          style={{ height: "22px", width: "22px", cursor: "pointer", marginRight: "3px" }}
+        />
       </PostHeader>
       <PostBody>
-        {!loaded && <Skeleton variant="rectangular" sx={{ width: "100%", height: "150px", borderRadius: "12px" }} />}
+        {!loaded && (
+          <Skeleton
+            variant="rectangular"
+            sx={{ width: "100%", height: "150px", borderRadius: "12px", marginTop: "-5px" }}
+          />
+        )}
         {data.thumbnail && (
           <img
             ref={imgRef}
@@ -118,6 +176,22 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
               maxHeight: "390px",
             }}
           />
+        )}
+        {data.images && data.images.length !== 1 && data.images.length !== 0 && (
+          <Swiper
+            spaceBetween={10}
+            slidesPerView={1}
+            loop={true}
+            navigation={loaded}
+            pagination={loaded ? { clickable: true } : false}
+            modules={[Pagination, Navigation]}
+          >
+            {data.images.map((item, index) => (
+              <SwiperSlide key={`slider_${index}`}>
+                <img src={item} alt={`post-img_${index}`} className="br-16" />
+              </SwiperSlide>
+            ))}
+          </Swiper>
         )}
         {show ? (
           <Box sx={{

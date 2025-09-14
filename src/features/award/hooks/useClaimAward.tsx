@@ -9,16 +9,22 @@ import { GetAwardDetailQuery } from "@/data-access/generated/controller-types";
 export type useClaimAwardProps = {
   awardId: string;
   fetchPolicy?: WatchQueryFetchPolicy;
+  userId?: string;
   onComplete?: (result: GetAwardDetailQuery) => void;
 };
 
-export const useClaimAward = ({ awardId = "", fetchPolicy = "cache-and-network", onComplete }: useClaimAwardProps) => {
+export const useClaimAward = ({
+  awardId = "",
+  fetchPolicy = "cache-and-network",
+  userId = "",
+  onComplete,
+}: useClaimAwardProps) => {
   const profile = useSelector((state: RootState) => state.authUser.current);
 
   const { data, refetch, loading } = useGetClaimAward({
     variables: {
       id: awardId || "",
-      receiverId: profile?.id || "",
+      receiverId: userId ? userId : profile?.id || "",
     },
     fetchPolicy: fetchPolicy,
     onCompleted: (result) => {

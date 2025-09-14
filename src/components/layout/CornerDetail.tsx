@@ -12,9 +12,22 @@ import useError from "@/hooks/useError";
 import useUploadMultipleFiles from "@/hooks/useUploadFiles";
 import { ClaimStatus } from "@/types/models/claim";
 import { ROUTER_HOME, ROUTER_MY_CORNER } from "@/types/models/path";
-import { COLOR_PRIMARY } from "@/utils/theme";
+import { COLOR_BLACK, COLOR_ICON_LAYOUT, COLOR_PRIMARY, COLOR_WHITE } from "@/utils/theme";
 import { Close as CloseIcon, EmojiEvents as TrophyIcon } from "@mui/icons-material";
-import { alpha, Box, Button, Container, IconButton, Paper, styled, Theme, Tooltip, Typography } from "@mui/material";
+import {
+  alpha,
+  Box,
+  Button,
+  Container,
+  IconButton,
+  Paper,
+  styled,
+  Theme,
+  Tooltip,
+  Typography,
+  useMediaQuery,
+  useTheme,
+} from "@mui/material";
 import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import Image from "next/image";
@@ -22,6 +35,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { toast } from "react-toastify";
 import UploadImages from "../common/UploadImages";
+import { capitalizeWords } from "@/utils/formatter";
 
 const NxEditor = dynamic(() => import("../common/NxEditor"), {
   ssr: false,
@@ -41,6 +55,7 @@ interface RewardData {
 interface AwardDetailProps {
   rewardData?: RewardData;
   id?: string;
+  userId?: string;
 }
 
 // Styled Components
@@ -79,6 +94,7 @@ const StyledContainer = styled(Container)(({ theme }: { theme: Theme }) => ({
   [theme.breakpoints.down("sm")]: {
     maxWidth: "100% !important",
     padding: 0,
+    paddingTop: "30px",
   },
 }));
 
@@ -105,12 +121,15 @@ const CloseButton = styled(IconButton)(({ theme }: { theme: Theme }) => ({
   top: 24,
   right: 24,
   zIndex: 10,
-  width: 48,
+  width: 120,
   height: 48,
-  backgroundColor: alpha("#000000", 0.4),
+  borderRadius: "24px",
+  fontSize: "14px",
+  fontFamily: "Inter",
+  backgroundColor: COLOR_WHITE,
+  color: "#1B2A33",
   backdropFilter: "blur(10px)",
-  color: "rgba(255, 255, 255, 0.7)",
-  border: `1px solid ${alpha("#ffffff", 0.1)}`,
+  border: `1px solid #E0E2E5`,
   transition: "all 0.3s ease",
   "&:hover": {
     backgroundColor: alpha("#000000", 0.6),
@@ -118,15 +137,16 @@ const CloseButton = styled(IconButton)(({ theme }: { theme: Theme }) => ({
     transform: "scale(1.05)",
   },
   [theme.breakpoints.down("sm")]: {
-    top: 16,
+    top: "7px",
     right: 16,
-    width: 40,
-    height: 40,
+    width: 32,
+    height: 32,
   },
 }));
 
 const ContentBox = styled(Box)(({ theme }: { theme: Theme }) => ({
   padding: theme.spacing(5),
+  paddingTop: "16px",
   paddingBottom: "24px",
   textAlign: "center",
   [theme.breakpoints.down("md")]: {
@@ -134,6 +154,8 @@ const ContentBox = styled(Box)(({ theme }: { theme: Theme }) => ({
   },
   [theme.breakpoints.down("sm")]: {
     padding: theme.spacing(4),
+    paddingTop: "16px",
+    paddingBottom: "24px",
   },
 }));
 
@@ -148,8 +170,8 @@ const TrophyContainer = styled("div")(({ theme }: { theme: Theme }) => ({
 }));
 
 const GoldenRing = styled(Paper)(({ theme }: { theme: Theme }) => ({
-  width: 320,
-  height: 320,
+  width: 250,
+  height: 250,
   borderRadius: "50%",
   backgroundSize: "cover",
   backgroundRepeat: "no-repeat",
@@ -219,29 +241,29 @@ const YearText = styled(Typography)(({ theme }: { theme: Theme }) => ({
   display: "block",
   marginLeft: "auto",
   marginRight: "auto",
-  fontWeight: "bold",
-  padding: "8px 28px",
+  fontWeight: "700",
+  padding: "6px 16px",
   borderRadius: "24px",
   fontSize: "14px",
-  marginBottom: theme.spacing(1),
-  textShadow: "0 0 20px rgba(255, 215, 0, 0.5)",
+  marginBottom: "12px",
   [theme.breakpoints.down("sm")]: {
     fontSize: "14px",
   },
 }));
 
 const TitleText = styled(Typography)(({ theme }: { theme: Theme }) => ({
-  color: "#141718",
-  fontWeight: "bold",
-  marginBottom: theme.spacing(3),
-  lineHeight: "24px",
+  color: COLOR_BLACK,
+  fontWeight: "700",
+  marginBottom: "12px",
+  lineHeight: "28px",
   fontSize: "20px",
   [theme.breakpoints.down("md")]: {
-    fontSize: "2rem",
+    fontSize: "20px",
   },
   [theme.breakpoints.down("sm")]: {
-    fontSize: "1.5rem",
-    marginBottom: theme.spacing(2),
+    fontSize: "20px",
+    marginBottom: "12px",
+    lineHeight: "28px",
   },
 }));
 
@@ -249,11 +271,8 @@ const StatusBox = styled("div")(({ theme }: { theme: Theme }) => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  marginBottom: theme.spacing(5),
   gap: 8,
-  [theme.breakpoints.down("sm")]: {
-    marginBottom: theme.spacing(4),
-  },
+  [theme.breakpoints.down("sm")]: {},
 }));
 
 export const PostPreviewActions = styled("div")(({ theme }) => ({
@@ -272,10 +291,8 @@ export const PostPreviewActions = styled("div")(({ theme }) => ({
 const StatusText = styled(Typography)(({ theme }: { theme: Theme }) => ({
   color: "#141718",
   fontWeight: 600,
-  fontSize: "14px",
-  [theme.breakpoints.down("sm")]: {
-    fontSize: "14px",
-  },
+  fontSize: "16px",
+  [theme.breakpoints.down("sm")]: {},
 }));
 
 const NutOne = styled("img")(({ theme }: { theme: Theme }) => ({
@@ -310,15 +327,17 @@ const NutTwo = styled("img")(({ theme }: { theme: Theme }) => ({
   "@media (max-width:390px)": {},
 }));
 
-export default function CornerDetail({ id = "" }: AwardDetailProps) {
+export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps) {
   const t = useTranslations("common");
   const currentLocale = useLocale();
   const router = useRouter();
+  const theme = useTheme();
   const [imageError, setImageError] = useState<boolean>(false);
   const [editorContent, setEditorContent] = useState<string>("<p></p>");
   const [images, setImages] = useState<(File | string)[]>([]);
   const [isPreview, setIsPreview] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const [createPostMutation] = useCreatePostMutation();
   const [generatedSignedUrl] = useGeneratedSignedUrlMutation();
@@ -330,6 +349,7 @@ export default function CornerDetail({ id = "" }: AwardDetailProps) {
   };
   const { data: claimAwardData } = useClaimAward({
     awardId: id,
+    userId: userId,
     onComplete,
   });
 
@@ -344,15 +364,15 @@ export default function CornerDetail({ id = "" }: AwardDetailProps) {
   const dataPost = useMemo<IDataPost[]>(() => {
     return (claimAwardData?.awards_by_pk?.posts || []).map(
       (it) =>
-      ({
-        id: it.id,
-        name: it.user?.displayName || `${it.user?.firstName ?? "-"} ${it.user?.lastName ?? "-"}`,
-        avatarUrl: it.user?.avatarUrl || "",
-        description: it.caption || "",
-        thumbnail: it.media && it.media.length && it.media[0] && it.media[0].url ? it.media[0].url : "",
-        updatedAt: it.updatedAt || "",
-        award: it.award,
-      } as IDataPost),
+        ({
+          id: it.id,
+          name: it.user?.displayName || `${it.user?.firstName ?? "-"} ${it.user?.lastName ?? "-"}`,
+          avatarUrl: it.user?.avatarUrl || "",
+          description: it.caption || "",
+          thumbnail: it.media && it.media.length && it.media[0] && it.media[0].url ? it.media[0].url : "",
+          updatedAt: it.updatedAt || "",
+          award: it.award,
+        } as IDataPost),
     );
   }, [claimAwardData?.awards_by_pk?.posts]);
 
@@ -428,16 +448,15 @@ export default function CornerDetail({ id = "" }: AwardDetailProps) {
 
   return (
     <MainContainer>
+      <CloseButton
+        onClick={() => {
+          router.push(ROUTER_MY_CORNER);
+        }}
+      >
+        {isMobile ? <CloseIcon /> : t("close")}
+      </CloseButton>
       <StyledContainer>
         <GlassCard elevation={0}>
-          <CloseButton
-            onClick={() => {
-              router.push(ROUTER_MY_CORNER);
-            }}
-          >
-            <CloseIcon />
-          </CloseButton>
-
           <ContentBox>
             <TrophyContainer>
               <GoldenRing elevation={0}>
@@ -446,11 +465,10 @@ export default function CornerDetail({ id = "" }: AwardDetailProps) {
                     <ImageCup
                       src={claimAwardData?.awards_by_pk?.imageUrl ?? "/images/cup.png"}
                       alt="Trophy"
-                      width={170}
-                      height={170}
+                      width={148}
+                      height={148}
                       style={{
                         objectFit: "contain",
-                        filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
                       }}
                       onError={() => setImageError(true)}
                       priority
@@ -460,7 +478,6 @@ export default function CornerDetail({ id = "" }: AwardDetailProps) {
                       sx={{
                         fontSize: { xs: 100, sm: 120, md: 140 },
                         color: "#ffd700",
-                        filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
                       }}
                     />
                   )}
@@ -468,27 +485,28 @@ export default function CornerDetail({ id = "" }: AwardDetailProps) {
               </GoldenRing>
             </TrophyContainer>
 
-            <YearText variant="h6">{"2025"}</YearText>
+            <YearText variant="h6">{claimAwardData?.awards_by_pk?.order.year || "--"}</YearText>
 
-            <TitleText variant="h3">{claimAwardData?.awards_by_pk?.name}</TitleText>
+            <TitleText variant="h3">{capitalizeWords(claimAwardData?.awards_by_pk?.name || "")}</TitleText>
 
             <StatusBox>
               <img
-                src={`${Boolean(claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.avatarUrl)
+                src={`${
+                  Boolean(claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.avatarUrl)
                     ? claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.avatarUrl
                     : "/images/avatar-default.png"
-                  }`}
-                width={32}
-                height={32}
+                }`}
+                width={24}
+                height={24}
                 style={{ borderRadius: "50%" }}
                 alt="avatar-default"
               />
               <StatusText>{claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.displayName}</StatusText>
               <Tooltip title={getClaimStatus} placement="top">
-                {claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatusId === ClaimStatus.Claimed ? (
-                  <img src="/icons/claimed.svg" width={20} height={20} className="avatar-img" alt="icon-verify" />
+                {claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatusId === ClaimStatus.Verified ? (
+                  <img src="/icons/claimed.svg" width={22} height={22} className="avatar-img" alt="icon-verify" />
                 ) : (
-                  <img src="/icons/unclaimed.svg" width={20} height={20} className="avatar-img" alt="icon-un-verify" />
+                  <img src="/icons/unclaimed.svg" width={22} height={22} className="avatar-img" alt="icon-un-verify" />
                 )}
               </Tooltip>
             </StatusBox>
@@ -500,19 +518,28 @@ export default function CornerDetail({ id = "" }: AwardDetailProps) {
           <NutTwo src="/images/nut.svg" alt="nut2" />
         </Box>
 
-        <GlassCard elevation={0} sx={{ mt: 4, backgroundColor: "rgba(255, 255, 255, 0.8)" }}>
+        <GlassCard elevation={0} sx={{ mt: 4, paddingBottom: "6px", backgroundColor: "rgba(255, 255, 255, 0.8)" }}>
           {isPreview ? (
-            <Box sx={{ padding: "10px 14px" }}>
+            <Box
+              sx={{
+                padding: "24px 24px 10px 24px",
+                "@media (max-width:600px)": {
+                  padding: 0,
+                },
+              }}
+            >
               <PostPreview
+                isNotTitle={true}
                 fullWidth={true}
                 description={editorContent}
                 thumbnail={images && images[0] ? window.URL.createObjectURL(images[0] as File) : ""}
+                images={images.map((it) => window.URL.createObjectURL(it as File))}
                 imgAward={claimAwardData?.awards_by_pk?.imageUrl || ""}
                 awardName={claimAwardData?.awards_by_pk?.name || ""}
               />
             </Box>
           ) : Boolean(dataPost?.length) ? (
-            <Box sx={{ padding: "10px 14px" }}>
+            <Box sx={{ padding: "22px 14px 0px 14px" }}>
               {dataPost.map((post) => (
                 <Box key={post.id}>
                   <Banner imgAward={post?.award?.imageUrl || ""} awardName={post?.award?.name || ""} />
@@ -522,7 +549,12 @@ export default function CornerDetail({ id = "" }: AwardDetailProps) {
             </Box>
           ) : (
             <Box>
-              <NxEditor initialContent={editorContent} onChange={handleContentChange} isCustomerBg={true} sx={{ my: 4 }} />
+              <NxEditor
+                initialContent={editorContent}
+                onChange={handleContentChange}
+                isCustomerBg={true}
+                sx={{ my: 4 }}
+              />
               <Box sx={{ padding: "10px 14px" }}>
                 <UploadImages
                   values={images}
@@ -577,6 +609,8 @@ export default function CornerDetail({ id = "" }: AwardDetailProps) {
                 {t("post")}
               </Button>
             </PostPreviewActions>
+          ) : Boolean(dataPost?.length) ? (
+            <></>
           ) : (
             <PostPreviewActions>
               <Button

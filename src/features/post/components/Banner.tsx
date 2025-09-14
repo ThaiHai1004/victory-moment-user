@@ -1,6 +1,6 @@
 "use client";
 
-import { textSliceLimit, capitalizeWords } from '@/utils/formatter';
+import { capitalizeWords, textSliceLimit } from "@/utils/formatter";
 import { EmojiEvents as TrophyIcon } from "@mui/icons-material";
 import { Box, styled, Theme, Typography, useMediaQuery, useTheme } from "@mui/material";
 import Image from "next/image";
@@ -11,8 +11,8 @@ import BannerLoading from "./BannerLoading";
 import { COLOR_BLACK } from "@/utils/theme";
 
 const GoldenRing = styled("div")(({ theme }: { theme: Theme }) => ({
-  width: 42,
-  height: 42,
+  width: 40,
+  height: 40,
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
@@ -140,8 +140,8 @@ export default function Banner({ imgAward, awardName }: { imgAward: string; awar
               <ImageCup
                 src={imgAward ?? "/images/cup.png"}
                 alt="Trophy"
-                width={43}
-                height={38}
+                width={40}
+                height={20}
                 style={{
                   objectFit: "contain",
                   filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
@@ -151,7 +151,7 @@ export default function Banner({ imgAward, awardName }: { imgAward: string; awar
             ) : (
               <TrophyIcon
                 sx={{
-                  fontSize: { xs: 20, sm: 20, md: 24 },
+                  fontSize: { xs: 18, sm: 18, md: 18 },
                   color: "#ffd700",
                   filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
                 }}
@@ -160,7 +160,6 @@ export default function Banner({ imgAward, awardName }: { imgAward: string; awar
           </GoldenRing>
           <TextAwardName variant="subtitle1">
             {capitalizeWords(textSliceLimit(awardName, isMobile ? 20 : 25, false))}
-            {/* {capitalizeWords(textSliceLimit("NGƯỜI CÁN BỘ CÔNG ĐOÀN CỦA CHÚNG TÔI 2025", isMobile ? 25 : 25, false))} */}
           </TextAwardName>
         </Box >
       ) : (

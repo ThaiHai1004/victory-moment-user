@@ -12,7 +12,7 @@
       "logout": "Đăng xuất"
     },
     "upload_avatar": "Tải ảnh đại diện",
-   "change_wallpaper": {
+    "change_wallpaper": {
       "title": "Thay đổi hình nền",
       "description": "Chọn một hình nền hoặc tải lên từ ảnh của bạn",
       "description_scale": "Bạn có thể di chuyển và thay đổi kích thước hình ảnh bên trong khung"
@@ -48,7 +48,8 @@
     "verify_now": "Xác minh",
     "later": "Để sau",
     "progress_verify_label": "Phần thưởng của bạn đã được nhận thành công. Để đảm bảo quyền lợi của bạn và kích hoạt phần thưởng này, vui lòng hoàn tất quy trình xác minh.",
-    "success": "Thành công"
+    "success": "Thành công",
+    "unclaimed": "Unclaimed"
   },
   "HomePage": {
     "title": "Trang chủ",
