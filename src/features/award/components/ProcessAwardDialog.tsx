@@ -97,7 +97,7 @@ export default function ProcessAwardDialog({ open, loading, onLater, onConfirm, 
       }
     >
       <Box>
-        <Box sx={{ my: 1, textAlign: "center" }}>
+        <Box sx={{ my: 1, textAlign: "center", mb: 2 }}>
           <img src="/icons/verify.svg" width={60} height={60} className="verify-img" alt="icon-verify" />
           <Typography
             variant="h5"
@@ -106,7 +106,7 @@ export default function ProcessAwardDialog({ open, loading, onLater, onConfirm, 
             {t("success")}!
           </Typography>
         </Box>
-        <Typography variant="subtitle2" sx={{ textAlign: "center", color: COLOR_BLACK }}>
+        <Typography variant="subtitle2" sx={{ textAlign: "center", color: COLOR_BLACK, lineHeight: "24px" }}>
           {t("progress_verify_label")}
         </Typography>
       </Box>

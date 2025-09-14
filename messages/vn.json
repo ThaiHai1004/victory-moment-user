@@ -48,8 +48,11 @@
     "verify_now": "Xác minh ngay",
     "later": "Để sau",
     "progress_verify_label": "Phần thưởng của bạn đã được nhận thành công. Để đảm bảo quyền lợi của bạn và kích hoạt phần thưởng này, vui lòng hoàn tất quy trình xác minh.",
+    "ready_verify_label": "Giải thưởng này đang chờ bạn! Vui lòng xác minh thông tin của bạn để chính thức nhận giải thưởng",
     "success": "Thành công",
-    "unclaimed": "Unclaimed"
+    "ready_to_claim": "Sẵn sàng yêu cầu bồi thường?",
+    "unclaimed": "Unclaimed",
+    "cancel": "Hủy"
   },
   "HomePage": {
     "title": "Trang chủ",

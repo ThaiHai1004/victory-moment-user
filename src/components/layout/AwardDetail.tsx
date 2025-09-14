@@ -3,6 +3,7 @@
 import { GetAwardDetailQuery, RequestClaimAwardInput } from "@/data-access/generated/controller-types";
 import awardSlice from "@/features/award/awardSlice";
 import ProcessAwardDialog from "@/features/award/components/ProcessAwardDialog";
+import ReadyAwardDialog from "@/features/award/components/ReadyAwardDialog";
 import VerifyAwardDialog from "@/features/award/components/VerifyAwardDialog";
 import {
   useClaimAwardMutation,
@@ -495,6 +496,7 @@ export default function AwardDetail({
   const [imageError, setImageError] = useState<boolean>(false);
   const [isShowVerifyDialog, setIsShowVerifyDialog] = useState<boolean>(false);
   const [isShowProcessDialog, setIsShowProcessDialog] = useState<boolean>(false);
+  const [isShowReadyDialog, setIsShowReadyDialog] = useState<boolean>(false);
   const router = useRouter();
   const dispatch = useDispatch();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
@@ -536,6 +538,11 @@ export default function AwardDetail({
   };
 
   const handleProcess = async () => {
+    if (claimAwardData?.awards_by_pk?.receivers?.length) {
+      setIsShowReadyDialog(true);
+
+      return;
+    }
     setIsShowProcessDialog(true);
   };
 
@@ -756,6 +763,17 @@ export default function AwardDetail({
             setIsShowProcessDialog(false);
           }}
           loading={claimAwardMutationLoading}
+        />
+        <ReadyAwardDialog
+          open={isShowReadyDialog}
+          onCancel={handleClose}
+          onConfirm={() => {
+            setIsShowReadyDialog(false);
+            handleClaimReward();
+          }}
+          onClose={() => {
+            setIsShowReadyDialog(false);
+          }}
         />
       </StyledContainer>
     </MainContainer>
