@@ -1,43 +1,42 @@
 "use client";
 
-import { Chip } from "@mui/material";
-import { styled } from "@mui/material/styles";
+import { Chip, IconButton, useMediaQuery } from "@mui/material";
+import { styled, useTheme } from "@mui/material/styles";
+import { ChevronLeft, ChevronRight } from "@mui/icons-material";
+import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
 
 import "./styles.css";
+
+const FilterWrapper = styled("div")(({ theme }) => ({
+  display: "flex",
+  alignItems: "center",
+  position: "relative",
+  [theme.breakpoints.down("sm")]: {
+    width: "-webkit-fill-available",
+  },
+}));
 
 const FilterContainer = styled("div")(({ theme }) => ({
   display: "flex",
   gap: 6,
-  overflowX: "auto",
-  overflow: "auto",
-  scrollbarWidth: "thin",
-  scrollbarColor: "#bbb transparent",
-  "&::-webkit-scrollbar": {
-    height: 6,
-  },
-  "&::-webkit-scrollbar-track": {
-    background: "transparent",
-  },
-  "&::-webkit-scrollbar-thumb": {
-    background: "#bbb",
-    borderRadius: 8,
-  },
-  "&::-webkit-scrollbar-thumb:hover": {
-    background: "#999",
-  },
+  overflowX: "hidden",
+  scrollBehavior: "smooth",
+  flex: 1,
   [theme.breakpoints.down("sm")]: {
-    display: "flex",
     gap: 8,
-    overflowX: "auto",
-    overflow: "auto",
+    width: "100px",
   },
 }));
 
 export default function FilterSuggestionDate() {
   const t = useTranslations("common.filter");
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const scrollRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<string>("all");
+  const [countScroll, setCountScroll] = useState<number>(0);
+
   const dataOptions = [
     {
       id: "all",
@@ -69,41 +68,77 @@ export default function FilterSuggestionDate() {
     },
   ];
 
+  const handleScroll = (direction: "left" | "right") => {
+    if (scrollRef.current) {
+      const { clientWidth } = scrollRef.current;
+      scrollRef.current.scrollBy({
+        left: direction === "left" ? -clientWidth / 2 : clientWidth / 2,
+        behavior: "smooth",
+      });
+    }
+  };
+
   return (
-    <FilterContainer className="filter-container">
-      {dataOptions.map((item) => (
-        <Chip
-          label={item.name}
-          key={item.id}
-          className="font-primary"
-          variant="outlined"
+    <FilterWrapper>
+      {Boolean(countScroll) && (
+        <IconButton
           onClick={() => {
-            setActive(item.id);
+            handleScroll("left");
+            setCountScroll((prev) => prev - 1);
           }}
-          sx={{
-            cursor: "pointer",
-            borderRadius: "99px",
-            fontSize: "14px",
-            height: "34px",
-            marginRight: "2px",
-            span: {
-              padding: "1px 12px",
-            },
-            ...(active === item.id && {
-              color: "#E61D57",
-              backgroundColor: "rgba(230, 29, 87, 0.1)",
-              fontWeight: 600,
-              border: "1px solid #E61D57",
-            }),
-            "&:hover": {
-              color: "#E61D57",
-              backgroundColor: "rgba(230, 29, 87, 0.1) !important",
-              fontWeight: 600,
-              border: "1px solid #E61D57 !important",
-            },
-          }}
-        />
-      ))}
-    </FilterContainer>
+        >
+          <ChevronLeft />
+        </IconButton>
+      )}
+
+      <FilterContainer ref={scrollRef} className="filter-container">
+        {dataOptions.map((item) => (
+          <Chip
+            label={item.name}
+            key={item.id}
+            className="font-primary"
+            variant="outlined"
+            onClick={() => setActive(item.id)}
+            sx={{
+              cursor: "pointer",
+              borderRadius: "99px",
+              fontSize: "14px",
+              height: "34px",
+              marginRight: "2px",
+              span: {
+                padding: "1px 12px",
+              },
+              ...(active === item.id && {
+                color: "#E61D57",
+                backgroundColor: "rgba(230, 29, 87, 0.1)",
+                fontWeight: 600,
+                border: "1px solid #E61D57",
+              }),
+              "&:hover": {
+                color: "#E61D57",
+                backgroundColor: "rgba(230, 29, 87, 0.1) !important",
+                fontWeight: 600,
+                border: "1px solid #E61D57 !important",
+              },
+            }}
+          />
+        ))}
+      </FilterContainer>
+
+      <IconButton
+        onClick={() => {
+          handleScroll("right");
+          if (countScroll <= 1 && !isMobile) {
+            setCountScroll((prev) => prev + 1);
+
+            return;
+          }
+
+          setCountScroll((prev) => prev + 1);
+        }}
+      >
+        <ChevronRight />
+      </IconButton>
+    </FilterWrapper>
   );
 }
