@@ -1,7 +1,6 @@
 "use client";
 
-import { AccountCircle, Padding } from "@mui/icons-material";
-import { ListItemIcon, ListItemText, Menu, MenuItem, styled, Typography } from "@mui/material";
+import { ListItemIcon, ListItemText, Menu, MenuItem, styled } from "@mui/material";
 import { FC } from "react";
 import LogoutIcon from "../icon/LogoutIcon";
 import { useTranslations } from "next-intl";
@@ -19,9 +18,27 @@ const StyledListItemText = styled(ListItemText)(({ theme }) => ({
   cursor: "pointer",
   "& .MuiTypography-root": {
     fontSize: 14,
-    lineHeight: "20px",
+    lineHeight: "24px",
+    fontWeight: 400,
   },
 }));
+
+const StyledMenuItem = styled(MenuItem)(({ theme }) => ({
+  p: "8px",
+  height: 40,
+  display: "flex",
+  alignItems: "center",
+}));
+
+export const StyledMenuList = {
+  p: 0,
+};
+
+export const StyledMenuPaper = {
+  borderRadius: "12px",
+  boxShadow: "0px 4px 12px rgba(0,0,0,0.16), 0px 0px 4px rgba(0,0,0,0.04)",
+  width: 200,
+};
 
 const ProfileMenu: FC<ProfileMenuProps> = ({ anchorEl, open, onClose, onProfileClick, onLogoutClick }) => {
   const t = useTranslations("common.bar");
@@ -34,31 +51,25 @@ const ProfileMenu: FC<ProfileMenuProps> = ({ anchorEl, open, onClose, onProfileC
       transformOrigin={{ vertical: "top", horizontal: "right" }}
       slotProps={{
         paper: {
-          sx: {
-            borderRadius: 3,
-            boxShadow: "0px 4px 24px rgba(0,0,0,0.1)",
-            width: 200,
-          },
+          sx: StyledMenuPaper
         },
         list: {
-          sx: {
-            p: 0,
-          },
+          sx: StyledMenuList
         },
       }}
     >
-      <MenuItem onClick={onProfileClick} sx={{ p: "12px"}}>
+      <StyledMenuItem onClick={onProfileClick}>
         <ListItemIcon>
           <ProfileIcon />
         </ListItemIcon>
         <StyledListItemText>{t("personal")}</StyledListItemText>
-      </MenuItem>
-      <MenuItem onClick={onLogoutClick} sx={{ p: "12px"}}>
+      </StyledMenuItem> 
+      <StyledMenuItem onClick={onLogoutClick} >
         <ListItemIcon>
           <LogoutIcon />
         </ListItemIcon>
         <StyledListItemText sx={{ color: "#DE2C00" }}>{t("logout")}</StyledListItemText>
-      </MenuItem>
+      </StyledMenuItem>
     </Menu>
   );
 };

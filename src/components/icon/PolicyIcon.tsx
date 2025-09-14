@@ -12,15 +12,15 @@ function PolicyIcon({ active = false, ...props }: PolicyIconProps) {
       {active ? (
         <></>
       ) : (
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-          <circle cx="10" cy="7.5" r="2.5" stroke="#777E90" strokeWidth="1.25" />
-          <circle cx="10.0003" cy="9.99935" r="8.33333" stroke="#777E90" strokeWidth="1.25" />
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path
-            d="M14.975 16.6667C14.8424 14.2571 14.1046 12.5 10.0007 12.5C5.89674 12.5 5.15899 14.2571 5.02637 16.6667"
+            d="M2.5 8.33268C2.5 5.18999 2.5 3.61864 3.47631 2.64233C4.45262 1.66602 6.02397 1.66602 9.16667 1.66602H10.8333C13.976 1.66602 15.5474 1.66602 16.5237 2.64233C17.5 3.61864 17.5 5.18999 17.5 8.33268V11.666C17.5 14.8087 17.5 16.3801 16.5237 17.3564C15.5474 18.3327 13.976 18.3327 10.8333 18.3327H9.16667C6.02397 18.3327 4.45262 18.3327 3.47631 17.3564C2.5 16.3801 2.5 14.8087 2.5 11.666V8.33268Z"
             stroke="#777E90"
             strokeWidth="1.25"
-            strokeLinecap="round"
           />
+          <path d="M6.66602 10H13.3327" stroke="#777E90" strokeWidth="1.25" strokeLinecap="round" />
+          <path d="M6.66602 6.66602H13.3327" stroke="#777E90" strokeWidth="1.25" strokeLinecap="round" />
+          <path d="M6.66602 13.334H10.8327" stroke="#777E90" strokeWidth="1.25" strokeLinecap="round" />
         </svg>
       )}
     </SvgIcon>

@@ -51,7 +51,6 @@ import TranslateIcon from "../icon/TranslateIcon";
 import WarningIcon from "../icon/WarningIcon";
 import "./styles.css";
 
-
 interface ImageProps {
   src: string;
 }
@@ -67,16 +66,15 @@ interface DataSend {
 
 const PersonalSettingContainer = styled("div")(({ theme }) => ({
   position: "relative",
-  width: "500px",
+  width: "472px",
   [theme.breakpoints.down("sm")]: {
     width: "100%",
   },
 }));
 
-
 const Image = styled("div")<ImageProps>(({ theme, src }) => ({
-  width: "500px",
-  height: "250px",
+  width: "472px",
+  height: "236px",
   backgroundSize: "cover",
   backgroundRepeat: "no-repeat",
   backgroundImage: `url(${src})`,
@@ -89,6 +87,7 @@ const Image = styled("div")<ImageProps>(({ theme, src }) => ({
 }));
 
 const UserFormContainer = styled("div")(({ theme }) => ({
+  marginTop: "80px",
   paddingBottom: "10px",
   [theme.breakpoints.down("sm")]: {
     padding: "10px 14px",
@@ -296,14 +295,15 @@ export default function PersonalSetting() {
             <EditImgButton onClick={handleEditImg} sx={{ color: "white" }}>
               <EditImageIcon />
             </EditImgButton>
+            <img
+              src={avatarData.preview || defaultValues?.avatarUrl || avatarDefault.src}
+              width={112}
+              height={112}
+              className="avatar-img"
+              alt="avatar-default"
+            />
           </ImageContainer>
-          <img
-            src={avatarData.preview || defaultValues?.avatarUrl || avatarDefault.src}
-            width={110}
-            height={110}
-            className="avatar-img"
-            alt="avatar-default"
-          />
+
           <UserFormContainer>
             <UserForm
               defaultValues={defaultValues}
@@ -423,7 +423,7 @@ export default function PersonalSetting() {
                     fontWeight: 500,
                   }}
                 >
-                  Personal info
+                  {t("personal")}
                 </Typography>
                 <Box></Box>
               </Box>

@@ -70,7 +70,7 @@ const PanelContainer = styled("div")(({ theme }) => ({
     display: "block",
     height: "100%",
     borderRight: "1px solid #E5E7EB",
-  },
+  }
 }));
 
 interface MainContentProps {

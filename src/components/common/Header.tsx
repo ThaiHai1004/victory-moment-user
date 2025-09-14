@@ -87,6 +87,16 @@ const MobileSearchIconButton = styled(IconButton)(({ theme }) => ({
   },
 }));
 
+const StyledNotificationBox = styled(Box)(({ theme }) => ({
+  width: 40,
+  height: 40,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  border: "1.2px solid #E0E2E5",
+  borderRadius: "50%",
+}));
+
 const PAGE_SIZE = 6;
 
 const Header: FC = () => {
@@ -190,7 +200,6 @@ const Header: FC = () => {
           <SearchAppBar isMobileView={false} />
         </Box>
 
-
         <RightIconsContainer>
           <MobileSearchIconButton
             onClick={handleMobileSearchClick}
@@ -205,11 +214,11 @@ const Header: FC = () => {
           >
             <SearchEditIcon sx={{ fontSize: "18px" }} />
           </MobileSearchIconButton>
-          <Box
+          <StyledNotificationBox
             onClick={handleNotificationClick}
           >
             <NotificationIcon active={false} badgeContent={notifications.length} sx={{ fontSize: "18px" }} />
-          </Box>
+          </StyledNotificationBox>
 
           <DesktopBox>
             <IconButton color="inherit" sx={{ ml: 1 }} onClick={handleAvatarClick}>

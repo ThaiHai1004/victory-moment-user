@@ -4,6 +4,7 @@ import { LocalPhoneOutlined, MailOutline } from "@mui/icons-material";
 import EditIcon from "@mui/icons-material/Edit";
 import { Avatar, Box, IconButton, styled, Typography } from "@mui/material";
 import backgroundPersonal from "../../../../public/images/background-personal.jpg";
+import { useTranslations } from "next-intl";
 
 interface BackgroundContainerProps {
   src?: string;
@@ -76,16 +77,16 @@ const MobileHeader = styled("div")(({ theme }) => ({
   marginBottom: "24px",
 }));
 
-
 const ProfileCard = ({ onEdit, defaultValues, onEditImage, src }: ProfileCardProps) => {
+  const t = useTranslations("common.bar");
   return (
     <BackgroundContainer src={src}>
       <MobileHeader>
         <Box sx={{ width: 40, height: 40 }}></Box>
         <Typography textAlign="center" color="white" fontWeight={600} fontSize={20} sx={{ flexGrow: 1 }}>
-          Profile
+          {t("personal")}
         </Typography>
-        <EditImgButton onClick={onEditImage} sx={{ color: "white", width: 40, height: 40 }}>
+        <EditImgButton onClick={onEditImage} sx={{ color: "white", width: 32, height: 32 ,  backgroundColor: "#0000004D"}}>
           <EditImageIcon />
         </EditImgButton>
       </MobileHeader>

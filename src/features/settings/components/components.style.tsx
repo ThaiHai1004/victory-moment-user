@@ -1,9 +1,8 @@
 import { Box, InputBase, styled, Typography } from "@mui/material";
 
 export const StyledForm = styled("form")(({ theme }) => ({
-  marginTop: "100px",
+  paddingBottom: theme.spacing(3),
   [theme.breakpoints.down("sm")]: {
-    marginTop: "10px",
     marginBottom: "100px",
   },
 }));
@@ -19,6 +18,7 @@ export const BorderInput = styled("div")(() => ({
 
 export const StyledAvatarBox = styled(Box)(({ theme }) => ({
   textAlign: "center",
+  marginBottom: theme.spacing(3),
   [theme.breakpoints.down("sm")]: {},
 }));
 

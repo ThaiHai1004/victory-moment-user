@@ -39,7 +39,7 @@ export const StyledTitle = styled(Typography)(({ theme }) => ({
 const StyledDesc = styled(Typography)(({ theme }) => ({
   marginTop: 8,
   fontSize: 14,
-  fontBold: 600,
+  fontWeight: 400,
   lineHeight: "24px",
   [theme.breakpoints.down("sm")]: {
     lineHeight: "20px",

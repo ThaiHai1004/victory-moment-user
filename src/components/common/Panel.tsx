@@ -16,9 +16,7 @@ const StyledHeadline = styled(Typography)(({ theme }) => ({
 const StyledListItem = styled(ListItem, {
   shouldForwardProp: (prop) => prop !== "active",
 })<{ active: boolean }>(({ active }) => ({
-  height: "52px",
-  paddingLeft: 20,
-  paddingRight: 20,
+  padding: "12px 20px",
   gap: 12,
   border: "1px solid",
   color: "#141718",
@@ -30,6 +28,7 @@ const StyledListItem = styled(ListItem, {
   "&:hover": {
     backgroundColor: active ? "#F4F5F6" : "#F4F5F6",
   },
+  minHeight: 52,
 }));
 
 const StyledSubItemText = styled(Typography, {
@@ -43,11 +42,12 @@ const StyledListItemText = styled(ListItemText, {
   shouldForwardProp: (prop) => prop !== "active",
 })<{ active: boolean }>(({ active }) => ({
   fontSize: 14,
-  lineHeight: 20,
+  margin: 0,
   cursor: "pointer",
   paddingLeft: 5,
   "& .MuiTypography-root": {
     fontWeight: active ? 600 : 400,
+      lineHeight: "20px",
   },
 }));
 
@@ -101,9 +101,9 @@ const Panel: React.FC<PanelProps> = ({ menuItems, onSelect, open }) => {
 
     if (currentItem?.subItems) {
       return (
-        <Box sx={{ p: 3, marginLeft: 8 }}>
+        <Box sx={{ p: 4, marginLeft: 8, width: "236px" }}>
           <StyledHeadline variant="h6">{currentItem.label}</StyledHeadline>
-          <List sx={{ mt: 2 }}>
+          <List sx={{ mt: 2, }}>
             {currentItem.subItems.map((subItem) => (
               <StyledListItem key={subItem.id} disablePadding active={selectedSubItem === subItem.id}>
                 <ListItemIcon sx={{ minWidth: open ? 36 : 0, justifyContent: "center" }}>

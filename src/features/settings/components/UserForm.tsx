@@ -171,7 +171,7 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm
           size="large"
           nxColor="#FFFFFF"
           nxBackgroundColor="#BB2649"
-          sx={{ mt: "20px", padding: "14px 24px" }}
+          sx={{padding: "12px 24px", lineHeight:"24px" }}
         >
           {t("button.save")}
         </NxButton>

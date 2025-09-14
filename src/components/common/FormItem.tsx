@@ -14,8 +14,8 @@ type FormItemProps = {
 const StyledLabelWrapper = styled('div')({
   display: 'flex',
   alignItems: 'center',
-  justifyContent: 'space-between',
-  gap: '8px' 
+  justifyContent: 'space-between', 
+  marginBottom: '8px',
 });
 
 const StyledLabel = styled(Typography)(({ theme }) => ({
@@ -43,7 +43,7 @@ const FormItem: FC<FormItemProps> = ({ children, label, hideLabel, errorMessage,
   };
 
   return (
-    <Box onKeyDown={handleKeyDown} sx={{ mb: 2 }}>
+    <Box onKeyDown={handleKeyDown} sx={{ mb: 3 }}>
       {!hideLabel && (
         <StyledLabelWrapper>
           <StyledLabel>
