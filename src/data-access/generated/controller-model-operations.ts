@@ -32,6 +32,19 @@ export const GetMeDocument = gql`
 }
     ${MeFragmentDoc}`;
 export type GetMeQueryResult = Apollo.QueryResult<gqlTypes.GetMeQuery, gqlTypes.GetMeQueryVariables>;
+export const GetInfoUserByPkDocument = gql`
+    query GetInfoUserByPk($id: uuid!) {
+  users_by_pk(id: $id) {
+    id
+    firstName
+    lastName
+    displayName
+    phoneNumber
+    avatarUrl
+  }
+}
+    `;
+export type GetInfoUserByPkQueryResult = Apollo.QueryResult<gqlTypes.GetInfoUserByPkQuery, gqlTypes.GetInfoUserByPkQueryVariables>;
 export const GetAwardDetailDocument = gql`
     query GetAwardDetail($id: uuid!, $receiverId: uuid!) {
   awards_by_pk(id: $id) {
@@ -94,6 +107,70 @@ export const GetAwardDetailDocument = gql`
 }
     `;
 export type GetAwardDetailQueryResult = Apollo.QueryResult<gqlTypes.GetAwardDetailQuery, gqlTypes.GetAwardDetailQueryVariables>;
+export const GetAwardByPkDocument = gql`
+    query GetAwardByPk($id: uuid!) {
+  awards_by_pk(id: $id) {
+    id
+    name
+    imageUrl
+    receiverName
+    status
+    createdAt
+    updatedAt
+    createdBy
+    updatedBy
+    fileName
+    createdUser {
+      name
+    }
+    updatedUser {
+      name
+    }
+    receivers {
+      createdAt
+      claimStatusId
+      claimStatus {
+        id
+        name
+      }
+      receiverId
+      receiver {
+        id
+        displayName
+        avatarUrl
+      }
+    }
+    order {
+      code
+      customerName
+      year
+    }
+    posts {
+      id
+      award {
+        name
+        imageUrl
+      }
+      userId
+      user {
+        firstName
+        lastName
+        displayName
+        avatarUrl
+      }
+      caption
+      updatedAt
+      media {
+        name
+        url
+        size
+        mimeType
+      }
+    }
+  }
+}
+    `;
+export type GetAwardByPkQueryResult = Apollo.QueryResult<gqlTypes.GetAwardByPkQuery, gqlTypes.GetAwardByPkQueryVariables>;
 export const RequestClaimAwardDocument = gql`
     mutation RequestClaimAward($form: RequestClaimAwardInput!) {
   requestClaimAward(form: $form) {
@@ -104,6 +181,16 @@ export const RequestClaimAwardDocument = gql`
 export type RequestClaimAwardMutationFn = Apollo.MutationFunction<gqlTypes.RequestClaimAwardMutation, gqlTypes.RequestClaimAwardMutationVariables>;
 export type RequestClaimAwardMutationResult = Apollo.MutationResult<gqlTypes.RequestClaimAwardMutation>;
 export type RequestClaimAwardMutationOptions = Apollo.BaseMutationOptions<gqlTypes.RequestClaimAwardMutation, gqlTypes.RequestClaimAwardMutationVariables>;
+export const ClaimAwardDocument = gql`
+    mutation ClaimAward($form: ClaimAwardInput!) {
+  claimAward(form: $form) {
+    message
+  }
+}
+    `;
+export type ClaimAwardMutationFn = Apollo.MutationFunction<gqlTypes.ClaimAwardMutation, gqlTypes.ClaimAwardMutationVariables>;
+export type ClaimAwardMutationResult = Apollo.MutationResult<gqlTypes.ClaimAwardMutation>;
+export type ClaimAwardMutationOptions = Apollo.BaseMutationOptions<gqlTypes.ClaimAwardMutation, gqlTypes.ClaimAwardMutationVariables>;
 export const GetAwardDetailForCheckDocument = gql`
     query GetAwardDetailForCheck($id: uuid!) {
   awards_by_pk(id: $id) {
@@ -265,6 +352,31 @@ export const GetPostPaginationDocument = gql`
 }
     `;
 export type GetPostPaginationQueryResult = Apollo.QueryResult<gqlTypes.GetPostPaginationQuery, gqlTypes.GetPostPaginationQueryVariables>;
+export const GetNewsFeedDocument = gql`
+    query GetNewsFeed($form: FilterNewFeed!) {
+  getNewsFeed(form: $form) {
+    id
+    userId
+    displayName
+    avatarUrl
+    caption
+    privacyId
+    privacy
+    media {
+      name
+      url
+      mimeType
+      size
+    }
+    awardId
+    awardName
+    awardImageUrl
+    createdAt
+    duration
+  }
+}
+    `;
+export type GetNewsFeedQueryResult = Apollo.QueryResult<gqlTypes.GetNewsFeedQuery, gqlTypes.GetNewsFeedQueryVariables>;
 export const GetConfigurationDocument = gql`
     query GetConfiguration {
   configurations {

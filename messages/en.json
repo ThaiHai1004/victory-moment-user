@@ -50,7 +50,11 @@
     "verify_now": "Verify now",
     "later": "Later",
     "progress_verify_label": "Your award has been successfully claimed. To ensure your benefits and activate this award, please complete the verification process.",
-    "success": "Success"
+    "ready_verify_label": "This award is waiting for you! Please verify your details to make it officially yours",
+    "success": "Success",
+    "ready_to_claim": "Ready to Claim?",
+    "unclaimed": "Unclaimed",
+    "cancel": "Cancel"
   },
   "HomePage": {
     "title": "Home",
@@ -110,6 +114,8 @@
     "desc": "Push notification"
   },
   "CornerPage": {
-    "title": "My Corner"
+    "title": "My Corner",
+    "title_other": "'s Conner",
+    "empty_text": "Let’s unlock your first achievement!"
   }
 }

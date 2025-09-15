@@ -115,6 +115,9 @@ export default function Login() {
 
         // Now you can safely parse the JSON
         // const result = await cookieResponse.json();
+        console.log("🚀 ~ file: Login.tsx:123 ~ verifyOTP ~ profile:", profile);
+        
+
         await setProfileCookieOnServer(profile);
         setLoading(false);
         setTimeout(() => {

@@ -2,12 +2,14 @@ import { Box, Paper, Typography } from "@mui/material";
 import Quill from "quill";
 import "quill/dist/quill.snow.css";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Reference_Files_Stddev_Samp_Fields } from '../../data-access/generated/controller-types';
 
 interface NxEditorProps {
   initialContent?: string;
   onChange?: (content: string) => void;
   isPreview?: boolean;
   isCustomerBg?: boolean;
+  sx?: object;
 }
 
 const NxEditor: React.FC<NxEditorProps> = ({
@@ -15,6 +17,7 @@ const NxEditor: React.FC<NxEditorProps> = ({
   onChange,
   isPreview = false,
   isCustomerBg = false,
+  sx = {}
 }) => {
   const quillRef = useRef<Quill | null>(null);
   const editorRef = useRef<HTMLDivElement | null>(null);
@@ -131,8 +134,8 @@ const NxEditor: React.FC<NxEditorProps> = ({
       sx={{
         maxWidth: 800,
         mx: "auto",
-        my: 4,
         ...(isCustomerBg && { backgroundColor: "transparent" }),
+        ...sx
       }}
     >
       <Paper

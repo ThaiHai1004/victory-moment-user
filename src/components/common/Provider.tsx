@@ -3,6 +3,8 @@
 import { setProfileCookieOnServer } from "@/app/actions";
 import { useAuthenticate } from "@/features/auth/hooks/useAuthentication";
 import { getAccessToken } from "@/graphql/jwt/storage";
+import theme from "@/utils/theme";
+import { ThemeProvider } from "@mui/material/styles";
 import { SessionProvider } from "next-auth/react";
 import React, { useEffect } from "react";
 
@@ -27,5 +29,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return <SessionProvider>{children}</SessionProvider>;
+  return (
+    <SessionProvider>
+      <ThemeProvider theme={theme}>{children}</ThemeProvider>
+    </SessionProvider>
+  );
 }

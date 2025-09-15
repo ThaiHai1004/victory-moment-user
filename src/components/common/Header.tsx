@@ -116,16 +116,16 @@ const Header: FC = () => {
 
   const [isLogoutDialogOpen, setLogoutDialogOpen] = useState(false);
 
-  useEffect(() => {
-    if (notificationData?.notification_users) {
-      if (offset === 0) {
-        setNotifications(notificationData.notification_users);
-      } else {
-        setNotifications((prev) => [...prev, ...notificationData.notification_users]);
-      }
-      setHasMore(notificationData.notification_users.length === PAGE_SIZE);
-    }
-  }, [notificationData, offset]);
+  // useEffect(() => {
+  //   if (notificationData?.notification_users) {
+  //     if (offset === 0) {
+  //       setNotifications(notificationData.notification_users);
+  //     } else {
+  //       setNotifications((prev) => [...prev, ...notificationData.notification_users]);
+  //     }
+  //     setHasMore(notificationData.notification_users.length === PAGE_SIZE);
+  //   }
+  // }, [notificationData, offset]);
 
   const handleLoadMore = (newOffset: number) => {
     setOffset(newOffset);

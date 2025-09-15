@@ -22,6 +22,7 @@ import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
 import {
   Avatar,
   Box,
+  CircularProgress,
   Dialog,
   DialogContent,
   DialogTitle,
@@ -30,6 +31,7 @@ import {
   ListItem,
   ListItemIcon,
   ListItemText,
+  Slider,
   Typography,
 } from "@mui/material";
 import { styled } from "@mui/material/styles";
@@ -37,12 +39,14 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { omit } from "radash";
 import React, { useEffect, useMemo, useState } from "react";
+import { ChangeEvent} from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import avatarDefault from "../../../public/images/avatar-default.svg";
 import backgroundPersonal from "../../../public/images/background-personal.jpg";
 import NxDialog from "../common/NxDialog";
 import EditImageIcon from "../icon/EditImageIcon";
+import GalleryRoundIcon from "../icon/GalleryRoundIcon";
 import LogoutIcon from "../icon/LogoutIcon";
 import NotificationIcon from "../icon/NotificationIcon";
 import PolicyIcon from "../icon/PolicyIcon";
@@ -63,6 +67,7 @@ interface DataSend {
   wallpaperUrl?: string;
   avatarUrl?: string;
 }
+import Cropper from "react-easy-crop";
 
 const PersonalSettingContainer = styled("div")(({ theme }) => ({
   position: "relative",

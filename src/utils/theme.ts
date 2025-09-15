@@ -1,3 +1,31 @@
+import { createTheme } from "@mui/material/styles";
+
+const theme = createTheme({
+  breakpoints: {
+    values: {
+      xs: 0,
+      sm: 600,
+      md: 900,
+      lg: 1200,
+      xl: 1536,
+    },
+  },
+  typography: {
+    fontFamily: "Inter",
+  },
+  components: {
+    MuiCssBaseline: {
+      styleOverrides: `
+        @font-face {
+          font-family: 'Inter';
+        }
+      `,
+    },
+  },
+});
+
+export default theme;
+
 export const COLOR_ICON_LAYOUT = "#777E90";
 export const WIDTH_LAYOUT_PANEL = "350px";
 export const COLOR_PRIMARY = "#BB2649";

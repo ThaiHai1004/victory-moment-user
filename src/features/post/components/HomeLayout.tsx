@@ -1,17 +1,16 @@
 "use client";
 
-import { Posts as PostType } from "@/data-access/generated/controller-types";
 import { RootState } from "@/store/store";
-import { Box, Typography } from "@mui/material";
+import { INewFeed } from "@/types/models/post";
+import { Box, Skeleton, Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import { useSelector } from "react-redux";
+import { useGetNewsFeedQuery } from "../hooks/model";
 import FilterSuggestionDate from "./FilterSuggestionDate";
 import Posts from "./Posts";
-
-type IProps = {
-  data: PostType[];
-};
+import useError from "@/hooks/useError";
+import { toast } from "react-toastify";
 
 const HomeContainer = styled("div")(({ theme }) => ({
   width: "40%",
@@ -26,9 +25,25 @@ const HomeContainer = styled("div")(({ theme }) => ({
   },
 }));
 
-export default function HomeLayout({ data }: IProps) {
+export default function HomeLayout() {
   const t = useTranslations("HomePage");
   const profile = useSelector((state: RootState) => state.authUser.current);
+  const { getGraphQLErrorMessage } = useError();
+
+  const { data, loading, error, refetch } = useGetNewsFeedQuery({
+    variables: {
+      form: {
+        duration: "all",
+        limit: 100,
+        offset: 0,
+      },
+    },
+    fetchPolicy: "cache-and-network",
+  });
+
+  if (error) {
+    toast.error(getGraphQLErrorMessage(error));
+  }
 
   return (
     <Box sx={{ backgroundColor: "#fff" }}>
@@ -47,7 +62,7 @@ export default function HomeLayout({ data }: IProps) {
           <Typography
             variant="h4"
             sx={{
-              fontWeight: 550,
+              fontWeight: 700,
               fontSize: "40px",
               wordBreak: "break-word",
               mr: 1.5,
@@ -62,10 +77,77 @@ export default function HomeLayout({ data }: IProps) {
           />
         </Box>
         <FilterSuggestionDate />
-        {/* <Box sx={{ display: "flex" }}>
-          <Banner />
-        </Box> */}
-        <Posts data={data} />
+        <Box
+          sx={{
+            mt: {
+              lg: 3,
+              sm: 2.5,
+              xs: 2.5,
+            },
+          }}
+        >
+          {loading ? (
+            [1, 2, 3].map((it) => (
+              <Box key={it}>
+                <Skeleton
+                  variant="rectangular"
+                  sx={{
+                    width: "100%",
+                    height: "48px",
+                    borderRadius: "16px",
+                    "@media (max-width:390px)": {
+                      height: "45px",
+                    },
+                    "@media (max-width:600px)": {
+                      height: "45px",
+                    },
+                  }}
+                />
+                <Box
+                  sx={{
+                    marginTop: "20px",
+                    marginBottom: "12px",
+                    paddingBottom: "12px",
+                    borderBottom: "1px solid #F4F5F6",
+                  }}
+                >
+                  <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+                    <Box sx={{ display: "flex", alignItems: "center" }}>
+                      <Skeleton variant="circular" width={48} height={48} />
+                      <Box sx={{ ml: 1 }}>
+                        <Skeleton variant="text" width={120} height={20} />
+                        <Skeleton variant="text" width={80} height={16} />
+                      </Box>
+                    </Box>
+                    <img
+                      src="/icons/share.svg"
+                      alt="share-icon"
+                      style={{ height: "22px", width: "22px", cursor: "pointer", marginRight: "3px" }}
+                    />
+                  </Box>
+                  <Box sx={{ marginTop: "16px", marginBottom: "24px" }}>
+                    <Skeleton
+                      variant="rectangular"
+                      sx={{
+                        width: "100%",
+                        height: "150px",
+                        borderRadius: "12px",
+                      }}
+                    />
+
+                    <Box sx={{ mt: 2 }}>
+                      <Skeleton variant="text" width="90%" height={20} />
+                      <Skeleton variant="text" width="80%" height={20} />
+                      <Skeleton variant="text" width="60%" height={20} />
+                    </Box>
+                  </Box>
+                </Box>
+              </Box>
+            ))
+          ) : (
+            <Posts data={data?.getNewsFeed as unknown as INewFeed[]} />
+          )}
+        </Box>
       </HomeContainer>
     </Box>
   );

@@ -20,7 +20,7 @@ const HomeLayoutContainer = styled("div")(({ theme }) => ({
   },
 }));
 
-export default function HomeLayout() {
+export default function HomeLayoutLoading() {
   const t = useTranslations("HomePage");
   const tFilter = useTranslations("common.filter");
   const profile = useSelector((state: RootState) => state.authUser.current);

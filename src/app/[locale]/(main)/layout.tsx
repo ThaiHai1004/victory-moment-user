@@ -95,6 +95,7 @@ type WrapperProps = {
 };
 
 const Wrapper = styled("div")<WrapperProps>(({ theme, notAllowPadding }) => ({
+  fontFamily: "Inter !important",
   [theme.breakpoints.down("sm")]: {
     ...(notAllowPadding ? {} : { paddingBottom: "80px" }),
     marginBottom: "100px",
@@ -115,10 +116,10 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   };
   const config = useGetConfigurationQuery({});
   useEffect(() => {
-  if (config.data?.configurations) {
-    localStorage.setItem("configurations", JSON.stringify(config.data.configurations));
-  }
-}, [config.data?.configurations]);
+    if (config.data?.configurations) {
+      localStorage.setItem("configurations", JSON.stringify(config.data.configurations));
+    }
+  }, [config.data?.configurations]);
 
   useEffect(() => {
     getCookieOnServer();

@@ -2,7 +2,7 @@
 
 import { Box, Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import CupImage from "../../../../public/images/cup.png";
 import CornerGrid from "./CornerGrid";
@@ -10,32 +10,52 @@ import { useGetPersonalAwardQuery } from "../hooks/model";
 import { useSelector } from "react-redux";
 import { RootState } from "@/store/store";
 import { Awards } from "@/data-access/generated/controller-types";
-import Loading from "@/components/common/Loading";
+import { useParams } from "next/navigation";
+import { useMemo } from "react";
+import useError from "@/hooks/useError";
+import { toast } from "react-toastify";
+import { useGetInfoUserByPkQuery } from "@/features/auth/hooks/model";
+import CornerLoading from "./CornerLoading";
 
 const CornerContainer = styled("div")(({ theme }) => ({
-  width: "40%",
+  width: "65%",
   display: "block",
   marginLeft: "auto",
   marginRight: "auto",
   padding: "14px 0px",
   [theme.breakpoints.down("sm")]: {
     width: "-webkit-fill-available",
-    padding: "0px 12px",
+    padding: "0px 16px",
   },
+}));
+
+const ImageEmpty = styled("img")(({ theme }) => ({
+  width: "60%",
+  height: "60%",
+  display: "block",
+  marginLeft: "auto",
+  marginRight: "auto",
+  paddingTop: "24px",
+  [theme.breakpoints.down("sm")]: {},
 }));
 
 export default function Corner() {
   const t = useTranslations("CornerPage");
+  const { id } = useParams();
+  const currentLocale = useLocale();
+  const { getGraphQLErrorMessage } = useError();
   const profile = useSelector((state: RootState) => state.authUser.current);
+
+  const idForCorner = useMemo<string>(() => (id ? (id as string) : profile?.id || ""), [id, profile]);
 
   const { data, loading, error } = useGetPersonalAwardQuery({
     variables: {
       where: {
         receivers: {
-          receiverId: { _eq: profile?.id },
+          receiverId: { _eq: idForCorner },
         },
       },
-      receiverId: profile?.id || "",
+      receiverId: idForCorner,
       orderBy: {
         createdAt: "desc",
       },
@@ -43,10 +63,31 @@ export default function Corner() {
     fetchPolicy: "cache-and-network",
   });
 
+  const { data: dataUser } = useGetInfoUserByPkQuery({
+    variables: {
+      id: id as string,
+    },
+    fetchPolicy: "cache-and-network",
+    skip: !Boolean(id),
+  });
+
+  const getTitle = () => {
+    const isVi = currentLocale === "vi" ? true : false;
+    const name =
+      dataUser?.users_by_pk?.displayName ||
+      `${dataUser?.users_by_pk?.firstName || "-"} ${dataUser?.users_by_pk?.lastName || "-"}`;
+
+    return isVi ? `${t("title_other")} ${name}` : `${name}${t("title_other")}`;
+  };
+
+  if (error) {
+    toast.error(getGraphQLErrorMessage(error));
+  }
+
   return (
     <Box sx={{ backgroundColor: "#fff" }}>
       {loading ? (
-        <Loading loading />
+        <CornerLoading />
       ) : (
         <CornerContainer>
           <Box
@@ -61,17 +102,25 @@ export default function Corner() {
             <Typography
               variant="h4"
               sx={{
-                fontWeight: 550,
+                fontWeight: 700,
                 lineHeight: 1,
+                fontSize: "40px",
                 mr: 3,
                 wordBreak: "break-word",
               }}
             >
-              {t("title")}
+              {Boolean(id) ? getTitle() : t("title")}
             </Typography>
             <Image src={CupImage.src} width={80} height={80} alt="cup-image" />
           </Box>
-          <CornerGrid data={(data?.awards || []) as Awards[]} />
+          {data?.awards?.length ? (
+            <CornerGrid data={(data?.awards || []) as Awards[]} idUser={id as string} />
+          ) : (
+            <Box>
+              <ImageEmpty src="/images/corner_empty.svg" alt="empty" />
+              <p className="text-muted fs-medium data--content text-center m-0">{t("empty_text")}</p>
+            </Box>
+          )}
         </CornerContainer>
       )}
     </Box>

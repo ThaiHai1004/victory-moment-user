@@ -33,3 +33,26 @@ query GetPostPagination($where: posts_bool_exp!, $order_by: [posts_order_by!], $
     }
   }
 }
+
+query GetNewsFeed($form: FilterNewFeed!) {
+  getNewsFeed(form: $form) {
+    id
+    userId
+    displayName
+    avatarUrl
+    caption
+    privacyId
+    privacy
+    media {
+      name
+      url
+      mimeType
+      size
+    }
+    awardId
+    awardName
+    awardImageUrl
+    createdAt
+    duration
+  }
+}
