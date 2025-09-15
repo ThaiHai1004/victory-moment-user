@@ -34,7 +34,7 @@ const StyledToolbar = styled(Toolbar)(({ theme }) => ({
   display: "flex",
   justifyContent: "flex-end",
   width: "100wh !important",
-  [theme.breakpoints.down("sm")]: {
+  [theme.breakpoints.down("md")]: {
     justifyContent: "space-between",
     padding: "0 16px",
   },
@@ -42,7 +42,7 @@ const StyledToolbar = styled(Toolbar)(({ theme }) => ({
 
 const MobileBox = styled(Box)(({ theme }) => ({
   display: "none",
-  [theme.breakpoints.down("sm")]: {
+  [theme.breakpoints.down("md")]: {
     display: "flex",
     alignItems: "center",
   },
@@ -82,7 +82,7 @@ const MobileSearchIconButton = styled(IconButton)(({ theme }) => ({
   "&:hover": {
     backgroundColor: "#EEEEEE",
   },
-  [theme.breakpoints.up("sm")]: {
+  [theme.breakpoints.up("lg")]: {
     display: "none",
   },
 }));
@@ -192,7 +192,7 @@ const Header: FC = () => {
           sx={{
             flexGrow: 1,
             width: "100%",
-            display: { xs: "none", sm: "flex" },
+            display: { xs: "none", sm: "none", md: "flex" },
             justifyContent: "center",
             marginLeft: "calc(215px + 96px + 24px)",
           }}
@@ -200,7 +200,11 @@ const Header: FC = () => {
           <SearchAppBar isMobileView={false} />
         </Box>
 
-        <RightIconsContainer>
+        <RightIconsContainer
+          sx={{
+            pr: { xs: 2, sm: 7, md: 0 }, 
+          }}
+        >
           <MobileSearchIconButton
             onClick={handleMobileSearchClick}
             sx={{
@@ -209,14 +213,11 @@ const Header: FC = () => {
               width: "32px",
               height: "32px",
               padding: 0,
-              display: { sm: "none" },
             }}
           >
             <SearchEditIcon sx={{ fontSize: "18px" }} />
           </MobileSearchIconButton>
-          <StyledNotificationBox
-            onClick={handleNotificationClick}
-          >
+          <StyledNotificationBox onClick={handleNotificationClick}>
             <NotificationIcon active={false} badgeContent={notifications.length} sx={{ fontSize: "18px" }} />
           </StyledNotificationBox>
 

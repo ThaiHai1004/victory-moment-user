@@ -11,7 +11,7 @@ import { StyledTitle } from "./LanguageSetting";
 const PoliciesSettingContainer = styled("div")(({ theme }) => ({
   position: "relative",
   width: "472px",
-  [theme.breakpoints.down("sm")]: {
+  [theme.breakpoints.down("md")]: {
     width: "100%",
     padding: "8px 20px",
   },
@@ -28,11 +28,7 @@ export default function PoliciesSetting() {
   return (
     <Box sx={{ backgroundColor: "#fff", display: "flex", justifyContent: "center" }}>
       <PoliciesSettingContainer>
-        <StyledTitle
-          variant="h5"
-        >
-          {t("title")}
-        </StyledTitle>
+        <StyledTitle variant="h5">{t("title")}</StyledTitle>
         <Divider sx={{ mt: 1, mb: 1 }} />
 
         <Box sx={{ mt: 3 }}>
@@ -42,7 +38,7 @@ export default function PoliciesSetting() {
                 {t("policy")}
               </Typography>
             </AccordionSummary>
-            <AccordionDetails sx={{ borderTop: "1px solid #E0E2E5", pt: 3, pb: 3 , color:"#141718"}}>
+            <AccordionDetails sx={{ borderTop: "1px solid #E0E2E5", pt: 3, pb: 3, color: "#141718" }}>
               <div dangerouslySetInnerHTML={{ __html: policyContent || "" }} />{" "}
             </AccordionDetails>
           </Accordion>

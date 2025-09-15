@@ -66,11 +66,11 @@ const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open, isSettin
 
 const PanelContainer = styled("div")(({ theme }) => ({
   display: "none",
-  [theme.breakpoints.up("sm")]: {
+  [theme.breakpoints.up("md")]: {
     display: "block",
     height: "100%",
     borderRight: "1px solid #E5E7EB",
-  }
+  },
 }));
 
 interface MainContentProps {

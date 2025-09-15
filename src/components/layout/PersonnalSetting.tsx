@@ -67,7 +67,7 @@ interface DataSend {
 const PersonalSettingContainer = styled("div")(({ theme }) => ({
   position: "relative",
   width: "472px",
-  [theme.breakpoints.down("sm")]: {
+  [theme.breakpoints.down("md")]: {
     width: "100%",
   },
 }));

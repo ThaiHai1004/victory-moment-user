@@ -18,7 +18,7 @@ import { StyledTitle } from "./LanguageSetting";
 const NotificationSettingContainer = styled("div")(({ theme }) => ({
   position: "relative",
   width: "472px",
-  [theme.breakpoints.down("sm")]: {
+  [theme.breakpoints.down("md")]: {
     width: "100%",
     padding: "10px 14px",
   },
