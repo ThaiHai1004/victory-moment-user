@@ -3,6 +3,7 @@ import Quill from "quill";
 import "quill/dist/quill.snow.css";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Reference_Files_Stddev_Samp_Fields } from '../../data-access/generated/controller-types';
+import { useTranslations } from "next-intl";
 
 interface NxEditorProps {
   initialContent?: string;
@@ -10,6 +11,8 @@ interface NxEditorProps {
   isPreview?: boolean;
   isCustomerBg?: boolean;
   sx?: object;
+  isAward?: boolean;
+  onOpenUpload?: () => void;
 }
 
 const NxEditor: React.FC<NxEditorProps> = ({
@@ -17,12 +20,15 @@ const NxEditor: React.FC<NxEditorProps> = ({
   onChange,
   isPreview = false,
   isCustomerBg = false,
-  sx = {}
+  sx = {},
+  isAward = false,
+  onOpenUpload,
 }) => {
   const quillRef = useRef<Quill | null>(null);
   const editorRef = useRef<HTMLDivElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [content, setContent] = useState(initialContent);
+  const t = useTranslations("AwardCongratulationsPage");
 
   const handleFileUpload = useCallback(
     async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -74,9 +80,13 @@ const NxEditor: React.FC<NxEditorProps> = ({
     },
     [onChange],
   );
-
   useEffect(() => {
-    if (!editorRef.current || quillRef.current) return;
+    if (quillRef.current) {
+      quillRef.current.off("text-change");
+      quillRef.current = null;
+    }
+
+    if (!editorRef.current) return;
     editorRef.current.innerHTML = "";
 
     const quill = new Quill(editorRef.current, {
@@ -84,20 +94,25 @@ const NxEditor: React.FC<NxEditorProps> = ({
       modules: {
         toolbar: {
           container: [
-            [{ header: [1, 2, 3, false] }],
-            ["bold", "italic", "underline"],
-            ["link", "image", "file"],
-            [{ list: "ordered" }, { list: "bullet" }],
-            ["clean"],
+            // [{ header: [1, 2, 3, false] }],
+            ["image", "bold", "italic", "underline",
+              { list: "bullet" }, { list: "ordered" },
+            "link", "code-block","file","clean"],
           ],
           handlers: {
             file: () => {
               fileInputRef.current?.click();
             },
+            image: () => {
+            if (typeof onOpenUpload === "function") {
+                onOpenUpload();
+                return;
+              }
+          },
           },
         },
       },
-      placeholder: "Nhập nội dung của bạn...",
+      placeholder: t("share_your_feelings"),
     });
 
     quillRef.current = quill;
@@ -124,8 +139,10 @@ const NxEditor: React.FC<NxEditorProps> = ({
     }
 
     return () => {
-      quill.off("text-change", handleTextChange);
-      quillRef.current = null;
+      if (quillRef.current) {
+        quillRef.current.off("text-change", handleTextChange);
+        quillRef.current = null;
+      }
     };
   }, []);
 
@@ -140,7 +157,40 @@ const NxEditor: React.FC<NxEditorProps> = ({
     >
       <Paper
         elevation={3}
-        sx={{ p: 2, ...(isCustomerBg && { backgroundColor: "transparent", boxShadow: "none", p: 0 }) }}
+        sx={{
+          p: 2, ...(isCustomerBg && { backgroundColor: "transparent", boxShadow: "none", p: 0 }),
+          "& .quill > .ql-toolbar:first-child": {
+          display: "none !important",
+          },
+          ...(isAward && {
+            '& .ql-toolbar.ql-snow': {
+              borderTop: 'none !important',
+              borderLeft: 'none !important',
+              borderRight: 'none !important',
+              borderColor: "#F4F5F6 !important"
+            },
+            '& .ql-container.ql-snow': {
+              borderBottom: 'none !important',
+              borderLeft: 'none !important',
+              borderRight: 'none !important',
+              borderColor: "#F4F5F6 !important",
+              maxHeight: '184px', 
+              overflowY: 'auto',
+              overflowX: 'hidden',
+            },
+            "& .ql-container": {
+              fontSize: "14px !important",
+              fontWeight: 400,
+            },
+            "& .ql-editor.ql-blank:before": {
+              fontSize: "14px !important",
+              fontWeight: "400 !important",
+              color: "#878FA3 !important",
+              fontFamily: "Inter !important",
+              fontStyle: "normal !important",
+            }
+          })
+        }}
       >
         <Box
           ref={editorRef}
@@ -156,7 +206,7 @@ const NxEditor: React.FC<NxEditorProps> = ({
           type="file"
           accept=".pdf,.doc,.docx"
           ref={fileInputRef}
-          style={{ display: "none" }}
+          style={{ display: "none", ...(isAward && { borderTop: '1px solid #E0E2E5' }) }}
           onChange={handleFileUpload}
         />
       </Paper>
