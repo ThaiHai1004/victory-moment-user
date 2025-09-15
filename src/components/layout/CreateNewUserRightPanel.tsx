@@ -1,6 +1,6 @@
 "use client";
 
-import { deleteProfileCookie, getProfileCookieOnServer, setProfileCookieOnServer } from "@/app/actions";
+import { deleteProfileCookie, getProfileCookieOnServer, getTokenCookieOnServer, setCookieTokenOnServer, setProfileCookieOnServer } from "@/app/actions";
 import { UpdateMeInput } from "@/data-access/generated/controller-types";
 import authSlice from "@/features/auth/authSlice";
 import { useUpdateMeMutation } from "@/features/auth/hooks/model";
@@ -88,6 +88,16 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
         if (result.data?.updateMe?.message) {
           toast.success(result.data.updateMe.message);
           await setProfileCookieOnServer({ ...profile, form });
+          
+          const acccessToken = await getTokenCookieOnServer();
+          if(acccessToken){
+            const updatedToken = {
+              ...JSON.parse(acccessToken),
+              isNewUser: false,
+            };
+            setCookieTokenOnServer(updatedToken);
+          }
+
           setTimeout(() => {
             router.push("/");
           }, 300);

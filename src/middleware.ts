@@ -27,27 +27,15 @@ export default async function middleware(request: NextRequest) {
 
   let isNewUser = accessToken?.value ? JSON.parse(accessToken?.value ?? "").isNewUser : "";
   let authMethod = accessToken?.value ? JSON.parse(accessToken?.value ?? "").authMethod : "";
-  if (isNewUser && authMethod) {
-    const updatedToken = {
-      ...JSON.parse(accessToken?.value ?? ""),
-      isNewUser: false,
-    };
 
-    cookieStore.set({
-      name: CookiesKey.AccessToken,
-      value: JSON.stringify(updatedToken),
-      httpOnly: true,
-      secure: true,
-      expires: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
-    });
-
-    return NextResponse.redirect(new URL(`/create-new-user`, request.url));
-  }
-  // Check auth router
   const user = JSON.parse(request.cookies.get(CookiesKey.AuthUser)?.value || "{}");
-  console.log("🚀 ~ file: middleware.ts:45 ~ middleware ~ user:", user);
-
   const isAuthenticated = Boolean(user?.id);
+
+
+  if (isAuthenticated && isNewUser && pathname !== "/create-new-user") {
+    return NextResponse.redirect(new URL("/create-new-user", request.url));
+  }
+ 
 
   const isPublicRoute = PUBLIC_ROUTES.some((route) => pathname.startsWith(route));
   const language = user?.settings?.language;
