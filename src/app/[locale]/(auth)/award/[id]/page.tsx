@@ -11,12 +11,18 @@ export default async function AwardPage({ params }: { params: Promise<{ id: stri
   const cookieStore = await cookies();
   const accessToken = cookieStore.get(CookiesKey.AccessToken)?.value;
   const token = JSON.parse(accessToken || "{}");
+  const user = JSON.parse(cookieStore.get(CookiesKey.AuthUser)?.value || "{}");
 
   const createVariables = {
     id,
   } as GetAwardByPkQueryVariables;
   const award = await getAwardToCheck(createVariables, token.access_token);
+
   if (award) {
+    const idsClaimed = (award.awards_by_pk?.receivers || []).map((it) => it.receiverId);
+    if (idsClaimed.includes(user?.id || "")) {
+      redirect(`/corner/${id}/${user?.id}`);
+    }
     const isVerify = award?.awards_by_pk?.receivers.some((it) => it.claimStatusId === ClaimStatus.Verified);
     if (isVerify) {
       const awardVerify = award.awards_by_pk?.receivers.find((it) => it.claimStatusId === ClaimStatus.Verified);
