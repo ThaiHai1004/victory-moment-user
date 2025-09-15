@@ -91,6 +91,7 @@ const UserFormContainer = styled("div")(({ theme }) => ({
   paddingBottom: "10px",
   [theme.breakpoints.down("sm")]: {
     padding: "10px 14px",
+      marginTop: "10px",
   },
 }));
 const ImageContainer = styled("div")({
@@ -183,7 +184,6 @@ export default function PersonalSetting() {
     const dataSend = {
       ...(wallpaperUrl ? { wallpaperUrl } : {}),
     };
-    console.log("dataSend", dataSend);
 
     await withMutation(updateMeMutation)({
       variables: {
