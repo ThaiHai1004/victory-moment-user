@@ -48,10 +48,10 @@ export default function ReadyAwardDialog({ open, onCancel, onConfirm, onClose }:
               py: 2,
               color: COLOR_BLACK,
               "@media (max-width:390px)": {
-                px: 8,
+                // px: 8,
               },
               "@media (max-width:600px)": {
-                px: 8.7,
+                // px: 8.7,
               },
               // px: 10.5,
               width: "100%",
@@ -75,9 +75,8 @@ export default function ReadyAwardDialog({ open, onCancel, onConfirm, onClose }:
               fontWeight: "bold",
               textTransform: "none",
               borderRadius: "99px",
-
               "@media (max-width:390px)": {
-                padding: "10px 0px",
+                padding: "10px 12px",
               },
               "&:hover": {
                 filter: "brightness(0.95)",

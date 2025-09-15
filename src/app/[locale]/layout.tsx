@@ -1,4 +1,5 @@
 import "@/app/globals.css";
+import { ProgressWrapper } from "@/components/common/ProgressWrapper";
 import { AuthProvider } from "@/components/common/Provider";
 import { ProviderStore } from "@/components/common/ProviderStore";
 import { createDynamicRouting } from "@/i18n/routing";
@@ -178,7 +179,9 @@ export default async function LocaleLayout({ children, params }: Props) {
             <ProviderStore preloadedState={preloadedState}>
               <ProviderApollo>
                 <ToastContainer />
-                <AuthProvider>{children}</AuthProvider>
+                <AuthProvider>
+                  <ProgressWrapper>{children}</ProgressWrapper>
+                </AuthProvider>
               </ProviderApollo>
             </ProviderStore>
           </NextIntlClientProvider>

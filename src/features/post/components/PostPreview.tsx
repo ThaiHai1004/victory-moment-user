@@ -1,12 +1,13 @@
 "use client";
 
 import { RootState } from "@/store/store";
-import { Box, Divider, Typography } from "@mui/material";
+import { Box, Dialog, Divider, Typography, useMediaQuery } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import { useSelector } from "react-redux";
 import Banner from "./Banner";
 import PostItem from "./PostItem";
+import theme, { COLOR_BLACK } from "@/utils/theme";
 
 type IProps = {
   isNotTitle?: boolean;
@@ -20,24 +21,24 @@ type IProps = {
 
 const PostPreviewContainer = styled("div")(({ theme }) => ({
   position: "relative",
-  width: "60%",
+  maxWidth: "400px",
   [theme.breakpoints.down("sm")]: {
+    maxWidth: "327px",
     width: "100%",
-    padding: "10px 14px",
+    padding: "14px 0px 0px 0px",
   },
 }));
 
 export const PostPreviewActions = styled("div")(({ theme }) => ({
-  width: "95%",
+  maxWidth: "400px",
   display: "flex",
   justifyContent: "center",
+  alignItems: "center",
+  padding: "24px 0px",
   gap: 20,
-  padding: "10px 14px",
   [theme.breakpoints.down("sm")]: {
-    display: "flex",
-    justifyContent: "space-between",
-    gap: 2,
-    padding: "10px 14px",
+    gap: 18,
+    padding: "0px 24px 10px 24px",
   },
 }));
 
@@ -52,13 +53,14 @@ export default function PostPreview({
 }: IProps) {
   const t = useTranslations("common");
   const profile = useSelector((state: RootState) => state.authUser.current);
+  const mobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   return (
     <Box sx={{ backgroundColor: "#fff", display: "flex", justifyContent: "center" }}>
       <PostPreviewContainer sx={{ ...(fullWidth && { width: "100%" }) }}>
         {!isNotTitle && (
           <>
-            <Typography
+            {/* <Typography
               variant="h5"
               sx={{
                 fontWeight: 550,
@@ -72,10 +74,31 @@ export default function PostPreview({
               }}
             >
               {t("preview")}
+            </Typography> */}
+            <Typography
+              variant="h5"
+              sx={{
+                fontWeight: 600,
+                fontSize: 20,
+                lineHeight: "28px",
+                color: COLOR_BLACK,
+                textAlign: "center",
+                padding: "16px 24px",
+                mt: {
+                  sm: 1,
+                  lg: 2,
+                },
+                [theme.breakpoints.down("sm")]: {
+                  padding: "0",
+                },
+              }}
+            >
+              {t("preview")}
             </Typography>
-            <Divider sx={{ mt: 1, mb: 1 }} />
+            {!mobile && <Divider sx={{ mt: 1, mb: 1 }} />}
           </>
         )}
+        {/* <Divider sx={{ mt: 1, mb: 1 }} /> */}
         <Banner imgAward={imgAward} awardName={awardName} />
         <PostItem
           isHtml

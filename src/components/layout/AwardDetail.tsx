@@ -18,7 +18,7 @@ import { RootState } from "@/store/store";
 import { ClaimStatus } from "@/types/models/claim";
 import { ROUTER_HOME } from "@/types/models/path";
 import { COLOR_BLACK, COLOR_ICON_LAYOUT, COLOR_WHITE } from "@/utils/theme";
-import { Close as CloseIcon, EmojiEvents as TrophyIcon } from "@mui/icons-material";
+import { Close as CloseIcon, EmojiEvents as TrophyIcon, Widgets } from "@mui/icons-material";
 import {
   alpha,
   Box,
@@ -101,9 +101,9 @@ const GlassCard = styled(Paper)(({ theme }: { theme: Theme }) => ({
   position: "relative",
   maxWidth: "468px",
   margin: "0 auto",
-  [theme.breakpoints.down("md")]: {
-    borderRadius: "24px",
-  },
+  // [theme.breakpoints.down("md")]: {
+  //   borderRadius: "24px",
+  // },
   [theme.breakpoints.down("sm")]: {
     borderRadius: "16px",
     margin: theme.spacing(1),
@@ -191,6 +191,7 @@ const TrophyContainer = styled("div")(({ theme }: { theme: Theme }) => ({
   marginBottom: theme.spacing(8),
   [theme.breakpoints.down("sm")]: {
     marginBottom: theme.spacing(4),
+    maxWidth: "327px",
   },
 }));
 
@@ -222,12 +223,12 @@ const GoldenRing = styled(Paper)(({ theme }: { theme: Theme }) => ({
   //   boxShadow: "inset 0 0 30px rgba(0, 0, 0, 0.5)",
   // },
   [theme.breakpoints.down("md")]: {
-    width: 280,
-    height: 280,
+    width: 360,
+    height: 360,
   },
   [theme.breakpoints.down("sm")]: {
-    width: 240,
-    height: 240,
+    width: 320,
+    height: 320,
     "&::before": {
       inset: 8,
     },
@@ -262,13 +263,13 @@ const TrophyImageBox = styled("div")(({ theme }: { theme: Theme }) => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  [theme.breakpoints.down("md")]: {
-    width: 180,
-    height: 180,
-  },
+  // [theme.breakpoints.down("md")]: {
+  //   width: 300,
+  //   height: 300,
+  // },
   [theme.breakpoints.down("sm")]: {
-    width: "160px !important",
-    height: "160px !important",
+    width: "270px !important",
+    height: "270px !important",
   },
 }));
 
@@ -291,14 +292,17 @@ const ImageCup = styled(Image)(({ theme }: { theme: Theme }) => ({
   maxHeight: "75%",
   objectFit: "contain",
   [theme.breakpoints.down("md")]: {
-    height: "65%",
-    maxWidth: "65%",
-    maxHeight: "65%",
+    height: "70%",
+    maxWidth: "70%",
+    maxHeight: "70%",
   },
   [theme.breakpoints.down("sm")]: {
-    height: "60%",
-    maxWidth: "60%",
-    maxHeight: "60%",
+    // height: "60%",
+    // maxWidth: "60%", 
+    // maxHeight: "60%",
+    height: "75%",
+    maxWidth: "70%",
+    maxHeight: "75%",
   },
 }));
 
@@ -313,8 +317,8 @@ const ImageCup = styled(Image)(({ theme }: { theme: Theme }) => ({
 // }));
 const InfoCard = styled("div")(({ theme }: { theme: Theme }) => ({
   borderRadius: "16px",
-  maxWidth: "388px",
   width: "100%",
+  maxWidth: "388px",
   backgroundColor: "rgba(255, 255, 255, 0.6)",
   border: "1px solid rgba(255, 255, 255, 1)",
   boxShadow: " 0px 2px 8px 0px #0000000A",
@@ -323,8 +327,12 @@ const InfoCard = styled("div")(({ theme }: { theme: Theme }) => ({
   alignItems: "center",
   justifyContent: "center",
   gap: "12px",
-  padding: "32px 0px",
+  padding: "32px 20px",
   marginBottom: theme.spacing(5),
+  [theme.breakpoints.down("sm")]: {
+    maxWidth: "327px",
+    padding: "16px 0px",
+  },
 }));
 
 // const YearText = styled(Typography)(({ theme }: { theme: Theme }) => ({
@@ -359,9 +367,9 @@ const YearText = styled(Typography)(({ theme }: { theme: Theme }) => ({
   fontSize: "14px",
   lineHeight: "20px",
   textAlign: "center",
-  [theme.breakpoints.down("sm")]: {
-    fontSize: "1.2rem",
-  },
+  // [theme.breakpoints.down("sm")]: {
+  //   fontSize: "1.2rem",
+  // },
 }));
 
 // const TitleText = styled(Typography)(({ theme }: { theme: Theme }) => ({
@@ -385,14 +393,11 @@ const TitleText = styled(Typography)(({ theme }: { theme: Theme }) => ({
   fontSize: "20px",
   lineHeight: "28px",
   textAlign: "center",
+  fontFamily: "'Inter', sans-serif",
   // marginBottom: theme.spacing(3),
   width: "100%",
-  [theme.breakpoints.down("md")]: {
-    fontSize: "2rem",
-  },
   [theme.breakpoints.down("sm")]: {
-    fontSize: "1.5rem",
-    marginBottom: theme.spacing(2),
+    width: "85%",
   },
 }));
 
@@ -409,9 +414,9 @@ const StatusBox = styled(Box)(({ theme }: { theme: Theme }) => ({
   alignItems: "center",
   justifyContent: "center",
   width: "100%",
-  [theme.breakpoints.down("sm")]: {
-    marginBottom: theme.spacing(4),
-  },
+  // [theme.breakpoints.down("sm")]: {
+  //   marginBottom: theme.spacing(4),
+  // },
 }));
 
 const StatusText = styled(Typography)(({ theme }: { theme: Theme }) => ({
@@ -440,7 +445,8 @@ const StatusMultipleText = styled(Typography)(({ theme }: { theme: Theme }) => (
 }));
 
 const ClaimButton = styled(Button)(({ theme }: { theme: Theme }) => ({
-  background: "linear-gradient(135deg, #dc004e 0%, #b8003d 100%)",
+  // background: "linear-gradient(135deg, #dc004e 0%, #b8003d 100%)",
+  background: "#BB2649",
   color: "white",
   fontWeight: "600",
   fontSize: "16px",
@@ -466,15 +472,14 @@ const ClaimButton = styled(Button)(({ theme }: { theme: Theme }) => ({
     boxShadow: "none",
   },
   [theme.breakpoints.down("md")]: {
-    fontSize: "1.1rem",
-    padding: theme.spacing(2, 4),
+    // fontSize: "1.1rem",
+    // padding: theme.spacing(2, 4),
     minHeight: "56px",
   },
   [theme.breakpoints.down("sm")]: {
-    fontSize: "1rem",
-    padding: theme.spacing(2, 3),
-    minHeight: "52px",
-    borderRadius: "99px",
+    padding: "14px 12px",
+    minHeight: "40px",
+    maxWidth: "327px",
   },
 }));
 
@@ -650,7 +655,7 @@ export default function AwardDetail({
                 <TrophyImageBox>
                   {claimAwardData?.awards_by_pk?.imageUrl && !imageError ? (
                     <ImageCup
-                      src={claimAwardData?.awards_by_pk?.imageUrl ?? "/images/cup.png"}
+                      src={claimAwardData?.awards_by_pk?.imageUrl ?? "/images/bg_removal.svg"}
                       alt="Trophy"
                       width={200}
                       height={200}
@@ -662,12 +667,23 @@ export default function AwardDetail({
                       priority
                     />
                   ) : (
-                    <TrophyIcon
-                      sx={{
-                        fontSize: { xs: 100, sm: 120, md: 140 },
-                        color: "#ffd700",
+                    // <TrophyIcon
+                    //   sx={{
+                    //     fontSize: { xs: 100, sm: 120, md: 140 },
+                    //     color: "#ffd700",
+                    //     filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
+                    //   }}
+                    // />
+                    <ImageCup
+                      src={claimAwardData?.awards_by_pk?.imageUrl ?? "/images/bg_removal.svg"}
+                      alt="Trophy"
+                      width={200}
+                      height={200}
+                      style={{
+                        objectFit: "contain",
                         filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
                       }}
+                      priority
                     />
                   )}
                 </TrophyImageBox>
@@ -675,7 +691,7 @@ export default function AwardDetail({
             </TrophyContainer>
 
             <InfoCard>
-              <YearText variant="h6">{claimAwardData?.awards_by_pk?.order.year || "--"}</YearText>
+              <YearText variant="h6">{claimAwardData?.awards_by_pk?.order?.year || "--"}</YearText>
 
               <TitleText variant="h6">{claimAwardData?.awards_by_pk?.name}</TitleText>
 

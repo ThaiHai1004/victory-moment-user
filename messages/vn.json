@@ -47,7 +47,7 @@
     "months_ago": "tháng trước",
     "years_ago": "năm trước",
     "close": "Đóng",
-    "verify_now": "Xác minh ngay",
+    "verify_now": "Xác minh",
     "later": "Để sau",
     "progress_verify_label": "Phần thưởng của bạn đã được nhận thành công. Để đảm bảo quyền lợi của bạn và kích hoạt phần thưởng này, vui lòng hoàn tất quy trình xác minh.",
     "ready_verify_label": "Giải thưởng này đang chờ bạn! Vui lòng xác minh thông tin của bạn để chính thức nhận giải thưởng",
@@ -117,5 +117,8 @@
     "title": "Giải thưởng của tôi",
     "title_other": "Giải thưởng của ",
     "empty_text": "Hãy cùng mở khóa thành tựu đầu tiên của bạn!"
+  },
+  "AwardCongratulationsPage": {
+    "share_your_feelings": "Hãy chia sẻ cảm xúc của bạn...✍️"
   }
 }
