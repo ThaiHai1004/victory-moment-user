@@ -8,34 +8,28 @@ import Sidebar from "@/components/common/SideBar";
 import NotificationIcon from "@/components/icon/NotificationIcon";
 import PolicyIcon from "@/components/icon/PolicyIcon";
 import ProfileIcon from "@/components/icon/ProfileIcon";
+import Image from "next/image";
 import TranslateIcon from "@/components/icon/TranslateIcon";
 import { useGetConfigurationQuery } from "@/features/settings/hooks/model";
 import { setAccessToken } from "@/graphql/jwt/storage";
 import {
+  ROUTER_SCAN,
   ROUTER_SETTING_LANGUAGE,
   ROUTER_SETTING_NOTIFICATION,
   ROUTER_SETTING_PERSONAL,
   ROUTER_SETTING_POLICY,
 } from "@/types/models/path";
-import { Box } from "@mui/material";
+import { COLOR_PRIMARY, COLOR_WHITE } from "@/utils/theme";
+import { Box, Button } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { ReactNode, useEffect, useState } from "react";
 
 const LayoutContainer = styled("div")(() => ({
   display: "flex",
   backgroundColor: "#EBEDF0",
 }));
-
-// const LayoutContent = styled("div")(({ theme }) => ({
-//   display: "flex",
-//   backgroundColor: "#f5f5f5",
-//   "& > div": {
-//     width: "100%",
-//     boxSizing: "border-box",
-//   },
-// }));
 
 type LayoutContentProps = {
   open: boolean;
@@ -102,6 +96,26 @@ const Wrapper = styled("div")<WrapperProps>(({ theme, notAllowPadding }) => ({
   },
 }));
 
+const ButtonScan = styled(Button)(({ theme }) => ({
+  position: "fixed",
+  bottom: "24px",
+  right: "24px",
+  transition: "all 0.5s ease",
+  zIndex: 1000,
+  fontWeight: 600,
+  backgroundColor: COLOR_PRIMARY,
+  fontSize: "16px",
+  color: COLOR_WHITE,
+  borderRadius: "50px",
+  textTransform: "none",
+  padding: "14px 24px",
+  "&:hover": {
+    opacity: 0.7,
+    animation: "fade-up 1.5s infinite linear",
+  },
+  [theme.breakpoints.up("xs")]: {},
+}));
+
 export default function MainLayout({ children }: { children: ReactNode }) {
   const t = useTranslations("common.bar");
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -109,6 +123,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   const [selectedSubItem, setSelectedSubItem] = useState<string | undefined>();
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
 
   const getCookieOnServer = async () => {
     const cookie = await getTokenCookieOnServer();
@@ -171,6 +186,11 @@ export default function MainLayout({ children }: { children: ReactNode }) {
       setSelectedItem(undefined);
     }
   };
+
+  const redirectScan = () => {
+    router.push(ROUTER_SCAN);
+  };
+
   const hideHeaderPaths = ["/settings/personal", "/settings/language", "/settings/policies", "/settings/notification"];
 
   const shouldHideHeader = hideHeaderPaths.some((path) => pathname.includes(path));
@@ -198,6 +218,13 @@ export default function MainLayout({ children }: { children: ReactNode }) {
           </LayoutContent>
         </MainContent>
       </LayoutContainer>
+      <ButtonScan
+        variant="contained"
+        onClick={redirectScan}
+        startIcon={<Image src="/icons/scan.svg" alt="AI Chatbot" width={20} height={20} />}
+      >
+        {t("scan_qr")}
+      </ButtonScan>
       <BottomBar />
     </Wrapper>
   );

@@ -57,6 +57,7 @@ const FooterSidebar = styled("div")(({ theme }) => ({
   color: COLOR_ICON_LAYOUT,
   textAlign: "center",
   paddingBottom: "20px",
+  fontSize: "12px",
 }));
 
 interface MenuItem {
@@ -95,6 +96,12 @@ const Sidebar: React.FC<SidebarProps> = ({ onSelect, onToggle }) => {
         link: ROUTER_SCAN,
       },
       {
+        id: "corner",
+        icon: <MyConnerIcon active={pathname === ROUTER_MY_CORNER}></MyConnerIcon>,
+        label: t("my_corner"),
+        link: ROUTER_MY_CORNER,
+      },
+      {
         id: "settings",
         icon: <SettingIcon active={pathname.includes("setting")}></SettingIcon>,
         label: t("settings"),
@@ -105,12 +112,6 @@ const Sidebar: React.FC<SidebarProps> = ({ onSelect, onToggle }) => {
           { id: "terms", label: t("terms"), link: ROUTER_SETTING_POLICY },
           { id: "notification", label: t("notification"), link: ROUTER_SETTING_NOTIFICATION },
         ],
-      },
-      {
-        id: "corner",
-        icon: <MyConnerIcon active={pathname === ROUTER_MY_CORNER}></MyConnerIcon>,
-        label: t("my_corner"),
-        link: ROUTER_MY_CORNER,
       },
     ],
     [pathname],
@@ -189,7 +190,7 @@ const Sidebar: React.FC<SidebarProps> = ({ onSelect, onToggle }) => {
           </React.Fragment>
         ))}
       </List>
-      {open && <FooterSidebar>Victory Moments © {getYearCurrent()}</FooterSidebar>}
+      {<FooterSidebar>Victory Moments © {getYearCurrent()}</FooterSidebar>}
     </ExpandedDrawer>
   );
 };
