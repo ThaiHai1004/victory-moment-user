@@ -1,6 +1,7 @@
 "use client";
 
 import { WIDTH_LAYOUT_PANEL } from "@/utils/theme";
+import { BProgress } from "@bprogress/core";
 import { Box, List, ListItem, ListItemIcon, ListItemText, Typography } from "@mui/material";
 import { usePathname, useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
@@ -83,6 +84,7 @@ const Panel: React.FC<PanelProps> = ({ menuItems, onSelect, open }) => {
                     setSelectedItem(selectedItem);
                     setSelectedSubItem(subItem.id);
                     onSelect && onSelect(selectedItem, subItem.id);
+                    BProgress.start();
                     subItem.link && router.push(subItem.link);
                   }}
                   sx={{
