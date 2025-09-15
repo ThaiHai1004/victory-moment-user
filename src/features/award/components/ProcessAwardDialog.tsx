@@ -7,12 +7,13 @@ import { useTranslations } from "next-intl";
 
 interface ProcessAwardProps {
   open: boolean;
+  loading: boolean;
   onLater: () => void;
   onConfirm: () => void;
   onClose: () => void;
 }
 
-export default function ProcessAwardDialog({ open, onLater, onConfirm, onClose }: ProcessAwardProps) {
+export default function ProcessAwardDialog({ open, loading, onLater, onConfirm, onClose }: ProcessAwardProps) {
   const t = useTranslations("common");
 
   return (
@@ -22,14 +23,31 @@ export default function ProcessAwardDialog({ open, onLater, onConfirm, onClose }
       onClose={onClose}
       confirmText="Confirm"
       cancelText="Skip"
+      sx={{
+        "& .MuiDialog-paper": {
+          borderRadius: 16,
+          maxWidth: 400,
+          width: "100%",
+          padding: "16px",
+          gap: "16px",
+        },
+      }}
+      contentSx={{
+        p: 0,
+        textAlign: "center",
+      }}
       childrenAction={
-        <DialogActions sx={{ px: 3, py: 2 }}>
+        <DialogActions sx={{ justifyContent: "center", gap: 2, pt: 2 }}>
           <Button
+            loading={loading}
             variant="outlined"
             sx={{
+              height: 48,
+              fontSize: "16px",
+              lineHeight: "24px",
               borderRadius: "50px",
               textTransform: "none",
-              padding: "8px 0px",
+              py: 2,
               color: COLOR_BLACK,
               "@media (max-width:390px)": {
                 px: 8,
@@ -37,23 +55,35 @@ export default function ProcessAwardDialog({ open, onLater, onConfirm, onClose }
               "@media (max-width:600px)": {
                 px: 8.7,
               },
-              px: 10.5,
+              // px: 10.5,
+              width: "100%",
               fontWeight: 600,
+              "&:hover": {
+                backgroundColor: "#fafafa",
+                borderColor: "rgba(0,0,0,0.16)",
+              },
             }}
             onClick={onLater}
           >
             {t("later")}
           </Button>
           <Button
+            loading={loading}
             sx={{
-              background: "linear-gradient(135deg, #dc004e 0%, #b8003d 100%)",
+              height: 48,
+              width: "100%",
+              // background: "linear-gradient(135deg, #dc004e 0%, #b8003d 100%)",
+              background: "#BB2649",
               color: "white",
               fontWeight: "bold",
-              textTransform: "capitalize",
+              textTransform: "none",
               borderRadius: "99px",
-              padding: "8px 0px",
+
               "@media (max-width:390px)": {
                 padding: "10px 0px",
+              },
+              "&:hover": {
+                filter: "brightness(0.95)",
               },
             }}
             variant="contained"
@@ -66,15 +96,20 @@ export default function ProcessAwardDialog({ open, onLater, onConfirm, onClose }
         </DialogActions>
       }
     >
-      <Box sx={{ mt: 1, mb: 1, textAlign: "center" }}>
-        <img src="/icons/verify.svg" width={52} height={52} className="verify-img" alt="icon-verify" />
-        <Typography variant="h5" sx={{ pb: 2, fontWeight: 600 }}>
-          {t("success")}!
+      <Box>
+        <Box sx={{ my: 1, textAlign: "center", mb: 2 }}>
+          <img src="/icons/verify.svg" width={60} height={60} className="verify-img" alt="icon-verify" />
+          <Typography
+            variant="h5"
+            sx={{ mt: 1, fontWeight: 600, fontSize: "20px", lineHeight: "28px", color: COLOR_BLACK }}
+          >
+            {t("success")}!
+          </Typography>
+        </Box>
+        <Typography variant="subtitle2" sx={{ textAlign: "center", color: COLOR_BLACK, lineHeight: "24px" }}>
+          {t("progress_verify_label")}
         </Typography>
       </Box>
-      <Typography variant="subtitle2" sx={{ pb: 2 }}>
-        {t("progress_verify_label")}
-      </Typography>
     </NxModal>
   );
 }

@@ -162,14 +162,15 @@ export default function QrScanner() {
                   },
                 })
                   .then((result) => {
-                    if (result.awards_by_pk?.claimStatusId === ClaimStatus.Unclaimed) {
-                      router.push(`/award/${id}`);
+                    router.push(`/award/${id}`);
+                    // if (result.awards_by_pk?.claimStatusId === ClaimStatus.Unclaimed) {
+                    //   router.push(`/award/${id}`);
 
-                      return;
-                    }
-                    router.push(`/corner/${id}`);
+                    //   return;
+                    // }
+                    // router.push(`/corner/${id}`);
 
-                    return;
+                    // return;
                   })
                   .catch((err) => {
                     toast.error(getGraphQLErrorMessage(err));

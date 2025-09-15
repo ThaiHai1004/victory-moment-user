@@ -5,15 +5,13 @@ import { styled } from "@mui/material/styles";
 
 const Container = styled(Skeleton)(({ theme }) => ({
   width: "100%",
-  height: "125px",
-  marginTop: "0px",
-  borderRadius: "35px",
+  height: "48px",
+  borderRadius: "16px",
   [theme.breakpoints.down("sm")]: {
-    height: "70px",
-    marginTop: "5px",
+    height: "45px",
   },
 }));
 
 export default function BannerLoading() {
-  return <Container animation="wave" variant="text"></Container>;
+  return <Container variant="rectangular"></Container>;
 }

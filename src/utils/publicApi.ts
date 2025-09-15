@@ -1,4 +1,9 @@
-import { GetPostPaginationQuery, GetPostPaginationQueryVariables } from "@/data-access/generated/controller-types";
+import {
+  GetAwardByPkQuery,
+  GetAwardByPkQueryVariables,
+  GetPostPaginationQuery,
+  GetPostPaginationQueryVariables,
+} from "@/data-access/generated/controller-types";
 
 const GET_POSTS_QUERY = `query GetPostPagination($where: posts_bool_exp!, $order_by: [posts_order_by!], $offset: Int, $limit: Int) {
   posts(where: $where, order_by: $order_by, offset: $offset, limit: $limit) {
@@ -31,6 +36,17 @@ const GET_POSTS_QUERY = `query GetPostPagination($where: posts_bool_exp!, $order
 }
 `;
 
+const GET_AWARD_TO_CHECK = `query GetAwardToCheck($id: uuid!) {
+  awards_by_pk(id: $id) {
+    id
+    receivers {
+      claimStatusId
+      receiverId
+    }
+  }
+}
+`;
+
 export async function getPostPagination(
   variables: GetPostPaginationQueryVariables,
   token?: string,
@@ -50,13 +66,45 @@ export async function getPostPagination(
   });
 
   if (!res.ok) {
+    console.log(`GraphQL request failed: ${res.status}`);
+    return null;
+  }
+
+  const json = (await res.json()) as { data: GetPostPaginationQuery; errors?: any };
+  if (json.errors) {
+    console.log("GraphQL errors:", json.errors);
+    return null;
+  }
+
+  return json.data;
+}
+
+export async function getAwardToCheck(
+  variables: GetAwardByPkQueryVariables,
+  token?: string,
+): Promise<GetAwardByPkQuery | null> {
+  const res = await fetch(process.env.NEXT_PUBLIC_CONTROLLER_URL!, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      platform: "web",
+      ...(token ? { authorization: `Bearer ${token}` } : {}),
+    },
+    body: JSON.stringify({
+      query: GET_AWARD_TO_CHECK,
+      variables,
+    }),
+    cache: "no-store",
+  });
+
+  if (!res.ok) {
     console.error(`GraphQL request failed: ${res.status}`);
     return null;
   }
 
   const json = (await res.json()) as { data: GetPostPaginationQuery; errors?: any };
   if (json.errors) {
-    console.error("GraphQL errors:", json.errors);
+    console.log("GraphQL errors:", json.errors);
     return null;
   }
 

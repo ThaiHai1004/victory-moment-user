@@ -51,6 +51,7 @@ query GetNewsFeed($form: FilterNewFeed!) {
     }
     awardId
     awardName
+    awardImageUrl
     createdAt
     duration
   }

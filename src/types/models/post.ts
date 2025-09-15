@@ -12,6 +12,7 @@ export type INewFeed = {
   media_aggregate: Reference_Files_Aggregate;
   awardId: Scalars["uuid"]["output"];
   awardName: Scalars["String"]["output"];
+  awardImageUrl: Scalars["String"]["output"];
   createdAt: Scalars["timestamptz"]["output"];
   duration: Scalars["String"]["output"];
 };

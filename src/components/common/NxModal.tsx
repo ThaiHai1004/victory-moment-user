@@ -1,7 +1,7 @@
 "use client";
 
 import CloseIcon from "@mui/icons-material/Close";
-import { Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton } from "@mui/material";
+import { Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, SxProps, Theme } from "@mui/material";
 import * as React from "react";
 
 export interface ModalBaseProps {
@@ -14,7 +14,15 @@ export interface ModalBaseProps {
   confirmText?: string;
   cancelText?: string;
   loading?: boolean;
-  maxWidth?: "xs" | "sm" | "md" | "lg";
+  maxWidth?: "xs" | "sm" | "md" | "lg" | "xl" | false;
+  dividers?: boolean;
+  sx?: SxProps<Theme>;
+  titleSx?: SxProps<Theme>; 
+  contentSx?: SxProps<Theme>;
+  actionsSx?: SxProps<Theme>; 
+  confirmButtonSx?: SxProps<Theme>; 
+  cancelButtonSx?: SxProps<Theme>;
+  closeIconSx?: SxProps<Theme>;
 }
 
 export default function NxModal({
@@ -28,6 +36,14 @@ export default function NxModal({
   cancelText = "Cancel",
   loading = false,
   maxWidth = "sm",
+  dividers = false,
+  sx,
+  titleSx,
+  contentSx,
+  actionsSx,
+  confirmButtonSx,
+  cancelButtonSx,
+  closeIconSx,
 }: ModalBaseProps) {
   return (
     <Dialog
@@ -36,10 +52,21 @@ export default function NxModal({
       maxWidth={maxWidth}
       fullWidth
       aria-labelledby="dialog-title"
-      sx={{ borderRadius: "16px !important" }}
+      sx={{
+        borderRadius: "16px !important",
+        ...sx,
+      }}
     >
       {title && (
-        <DialogTitle id="dialog-title" sx={{ m: 0, p: 2, fontWeight: "600" }}>
+        <DialogTitle 
+          id="dialog-title" 
+          sx={{ 
+            m: 0, 
+            p: 2, 
+            fontWeight: "600",
+            ...titleSx, 
+          }}
+        >
           {title}
           <IconButton
             aria-label="close"
@@ -49,6 +76,7 @@ export default function NxModal({
               right: 8,
               top: 8,
               color: (theme) => theme.palette.grey[500],
+              ...closeIconSx, 
             }}
           >
             <CloseIcon />
@@ -56,13 +84,30 @@ export default function NxModal({
         </DialogTitle>
       )}
 
-      <DialogContent dividers>{children}</DialogContent>
+      <DialogContent 
+        dividers={dividers}
+        sx={{
+          ...contentSx,
+        }}
+      >
+        {children}
+      </DialogContent>
 
       {childrenAction ? (
         childrenAction
       ) : (
-        <DialogActions sx={{ px: 3, py: 2 }}>
-          <Button onClick={onClose} disabled={loading}>
+        <DialogActions 
+          sx={{
+            ...actionsSx, 
+          }}
+        >
+          <Button 
+            onClick={onClose} 
+            disabled={loading}
+            sx={{
+              ...cancelButtonSx,
+            }}
+          >
             {cancelText}
           </Button>
           {onConfirm && (
@@ -78,6 +123,7 @@ export default function NxModal({
                     bgcolor: "grey.500",
                   },
                 }),
+                ...confirmButtonSx,
               }}
             >
               {confirmText}

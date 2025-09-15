@@ -116,10 +116,10 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   };
   const config = useGetConfigurationQuery({});
   useEffect(() => {
-  if (config.data?.configurations) {
-    localStorage.setItem("configurations", JSON.stringify(config.data.configurations));
-  }
-}, [config.data?.configurations]);
+    if (config.data?.configurations) {
+      localStorage.setItem("configurations", JSON.stringify(config.data.configurations));
+    }
+  }, [config.data?.configurations]);
 
   useEffect(() => {
     getCookieOnServer();

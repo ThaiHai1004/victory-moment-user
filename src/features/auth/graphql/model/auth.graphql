@@ -3,3 +3,14 @@ query GetMe {
     ...Me
   }
 }
+
+query GetInfoUserByPk($id: uuid!) {
+  users_by_pk(id: $id) {
+    id
+    firstName
+    lastName
+    displayName
+    phoneNumber
+    avatarUrl
+  }
+}
