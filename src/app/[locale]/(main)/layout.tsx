@@ -38,7 +38,7 @@ type LayoutContentProps = {
 
 const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open, isSetting, isHeader }) => ({
   display: "flex",
-  backgroundColor: "#f5f5f5",
+  backgroundColor: "white",
   "& > div": {
     width: "100%",
     boxSizing: "border-box",
@@ -67,6 +67,8 @@ const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open, isSettin
 }));
 
 const PanelContainer = styled("div")(({ theme }) => ({
+  borderTop: "1px solid #E5E7EB",
+  marginTop: "64px",
   display: "none",
   [theme.breakpoints.up("md")]: {
     display: "block",
@@ -115,12 +117,19 @@ const ButtonScan = styled(Button)(({ theme }) => ({
   backgroundColor: COLOR_PRIMARY,
   fontSize: "16px",
   color: COLOR_WHITE,
-  borderRadius: "50px",
+  width: "52px",
+  height: "52px",
+  borderRadius: "50%",
   textTransform: "none",
+  minWidth: "0",
   padding: "14px 24px",
   "&:hover": {
     opacity: 0.7,
     animation: "fade-up 1.5s infinite linear",
+  },
+  ".mui-1sh91j5-MuiButton-startIcon": {
+    marginRight: "0px",
+    marginLeft: "0px",
   },
   [theme.breakpoints.up("xs")]: {},
 }));
@@ -157,25 +166,25 @@ export default function MainLayout({ children }: { children: ReactNode }) {
         {
           id: "personal",
           label: t("personal"),
-          icon: <ProfileIcon></ProfileIcon>,
+          icon: <ProfileIcon width={20} height={20}></ProfileIcon>,
           link: ROUTER_SETTING_PERSONAL,
         },
         {
           id: "language",
           label: t("language"),
-          icon: <TranslateIcon></TranslateIcon>,
+          icon: <TranslateIcon width={20} height={20}></TranslateIcon>,
           link: ROUTER_SETTING_LANGUAGE,
         },
         {
           id: "terms",
           label: t("terms"),
-          icon: <PolicyIcon></PolicyIcon>,
+          icon: <PolicyIcon width={20} height={20}></PolicyIcon>,
           link: ROUTER_SETTING_POLICY,
         },
         {
           id: "notification",
           label: t("notification"),
-          icon: <NotificationIcon></NotificationIcon>,
+          icon: <NotificationIcon svgProps={{ iconWidth: 20, iconHeight: 20 }} iconColor="#777E90" />,
           link: ROUTER_SETTING_NOTIFICATION,
         },
       ],
@@ -200,15 +209,14 @@ export default function MainLayout({ children }: { children: ReactNode }) {
     router.push(ROUTER_SCAN);
   };
 
-  const hideHeaderPaths = [
-    "/settings/personal",
-    "/settings/language",
-    "/settings/policies",
-    "/settings/notification",
-    "/corner/",
-  ];
-
+  const hideHeaderPaths = ["/scan", "/corner/"];
   const shouldHideHeader = hideHeaderPaths.some((path) => pathname.includes(path));
+
+  const isSettingsPageOnMobile =
+    pathname.includes("/settings/personal") ||
+    pathname.includes("/settings/language") ||
+    pathname.includes("/settings/policies") ||
+    pathname.includes("/settings/notification");
 
   const hideSidebarPaths = ["/settings/personal", "/settings/language", "/settings/policies", "/settings/notification"];
 
@@ -231,7 +239,20 @@ export default function MainLayout({ children }: { children: ReactNode }) {
           </PanelContainer>
         </Box>
         <MainContent sidebarOpen={sidebarOpen} open={open} selectedItem={selectedItem}>
-          {!shouldHideHeader && <Header />}
+          {/* {!shouldHideHeader && <Header />} */}
+          {/* <Header /> */}
+          {!shouldHideHeader && (
+            <Box
+              sx={{
+                display: {
+                  xs: isSettingsPageOnMobile ? "none" : "block",
+                  sm: "block",
+                },
+              }}
+            >
+              <Header />
+            </Box>
+          )}
           <LayoutContent open={open} isSetting={shouldHideSidebar} isHeader={!shouldHideHeader}>
             {children}
           </LayoutContent>
@@ -240,9 +261,9 @@ export default function MainLayout({ children }: { children: ReactNode }) {
       <ButtonScan
         variant="contained"
         onClick={redirectScan}
-        startIcon={<Image src="/icons/scan.svg" alt="AI Chatbot" width={20} height={20} />}
+        startIcon={<Image src="/icons/scan.svg" alt="AI Chatbot" width={28} height={28} />}
       >
-        {t("scan_qr")}
+        {/* {t("scan_qr")} */}
       </ButtonScan>
       <BottomBar />
     </Wrapper>

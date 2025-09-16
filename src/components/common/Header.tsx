@@ -22,6 +22,7 @@ import SearchEditIcon from "../icon/SearchEditIcon";
 import { useTranslations } from "next-intl";
 import { handleLogout } from "@/utils/logout";
 import { BProgress } from "@bprogress/core";
+import { boolean } from "yup";
 
 const AppBarHeader = styled(AppBar)(({ theme }) => ({
   background: "#ffff",
@@ -75,11 +76,12 @@ const SearchContainer = styled(Box)(({ theme }) => ({
   },
 }));
 const MobileSearchIconButton = styled(IconButton)(({ theme }) => ({
-  // backgroundColor: "#F5F5F5",
+  backgroundColor: "transparent",
   borderRadius: "50%",
   padding: "6px",
-  minWidth: "32px",
-  height: "32px",
+  width: "40px",
+  height: "40px",
+  border: "1px solid #E0E2E5",
   "&:hover": {
     backgroundColor: "#EEEEEE",
   },
@@ -94,7 +96,8 @@ const StyledNotificationBox = styled(Box)(({ theme }) => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  border: "1.2px solid #E0E2E5",
+  border: "1px solid #E0E2E5",
+  boxSizing: "border-box",
   borderRadius: "50%",
 }));
 
@@ -187,7 +190,13 @@ const Header: FC = () => {
       <StyledToolbar>
         <MobileBox>
           <IconButton color="inherit" onClick={handleMobileAvatarClick}>
-            <Avatar src={profile?.avatarUrl ?? "images/avatar-default.png"} sx={{ width: 32, height: 32 }} />
+            <Avatar
+              src={profile?.avatarUrl ?? "images/avatar-default.png"}
+              sx={{
+                width: { xs: 48, sm: 48, md: 32 },
+                height: { xs: 48, sm: 48, md: 32 },
+              }}
+            />
           </IconButton>
         </MobileBox>
 
@@ -200,23 +209,23 @@ const Header: FC = () => {
             marginLeft: "calc(215px + 96px + 24px)",
           }}
         >
-          <SearchAppBar isMobileView={false} />
+          <SearchAppBar isMobileView={true} />
         </Box>
 
         <RightIconsContainer
-          sx={{
-            pr: { xs: 2, sm: 7, md: 0 },
-          }}
+        // sx={{
+        //   pr: { xs: 2, sm: 7, md: 0 },
+        // }}
         >
           <MobileSearchIconButton
             onClick={handleMobileSearchClick}
-            sx={{
-              border: "1px solid #E0E2E5",
-              borderRadius: "50%",
-              width: "32px",
-              height: "32px",
-              padding: 0,
-            }}
+            // sx={{
+            //   border: "1px solid #E0E2E5",
+            //   borderRadius: "50%",
+            //   width: "32px",
+            //   height: "32px",
+            //   padding: 0,
+            // }}
           >
             <SearchEditIcon sx={{ fontSize: "18px" }} />
           </MobileSearchIconButton>

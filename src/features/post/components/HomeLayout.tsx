@@ -11,6 +11,8 @@ import FilterSuggestionDate from "./FilterSuggestionDate";
 import Posts from "./Posts";
 import useError from "@/hooks/useError";
 import { toast } from "react-toastify";
+import { motion } from "framer-motion";
+
 
 const HomeContainer = styled("div")(({ theme }) => ({
   width: "40%",
@@ -70,10 +72,22 @@ export default function HomeLayout() {
           >
             {`${t("welcome")}${Boolean(profile?.displayName) ? `, ${profile?.displayName}` : ""}`}
           </Typography>
-          <img
+          <motion.img
             src="/icons/hand_welcome.jpg"
             alt="hand"
-            style={{ height: "36px", width: "36px", marginBottom: "5px" }}
+            style={{
+              height: "36px",
+              width: "36px",
+              marginBottom: "5px",
+            }}
+            animate={{
+              rotate: [0, 25, -15, 25, -10, 15, 0],
+            }}
+            transition={{
+              duration: 1,
+              repeat: Infinity,
+              repeatDelay: 0.5,
+            }}
           />
         </Box>
         <FilterSuggestionDate />

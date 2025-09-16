@@ -39,7 +39,7 @@ export default function SocialLoginButtons() {
       >
         Google
       </NxButton>
-      <NxButton
+      {/* <NxButton
         variant="social"
         socialProvider="apple"
         // fullWidth
@@ -53,7 +53,7 @@ export default function SocialLoginButtons() {
         sx={{ py: 1.5 }}
       >
         Apple
-      </NxButton>
+      </NxButton> */}
       {/* <Button variant="outlined" startIcon={<LinkedInIcon />} fullWidth>
         Continue with LinkedIn
       </Button>

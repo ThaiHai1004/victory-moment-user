@@ -55,6 +55,10 @@
     "ready_to_claim": "Sẵn sàng yêu cầu bồi thường?",
     "unclaimed": "Unclaimed",
     "cancel": "Hủy",
+    "notification":{
+      "title": "Thông báo",
+      "no_notification": "Chưa có thông báo nào"
+    },
     "award_pending": "Giải thưởng đang chờ xác minh",
     "award_pending_label": "Chúng tôi hiện đang xem xét yêu cầu xác minh của bạn. Sau khi được chấp thuận, giải thưởng này sẽ xuất hiện ở góc của bạn và bạn có thể chia sẻ với người khác.",
     "got_it": "Đã hiểu"
@@ -123,5 +127,17 @@
   },
   "AwardCongratulationsPage": {
     "share_your_feelings": "Hãy chia sẻ cảm xúc của bạn...✍️"
+  },
+  "ScanPage": {
+    "title": "Quét mã QR",
+    "scan_qr": "Đặt mã QR vào bên trong khung",
+    "flashlight": "Đèn pin",
+    "no_camera": "Không tìm thấy camera",
+    "permission_denied": "Quyền truy cập camera bị từ chối",
+    "go_back": "Quay lại",
+    "open_settings": "Mở cài đặt",
+    "process_camera": "Đang khởi tạo camera...",
+    "QR_scanned": "QR Code đã quét",
+    "rescan": "Quét lại"
   }
 }
