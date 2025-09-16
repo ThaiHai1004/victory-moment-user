@@ -36,6 +36,9 @@ import { useMemo, useState } from "react";
 import { toast } from "react-toastify";
 import UploadImages from "../common/UploadImages";
 import { capitalizeWords } from "@/utils/formatter";
+import AwardPendingDialog from "@/features/corner/components/AwardPendingDialog";
+import { useSelector } from "react-redux";
+import { RootState } from "@/store/store";
 
 const NxEditor = dynamic(() => import("../common/NxEditor"), {
   ssr: false,
@@ -63,6 +66,7 @@ const MainContainer = styled("div")(({ theme }: { theme: Theme }) => ({
   backgroundImage: `url(${"/images/corner-bg.svg"})`,
   backgroundSize: "cover",
   backgroundRepeat: "no-repeat",
+  objectFit: "cover",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
@@ -332,11 +336,13 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
   const currentLocale = useLocale();
   const router = useRouter();
   const theme = useTheme();
+  const profile = useSelector((state: RootState) => state.authUser.current);
   const [imageError, setImageError] = useState<boolean>(false);
   const [editorContent, setEditorContent] = useState<string>("<p></p>");
   const [images, setImages] = useState<(File | string)[]>([]);
   const [isPreview, setIsPreview] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
+  const [isShowPendingDialog, setIsShowPendingDialog] = useState<boolean>(false);
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const [createPostMutation] = useCreatePostMutation();
@@ -346,6 +352,10 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
 
   const onComplete = (result: GetAwardDetailQuery) => {
     console.log("onComplete", result);
+    const isVerify = result?.awards_by_pk?.receivers.some((it) => it.claimStatusId === ClaimStatus.Verified);
+    if ((!Boolean(userId) && !isVerify) || (Boolean(userId) && userId === profile?.id && !isVerify)) {
+      setIsShowPendingDialog(true);
+    }
   };
   const { data: claimAwardData } = useClaimAward({
     awardId: id,
@@ -513,147 +523,160 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
           </ContentBox>
         </GlassCard>
 
-        <Box sx={{ position: "relative" }}>
-          <NutOne src="/images/nut.svg" alt="nut1" />
-          <NutTwo src="/images/nut.svg" alt="nut2" />
-        </Box>
+        {claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim && !isPreview && !Boolean(dataPost?.length) && (
+          <Box sx={{ position: "relative" }}>
+            <NutOne src="/images/nut.svg" alt="nut1" />
+            <NutTwo src="/images/nut.svg" alt="nut2" />
+          </Box>
+        )}
 
-        <GlassCard elevation={0} sx={{ mt: 4, paddingBottom: "6px", backgroundColor: "rgba(255, 255, 255, 0.8)" }}>
-          {isPreview ? (
-            <Box
-              sx={{
-                padding: "24px 24px 10px 24px",
-                "@media (max-width:600px)": {
-                  padding: 0,
-                },
-              }}
-            >
-              <PostPreview
-                isNotTitle={true}
-                fullWidth={true}
-                description={editorContent}
-                thumbnail={images && images[0] ? window.URL.createObjectURL(images[0] as File) : ""}
-                images={images.map((it) => window.URL.createObjectURL(it as File))}
-                imgAward={claimAwardData?.awards_by_pk?.imageUrl || ""}
-                awardName={claimAwardData?.awards_by_pk?.name || ""}
-              />
-            </Box>
-          ) : Boolean(dataPost?.length) ? (
-            <Box sx={{ padding: "22px 14px 0px 14px" }}>
-              {dataPost.map((post) => (
-                <Box key={post.id}>
-                  <Banner imgAward={post?.award?.imageUrl || ""} awardName={post?.award?.name || ""} />
-                  <PostItem data={post} isHtml />
-                </Box>
-              ))}
-            </Box>
-          ) : (
-            <Box>
-              <NxEditor
-                initialContent={editorContent}
-                onChange={handleContentChange}
-                isCustomerBg={true}
-                sx={{ my: 4 }}
-              />
-              <Box sx={{ padding: "10px 14px" }}>
-                <UploadImages
-                  values={images}
-                  onChange={(values: (File | string)[]) => {
-                    setImages(values);
-                  }}
+        {claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim && !isPreview && !Boolean(dataPost?.length) ? (
+          <GlassCard elevation={0} sx={{ mt: 4, paddingBottom: "6px", backgroundColor: "rgba(255, 255, 255, 0.8)" }}>
+            {isPreview ? (
+              <Box
+                sx={{
+                  padding: "24px 24px 10px 24px",
+                  "@media (max-width:600px)": {
+                    padding: 0,
+                  },
+                }}
+              >
+                <PostPreview
+                  isNotTitle={true}
+                  fullWidth={true}
+                  description={editorContent}
+                  thumbnail={images && images[0] ? window.URL.createObjectURL(images[0] as File) : ""}
+                  images={images.map((it) => window.URL.createObjectURL(it as File))}
+                  imgAward={claimAwardData?.awards_by_pk?.imageUrl || ""}
+                  awardName={claimAwardData?.awards_by_pk?.name || ""}
                 />
               </Box>
-            </Box>
-          )}
-          {isPreview ? (
-            <PostPreviewActions>
-              <Button
-                loading={loading}
-                disabled={loading}
-                variant="outlined"
-                sx={{
-                  borderRadius: "50px",
-                  textTransform: "none",
-                  "@media (max-width:390px)": {
-                    px: 8,
-                  },
-                  "@media (max-width:600px)": {
-                    px: 8.7,
-                  },
-                  px: 10.5,
-                  fontWeight: 600,
-                }}
-                onClick={handleEdit}
-              >
-                {t("edit")}
-              </Button>
-              <Button
-                loading={loading}
-                disabled={loading}
-                variant="contained"
-                sx={{
-                  borderRadius: "50px",
-                  textTransform: "none",
-                  "@media (max-width:390px)": {
-                    px: 8,
-                  },
-                  "@media (max-width:600px)": {
-                    px: 8.7,
-                  },
-                  px: 10.5,
-                  fontWeight: 600,
-                  backgroundColor: COLOR_PRIMARY,
-                }}
-                onClick={handlePost}
-              >
-                {t("post")}
-              </Button>
-            </PostPreviewActions>
-          ) : Boolean(dataPost?.length) ? (
-            <></>
-          ) : (
-            <PostPreviewActions>
-              <Button
-                variant="outlined"
-                startIcon={<Image src="/images/AI_Chatbot.svg" alt="AI Chatbot" width={20} height={20} />}
-                sx={{
-                  borderRadius: "50px",
-                  textTransform: "none",
-                  "@media (max-width:390px)": {
-                    paddingLeft: "24px !important",
-                    paddingRight: "24px !important",
-                  },
-                  "@media (max-width:600px)": {
-                    px: 5,
-                  },
-                  px: 10.5,
-                  fontWeight: 500,
-                }}
-              >
-                Rewrite with AI
-              </Button>
-              <Button
-                variant="contained"
-                sx={{
-                  borderRadius: "50px",
-                  textTransform: "none",
-                  "@media (max-width:390px)": {
-                    px: 1,
-                  },
-                  "@media (max-width:600px)": {
-                    px: 5,
-                  },
-                  px: 10.5,
-                  fontWeight: 600,
-                  backgroundColor: COLOR_PRIMARY,
-                }}
-                onClick={handlePreview}
-              >
-                {t("preview")}
-              </Button>
-            </PostPreviewActions>
-          )}
-        </GlassCard>
+            ) : Boolean(dataPost?.length) ? (
+              <Box sx={{ padding: "22px 14px 0px 14px" }}>
+                {dataPost.map((post) => (
+                  <Box key={post.id}>
+                    <Banner imgAward={post?.award?.imageUrl || ""} awardName={post?.award?.name || ""} />
+                    <PostItem data={post} isHtml />
+                  </Box>
+                ))}
+              </Box>
+            ) : (
+              <Box>
+                <NxEditor
+                  initialContent={editorContent}
+                  onChange={handleContentChange}
+                  isCustomerBg={true}
+                  sx={{ my: 4 }}
+                />
+                <Box sx={{ padding: "10px 14px" }}>
+                  <UploadImages
+                    values={images}
+                    onChange={(values: (File | string)[]) => {
+                      setImages(values);
+                    }}
+                  />
+                </Box>
+              </Box>
+            )}
+            {isPreview ? (
+              <PostPreviewActions>
+                <Button
+                  loading={loading}
+                  disabled={loading}
+                  variant="outlined"
+                  sx={{
+                    borderRadius: "50px",
+                    textTransform: "none",
+                    "@media (max-width:390px)": {
+                      px: 8,
+                    },
+                    "@media (max-width:600px)": {
+                      px: 8.7,
+                    },
+                    px: 10.5,
+                    fontWeight: 600,
+                  }}
+                  onClick={handleEdit}
+                >
+                  {t("edit")}
+                </Button>
+                <Button
+                  loading={loading}
+                  disabled={loading}
+                  variant="contained"
+                  sx={{
+                    borderRadius: "50px",
+                    textTransform: "none",
+                    "@media (max-width:390px)": {
+                      px: 8,
+                    },
+                    "@media (max-width:600px)": {
+                      px: 8.7,
+                    },
+                    px: 10.5,
+                    fontWeight: 600,
+                    backgroundColor: COLOR_PRIMARY,
+                  }}
+                  onClick={handlePost}
+                >
+                  {t("post")}
+                </Button>
+              </PostPreviewActions>
+            ) : Boolean(dataPost?.length) ? (
+              <></>
+            ) : (
+              <PostPreviewActions>
+                <Button
+                  variant="outlined"
+                  startIcon={<Image src="/images/AI_Chatbot.svg" alt="AI Chatbot" width={20} height={20} />}
+                  sx={{
+                    borderRadius: "50px",
+                    textTransform: "none",
+                    "@media (max-width:390px)": {
+                      paddingLeft: "24px !important",
+                      paddingRight: "24px !important",
+                    },
+                    "@media (max-width:600px)": {
+                      px: 5,
+                    },
+                    px: 10.5,
+                    fontWeight: 500,
+                  }}
+                >
+                  Rewrite with AI
+                </Button>
+                <Button
+                  variant="contained"
+                  sx={{
+                    borderRadius: "50px",
+                    textTransform: "none",
+                    "@media (max-width:390px)": {
+                      px: 1,
+                    },
+                    "@media (max-width:600px)": {
+                      px: 5,
+                    },
+                    px: 10.5,
+                    fontWeight: 600,
+                    backgroundColor: COLOR_PRIMARY,
+                  }}
+                  onClick={handlePreview}
+                >
+                  {t("preview")}
+                </Button>
+              </PostPreviewActions>
+            )}
+          </GlassCard>
+        ) : (
+          <Box sx={{ paddingBottom: "395px" }}></Box>
+        )}
+
+        <AwardPendingDialog
+          open={isShowPendingDialog}
+          onClose={() => {
+            setIsShowPendingDialog(false);
+          }}
+        />
       </StyledContainer>
     </MainContainer>
   );

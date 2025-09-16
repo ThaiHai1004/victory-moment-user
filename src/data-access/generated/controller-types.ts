@@ -445,6 +445,7 @@ export type Award_Receivers = {
   claimStatusId?: Maybe<Scalars['String']['output']>;
   createdAt: Scalars['timestamptz']['output'];
   createdBy?: Maybe<Scalars['uuid']['output']>;
+  firstClaim: Scalars['Boolean']['output'];
   id: Scalars['uuid']['output'];
   /** An object relationship */
   receiver: Users;
@@ -580,6 +581,7 @@ export type Award_Receivers_Bool_Exp = {
   claimStatusId?: InputMaybe<String_Comparison_Exp>;
   createdAt?: InputMaybe<Timestamptz_Comparison_Exp>;
   createdBy?: InputMaybe<Uuid_Comparison_Exp>;
+  firstClaim?: InputMaybe<Boolean_Comparison_Exp>;
   id?: InputMaybe<Uuid_Comparison_Exp>;
   receiver?: InputMaybe<Users_Bool_Exp>;
   receiverId?: InputMaybe<Uuid_Comparison_Exp>;
@@ -608,6 +610,7 @@ export type Award_Receivers_Insert_Input = {
   claimStatusId?: InputMaybe<Scalars['String']['input']>;
   createdAt?: InputMaybe<Scalars['timestamptz']['input']>;
   createdBy?: InputMaybe<Scalars['uuid']['input']>;
+  firstClaim?: InputMaybe<Scalars['Boolean']['input']>;
   id?: InputMaybe<Scalars['uuid']['input']>;
   receiver?: InputMaybe<Users_Obj_Rel_Insert_Input>;
   receiverId?: InputMaybe<Scalars['uuid']['input']>;
@@ -710,6 +713,7 @@ export type Award_Receivers_Order_By = {
   claimStatusId?: InputMaybe<Order_By>;
   createdAt?: InputMaybe<Order_By>;
   createdBy?: InputMaybe<Order_By>;
+  firstClaim?: InputMaybe<Order_By>;
   id?: InputMaybe<Order_By>;
   receiver?: InputMaybe<Users_Order_By>;
   receiverId?: InputMaybe<Order_By>;
@@ -739,6 +743,8 @@ export type Award_Receivers_Select_Column =
   /** column name */
   | 'createdBy'
   /** column name */
+  | 'firstClaim'
+  /** column name */
   | 'id'
   /** column name */
   | 'receiverId'
@@ -756,10 +762,14 @@ export type Award_Receivers_Select_Column =
 /** select "award_receivers_aggregate_bool_exp_bool_and_arguments_columns" columns of table "award_receivers" */
 export type Award_Receivers_Select_Column_Award_Receivers_Aggregate_Bool_Exp_Bool_And_Arguments_Columns =
   /** column name */
+  | 'firstClaim'
+  /** column name */
   | 'requestReup';
 
 /** select "award_receivers_aggregate_bool_exp_bool_or_arguments_columns" columns of table "award_receivers" */
 export type Award_Receivers_Select_Column_Award_Receivers_Aggregate_Bool_Exp_Bool_Or_Arguments_Columns =
+  /** column name */
+  | 'firstClaim'
   /** column name */
   | 'requestReup';
 
@@ -769,6 +779,7 @@ export type Award_Receivers_Set_Input = {
   claimStatusId?: InputMaybe<Scalars['String']['input']>;
   createdAt?: InputMaybe<Scalars['timestamptz']['input']>;
   createdBy?: InputMaybe<Scalars['uuid']['input']>;
+  firstClaim?: InputMaybe<Scalars['Boolean']['input']>;
   id?: InputMaybe<Scalars['uuid']['input']>;
   receiverId?: InputMaybe<Scalars['uuid']['input']>;
   requestReup?: InputMaybe<Scalars['Boolean']['input']>;
@@ -792,6 +803,7 @@ export type Award_Receivers_Stream_Cursor_Value_Input = {
   claimStatusId?: InputMaybe<Scalars['String']['input']>;
   createdAt?: InputMaybe<Scalars['timestamptz']['input']>;
   createdBy?: InputMaybe<Scalars['uuid']['input']>;
+  firstClaim?: InputMaybe<Scalars['Boolean']['input']>;
   id?: InputMaybe<Scalars['uuid']['input']>;
   receiverId?: InputMaybe<Scalars['uuid']['input']>;
   requestReup?: InputMaybe<Scalars['Boolean']['input']>;
@@ -811,6 +823,8 @@ export type Award_Receivers_Update_Column =
   | 'createdAt'
   /** column name */
   | 'createdBy'
+  /** column name */
+  | 'firstClaim'
   /** column name */
   | 'id'
   /** column name */
@@ -3502,6 +3516,17 @@ export type Notification_User_Reads_Aggregate = {
   nodes: Array<Notification_User_Reads>;
 };
 
+export type Notification_User_Reads_Aggregate_Bool_Exp = {
+  count?: InputMaybe<Notification_User_Reads_Aggregate_Bool_Exp_Count>;
+};
+
+export type Notification_User_Reads_Aggregate_Bool_Exp_Count = {
+  arguments?: InputMaybe<Array<Notification_User_Reads_Select_Column>>;
+  distinct?: InputMaybe<Scalars['Boolean']['input']>;
+  filter?: InputMaybe<Notification_User_Reads_Bool_Exp>;
+  predicate: Int_Comparison_Exp;
+};
+
 /** aggregate fields of "notification_user_reads" */
 export type Notification_User_Reads_Aggregate_Fields = {
   __typename?: 'notification_user_reads_aggregate_fields';
@@ -3515,6 +3540,20 @@ export type Notification_User_Reads_Aggregate_Fields = {
 export type Notification_User_Reads_Aggregate_FieldsCountArgs = {
   columns?: InputMaybe<Array<Notification_User_Reads_Select_Column>>;
   distinct?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+/** order by aggregate values of table "notification_user_reads" */
+export type Notification_User_Reads_Aggregate_Order_By = {
+  count?: InputMaybe<Order_By>;
+  max?: InputMaybe<Notification_User_Reads_Max_Order_By>;
+  min?: InputMaybe<Notification_User_Reads_Min_Order_By>;
+};
+
+/** input type for inserting array relation for remote table "notification_user_reads" */
+export type Notification_User_Reads_Arr_Rel_Insert_Input = {
+  data: Array<Notification_User_Reads_Insert_Input>;
+  /** upsert condition */
+  on_conflict?: InputMaybe<Notification_User_Reads_On_Conflict>;
 };
 
 /** Boolean expression to filter rows from the table "notification_user_reads". All fields are combined with a logical 'AND'. */
@@ -3552,6 +3591,14 @@ export type Notification_User_Reads_Max_Fields = {
   userId?: Maybe<Scalars['uuid']['output']>;
 };
 
+/** order by max() on columns of table "notification_user_reads" */
+export type Notification_User_Reads_Max_Order_By = {
+  id?: InputMaybe<Order_By>;
+  notificationId?: InputMaybe<Order_By>;
+  readAt?: InputMaybe<Order_By>;
+  userId?: InputMaybe<Order_By>;
+};
+
 /** aggregate min on columns */
 export type Notification_User_Reads_Min_Fields = {
   __typename?: 'notification_user_reads_min_fields';
@@ -3559,6 +3606,14 @@ export type Notification_User_Reads_Min_Fields = {
   notificationId?: Maybe<Scalars['uuid']['output']>;
   readAt?: Maybe<Scalars['timestamptz']['output']>;
   userId?: Maybe<Scalars['uuid']['output']>;
+};
+
+/** order by min() on columns of table "notification_user_reads" */
+export type Notification_User_Reads_Min_Order_By = {
+  id?: InputMaybe<Order_By>;
+  notificationId?: InputMaybe<Order_By>;
+  readAt?: InputMaybe<Order_By>;
+  userId?: InputMaybe<Order_By>;
 };
 
 /** response of any mutation on the table "notification_user_reads" */
@@ -3649,6 +3704,7 @@ export type Notification_Users = {
   __typename?: 'notification_users';
   appOnesignalId?: Maybe<Scalars['String']['output']>;
   appOnesignalResponse?: Maybe<Scalars['jsonb']['output']>;
+  appReceiverIds?: Maybe<Scalars['jsonb']['output']>;
   content: Scalars['String']['output'];
   createdAt: Scalars['timestamptz']['output'];
   createdBy: Scalars['uuid']['output'];
@@ -3658,7 +3714,6 @@ export type Notification_Users = {
   isPush: Scalars['Boolean']['output'];
   metadata?: Maybe<Scalars['jsonb']['output']>;
   notificationType: Scalars['String']['output'];
-  platform?: Maybe<Scalars['String']['output']>;
   receiverIds: Scalars['jsonb']['output'];
   referenceId: Scalars['uuid']['output'];
   referenceTo?: Maybe<Scalars['String']['output']>;
@@ -3670,13 +3725,24 @@ export type Notification_Users = {
   title: Scalars['String']['output'];
   updatedAt: Scalars['timestamptz']['output'];
   updatedBy?: Maybe<Scalars['uuid']['output']>;
+  /** An array relationship */
+  userReads: Array<Notification_User_Reads>;
+  /** An aggregate relationship */
+  userReads_aggregate: Notification_User_Reads_Aggregate;
   webOnesignalId?: Maybe<Scalars['String']['output']>;
   webOnesignalResponse?: Maybe<Scalars['jsonb']['output']>;
+  webReceiverIds?: Maybe<Scalars['jsonb']['output']>;
 };
 
 
 /** columns and relationships of "notification_users" */
 export type Notification_UsersAppOnesignalResponseArgs = {
+  path?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+/** columns and relationships of "notification_users" */
+export type Notification_UsersAppReceiverIdsArgs = {
   path?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -3694,7 +3760,33 @@ export type Notification_UsersReceiverIdsArgs = {
 
 
 /** columns and relationships of "notification_users" */
+export type Notification_UsersUserReadsArgs = {
+  distinct_on?: InputMaybe<Array<Notification_User_Reads_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Notification_User_Reads_Order_By>>;
+  where?: InputMaybe<Notification_User_Reads_Bool_Exp>;
+};
+
+
+/** columns and relationships of "notification_users" */
+export type Notification_UsersUserReads_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Notification_User_Reads_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Notification_User_Reads_Order_By>>;
+  where?: InputMaybe<Notification_User_Reads_Bool_Exp>;
+};
+
+
+/** columns and relationships of "notification_users" */
 export type Notification_UsersWebOnesignalResponseArgs = {
+  path?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+/** columns and relationships of "notification_users" */
+export type Notification_UsersWebReceiverIdsArgs = {
   path?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -3723,9 +3815,11 @@ export type Notification_Users_Aggregate_FieldsCountArgs = {
 /** append existing jsonb value of filtered columns with new jsonb value */
 export type Notification_Users_Append_Input = {
   appOnesignalResponse?: InputMaybe<Scalars['jsonb']['input']>;
+  appReceiverIds?: InputMaybe<Scalars['jsonb']['input']>;
   metadata?: InputMaybe<Scalars['jsonb']['input']>;
   receiverIds?: InputMaybe<Scalars['jsonb']['input']>;
   webOnesignalResponse?: InputMaybe<Scalars['jsonb']['input']>;
+  webReceiverIds?: InputMaybe<Scalars['jsonb']['input']>;
 };
 
 /** Boolean expression to filter rows from the table "notification_users". All fields are combined with a logical 'AND'. */
@@ -3735,6 +3829,7 @@ export type Notification_Users_Bool_Exp = {
   _or?: InputMaybe<Array<Notification_Users_Bool_Exp>>;
   appOnesignalId?: InputMaybe<String_Comparison_Exp>;
   appOnesignalResponse?: InputMaybe<Jsonb_Comparison_Exp>;
+  appReceiverIds?: InputMaybe<Jsonb_Comparison_Exp>;
   content?: InputMaybe<String_Comparison_Exp>;
   createdAt?: InputMaybe<Timestamptz_Comparison_Exp>;
   createdBy?: InputMaybe<Uuid_Comparison_Exp>;
@@ -3744,7 +3839,6 @@ export type Notification_Users_Bool_Exp = {
   isPush?: InputMaybe<Boolean_Comparison_Exp>;
   metadata?: InputMaybe<Jsonb_Comparison_Exp>;
   notificationType?: InputMaybe<String_Comparison_Exp>;
-  platform?: InputMaybe<String_Comparison_Exp>;
   receiverIds?: InputMaybe<Jsonb_Comparison_Exp>;
   referenceId?: InputMaybe<Uuid_Comparison_Exp>;
   referenceTo?: InputMaybe<String_Comparison_Exp>;
@@ -3756,8 +3850,11 @@ export type Notification_Users_Bool_Exp = {
   title?: InputMaybe<String_Comparison_Exp>;
   updatedAt?: InputMaybe<Timestamptz_Comparison_Exp>;
   updatedBy?: InputMaybe<Uuid_Comparison_Exp>;
+  userReads?: InputMaybe<Notification_User_Reads_Bool_Exp>;
+  userReads_aggregate?: InputMaybe<Notification_User_Reads_Aggregate_Bool_Exp>;
   webOnesignalId?: InputMaybe<String_Comparison_Exp>;
   webOnesignalResponse?: InputMaybe<Jsonb_Comparison_Exp>;
+  webReceiverIds?: InputMaybe<Jsonb_Comparison_Exp>;
 };
 
 /** unique or primary key constraints on table "notification_users" */
@@ -3768,31 +3865,38 @@ export type Notification_Users_Constraint =
 /** delete the field or element with specified path (for JSON arrays, negative integers count from the end) */
 export type Notification_Users_Delete_At_Path_Input = {
   appOnesignalResponse?: InputMaybe<Array<Scalars['String']['input']>>;
+  appReceiverIds?: InputMaybe<Array<Scalars['String']['input']>>;
   metadata?: InputMaybe<Array<Scalars['String']['input']>>;
   receiverIds?: InputMaybe<Array<Scalars['String']['input']>>;
   webOnesignalResponse?: InputMaybe<Array<Scalars['String']['input']>>;
+  webReceiverIds?: InputMaybe<Array<Scalars['String']['input']>>;
 };
 
 /** delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array */
 export type Notification_Users_Delete_Elem_Input = {
   appOnesignalResponse?: InputMaybe<Scalars['Int']['input']>;
+  appReceiverIds?: InputMaybe<Scalars['Int']['input']>;
   metadata?: InputMaybe<Scalars['Int']['input']>;
   receiverIds?: InputMaybe<Scalars['Int']['input']>;
   webOnesignalResponse?: InputMaybe<Scalars['Int']['input']>;
+  webReceiverIds?: InputMaybe<Scalars['Int']['input']>;
 };
 
 /** delete key/value pair or string element. key/value pairs are matched based on their key value */
 export type Notification_Users_Delete_Key_Input = {
   appOnesignalResponse?: InputMaybe<Scalars['String']['input']>;
+  appReceiverIds?: InputMaybe<Scalars['String']['input']>;
   metadata?: InputMaybe<Scalars['String']['input']>;
   receiverIds?: InputMaybe<Scalars['String']['input']>;
   webOnesignalResponse?: InputMaybe<Scalars['String']['input']>;
+  webReceiverIds?: InputMaybe<Scalars['String']['input']>;
 };
 
 /** input type for inserting data into table "notification_users" */
 export type Notification_Users_Insert_Input = {
   appOnesignalId?: InputMaybe<Scalars['String']['input']>;
   appOnesignalResponse?: InputMaybe<Scalars['jsonb']['input']>;
+  appReceiverIds?: InputMaybe<Scalars['jsonb']['input']>;
   content?: InputMaybe<Scalars['String']['input']>;
   createdAt?: InputMaybe<Scalars['timestamptz']['input']>;
   createdBy?: InputMaybe<Scalars['uuid']['input']>;
@@ -3802,7 +3906,6 @@ export type Notification_Users_Insert_Input = {
   isPush?: InputMaybe<Scalars['Boolean']['input']>;
   metadata?: InputMaybe<Scalars['jsonb']['input']>;
   notificationType?: InputMaybe<Scalars['String']['input']>;
-  platform?: InputMaybe<Scalars['String']['input']>;
   receiverIds?: InputMaybe<Scalars['jsonb']['input']>;
   referenceId?: InputMaybe<Scalars['uuid']['input']>;
   referenceTo?: InputMaybe<Scalars['String']['input']>;
@@ -3814,8 +3917,10 @@ export type Notification_Users_Insert_Input = {
   title?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
   updatedBy?: InputMaybe<Scalars['uuid']['input']>;
+  userReads?: InputMaybe<Notification_User_Reads_Arr_Rel_Insert_Input>;
   webOnesignalId?: InputMaybe<Scalars['String']['input']>;
   webOnesignalResponse?: InputMaybe<Scalars['jsonb']['input']>;
+  webReceiverIds?: InputMaybe<Scalars['jsonb']['input']>;
 };
 
 /** aggregate max on columns */
@@ -3829,7 +3934,6 @@ export type Notification_Users_Max_Fields = {
   id?: Maybe<Scalars['uuid']['output']>;
   image?: Maybe<Scalars['String']['output']>;
   notificationType?: Maybe<Scalars['String']['output']>;
-  platform?: Maybe<Scalars['String']['output']>;
   referenceId?: Maybe<Scalars['uuid']['output']>;
   referenceTo?: Maybe<Scalars['String']['output']>;
   sendTime?: Maybe<Scalars['timestamptz']['output']>;
@@ -3854,7 +3958,6 @@ export type Notification_Users_Min_Fields = {
   id?: Maybe<Scalars['uuid']['output']>;
   image?: Maybe<Scalars['String']['output']>;
   notificationType?: Maybe<Scalars['String']['output']>;
-  platform?: Maybe<Scalars['String']['output']>;
   referenceId?: Maybe<Scalars['uuid']['output']>;
   referenceTo?: Maybe<Scalars['String']['output']>;
   sendTime?: Maybe<Scalars['timestamptz']['output']>;
@@ -3895,6 +3998,7 @@ export type Notification_Users_On_Conflict = {
 export type Notification_Users_Order_By = {
   appOnesignalId?: InputMaybe<Order_By>;
   appOnesignalResponse?: InputMaybe<Order_By>;
+  appReceiverIds?: InputMaybe<Order_By>;
   content?: InputMaybe<Order_By>;
   createdAt?: InputMaybe<Order_By>;
   createdBy?: InputMaybe<Order_By>;
@@ -3904,7 +4008,6 @@ export type Notification_Users_Order_By = {
   isPush?: InputMaybe<Order_By>;
   metadata?: InputMaybe<Order_By>;
   notificationType?: InputMaybe<Order_By>;
-  platform?: InputMaybe<Order_By>;
   receiverIds?: InputMaybe<Order_By>;
   referenceId?: InputMaybe<Order_By>;
   referenceTo?: InputMaybe<Order_By>;
@@ -3916,8 +4019,10 @@ export type Notification_Users_Order_By = {
   title?: InputMaybe<Order_By>;
   updatedAt?: InputMaybe<Order_By>;
   updatedBy?: InputMaybe<Order_By>;
+  userReads_aggregate?: InputMaybe<Notification_User_Reads_Aggregate_Order_By>;
   webOnesignalId?: InputMaybe<Order_By>;
   webOnesignalResponse?: InputMaybe<Order_By>;
+  webReceiverIds?: InputMaybe<Order_By>;
 };
 
 /** primary key columns input for table: notification_users */
@@ -3928,9 +4033,11 @@ export type Notification_Users_Pk_Columns_Input = {
 /** prepend existing jsonb value of filtered columns with new jsonb value */
 export type Notification_Users_Prepend_Input = {
   appOnesignalResponse?: InputMaybe<Scalars['jsonb']['input']>;
+  appReceiverIds?: InputMaybe<Scalars['jsonb']['input']>;
   metadata?: InputMaybe<Scalars['jsonb']['input']>;
   receiverIds?: InputMaybe<Scalars['jsonb']['input']>;
   webOnesignalResponse?: InputMaybe<Scalars['jsonb']['input']>;
+  webReceiverIds?: InputMaybe<Scalars['jsonb']['input']>;
 };
 
 /** select columns of table "notification_users" */
@@ -3939,6 +4046,8 @@ export type Notification_Users_Select_Column =
   | 'appOnesignalId'
   /** column name */
   | 'appOnesignalResponse'
+  /** column name */
+  | 'appReceiverIds'
   /** column name */
   | 'content'
   /** column name */
@@ -3957,8 +4066,6 @@ export type Notification_Users_Select_Column =
   | 'metadata'
   /** column name */
   | 'notificationType'
-  /** column name */
-  | 'platform'
   /** column name */
   | 'receiverIds'
   /** column name */
@@ -3984,12 +4091,15 @@ export type Notification_Users_Select_Column =
   /** column name */
   | 'webOnesignalId'
   /** column name */
-  | 'webOnesignalResponse';
+  | 'webOnesignalResponse'
+  /** column name */
+  | 'webReceiverIds';
 
 /** input type for updating data in table "notification_users" */
 export type Notification_Users_Set_Input = {
   appOnesignalId?: InputMaybe<Scalars['String']['input']>;
   appOnesignalResponse?: InputMaybe<Scalars['jsonb']['input']>;
+  appReceiverIds?: InputMaybe<Scalars['jsonb']['input']>;
   content?: InputMaybe<Scalars['String']['input']>;
   createdAt?: InputMaybe<Scalars['timestamptz']['input']>;
   createdBy?: InputMaybe<Scalars['uuid']['input']>;
@@ -3999,7 +4109,6 @@ export type Notification_Users_Set_Input = {
   isPush?: InputMaybe<Scalars['Boolean']['input']>;
   metadata?: InputMaybe<Scalars['jsonb']['input']>;
   notificationType?: InputMaybe<Scalars['String']['input']>;
-  platform?: InputMaybe<Scalars['String']['input']>;
   receiverIds?: InputMaybe<Scalars['jsonb']['input']>;
   referenceId?: InputMaybe<Scalars['uuid']['input']>;
   referenceTo?: InputMaybe<Scalars['String']['input']>;
@@ -4013,6 +4122,7 @@ export type Notification_Users_Set_Input = {
   updatedBy?: InputMaybe<Scalars['uuid']['input']>;
   webOnesignalId?: InputMaybe<Scalars['String']['input']>;
   webOnesignalResponse?: InputMaybe<Scalars['jsonb']['input']>;
+  webReceiverIds?: InputMaybe<Scalars['jsonb']['input']>;
 };
 
 /** Streaming cursor of the table "notification_users" */
@@ -4027,6 +4137,7 @@ export type Notification_Users_Stream_Cursor_Input = {
 export type Notification_Users_Stream_Cursor_Value_Input = {
   appOnesignalId?: InputMaybe<Scalars['String']['input']>;
   appOnesignalResponse?: InputMaybe<Scalars['jsonb']['input']>;
+  appReceiverIds?: InputMaybe<Scalars['jsonb']['input']>;
   content?: InputMaybe<Scalars['String']['input']>;
   createdAt?: InputMaybe<Scalars['timestamptz']['input']>;
   createdBy?: InputMaybe<Scalars['uuid']['input']>;
@@ -4036,7 +4147,6 @@ export type Notification_Users_Stream_Cursor_Value_Input = {
   isPush?: InputMaybe<Scalars['Boolean']['input']>;
   metadata?: InputMaybe<Scalars['jsonb']['input']>;
   notificationType?: InputMaybe<Scalars['String']['input']>;
-  platform?: InputMaybe<Scalars['String']['input']>;
   receiverIds?: InputMaybe<Scalars['jsonb']['input']>;
   referenceId?: InputMaybe<Scalars['uuid']['input']>;
   referenceTo?: InputMaybe<Scalars['String']['input']>;
@@ -4050,6 +4160,7 @@ export type Notification_Users_Stream_Cursor_Value_Input = {
   updatedBy?: InputMaybe<Scalars['uuid']['input']>;
   webOnesignalId?: InputMaybe<Scalars['String']['input']>;
   webOnesignalResponse?: InputMaybe<Scalars['jsonb']['input']>;
+  webReceiverIds?: InputMaybe<Scalars['jsonb']['input']>;
 };
 
 /** update columns of table "notification_users" */
@@ -4058,6 +4169,8 @@ export type Notification_Users_Update_Column =
   | 'appOnesignalId'
   /** column name */
   | 'appOnesignalResponse'
+  /** column name */
+  | 'appReceiverIds'
   /** column name */
   | 'content'
   /** column name */
@@ -4076,8 +4189,6 @@ export type Notification_Users_Update_Column =
   | 'metadata'
   /** column name */
   | 'notificationType'
-  /** column name */
-  | 'platform'
   /** column name */
   | 'receiverIds'
   /** column name */
@@ -4103,7 +4214,9 @@ export type Notification_Users_Update_Column =
   /** column name */
   | 'webOnesignalId'
   /** column name */
-  | 'webOnesignalResponse';
+  | 'webOnesignalResponse'
+  /** column name */
+  | 'webReceiverIds';
 
 export type Notification_Users_Updates = {
   /** append existing jsonb value of filtered columns with new jsonb value */
@@ -9462,7 +9575,7 @@ export type GetAwardDetailQuery = (
       { name: string }
       & { __typename?: 'system_users' }
     ) | null | undefined, receivers: Array<(
-      { createdAt: string, claimStatusId?: string | null | undefined, claimStatus?: (
+      { createdAt: string, firstClaim: boolean, claimStatusId?: string | null | undefined, claimStatus?: (
         { id: string, name?: any | null | undefined }
         & { __typename?: 'claim_status' }
       ) | null | undefined, receiver: (
@@ -9505,7 +9618,7 @@ export type GetAwardByPkQuery = (
       { name: string }
       & { __typename?: 'system_users' }
     ) | null | undefined, receivers: Array<(
-      { createdAt: string, claimStatusId?: string | null | undefined, receiverId: string, claimStatus?: (
+      { createdAt: string, firstClaim: boolean, claimStatusId?: string | null | undefined, receiverId: string, claimStatus?: (
         { id: string, name?: any | null | undefined }
         & { __typename?: 'claim_status' }
       ) | null | undefined, receiver: (

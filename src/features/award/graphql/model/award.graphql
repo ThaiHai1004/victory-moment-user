@@ -18,6 +18,7 @@ query GetAwardDetail($id: uuid!, $receiverId: uuid!) {
     }
     receivers(where: { receiverId: { _eq: $receiverId } }) {
       createdAt # ngay claim
+      firstClaim
       claimStatusId
       claimStatus {
         id
@@ -78,6 +79,7 @@ query GetAwardByPk($id: uuid!) {
     }
     receivers {
       createdAt # ngay claim
+      firstClaim
       claimStatusId
       claimStatus {
         id

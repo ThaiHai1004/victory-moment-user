@@ -25,11 +25,16 @@ const GoldenRing = styled("div")(({ theme }: { theme: Theme }) => ({
   backgroundRepeat: "no-repeat",
   backgroundImage: `url(${cupBg.src})`,
   [theme.breakpoints.down("sm")]: {
-    width: 28,
-    height: 28,
-    // top: "14%",
-    top: "50%",
-    left: "20px",
+    width: 33,
+    height: 33,
+    top: "14%",
+    left: "26px",
+  },
+  "@media (max-width:390px)": {
+    width: 30,
+    height: 30,
+    top: "20%",
+    left: "26px",
     transform: "translateY(-50%)",
   },
   // "@media (max-width:390px)": {
@@ -125,7 +130,7 @@ export default function Banner({ imgAward, awardName }: { imgAward: string; awar
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   useEffect(() => {
-    const img = new (window.Image as { new(): HTMLImageElement })();
+    const img = new (window.Image as { new (): HTMLImageElement })();
     img.src = bannerBg.src;
     img.onload = () => setLoaded(true);
   }, []);
@@ -161,11 +166,10 @@ export default function Banner({ imgAward, awardName }: { imgAward: string; awar
           <TextAwardName variant="subtitle1">
             {capitalizeWords(textSliceLimit(awardName, isMobile ? 20 : 25, false))}
           </TextAwardName>
-        </Box >
+        </Box>
       ) : (
         <BannerLoading />
-      )
-      }
+      )}
     </>
   );
 }

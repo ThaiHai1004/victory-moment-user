@@ -66,6 +66,7 @@ export const GetAwardDetailDocument = gql`
     }
     receivers(where: {receiverId: {_eq: $receiverId}}) {
       createdAt
+      firstClaim
       claimStatusId
       claimStatus {
         id
@@ -128,6 +129,7 @@ export const GetAwardByPkDocument = gql`
     }
     receivers {
       createdAt
+      firstClaim
       claimStatusId
       claimStatus {
         id

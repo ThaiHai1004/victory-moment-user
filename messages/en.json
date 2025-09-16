@@ -54,7 +54,10 @@
     "success": "Success",
     "ready_to_claim": "Ready to Claim?",
     "unclaimed": "Unclaimed",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "award_pending": "Award pending verification",
+    "award_pending_label": "We're currently reviewing your verification request. Once it's approved, this award will appear in your corner and can be shared with others.",
+    "got_it": "Got it"
   },
   "HomePage": {
     "title": "Home",

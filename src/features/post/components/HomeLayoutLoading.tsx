@@ -16,7 +16,7 @@ const HomeLayoutContainer = styled("div")(({ theme }) => ({
   backgroundColor: "#FFFFFF",
   [theme.breakpoints.down("sm")]: {
     width: "-webkit-fill-available",
-    padding: "0px 12px",
+    padding: "0px 24px",
   },
 }));
 
