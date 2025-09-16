@@ -90,7 +90,13 @@ const UploadAvatar = ({ loading, onChange, onClick }: IProps) => {
 
   return (
     <>
-      <NxButton variant="outlined" loading={loading} startIcon={<CameraIcon />} nxColor="black">
+      <NxButton
+        variant="outlined"
+        loading={loading}
+        startIcon={<CameraIcon />}
+        nxColor="black"
+        sx={{ height: { xs: 32, sm: 48 } }}
+      >
         {t("upload_avatar")}
         <input
           type="file"

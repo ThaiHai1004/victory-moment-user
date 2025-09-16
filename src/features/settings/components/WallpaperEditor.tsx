@@ -36,11 +36,14 @@ const WallpaperDescription = styled(Typography)({
   color: 'rgba(0, 0, 0, 0.6)' // Thay thế theme.palette.text.secondary
 });
 
-const WallpaperGrid = styled(Box)({
+const WallpaperGrid = styled(Box)(({ theme }) => ({
   display: "flex",
-  gap: 16,
   marginBottom: 16,
-});
+  gap: 16,
+  [theme.breakpoints.down("sm")]: {
+    gap: 8,
+  },
+}));
 
 interface WallpaperItemProps {
   selected?: boolean;

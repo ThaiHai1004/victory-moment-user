@@ -30,8 +30,10 @@ const StyledDialog = styled(Dialog)(({ theme }) => ({
 }));
 const StyledWallpaperDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialog-paper": {
+    margin: 0,
     borderRadius: theme.spacing(3),
-    width: "80%",
+    width: "90%",
+    padding: theme.spacing(1),
     [theme.breakpoints.up("sm")]: {
       width: "70%",
     },
@@ -111,7 +113,8 @@ export default function NxDialog({
     <DialogComponent
       open={open}
       onClose={onClose}
-      maxWidth={false}
+      fullWidth={true} 
+      maxWidth="md"
       slotProps={{
         paper: {
           sx: { borderRadius: 3, width, height },
