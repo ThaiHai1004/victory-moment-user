@@ -58,14 +58,14 @@ export default function FilterSuggestionDate() {
       id: "last_week",
       name: t("last_week"),
     },
-    {
-      id: "this_month",
-      name: t("this_month"),
-    },
-    {
-      id: "last_month",
-      name: t("last_month"),
-    },
+    // {
+    //   id: "this_month",
+    //   name: t("this_month"),
+    // },
+    // {
+    //   id: "last_month",
+    //   name: t("last_month"),
+    // },
   ];
 
   const handleScroll = (direction: "left" | "right") => {
@@ -125,20 +125,23 @@ export default function FilterSuggestionDate() {
         ))}
       </FilterContainer>
 
-      <IconButton
-        onClick={() => {
-          handleScroll("right");
-          if (countScroll <= 1 && !isMobile) {
+      {isMobile && (
+        <IconButton
+          sx={{ height: "34px", width: "34px", boxShadow: "0px 0px 4px 0px rgba(224, 226, 229, 1)" }}
+          onClick={() => {
+            handleScroll("right");
+            if (countScroll <= 1 && !isMobile) {
+              setCountScroll((prev) => prev + 1);
+
+              return;
+            }
+
             setCountScroll((prev) => prev + 1);
-
-            return;
-          }
-
-          setCountScroll((prev) => prev + 1);
-        }}
-      >
-        <ChevronRight />
-      </IconButton>
+          }}
+        >
+          <ChevronRight />
+        </IconButton>
+      )}
     </FilterWrapper>
   );
 }

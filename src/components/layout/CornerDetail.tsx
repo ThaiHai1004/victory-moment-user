@@ -77,7 +77,7 @@ const MainContainer = styled("div")(({ theme }: { theme: Theme }) => ({
     padding: theme.spacing(2),
   },
   [theme.breakpoints.down("sm")]: {
-    padding: theme.spacing(1),
+    padding: "0px 16px",
     minHeight: "100vh",
     ".ql-toolbar.ql-snow": {
       border: "none !important",
@@ -98,7 +98,10 @@ const StyledContainer = styled(Container)(({ theme }: { theme: Theme }) => ({
   [theme.breakpoints.down("sm")]: {
     maxWidth: "100% !important",
     padding: 0,
-    paddingTop: "30px",
+    paddingTop: "80px",
+  },
+  "@media (max-width:390px)": {
+    paddingTop: "150px",
   },
 }));
 
@@ -141,11 +144,12 @@ const CloseButton = styled(IconButton)(({ theme }: { theme: Theme }) => ({
     transform: "scale(1.05)",
   },
   [theme.breakpoints.down("sm")]: {
-    top: "7px",
-    right: 16,
+    top: "22px",
+    right: "24px",
     width: 32,
     height: 32,
   },
+  "@media (max-width:390px)": {},
 }));
 
 const ContentBox = styled(Box)(({ theme }: { theme: Theme }) => ({
@@ -668,12 +672,13 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
             )}
           </GlassCard>
         ) : (
-          <Box sx={{ paddingBottom: "395px" }}></Box>
+          <Box sx={{ paddingBottom: "460px" }}></Box>
         )}
 
         <AwardPendingDialog
           open={isShowPendingDialog}
           onClose={() => {
+            router.push(ROUTER_MY_CORNER);
             setIsShowPendingDialog(false);
           }}
         />
