@@ -54,7 +54,11 @@
     "success": "Thành công",
     "ready_to_claim": "Sẵn sàng yêu cầu bồi thường?",
     "unclaimed": "Unclaimed",
-    "cancel": "Hủy"
+    "cancel": "Hủy",
+    "notification":{
+      "title": "Thông báo",
+      "no_notification": "Chưa có thông báo nào"
+    }
   },
   "HomePage": {
     "title": "Trang chủ",
@@ -120,5 +124,17 @@
   },
   "AwardCongratulationsPage": {
     "share_your_feelings": "Hãy chia sẻ cảm xúc của bạn...✍️"
+  },
+  "ScanPage": {
+    "title": "Quét mã QR",
+    "scan_qr": "Đặt mã QR vào bên trong khung",
+    "flashlight": "Đèn pin",
+    "no_camera": "Không tìm thấy camera",
+    "permission_denied": "Quyền truy cập camera bị từ chối",
+    "go_back": "Quay lại",
+    "open_settings": "Mở cài đặt",
+    "process_camera": "Đang khởi tạo camera...",
+    "QR_scanned": "QR Code đã quét",
+    "rescan": "Quét lại"
   }
 }

@@ -1,6 +1,8 @@
 "use client";
 
+import theme from "@/utils/theme";
 import { Box, Button, Grid, Stack, styled, TextField, Typography } from "@mui/material";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const StyledVerificationTitle = styled(Typography)(() => ({
@@ -10,6 +12,9 @@ const StyledVerificationTitle = styled(Typography)(() => ({
   letterSpacing: 0,
   textAlign: "center",
   color: "#141718",
+  "@media (max-width:600px)": {
+    fontSize: "20px",
+  },
 }));
 
 const StyledVerificationDesc = styled(Typography)(() => ({
@@ -21,7 +26,7 @@ const StyledVerificationDesc = styled(Typography)(() => ({
   color: "#777E90",
 }));
 
-const StyledCodeInput = styled(TextField)(() => ({
+const StyledCodeInput = styled(TextField)(({ theme }) => ({
   width: "56px",
   height: "56px",
   "& .MuiInputBase-input": {
@@ -30,12 +35,26 @@ const StyledCodeInput = styled(TextField)(() => ({
     height: "56px",
     boxSizing: "border-box",
     padding: "16px",
+    "&::-webkit-outer-spin-button, &::-webkit-inner-spin-button": {
+      WebkitAppearance: "none",
+      margin: 0,
+    },
+    MozAppearance: "textfield",
   },
   "& .MuiOutlinedInput-root": {
     borderRadius: "8px",
   },
   "& .MuiOutlinedInput-notchedOutline": {
     border: "1px solid #D9DBE9",
+  },
+  "@media (max-width:600px)": {
+    width: "44px",
+    height: "44px",
+    "& .MuiInputBase-input": {
+      fontSize: "18px",
+      height: "44px",
+      padding: "10px",
+    },
   },
 }));
 
@@ -134,11 +153,12 @@ const VerificationCode = ({ handleVerifyOTP, phoneValue }: IProps) => {
 
       <Stack spacing={4} alignItems="center">
         {/* Image */}
-        <Box
-          component="img"
+        <Image
           src="/images/verification-illustration.svg"
           alt="Verify"
-          sx={{ width: 200, height: 200 }}
+          width={200}
+          height={200}
+          style={{ objectFit: "contain" }}
         />
 
         {/* Texts */}
@@ -180,6 +200,7 @@ const VerificationCode = ({ handleVerifyOTP, phoneValue }: IProps) => {
           {code.map((digit, index) => (
             <Grid key={index}>
               <StyledCodeInput
+                type="number"
                 inputRef={(el) => (inputRefs.current[index] = el)}
                 value={digit}
                 onChange={(e) => handleChange(e, index)}

@@ -13,8 +13,10 @@ import {
   MenuItem,
   Typography,
 } from "@mui/material";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import React, { FC, useEffect, useState } from "react";
+import TickNotification from "../icon/TickNotification";
 
 interface NotificationMenuProps {
   anchorEl: null | HTMLElement;
@@ -37,6 +39,7 @@ const NotificationMenu: FC<NotificationMenuProps> = ({
   limit,
   offset,
 }) => {
+  const t = useTranslations("common.notification");
 
   const listRef = React.useRef<HTMLUListElement | null>(null);
   const handleScroll = () => {
@@ -66,12 +69,14 @@ const NotificationMenu: FC<NotificationMenuProps> = ({
       }}
     >
       <Box sx={{ display: "flex", alignItems: "center", p: 2, position: "relative" }}>
+        <Box sx={{ width: 24, height: 24 }} />
         <Typography variant="h6" component="div" sx={{ flexGrow: 1, textAlign: "center" }}>
-          Notifications
+          {t("title")}
         </Typography>
-        <IconButton size="small" sx={{ position: "absolute", right: 16 }}>
+        {/* <IconButton size="small" sx={{ position: "absolute", right: 16 }}>
           <CheckCircleOutline />
-        </IconButton>
+        </IconButton> */}
+        <TickNotification active={false} /> 
       </Box>
       <Divider />
       <List sx={{ p: 0, maxHeight: 400, overflow: "auto" }} onScroll={handleScroll} ref={listRef}>
@@ -115,9 +120,9 @@ const NotificationMenu: FC<NotificationMenuProps> = ({
               gap: 2,
             }}
           >
-            <Image src="/images/avatar-default.png" alt="No notification" width={120} height={120} />
+            <Image src="/images/no_notification.png" alt="No notification" width={120} height={120} />
             <Typography variant="body1" color="text.secondary">
-              No notification yet
+              {t("no_notification")}
             </Typography>
           </Box>
         )}

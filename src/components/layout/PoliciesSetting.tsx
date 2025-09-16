@@ -22,8 +22,10 @@ export default function PoliciesSetting() {
   const locale = useLocale();
   const policiesString = localStorage.getItem("configurations");
   const policies = policiesString ? JSON.parse(policiesString) : [];
+  console.log("policies", policies);
 
-  const policyContent = locale === "vi" ? policies[0]?.value : policies[1]?.value;
+  const policyKey = locale === "vi" ? "vi_term_and_policy" : "en_term_and_policy";
+  const policyContent = policies.find((p: any) => p.key === policyKey)?.value;
 
   return (
     <Box sx={{ backgroundColor: "#fff", display: "flex", justifyContent: "center" }}>

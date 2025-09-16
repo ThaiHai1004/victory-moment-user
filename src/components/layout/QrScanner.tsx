@@ -4,12 +4,15 @@ import { useGetAwardDetailForCheckLazyQuery } from "@/features/award/hooks/model
 import { withLazyQuery } from "@/graphql/graphql-utils";
 import useError from "@/hooks/useError";
 import { ClaimStatus } from "@/types/models/claim";
+import { Box, Typography } from "@mui/material";
 import { BrowserQRCodeReader } from "@zxing/browser";
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 
 export default function QrScanner() {
+  const t = useTranslations("ScanPage");
   const videoRef = useRef<HTMLVideoElement>(null);
   const [result, setResult] = useState<string>("");
   const [parsedData, setParsedData] = useState<any>(null);
@@ -224,109 +227,104 @@ export default function QrScanner() {
   };
 
   return (
-    <div style={{ padding: 16, maxWidth: 600, margin: "0 auto" }}>
-      <h2 style={{ textAlign: "center", marginBottom: 16 }}>QR Code Scanner</h2>
+    <Box sx={{ marginLeft: { xs: 0, md: "240px" }, padding: { xs: 2 } }}>
+      <div style={{ maxWidth: "586px", margin: "0 auto" }}>
+        <Typography sx={{ textAlign: "start", my: 3, fontWeight: 700, fontSize: 40, lineHeight: "44px" }}>
+          {t("title")}
+        </Typography>
 
-      <div style={{ position: "relative" }}>
-        <video
-          ref={videoRef}
-          style={{
-            width: "100%",
-            border: "1px solid #ccc",
-            borderRadius: 8,
-            display: isScanning ? "block" : "none",
-          }}
-        />
+        <div style={{ position: "relative" }}>
+          <video
+            ref={videoRef}
+            style={{
+              width: "100%",
+              border: "1px solid #E0E2E5",
+              borderRadius: window.innerWidth < 600 ? 30 : 10,
+              display: isScanning ? "block" : "none",
+            }}
 
-        {!isScanning && !error && (
+          />
+
+          {!isScanning && !error && (
+            <div
+              style={{
+                padding: 20,
+                textAlign: "center",
+                border: "1px solid #ccc",
+                borderRadius: 8,
+                backgroundColor: "#f5f5f5",
+              }}
+            >
+              {t("process_camera")}
+            </div>
+          )}
+        </div>
+
+        {error && (
           <div
             style={{
-              padding: 20,
-              textAlign: "center",
-              border: "1px solid #ccc",
-              borderRadius: 8,
-              backgroundColor: "#f5f5f5",
+              marginTop: 12,
+              padding: 12,
+              backgroundColor: "#fee",
+              border: "1px solid #fcc",
+              borderRadius: 4,
+              color: "#c33",
             }}
           >
-            Đang khởi tạo camera...
+            {error}
           </div>
         )}
-      </div>
 
-      {error && (
-        <div
-          style={{
-            marginTop: 12,
-            padding: 12,
-            backgroundColor: "#fee",
-            border: "1px solid #fcc",
-            borderRadius: 4,
-            color: "#c33",
-          }}
-        >
-          {error}
-        </div>
-      )}
-
-      {result && (
-        <div
-          style={{
-            marginTop: 12,
-            padding: 12,
-            backgroundColor: "#efe",
-            border: "1px solid #cfc",
-            borderRadius: 4,
-          }}
-        >
-          <p style={{ margin: 0, color: "green", fontWeight: "bold" }}>QR Code đã quét:</p>
-          <p
-            style={{
-              margin: "8px 0 0 0",
-              wordBreak: "break-all",
-              backgroundColor: "white",
-              padding: 8,
-              borderRadius: 4,
-              border: "1px solid #ddd",
-            }}
-          >
-            {result}
-          </p>
-        </div>
-      )}
-
-      <div style={{ marginTop: 16, display: "flex", gap: 8, justifyContent: "center" }}>
         {result && (
-          <button
-            onClick={resetScanner}
+          <div
             style={{
-              padding: "8px 16px",
-              backgroundColor: "#007bff",
-              color: "white",
-              border: "none",
+              marginTop: 12,
+              padding: 12,
+              backgroundColor: "#efe",
+              border: "1px solid #cfc",
               borderRadius: 4,
-              cursor: "pointer",
             }}
           >
-            Quét lại
-          </button>
+            <p style={{ margin: 0, color: "green", fontWeight: "bold" }}>{t("QR_scanned")}:</p>
+            <p
+              style={{
+                margin: "8px 0 0 0",
+                wordBreak: "break-all",
+                backgroundColor: "white",
+                padding: 8,
+                borderRadius: 4,
+                border: "1px solid #ddd",
+              }}
+            >
+              {result}
+            </p>
+          </div>
         )}
 
-        {isScanning && (
-          <button
-            onClick={stopScanning}
-            style={{
-              padding: "8px 16px",
-              backgroundColor: "#dc3545",
-              color: "white",
-              border: "none",
-              borderRadius: 4,
-              cursor: "pointer",
-            }}
-          >
-            Dừng quét
-          </button>
-        )}
+        <div style={{ marginTop: 16, display: "flex", gap: 8, justifyContent: "center" }}>
+          {result && (
+            <button
+              onClick={resetScanner}
+              style={{
+                padding: "8px 16px",
+                backgroundColor: "#007bff",
+                color: "white",
+                border: "none",
+                borderRadius: 4,
+                cursor: "pointer",
+              }}
+            >
+              {t("rescan")}
+            </button>
+          )}
+
+          {isScanning && (
+            <Typography sx={{ fontSize: "14px", lineHeight: "24px", fontWeight: 400, color: "#141718" }}>
+              {t("scan_qr")}
+            </Typography>
+          )}
+        </div>
       </div>
-    </div>
+    </Box>
   );
 }

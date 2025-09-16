@@ -286,7 +286,7 @@ export default function PersonalSetting() {
     {
       id: "notification",
       label: t("notification"),
-      icon: <NotificationIcon></NotificationIcon>,
+      icon: <NotificationIcon svgProps={{ iconWidth: 20, iconHeight: 20 }} iconColor="#777E90" />,
       link: ROUTER_SETTING_NOTIFICATION,
     },
   ];
@@ -294,7 +294,7 @@ export default function PersonalSetting() {
     <Box sx={{ backgroundColor: "#fff", display: "flex", justifyContent: "center" }}>
       <PersonalSettingContainer>
         {/* Hiển thị cho màn hình desktop (md trở lên) */}
-        <Box sx={{ display: { xs: "none", md: "block" } }}>
+        <Box sx={{ display: { xs: "none", md: "block" }, marginTop: "2px" }}>
           <ImageContainer>
             <Image src={wallpaperData.preview || defaultValues?.wallpaperUrl || backgroundPersonal.src} />
             <EditImgButton onClick={handleEditImg} sx={{ color: "white" }}>
