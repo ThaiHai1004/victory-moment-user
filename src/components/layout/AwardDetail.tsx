@@ -17,8 +17,8 @@ import useUploadMultipleFiles from "@/hooks/useUploadFiles";
 import { RootState } from "@/store/store";
 import { ClaimStatus } from "@/types/models/claim";
 import { ROUTER_HOME } from "@/types/models/path";
-import { COLOR_BLACK, COLOR_ICON_LAYOUT, COLOR_WHITE } from "@/utils/theme";
-import { Close as CloseIcon, EmojiEvents as TrophyIcon, Widgets } from "@mui/icons-material";
+import { COLOR_BLACK, COLOR_WHITE } from "@/utils/theme";
+import { Close as CloseIcon } from "@mui/icons-material";
 import {
   alpha,
   Box,
@@ -298,7 +298,7 @@ const ImageCup = styled(Image)(({ theme }: { theme: Theme }) => ({
   },
   [theme.breakpoints.down("sm")]: {
     // height: "60%",
-    // maxWidth: "60%", 
+    // maxWidth: "60%",
     // maxHeight: "60%",
     height: "75%",
     maxWidth: "70%",

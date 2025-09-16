@@ -33,25 +33,33 @@ const LayoutContainer = styled("div")(() => ({
 type LayoutContentProps = {
   open: boolean;
   isSetting: boolean;
+  isHeader: boolean;
 };
 
-const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open, isSetting }) => ({
+const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open, isSetting, isHeader }) => ({
   display: "flex",
   backgroundColor: "white",
   "& > div": {
     width: "100%",
     boxSizing: "border-box",
+    ...(isHeader
+      ? {
+          height: "calc(100vh -64px)",
+        }
+      : {
+          height: "100%",
+        }),
   },
   ...(!open && {
     width: "calc(100wh - 240)",
-    // ...(isSetting
-    //   ? {
-    //       height: "100%",
-    //       marginLeft: 0,
-    //     }
-    //   : {
-    //       marginLeft: 239,
-    //     }),
+    ...(isSetting
+      ? {
+          height: "100%",
+          marginLeft: 0,
+        }
+      : {
+          marginLeft: 239,
+        }),
   }),
   [theme.breakpoints.down("sm")]: {
     marginLeft: 0,
@@ -88,13 +96,14 @@ const MainContent = styled("main")<MainContentProps>(({ theme, sidebarOpen, open
 
 type WrapperProps = {
   notAllowPadding: boolean;
+  notAllowMargin: boolean;
 };
 
-const Wrapper = styled("div")<WrapperProps>(({ theme, notAllowPadding }) => ({
+const Wrapper = styled("div")<WrapperProps>(({ theme, notAllowPadding, notAllowMargin }) => ({
   fontFamily: "Inter !important",
   [theme.breakpoints.down("sm")]: {
     ...(notAllowPadding ? {} : { paddingBottom: "80px" }),
-    marginBottom: "100px",
+    ...(notAllowMargin ? {} : { marginBottom: "100px" }),
   },
 }));
 
@@ -200,8 +209,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
     router.push(ROUTER_SCAN);
   };
 
-  // const hideHeaderPaths = ["/settings/personal", "/settings/language", "/settings/policies", "/settings/notification"];
-  const hideHeaderPaths = ["/scan"];
+  const hideHeaderPaths = ["/scan", "/corner/"];
   const shouldHideHeader = hideHeaderPaths.some((path) => pathname.includes(path));
 
   const isSettingsPageOnMobile =
@@ -210,8 +218,12 @@ export default function MainLayout({ children }: { children: ReactNode }) {
     pathname.includes("/settings/policies") ||
     pathname.includes("/settings/notification");
 
+  const hideSidebarPaths = ["/settings/personal", "/settings/language", "/settings/policies", "/settings/notification"];
+
+  const shouldHideSidebar = hideSidebarPaths.some((path) => pathname.includes(path));
+
   return (
-    <Wrapper notAllowPadding={pathname.includes("/award/")}>
+    <Wrapper notAllowPadding={pathname.includes("/award/")} notAllowMargin={pathname.includes("/corner/")}>
       <LayoutContainer>
         <Box sx={{ display: "flex" }}>
           <Sidebar open={open} onToggle={handleToggle} />
@@ -241,7 +253,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
               <Header />
             </Box>
           )}
-          <LayoutContent open={open} isSetting={shouldHideHeader}>
+          <LayoutContent open={open} isSetting={shouldHideSidebar} isHeader={!shouldHideHeader}>
             {children}
           </LayoutContent>
         </MainContent>

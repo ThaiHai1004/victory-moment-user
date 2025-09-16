@@ -78,12 +78,13 @@ import { Awards } from "@/data-access/generated/controller-types";
 import { capitalizeWords, FormatDateTime, textSliceLimit } from "@/utils/formatter";
 import Masonry from "@mui/lab/Masonry";
 import Box from "@mui/material/Box";
-import { styled } from "@mui/material/styles";
+import { styled, useTheme } from "@mui/material/styles";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import * as React from "react";
 import CalenderIcon from "../../../../public/icons/calender_corner.svg";
 import { COLOR_BLACK } from "@/utils/theme";
+import { useMediaQuery } from "@mui/material";
 
 type IProps = {
   data: Awards[];
@@ -93,17 +94,27 @@ type IProps = {
 const PAGE_HEIGHT = "calc(100vh - 64px - 130px)";
 const CAPTION_HEIGHT_PX = 72;
 
-const CornerGridBox = styled("div")(() => ({
+const CornerGridBox = styled("div")(({ theme }) => ({
   width: "100%",
+  marginLeft: "-10px",
+  marginRight: "-10px",
+  [theme.breakpoints.down("sm")]: {
+    width: "-webkit-fill-available",
+  },
+  "@media (max-width:390px)": {
+    width: "-webkit-fill-available",
+  },
 }));
 
 export default function CornerGrid({ data, idUser = "" }: IProps) {
   const router = useRouter();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const length = data.length;
 
   const handleDetail = (id: string) => {
     if (idUser) {
-      router.push(`/corner/${id}/${idUser}`);
+      // router.push(`/corner/${id}/${idUser}`);
     } else {
       router.push(`/corner/${id}`);
     }
@@ -133,6 +144,8 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
+          borderRadius: "16px",
+          backgroundColor: "#f1f4f7ff",
         }}
         role="img"
         aria-label={item.name || "image"}
@@ -161,7 +174,7 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
         sx={{
           height: `${CAPTION_HEIGHT_PX}px`,
           boxSizing: "border-box",
-          p: 1.25,
+          py: 1.25,
           backgroundColor: "background.paper",
           display: "flex",
           flexDirection: "column",
@@ -169,12 +182,15 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
           gap: 0.5,
         }}
       >
-        <p className="m-0 pt-10 pointer" style={{ fontWeight: 600, margin: 0 }}>
-          {textSliceLimit(item.name, 50, false)}
+        <p
+          className="m-0 pt-10 pointer fs-medium"
+          style={{ fontWeight: 400, color: COLOR_BLACK, lineHeight: "24px", margin: 0 }}
+        >
+          {capitalizeWords(textSliceLimit(item.name, 50, false))}
         </p>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
           <Image src={CalenderIcon.src} width={15} height={15} alt="calender-icon" />
-          <p className="m-0 text-muted" style={{ fontSize: 13, margin: 0 }}>
+          <p className="m-0 text-muted fs-small" style={{ margin: 0 }}>
             {item.receivers?.[0]?.createdAt ? FormatDateTime(item.receivers[0].createdAt) : "--"}
           </p>
         </Box>
@@ -204,7 +220,7 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
     });
 
     return (
-      <CornerGridBox>
+      <CornerGridBox sx={{ marginLeft: "0px", marginRight: "0px" }}>
         <Box
           sx={{
             height: PAGE_HEIGHT,
@@ -227,7 +243,7 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
     const extraCount = length - 4;
 
     return (
-      <CornerGridBox>
+      <CornerGridBox sx={{ marginLeft: "0px", marginRight: "0px" }}>
         <Box
           sx={{
             height: PAGE_HEIGHT,
@@ -236,6 +252,7 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
             gridTemplateRows: "repeat(2, 1fr)",
             gap: 2,
             overflow: "hidden",
+            mt: 2,
           }}
         >
           {firstFour.map((item, idx) => {
@@ -250,31 +267,36 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
   // ========== CASE 3: >=6 images
   const colCount = React.useMemo(() => {
     if (length <= 8) return 2;
-    return 3;
+    return isMobile ? 2 : 3;
   }, [length]);
 
   return (
     <CornerGridBox>
-      <Masonry columns={colCount} spacing={2}>
+      <Masonry columns={colCount} spacing={isMobile ? 2 : 2.5} sx={{ margin: "0px" }}>
         {data.map((item) => (
           <div key={item.id} onClick={() => handleDetail(item.id)} style={{ cursor: "pointer" }}>
-            <img
-              src={item.imageUrl || ""}
-              alt={item.id}
-              loading="lazy"
-              style={{
-                borderRadius: "16px",
-                display: "block",
-                width: "100%",
-                objectFit: "cover",
-              }}
-            />
-            <p className="m-0 pt-10 pointer" style={{ fontWeight: 400, color: COLOR_BLACK, lineHeight: "24px" }}>
+            <Box sx={{ padding: "16px", backgroundColor: "#f1f4f7ff", borderRadius: "16px" }}>
+              <img
+                src={item.imageUrl || ""}
+                alt={item.id}
+                loading="lazy"
+                style={{
+                  display: "block",
+                  width: "100%",
+                  objectFit: "cover",
+                }}
+              />
+            </Box>
+
+            <p
+              className="m-0 pt-10 pointer fs-medium"
+              style={{ fontWeight: 400, color: COLOR_BLACK, lineHeight: "24px" }}
+            >
               {capitalizeWords(item.name)}
             </p>
             <Box sx={{ display: "flex", alignItems: "center", mt: 0.7 }}>
               <Image src={CalenderIcon.src} width={15} height={15} alt="calender-icon" />
-              <p className="m-0 text-muted pl-6" style={{ fontWeight: 400 }}>
+              <p className="m-0 text-muted pl-6 fs-small" style={{ fontWeight: 400 }}>
                 {item.receivers?.[0]?.createdAt ? FormatDateTime(item.receivers[0].createdAt) : "--"}
               </p>
             </Box>
