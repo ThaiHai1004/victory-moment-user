@@ -5,7 +5,7 @@ import { ProviderStore } from "@/components/common/ProviderStore";
 import { createDynamicRouting } from "@/i18n/routing";
 import { CookiesKey } from "@/types/models";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
-import { Metadata } from "next";
+import { Metadata, Viewport } from "next";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
@@ -15,6 +15,13 @@ import { ProviderApollo } from "../../components/common/ProviderApollo";
 interface Props {
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
+}
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
 }
 
 // Fixed metadata generation
