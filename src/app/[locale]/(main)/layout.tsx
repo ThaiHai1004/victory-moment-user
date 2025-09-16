@@ -38,6 +38,7 @@ type LayoutContentProps = {
 const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open, isSetting }) => ({
   display: "flex",
   backgroundColor: "#f5f5f5",
+  height: "100vh",
   "& > div": {
     width: "100%",
     boxSizing: "border-box",
@@ -191,9 +192,19 @@ export default function MainLayout({ children }: { children: ReactNode }) {
     router.push(ROUTER_SCAN);
   };
 
-  const hideHeaderPaths = ["/settings/personal", "/settings/language", "/settings/policies", "/settings/notification"];
+  const hideHeaderPaths = [
+    "/settings/personal",
+    "/settings/language",
+    "/settings/policies",
+    "/settings/notification",
+    "/corner/",
+  ];
 
   const shouldHideHeader = hideHeaderPaths.some((path) => pathname.includes(path));
+
+  const hideSidebarPaths = ["/settings/personal", "/settings/language", "/settings/policies", "/settings/notification"];
+
+  const shouldHideSidebar = hideSidebarPaths.some((path) => pathname.includes(path));
 
   return (
     <Wrapper notAllowPadding={pathname.includes("/award/")}>
@@ -213,7 +224,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
         </Box>
         <MainContent sidebarOpen={sidebarOpen} open={open} selectedItem={selectedItem}>
           {!shouldHideHeader && <Header />}
-          <LayoutContent open={open} isSetting={shouldHideHeader}>
+          <LayoutContent open={open} isSetting={shouldHideSidebar}>
             {children}
           </LayoutContent>
         </MainContent>

@@ -238,7 +238,7 @@ export default function CongratulationsPage() {
 
   const { data: claimAwardData } = useGetAwardByPkQuery({
     variables: {
-      id,
+      id: id as string,
     },
     fetchPolicy: "cache-and-network",
   });
