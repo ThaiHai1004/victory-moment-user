@@ -37,9 +37,11 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm }: VerifyAw
     }),
     onSubmit: async (values, { setSubmitting }) => {
       try {
+        setIsLoading(true);
         await onConfirm?.({ ...values, photos });
       } finally {
         setSubmitting(false); // reset lại
+        setIsLoading(false);
       }
     },
   });
@@ -65,7 +67,7 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm }: VerifyAw
       confirmText="Confirm"
       cancelText="Skip"
       titleSx={{ fontWeight: "600", fontSize: 20, lineHeight: "28px", textAlign: "center" }}
-      sx={{ "& .MuiPaper-root": { maxWidth: "400px !important" }}}
+      sx={{ "& .MuiPaper-root": { maxWidth: "400px !important" } }}
       childrenAction={
         <DialogActions sx={{ px: 3, py: 2 }}>
           <Button

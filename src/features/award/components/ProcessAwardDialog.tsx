@@ -1,7 +1,7 @@
 "use client";
 
 import NxModal from "@/components/common/NxModal";
-import theme, { COLOR_BLACK } from "@/utils/theme";
+import theme, { COLOR_BLACK, COLOR_BORDER } from "@/utils/theme";
 import { Box, Button, DialogActions, Typography } from "@mui/material";
 import { useTranslations } from "next-intl";
 
@@ -61,10 +61,12 @@ export default function ProcessAwardDialog({ open, loading, onLater, onConfirm, 
               // px: 10.5,
               width: "100%",
               fontWeight: 600,
+              borderColor: COLOR_BORDER,
               "&:hover": {
-                backgroundColor: "#fafafa",
-                borderColor: "rgba(0,0,0,0.16)",
+                borderColor: COLOR_BLACK,
+                color: COLOR_BLACK,
               },
+              transition: "all 0.3s ease",
             }}
             onClick={onLater}
           >

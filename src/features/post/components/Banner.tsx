@@ -10,9 +10,9 @@ import cupBg from "../../../../public/images/Badge.svg";
 import BannerLoading from "./BannerLoading";
 import { COLOR_BLACK } from "@/utils/theme";
 
-const GoldenRing = styled("div")(({ theme }: { theme: Theme }) => ({
-  width: 40,
-  height: 40,
+const GoldenRing = styled("div")<{ isPreview?: boolean }>(({ theme, isPreview }) => ({
+  width: isPreview ? 28 : 40,
+  height: isPreview ? 28 : 40,
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
@@ -25,18 +25,18 @@ const GoldenRing = styled("div")(({ theme }: { theme: Theme }) => ({
   backgroundRepeat: "no-repeat",
   backgroundImage: `url(${cupBg.src})`,
   [theme.breakpoints.down("sm")]: {
-    width: 33,
-    height: 33,
-    top: "14%",
-    left: "26px",
+    width: 28,
+    height: 28,
+    // top: "50%",
+    left: "20px",
   },
-  "@media (max-width:390px)": {
-    width: 30,
-    height: 30,
-    top: "20%",
-    left: "26px",
-    transform: "translateY(-50%)",
-  },
+  // "@media (max-width:390px)": {
+  //   width: 30,
+  //   height: 30,
+  //   top: "20%",
+  //   left: "26px",
+  //   transform: "translateY(-50%)",
+  // },
   // "@media (max-width:390px)": {
   //   width: 33,
   //   height: 33,
@@ -55,7 +55,7 @@ const ImageBg = styled("img")(({ theme }) => ({
   maxHeight: "48px ",
   objectFit: "cover",
   margin: "12px 0px",
-  borderRadius: "60px",
+  borderRadius: "14px",
   // /* 13 inch laptop */
   // "@media screen and (max-width: 1366px)": {
   //   objectFit: "contain",
@@ -76,6 +76,21 @@ const ImageBg = styled("img")(({ theme }) => ({
   //   objectFit: "fill",
   //   marginBottom: 0,
   // },
+}));
+const ImageBgPreview = styled("img")(({ theme }) => ({
+  display: "block",
+  width: "100%",
+  minWidth: "100%",
+  height: "48px ",
+  maxHeight: "48px ",
+  objectFit: "contain",
+  margin: "12px 0px",
+  borderRadius: "14px",
+  [theme.breakpoints.down("sm")]: {
+    margin: "0px 0px",
+    minWidth: "none",
+  },
+  // "@media (max-width:390px)": {
 }));
 
 const ImageCup = styled(Image)(({ theme }) => ({
@@ -100,7 +115,7 @@ const TextAwardName = styled(Typography)(({ theme }) => ({
   width: "calc(100% - 92px)",
   color: COLOR_BLACK,
   [theme.breakpoints.down("sm")]: {
-    left: "55px",
+    left: "64px",
   },
   // /* 13 inch laptop */
   // "@media screen and (max-width: 1366px)": {
@@ -123,14 +138,14 @@ const TextAwardName = styled(Typography)(({ theme }) => ({
   // },
 }));
 
-export default function Banner({ imgAward, awardName }: { imgAward: string; awardName: string }) {
+export default function Banner({ imgAward, awardName, isPreview = false }: { imgAward: string; awardName: string; isPreview?: boolean }) {
   const [loaded, setLoaded] = useState(false);
   const [imageError, setImageError] = useState<boolean>(false);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   useEffect(() => {
-    const img = new (window.Image as { new (): HTMLImageElement })();
+    const img = new (window.Image as { new(): HTMLImageElement })();
     img.src = bannerBg.src;
     img.onload = () => setLoaded(true);
   }, []);
@@ -139,8 +154,8 @@ export default function Banner({ imgAward, awardName }: { imgAward: string; awar
     <>
       {loaded ? (
         <Box sx={{ position: "relative", height: "48px", width: "100%" }}>
-          <ImageBg src={bannerBg.src} alt="banner" />
-          <GoldenRing>
+          {isPreview ? <ImageBgPreview src={bannerBg.src} alt="banner" /> :   <ImageBg src={bannerBg.src} alt="banner" />}
+          <GoldenRing isPreview={isPreview}>
             {imgAward && !imageError ? (
               <ImageCup
                 src={imgAward ?? "/images/cup.png"}
@@ -164,7 +179,7 @@ export default function Banner({ imgAward, awardName }: { imgAward: string; awar
             )}
           </GoldenRing>
           <TextAwardName variant="subtitle1">
-            {capitalizeWords(textSliceLimit(awardName, isMobile ? 20 : 25, false))}
+            {capitalizeWords(textSliceLimit(awardName, isMobile ? 50 : 100, false))}
           </TextAwardName>
         </Box>
       ) : (
