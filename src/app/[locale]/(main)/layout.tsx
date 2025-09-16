@@ -127,10 +127,6 @@ const ButtonScan = styled(Button)(({ theme }) => ({
     opacity: 0.7,
     animation: "fade-up 1.5s infinite linear",
   },
-  ".mui-1sh91j5-MuiButton-startIcon": {
-    marginRight: "0px",
-    marginLeft: "0px",
-  },
   [theme.breakpoints.up("xs")]: {},
 }));
 
@@ -239,9 +235,9 @@ export default function MainLayout({ children }: { children: ReactNode }) {
           </PanelContainer>
         </Box>
         <MainContent sidebarOpen={sidebarOpen} open={open} selectedItem={selectedItem}>
-          {!shouldHideHeader && <Header />}
+          {/* {!shouldHideHeader && <Header />} */}
           {/* <Header /> */}
-          {/* {!shouldHideHeader && (
+          {!shouldHideHeader && (
             <Box
               sx={{
                 display: {
@@ -252,18 +248,14 @@ export default function MainLayout({ children }: { children: ReactNode }) {
             >
               <Header />
             </Box>
-          )} */}
+          )}
           <LayoutContent open={open} isSetting={shouldHideSidebar} isHeader={!shouldHideHeader}>
             {children}
           </LayoutContent>
         </MainContent>
       </LayoutContainer>
-      <ButtonScan
-        variant="contained"
-        onClick={redirectScan}
-        startIcon={<Image src="/icons/scan.svg" alt="AI Chatbot" width={28} height={28} />}
-      >
-        {/* {t("scan_qr")} */}
+      <ButtonScan variant="contained" onClick={redirectScan}>
+        <Image src="/icons/scan.svg" alt="AI Chatbot" width={28} height={28} />
       </ButtonScan>
       <BottomBar />
     </Wrapper>

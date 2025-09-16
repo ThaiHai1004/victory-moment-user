@@ -4,6 +4,7 @@ export const StyledForm = styled("form")(({ theme }) => ({
   paddingBottom: theme.spacing(3),
   [theme.breakpoints.down("sm")]: {
     marginBottom: "100px",
+    marginTop: theme.spacing(2),
   },
 }));
 

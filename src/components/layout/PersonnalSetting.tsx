@@ -39,7 +39,7 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { omit } from "radash";
 import React, { useEffect, useMemo, useState } from "react";
-import { ChangeEvent} from "react";
+import { ChangeEvent } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import avatarDefault from "../../../public/images/avatar-default.svg";
@@ -96,7 +96,7 @@ const UserFormContainer = styled("div")(({ theme }) => ({
   paddingBottom: "10px",
   [theme.breakpoints.down("sm")]: {
     padding: "10px 14px",
-      marginTop: "10px",
+    marginTop: "10px",
   },
 }));
 const ImageContainer = styled("div")({
