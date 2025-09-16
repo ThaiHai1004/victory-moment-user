@@ -4,6 +4,7 @@ import NxButton from "@/components/common/NxButton";
 import NxEditor from "@/components/common/NxEditor";
 import UploadImages from "@/components/common/UploadImages";
 import { ReferenceFile } from "@/data-access/generated/controller-types";
+import PreviewAwardDialog from "@/features/award/components/PreviewAwardDialog";
 import { useGetAwardByPkQuery } from "@/features/award/hooks/model";
 import { useClaimAward } from "@/features/award/hooks/useClaimAward";
 import PostPreview, { PostPreviewActions } from "@/features/post/components/PostPreview";
@@ -14,7 +15,7 @@ import useError from "@/hooks/useError";
 import useUploadMultipleFiles from "@/hooks/useUploadFiles";
 import { RootState } from "@/store/store";
 import { ROUTER_HOME } from "@/types/models/path";
-import theme, { COLOR_BLACK, COLOR_PRIMARY, COLOR_WHITE } from "@/utils/theme";
+import theme, { COLOR_BLACK, COLOR_BORDER, COLOR_PRIMARY, COLOR_WHITE } from "@/utils/theme";
 import { alpha, Box, Button, Container, Paper, styled, Theme, Typography } from "@mui/material";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
@@ -324,7 +325,7 @@ export default function CongratulationsPage() {
 
   return (
     <>
-      {isPreview ? (
+      {/* {isPreview ? (
         <Box
           sx={{
             maxWidth: "1300px",
@@ -367,6 +368,12 @@ export default function CongratulationsPage() {
                 fontSize: "16px",
                 lineHeight: "24px",
                 fontWeight: 600,
+                borderColor: COLOR_BORDER,
+                color: COLOR_BLACK,
+                "&:hover": {
+                  borderColor: COLOR_BLACK,
+                },
+                transition: "all 0.3s ease",
                 // [theme.breakpoints.up("md")]: {
                 //   px: "24px"
                 // },
@@ -406,90 +413,104 @@ export default function CongratulationsPage() {
             </Button>
           </PostPreviewActions>
         </Box>
-      ) : (
-        <MainContainer>
-          <SkipButton
-            variant="outlined"
+      ) : ( */}
+
+      <PreviewAwardDialog
+        open={isPreview}
+        onClose={() => setIsPreview(false)}
+        onEdit={handleEdit}
+        onPost={handlePost}
+        loading={loading}
+        editorContent={editorContent}
+        images={images.map((img) =>
+          typeof img === "string" ? img : window.URL.createObjectURL(img)
+        )}
+        claimedAward={claimedAward}
+      />
+      <MainContainer>
+        <SkipButton
+          variant="outlined"
+          sx={{
+            position: "absolute",
+            top: 24,
+            right: 24,
+          }}
+          onClick={() => {
+            router.push(`/`);
+          }}
+        >
+          Skip
+        </SkipButton>
+        <StyledContainer>
+          <Container
+            maxWidth="md"
             sx={{
-              position: "absolute",
-              top: 24,
-              right: 24,
-            }}
-            onClick={() => {
-              router.push(`/`);
+              textAlign: "center",
+              px: 1,
+              pt: 12,
+              pb: 10,
+              "@media (max-width:390px)": {
+                pt: 8,
+                pb: 4,
+              },
+              "@media (max-width:600px)": {
+                pt: 8,
+                pb: 4,
+              },
             }}
           >
-            Skip
-          </SkipButton>
-          <StyledContainer>
-            <Container
-              maxWidth="md"
-              sx={{
-                textAlign: "center",
-                px: 1,
-                pt: 12,
-                pb: 10,
-                "@media (max-width:390px)": {
-                  pt: 8,
-                  pb: 4,
-                },
-                "@media (max-width:600px)": {
-                  pt: 8,
-                  pb: 4,
-                },
-              }}
+            {/* Trophy */}
+            <TrophyContainer>
+              <GoldenRing elevation={0}>
+                <TrophyImageBox>
+                  {claimedAward?.awards_by_pk?.imageUrl ? (
+                    <ImageCup
+                      src={claimedAward?.awards_by_pk?.imageUrl ?? "/images/bg_removal.svg"}
+                      alt="Trophy"
+                      width={200}
+                      height={200}
+                      priority
+                    />
+                  ) : (
+                    // <TrophyIcon
+                    //   sx={{
+                    //     fontSize: { xs: 100, sm: 120, md: 140 },
+                    //     color: "#ffd700",
+                    //     filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
+                    //   }}
+                    // />
+                    <ImageCup
+                      src={claimedAward?.awards_by_pk?.imageUrl ?? "/images/bg_removal.svg"}
+                      alt="Trophy"
+                      width={200}
+                      height={200}
+                      style={{
+                        objectFit: "contain",
+                        filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
+                      }}
+                      priority
+                    />
+                  )}
+                </TrophyImageBox>
+              </GoldenRing>
+            </TrophyContainer>
+
+            {/* Title */}
+            <Typography
+              sx={{ fontSize: "32px", fontWeight: "600", lineHeight: "40px", marginBottom: "4px" }}
+              gutterBottom
             >
-              {/* Trophy */}
-              <TrophyContainer>
-                <GoldenRing elevation={0}>
-                  <TrophyImageBox>
-                    {claimedAward?.awards_by_pk?.imageUrl ? (
-                      <ImageCup
-                        src={claimedAward?.awards_by_pk?.imageUrl ?? "/images/bg_removal.svg"}
-                        alt="Trophy"
-                        width={200}
-                        height={200}
-                        priority
-                      />
-                    ) : (
-                      // <TrophyIcon
-                      //   sx={{
-                      //     fontSize: { xs: 100, sm: 120, md: 140 },
-                      //     color: "#ffd700",
-                      //     filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
-                      //   }}
-                      // />
-                      <ImageCup
-                        src={claimedAward?.awards_by_pk?.imageUrl ?? "/images/bg_removal.svg"}
-                        alt="Trophy"
-                        width={200}
-                        height={200}
-                        style={{
-                          objectFit: "contain",
-                          filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
-                        }}
-                        priority
-                      />
-                    )}
-                  </TrophyImageBox>
-                </GoldenRing>
-              </TrophyContainer>
+              Congratulations
+            </Typography>
+            <Typography
+              sx={{ fontSize: "14px", fontWeight: "400", lineHeight: "24px", color: COLOR_BLACK }}
+              gutterBottom
+            >
+              Let’s share this amazing moment!
+            </Typography>
 
-              {/* Title */}
-              <Typography
-                sx={{ fontSize: "32px", fontWeight: "600", lineHeight: "40px", marginBottom: "4px" }}
-                gutterBottom
-              >
-                Congratulations
-              </Typography>
-              <Typography
-                sx={{ fontSize: "14px", fontWeight: "400", lineHeight: "24px", color: COLOR_BLACK }}
-                gutterBottom
-              >
-                Let’s share this amazing moment!
-              </Typography>
-
-              {claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim && (
+            
+            {claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim && (
                 <GlassCard elevation={0}>
                   <div style={{ textAlign: "left" }}>
                     <NxEditor
@@ -499,97 +520,96 @@ export default function CongratulationsPage() {
                       isCustomerBg={true}
                       isAward={true}
                     />
-                  </div>
-                  <Box sx={{ padding: "10px 14px", [theme.breakpoints.down("sm")]: { padding: "4px 14px" } }}>
-                    <UploadImages
-                      values={images}
-                      onChange={(values: (File | string)[]) => {
-                        setImages(values);
-                      }}
-                    />
-                  </Box>
+                </div>
+                <Box sx={{ padding: "10px 14px", [theme.breakpoints.down("sm")]: { padding: "4px 14px" } }}>
+                  <UploadImages
+                    values={images}
+                    onChange={(values: (File | string)[]) => {
+                      setImages(values);
+                    }}
+                  />
+                </Box>
 
-                  {/* Actions */}
-                  <Box
+                {/* Actions */}
+                <Box
+                  sx={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    gap: 2,
+                    mt: 4,
+                    // mb: 1,
+                    // padding: "10px 14px",
+                    padding: "16px",
+                    borderTop: `1px solid #F4F5F6`,
+                    [theme.breakpoints.down("sm")]: {
+                      padding: "10px",
+                    },
+                    paddingBottom: "20px",
+                    marginTop: 1,
+                  }}
+                >
+                  <Button
+                    variant="outlined"
+                    startIcon={<Image src="/images/AI_Chatbot.svg" alt="AI Chatbot" width={24} height={22} />}
                     sx={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      gap: 2,
-                      mt: 4,
-                      // mb: 1,
-                      // padding: "10px 14px",
-                      padding: "16px",
-                      borderTop: `1px solid #F4F5F6`,
-                      [theme.breakpoints.down("sm")]: {
-                        padding: "10px",
+                      background: "linear-gradient(90deg, #C2DBF3 0%, #F5F9FF 106.63%) !important",
+                      borderRadius: "50px",
+                      textTransform: "none",
+                      // "@media (max-width:390px)": {
+                      //   paddingLeft: "24px !important",
+                      //   paddingRight: "24px !important",
+                      // },
+                      "@media (max-width:600px)": {
+                        px: 5,
                       },
-                      paddingBottom: "20px",
-                      marginTop: 1,
+                      // px: 10.5,
+                      py: 1.5,
+                      px: 2.5,
+                      fontWeight: 400,
+                      display: "flex",
+                      alignItems: "center",
+                      border: "1px solid #F4F5F6 !important",
+                      color: COLOR_BLACK,
+                      fontSize: "14px",
+                      lineHeight: "24px",
+                      [theme.breakpoints.down("sm")]: {
+                        padding: "4px 10px",
+                      },
                     }}
                   >
-                    <Button
-                      variant="outlined"
-                      startIcon={<Image src="/images/AI_Chatbot.svg" alt="AI Chatbot" width={24} height={22} />}
-                      sx={{
-                        background: "linear-gradient(90deg, #C2DBF3 0%, #F5F9FF 106.63%) !important",
-                        borderRadius: "50px",
-                        textTransform: "none",
-                        // "@media (max-width:390px)": {
-                        //   paddingLeft: "24px !important",
-                        //   paddingRight: "24px !important",
-                        // },
-                        "@media (max-width:600px)": {
-                          px: 5,
-                        },
-                        // px: 10.5,
-                        py: 1.5,
-                        px: 2.5,
-                        fontWeight: 400,
-                        display: "flex",
-                        alignItems: "center",
-                        border: "1px solid #F4F5F6 !important",
-                        color: COLOR_BLACK,
-                        fontSize: "14px",
-                        lineHeight: "24px",
-                        [theme.breakpoints.down("sm")]: {
-                          padding: "4px 10px",
-                        },
-                      }}
-                    >
-                      Rewrite with AI
-                    </Button>
-                    <Button
-                      variant="contained"
-                      sx={{
-                        borderRadius: "50px",
-                        textTransform: "none",
-                        // "@media (max-width:390px)": {
-                        //   px: 1,
-                        // },
-                        "@media (max-width:600px)": {
-                          px: 5,
-                        },
-                        // px: 10.5,
-                        p: "8px 24px",
-                        fontWeight: 600,
-                        backgroundColor: COLOR_PRIMARY,
-                        fontSize: "14px",
-                        lineHeight: "20px",
-                        [theme.breakpoints.down("sm")]: {
-                          padding: "4px 10px",
-                        },
-                      }}
-                      onClick={handlePreview}
-                    >
-                      {t("preview")}
-                    </Button>
-                  </Box>
-                </GlassCard>
-              )}
-            </Container>
-          </StyledContainer>
-        </MainContainer>
-      )}
+                    Rewrite with AI
+                  </Button>
+                  <Button
+                    variant="contained"
+                    sx={{
+                      borderRadius: "50px",
+                      textTransform: "none",
+                      // "@media (max-width:390px)": {
+                      //   px: 1,
+                      // },
+                      "@media (max-width:600px)": {
+                        px: 5,
+                      },
+                      // px: 10.5,
+                      p: "8px 24px",
+                      fontWeight: 600,
+                      backgroundColor: COLOR_PRIMARY,
+                      fontSize: "14px",
+                      lineHeight: "20px",
+                      [theme.breakpoints.down("sm")]: {
+                        padding: "4px 10px",
+                      },
+                    }}
+                    onClick={handlePreview}
+                  >
+                    {t("preview")}
+                  </Button>
+                </Box>
+              </GlassCard>
+            )}
+          </Container>
+        </StyledContainer>
+      </MainContainer>
     </>
   );
 }

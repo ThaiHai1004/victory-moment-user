@@ -37,9 +37,11 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm }: VerifyAw
     }),
     onSubmit: async (values, { setSubmitting }) => {
       try {
+        setIsLoading(true);
         await onConfirm?.({ ...values, photos });
       } finally {
         setSubmitting(false); // reset lại
+        setIsLoading(false);
       }
     },
   });

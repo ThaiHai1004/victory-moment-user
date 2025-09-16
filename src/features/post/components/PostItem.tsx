@@ -48,7 +48,6 @@ const PostContainer = styled("div")(({ }) => ({
     borderBottom: "none",
   },
 }));
-
 const PostHeader = styled("div")(({ theme }) => ({
   width: "100%",
   display: "flex",
@@ -99,6 +98,26 @@ const PostBody = styled("div")(({ theme }) => ({
       height: "60%",
     },
     marginLeft: "4px",
+  },
+}));
+const PostImage = styled("img")<{ isPreview?: boolean }>(({ theme, isPreview }) => ({
+  width: "100%",
+  maxHeight: isPreview ? "327px" : "468px",
+  borderRadius: "16px",
+  border: "1px solid #F4F5F6",
+  objectFit: "contain",
+  objectPosition: "center",
+  [theme.breakpoints.down("sm")]: {
+    maxHeight: "327px",
+  },
+}));
+const SwiperImage = styled("img")<{ isPreview?: boolean }>(({ theme, isPreview }) => ({
+  width: "100%",
+  maxHeight: isPreview ? "327px" : "468px",
+  objectFit: "cover",
+  objectPosition: "center",
+  [theme.breakpoints.down("sm")]: {
+    maxHeight: "327px",
   },
 }));
 
@@ -158,10 +177,11 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
           />
         )}
         {data.thumbnail && (
-          <img
+          <PostImage
             ref={imgRef}
             src={data.thumbnail || postDefault.src}
             alt="post-img"
+            isPreview={isPreview}
             onLoad={() => {
               setLoaded(true);
             }}
@@ -169,11 +189,7 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
               setLoaded(true);
             }}
             style={{
-              width: "100%",
-              borderRadius: "16px",
               display: data.images && data.images.length !== 1 && data.images.length !== 0 ? "none" : "block",
-              border: "1px solid #F4F5F6",
-              maxHeight: "390px",
             }}
           />
         )}
@@ -188,7 +204,12 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
           >
             {data.images.map((item, index) => (
               <SwiperSlide key={`slider_${index}`}>
-                <img src={item} alt={`post-img_${index}`} className="br-16" />
+                <SwiperImage
+                  src={item}
+                  alt={`post-img_${index}`}
+                  className="br-16"
+                  isPreview={isPreview}
+                />
               </SwiperSlide>
             ))}
           </Swiper>
@@ -196,41 +217,63 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
         {show ? (
           <Box sx={{
             wordBreak: "break-word", fontSize: "14px", lineHeight: "24px", fontWeight: 400, color: COLOR_BLACK,
+            "& p": {
+              margin: 0,
+              display: "inline"
+            },
+            my: (data.description || defaultData.description).length > 0 ? 2 : undefined
           }}>
             {isHtml ? (
               <div
                 className="data--inline w-fit"
                 dangerouslySetInnerHTML={{ __html: data.description || defaultData.description }}
+                style={{ display: "inline" }}
               />
             ) : (
-              <p className="data--content data--inline">{data.description || defaultData.description}</p>
+              <span className="data--content data--inline">{data.description || defaultData.description}</span>
             )}
-            <p onClick={() => setShow(false)} className="data--content data--inline pl-8 pointer fw-600">
+            <span
+              onClick={() => setShow(false)}
+              className="data--content data--inline pointer fw-600"
+              style={{ marginLeft: "4px", fontSize: "14px", lineHeight: "24px", fontWeight: 600, color: COLOR_BLACK }}
+            >
               {t("collapse")}
-            </p>
+            </span>
           </Box>
         ) : (
-          <Box sx={{ wordBreak: "break-word", fontSize: "14px", lineHeight: "24px", fontWeight: 400, color: COLOR_BLACK }}>
+          <Box sx={{
+            wordBreak: "break-word", fontSize: "14px", lineHeight: "24px", fontWeight: 400, color: COLOR_BLACK,
+            "& p": {
+              margin: 0,
+              display: "inline"
+            },
+            my: (data.description || defaultData.description).length > 0 ? 2 : undefined
+          }}>
             {isHtml ? (
               <div
                 className="data--inline w-fit"
                 dangerouslySetInnerHTML={{
-                  __html: textSliceLimit(data.description || defaultData.description, 200, true) ?? "",
+                  __html: textSliceLimit(data.description || defaultData.description, 197, false) ?? "",
                 }}
+                style={{ display: "inline" }}
               />
             ) : (
-              <p className="data--content data--inline">
-                {textSliceLimit(data.description || defaultData.description, 200, true)}
-              </p>
+              <span className="data--content data--inline">
+                {textSliceLimit(data.description || defaultData.description, 197, false)}
+              </span>
             )}
             {(data.description || defaultData.description).length > 200 && (
-              <p onClick={() => setShow(true)} className="data--content data--inline pl-8 pointer fw-600">
+              <span
+                onClick={() => setShow(true)}
+                className="data--content data--inline pointer fw-600"
+                style={{ marginLeft: "1px", fontSize: "14px", lineHeight: "24px", fontWeight: 600, color: COLOR_BLACK }}
+              >
                 {t("see_more")}
-              </p>
+              </span>
             )}
           </Box>
         )}
       </PostBody>
-    </PostContainer>
+    </PostContainer >
   );
 }

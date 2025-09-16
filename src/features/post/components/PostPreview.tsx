@@ -17,6 +17,7 @@ type IProps = {
   fullWidth?: boolean;
   imgAward: string;
   awardName: string;
+  isPreview?: boolean;
 };
 
 const PostPreviewContainer = styled("div")(({ theme }) => ({
@@ -50,6 +51,7 @@ export default function PostPreview({
   awardName,
   images,
   isNotTitle = false,
+  isPreview = false,
 }: IProps) {
   const t = useTranslations("common");
   const profile = useSelector((state: RootState) => state.authUser.current);
@@ -84,10 +86,12 @@ export default function PostPreview({
                 color: COLOR_BLACK,
                 textAlign: "center",
                 padding: "16px 24px",
-                mt: {
-                  sm: 1,
-                  lg: 2,
-                },
+                ...(!isPreview ? { mt: {
+                    sm: 1,
+                    lg: 2,
+                  }} : { mt: "none"
+                 
+                }),
                 [theme.breakpoints.down("sm")]: {
                   padding: "0",
                 },
@@ -99,10 +103,10 @@ export default function PostPreview({
           </>
         )}
         {/* <Divider sx={{ mt: 1, mb: 1 }} /> */}
-        <Banner imgAward={imgAward} awardName={awardName} />
+        <Banner imgAward={imgAward} awardName={awardName} isPreview={isPreview} />
         <PostItem
           isHtml
-          isPreview
+          isPreview={isPreview}
           data={{
             id: "preview",
             userId: profile?.id || "",
