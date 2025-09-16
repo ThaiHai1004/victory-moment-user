@@ -1,6 +1,6 @@
 import { ROUTER_HOME, ROUTER_MY_CORNER, ROUTER_SCAN } from "@/types/models/path";
 import { COLOR_ICON_LAYOUT, COLOR_PRIMARY, COLOR_WHITE } from "@/utils/theme";
-import { Home as HomeIcon, Try as TryIcon } from "@mui/icons-material";
+import { Try as TryIcon } from "@mui/icons-material";
 import QrCodeScannerIcon from "@mui/icons-material/QrCodeScanner";
 import BottomNavigation from "@mui/material/BottomNavigation";
 import BottomNavigationAction from "@mui/material/BottomNavigationAction";
@@ -9,7 +9,11 @@ import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import { usePathname, useRouter } from "next/navigation";
 import * as React from "react";
-import bg from "../../../public/images/bottom-bg.svg";
+import bg from "../../../public/images/Bottom_Navigation.svg";
+import ScanQrIcon from "../icon/ScanQRIcon";
+import Image from "next/image";
+import HomeIcon from "../icon/HomeIcon";
+import MyConnerIcon from "../icon/MyConnerIcon";
 
 // const BottomBarContainer = styled("div")(({ theme }) => ({
 //   display: "none",
@@ -47,6 +51,17 @@ const BottomBarContainer = styled("div")(({ theme }) => ({
   },
 }));
 
+const CardHidden = styled(Box)(({ theme }) => ({
+  [theme.breakpoints.down("sm")]: {
+    position: "absolute",
+    bottom: 0,
+    height: "88px",
+    width: "100%",
+    boxShadow: "0px 0px 4px 0px rgba(0, 0, 0, 0.06)",
+    backgroundColor: COLOR_WHITE,
+  },
+}));
+
 const FloatingBtn = styled("div")(({}) => ({
   position: "absolute",
   top: 0,
@@ -68,15 +83,15 @@ const FloatingBtn = styled("div")(({}) => ({
 
 const TextQcCode = styled("span")(({}) => ({
   color: COLOR_WHITE,
-  padding: "4px 14px",
+  padding: "5px 16px",
   backgroundColor: COLOR_PRIMARY,
   position: "absolute",
   left: "50%",
   transform: "translateX(-50%)",
   top: "66px",
   borderRadius: "10px",
-  fontSize: "14px",
-  fontWeight: 600,
+  fontSize: "12px",
+  fontWeight: 400,
 }));
 
 export default function BottomBar() {
@@ -102,6 +117,7 @@ export default function BottomBar() {
   return (
     <BottomBarContainer>
       <Box sx={{ position: "relative" }}>
+        <CardHidden />
         <BottomNavigation
           showLabels
           value={value}
@@ -121,10 +137,30 @@ export default function BottomBar() {
         >
           <BottomNavigationAction
             sx={{
-              mt: 2,
+              mt: 1.5,
+              ".MuiBottomNavigationAction-label": {
+                fontSize: "12px",
+              },
               ...(value === 0
                 ? {
-                    span: { color: COLOR_PRIMARY, fontWeight: 600 },
+                    span: {
+                      color: COLOR_PRIMARY,
+                      fontWeight: 600,
+                      "&::after": {
+                        content: '""',
+                        position: "absolute",
+                        "@media (max-width:390px)": {
+                          top: "9px !important",
+                        },
+                        "@media (max-width:600px)": {
+                          top: "6px",
+                        },
+                        left: "45px",
+                        right: "45px",
+                        height: "2px",
+                        backgroundColor: COLOR_PRIMARY,
+                      },
+                    },
                   }
                 : {
                     span: { color: COLOR_ICON_LAYOUT },
@@ -132,26 +168,47 @@ export default function BottomBar() {
             }}
             label={t("home")}
             icon={
-              <HomeIcon
-                sx={{
-                  fontSize: 32,
-                  ...(value === 0
-                    ? {
-                        color: COLOR_PRIMARY,
-                      }
-                    : {
-                        color: COLOR_ICON_LAYOUT,
-                      }),
-                }}
-              />
+              <HomeIcon active={value === 0} style={{ marginBottom: "11px" }} />
+              // <HomeIcon
+              //   sx={{
+              //     fontSize: 32,
+              //     ...(value === 0
+              //       ? {
+              //           color: COLOR_PRIMARY,
+              //         }
+              //       : {
+              //           color: COLOR_ICON_LAYOUT,
+              //         }),
+              //   }}
+              // />
             }
           />
           <BottomNavigationAction
             sx={{
-              mt: 2,
+              mt: 1,
+              ".MuiBottomNavigationAction-label": {
+                fontSize: "12px",
+              },
               ...(value === 1
                 ? {
-                    span: { color: COLOR_PRIMARY, fontWeight: 600 },
+                    span: {
+                      color: COLOR_PRIMARY,
+                      fontWeight: 600,
+                      "&::after": {
+                        content: '""',
+                        position: "absolute",
+                        "@media (max-width:390px)": {
+                          top: "13px !important",
+                        },
+                        "@media (max-width:600px)": {
+                          top: "9px",
+                        },
+                        left: "45px",
+                        right: "45px",
+                        height: "2px",
+                        backgroundColor: COLOR_PRIMARY,
+                      },
+                    },
                   }
                 : {
                     span: { color: COLOR_ICON_LAYOUT },
@@ -159,18 +216,19 @@ export default function BottomBar() {
             }}
             label={t("my_corner")}
             icon={
-              <TryIcon
-                sx={{
-                  fontSize: 28,
-                  ...(value === 1
-                    ? {
-                        color: COLOR_PRIMARY,
-                      }
-                    : {
-                        color: COLOR_ICON_LAYOUT,
-                      }),
-                }}
-              />
+              <MyConnerIcon active={value === 1} style={{ marginBottom: "10px" }} />
+              // <TryIcon
+              //   sx={{
+              //     fontSize: 28,
+              //     ...(value === 1
+              //       ? {
+              //           color: COLOR_PRIMARY,
+              //         }
+              //       : {
+              //           color: COLOR_ICON_LAYOUT,
+              //         }),
+              //   }}
+              // />
             }
           />
         </BottomNavigation>
@@ -180,16 +238,23 @@ export default function BottomBar() {
             handleChange(-1);
           }}
         >
-          <QrCodeScannerIcon
-            fontSize="large"
+          <Box
             sx={{
-              color: COLOR_WHITE,
-              backgroundColor: COLOR_PRIMARY,
-              p: 1.2,
               borderRadius: "50%",
               border: "1px solid #EAECF0",
+              width: "48px",
+              height: "48px",
+              backgroundColor: COLOR_PRIMARY,
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              span: {
+                color: COLOR_WHITE,
+              },
             }}
-          />
+          >
+            <Image src="/icons/scan.svg" alt="scan-icon" width={24} height={24} />
+          </Box>
         </FloatingBtn>
         <TextQcCode>{t("scan_qr")}</TextQcCode>
       </Box>
