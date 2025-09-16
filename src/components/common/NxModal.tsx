@@ -14,6 +14,7 @@ export interface ModalBaseProps {
   confirmText?: string;
   cancelText?: string;
   loading?: boolean;
+  centerTitle?: boolean;
   maxWidth?: "xs" | "sm" | "md" | "lg" | "xl" | false;
   dividers?: boolean;
   sx?: SxProps<Theme>;
@@ -36,6 +37,7 @@ export default function NxModal({
   cancelText = "Cancel",
   loading = false,
   maxWidth = "sm",
+  centerTitle = false,
   dividers = false,
   sx,
   titleSx,
@@ -64,6 +66,7 @@ export default function NxModal({
             m: 0, 
             p: 2, 
             fontWeight: "600",
+            textAlign: centerTitle ? "center" : "left",
             ...titleSx, 
           }}
         >

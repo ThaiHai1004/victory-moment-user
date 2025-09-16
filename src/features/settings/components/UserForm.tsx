@@ -2,20 +2,17 @@ import FormItem from "@/components/common/FormItem";
 import NxButton from "@/components/common/NxButton";
 import UploadAvatar from "@/components/common/UploadAvatar";
 import { IAvatarData, IUserFormSubmit } from "@/types/models/user";
-import { Box, InputBase } from "@mui/material";
-import { styled } from "@mui/material/styles";
+import { Box } from "@mui/material";
 import { useFormik } from "formik";
 import { useTranslations } from "next-intl";
 import * as Yup from "yup";
 import { userFormDefaultValues } from "../utils";
+import EditInterestIcon from "@/components/icon/EditInterestIcon";
+import { useState } from "react";
+import NxModal from "@/components/common/NxModal";
+import { BorderInput, StyledAvatarBox, StyledForm, StyledInputBase, StyledInterestListBox, StyledModalActionBox, StyledTitleModal } from "./components.style";
 
-const BorderInput = styled("div")(() => ({
-  border: "1px solid #ccc",
-  borderRadius: "999px",
-  display: "flex",
-  alignItems: "center",
-  padding: "6px 12px",
-}));
+
 
 type IUserForm = {
   defaultValues?: IUserFormSubmit;
@@ -24,13 +21,29 @@ type IUserForm = {
   loading: boolean;
 };
 
+
+const interestsList = [
+  { icon: "⚽", name: "Football" },
+  { icon: "🏃‍♂️", name: "Running" },
+  { icon: "💪", name: "Gym" },
+  { icon: "⛳", name: "Golf" },
+  { icon: "🎵", name: "Music" },
+];
+
 const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm) => {
   const t = useTranslations("PersonalSetting");
+  const [openInterest, setOpenInterest] = useState(false);
+
+  const handleOpenInterest = () => {
+    setOpenInterest(true);
+  };
+  const handleCloseInterest = () => {
+    setOpenInterest(false);
+  };
 
   const onSubmit = (values: IUserFormSubmit) => {
     onFinish(values);
   };
-  
 
   const validation = useFormik({
     initialValues: userFormDefaultValues(defaultValues),
@@ -48,120 +61,173 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm
   };
 
   return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        validation.handleSubmit();
+    <>
+      <StyledForm
+        onSubmit={(e) => {
+          e.preventDefault();
+          validation.handleSubmit();
 
-        return false;
-      }}
-    >
-      <Box
-        sx={{
-          textAlign: "center",
-          mt: {
-            xs: 2,
-            lg: 8,
-          },
-          mb: {
-            xs: 1,
-            lg: 4,
-          },
+          return false;
         }}
       >
-        <UploadAvatar loading={loading} onChange={handleChangeAvatar} />
-      </Box>
-      <FormItem
-        label={t("label.firstName")}
-        required
-        errorMessage={validation.touched.firstName ? validation.errors.firstName : ""}
-      >
-        <BorderInput>
-          <InputBase
-            value={validation.values.firstName}
-            onChange={(e) => validation.setFieldValue("firstName", e.target.value)}
-            placeholder={t("placeholder.firstName")}
-            inputProps={{ inputMode: "text" }}
-            sx={{ flex: 1, pl: 2, pr: 2 }}
-          />
-        </BorderInput>
-      </FormItem>
+        <StyledAvatarBox>
+          <UploadAvatar loading={loading} onChange={handleChangeAvatar} />
+        </StyledAvatarBox>
+        <FormItem
+          label={t("label.firstName")}
+          required
+          errorMessage={validation.touched.firstName ? validation.errors.firstName : ""}
+        >
+          <BorderInput>
+            <StyledInputBase
+              value={validation.values.firstName}
+              onChange={(e) => validation.setFieldValue("firstName", e.target.value)}
+              placeholder={t("placeholder.firstName")}
+              inputProps={{ inputMode: "text" }}
+            />
+          </BorderInput>
+        </FormItem>
 
-      <FormItem
-        label={t("label.lastName")}
-        required
-        errorMessage={validation.touched.lastName ? validation.errors.lastName : ""}
-      >
-        <BorderInput>
-          <InputBase
-            value={validation.values.lastName}
-            onChange={(e) => validation.setFieldValue("lastName", e.target.value)}
-            placeholder={t("placeholder.lastName")}
-            inputProps={{ inputMode: "text" }}
-            sx={{ flex: 1, pl: 2, pr: 2 }}
-          />
-        </BorderInput>
-      </FormItem>
+        <FormItem
+          label={t("label.lastName")}
+          required
+          errorMessage={validation.touched.lastName ? validation.errors.lastName : ""}
+        >
+          <BorderInput>
+            <StyledInputBase
+              value={validation.values.lastName}
+              onChange={(e) => validation.setFieldValue("lastName", e.target.value)}
+              placeholder={t("placeholder.lastName")}
+              inputProps={{ inputMode: "text" }}
+            />
+          </BorderInput>
+        </FormItem>
 
-      <FormItem label={t("label.displayName")}>
-        <BorderInput>
-          <InputBase
-            value={validation.values.displayName}
-            onChange={(e) => validation.setFieldValue("displayName", e.target.value)}
-            placeholder={t("placeholder.displayName")}
-            inputProps={{ inputMode: "text" }}
-            sx={{ flex: 1, pl: 2, pr: 2 }}
-          />
-        </BorderInput>
-      </FormItem>
+        <FormItem label={t("label.displayName")}>
+          <BorderInput>
+            <StyledInputBase
+              value={validation.values.displayName}
+              onChange={(e) => validation.setFieldValue("displayName", e.target.value)}
+              placeholder={t("placeholder.displayName")}
+              inputProps={{ inputMode: "text" }}
+            />
+          </BorderInput>
+        </FormItem>
 
-      <FormItem
-        label={t("label.email")}
-        required
-        errorMessage={validation.touched.email ? validation.errors.email : ""}
-      >
-        <BorderInput>
-          <InputBase
-            value={validation.values.email}
-            onChange={(e) => validation.setFieldValue("email", e.target.value)}
-            placeholder={t("placeholder.email")}
-            inputProps={{ inputMode: "text" }}
-            sx={{ flex: 1, pl: 2, pr: 2 }}
-          />
-        </BorderInput>
-      </FormItem>
+        <FormItem
+          label={t("label.email")}
+          required
+          errorMessage={validation.touched.email ? validation.errors.email : ""}
+        >
+          <BorderInput>
+            <StyledInputBase
+              value={validation.values.email}
+              onChange={(e) => validation.setFieldValue("email", e.target.value)}
+              placeholder={t("placeholder.email")}
+              inputProps={{ inputMode: "text" }}
+            />
+          </BorderInput>
+        </FormItem>
 
-      <FormItem
-        label={t("label.phoneNumber")}
-        required
-        errorMessage={validation.touched.phoneNumber ? validation.errors.phoneNumber : ""}
-      >
-        <BorderInput>
-          <InputBase
-            disabled
-            value={validation.values.phoneNumber}
-            onChange={(e) => validation.setFieldValue("phoneNumber", e.target.value)}
-            placeholder={t("placeholder.phoneNumber")}
-            inputProps={{ inputMode: "numeric" }}
-            sx={{ flex: 1, pl: 2, pr: 2 }}
-          />
-        </BorderInput>
-      </FormItem>
+        <FormItem
+          label={t("label.phoneNumber")}
+          required
+          errorMessage={validation.touched.phoneNumber ? validation.errors.phoneNumber : ""}
+        >
+          <BorderInput>
+            <StyledInputBase
+              disabled
+              value={validation.values.phoneNumber}
+              onChange={(e) => validation.setFieldValue("phoneNumber", e.target.value)}
+              placeholder={t("placeholder.phoneNumber")}
+              inputProps={{ inputMode: "numeric" }}
+              sx={{
+                "& .MuiInputBase-input": {
+                  color: "#777E90",
+                },
+              }}
+            />
+          </BorderInput>
+        </FormItem>
+        <FormItem
+          label={t("label.interests")}
+          labelExtra={<EditInterestIcon onClick={handleOpenInterest} onClose={handleCloseInterest} />}
+        >
+          <StyledInterestListBox>
+            {interestsList.map((item) => (
+              <NxButton key={item.name} variant="interest" startIcon={<span>{item.icon}</span>}>
+                {item.name}
+              </NxButton>
+            ))}
+          </StyledInterestListBox>
+        </FormItem>
 
-      <NxButton
-        loading={loading}
-        disabled={loading}
-        variant="primary"
-        fullWidth
-        type="submit"
-        size="large"
-        // sx={{ py: 1.5, fontSize: "1rem" }}
-        nxColor="white"
-        nxBackgroundColor="#BB2649"
+        <NxButton
+          loading={loading}
+          disabled={loading}
+          variant="primary"
+          fullWidth
+          type="submit"
+          size="large"
+          nxColor="#FFFFFF"
+          nxBackgroundColor="#BB2649"
+          sx={{padding: "12px 24px", lineHeight:"24px" }}
+        >
+          {t("button.save")}
+        </NxButton>
+      </StyledForm>
+      <NxModal
+        open={openInterest}
+        title={t("label.interests")}
+        centerTitle={true}
+        onClose={handleCloseInterest}
+        onConfirm={handleCloseInterest}
+        childrenAction={
+          <StyledModalActionBox>
+            <NxButton
+              onClick={handleCloseInterest}
+              variant="outlined"
+              fullWidth
+              nxColor="#141718"
+              sx={{
+                padding: "14px 24px",
+                "@media (max-width:600px)": {
+                  padding: "8px 16px",
+                },
+              }}
+            >
+              {t("interestsModal.cancel")}
+            </NxButton>
+            <NxButton
+              onClick={handleCloseInterest}
+              variant="primary"
+              fullWidth
+              sx={{
+                padding: "14px 24px",
+                "@media (max-width:600px)": {
+                  padding: "8px 16px",
+                },
+              }}
+              nxColor="#FFFFFF"
+              nxBackgroundColor="#BB2649"
+            >
+              {t("interestsModal.save")}
+            </NxButton>
+          </StyledModalActionBox>
+        }
       >
-        Save
-      </NxButton>
-    </form>
+        <Box>
+          <StyledTitleModal>{t("interestsModal.description")}</StyledTitleModal>
+          <StyledInterestListBox>
+            {interestsList.map((item) => (
+              <NxButton key={item.name} variant="interest" startIcon={<span>{item.icon}</span>}>
+                {item.name}
+              </NxButton>
+            ))}
+          </StyledInterestListBox>
+        </Box>
+      </NxModal>
+    </>
   );
 };
 

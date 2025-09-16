@@ -15,7 +15,9 @@
     "change_wallpaper": {
       "title": "Change wallpaper",
       "description": "Select a wallpaper or upload from your photos",
-      "description_scale": "You can move and scale the image inside the frame"
+      "description_scale": "You can move and scale the image inside the frame",
+      "cancel": "Cancel",
+      "apply": "Apply"
     },
     "confirm_logout": {
       "title": "Log out",
@@ -71,7 +73,8 @@
       "name": "Name",
       "displayName": "Display name",
       "email": "Email",
-      "phoneNumber": "Phone number"
+      "phoneNumber": "Phone number",
+      "interests": "Interests"
     },
     "placeholder": {
       "firstName": "Enter first name",
@@ -80,6 +83,21 @@
       "displayName": "Enter display name",
       "email": "Enter email",
       "phoneNumber": "Enter phone number"
+    },
+    "button": {
+      "save": "Save"
+    },
+    "interestsModal": {
+      "title": "Interests",
+      "description": "Choose up to five topics you want",
+      "cancel": "Cancel",
+      "save": "Save"
+    },
+    "scaleAvatar": {
+      "title": "Adjust Profile Picture",
+      "description": "You can move and scale the image inside the frame",
+      "cancel": "Cancel",
+      "apply": "Apply"
     }
   },
   "LanguageSetting": {
@@ -89,11 +107,11 @@
   "PolicySetting": {
     "title": "Term & Policies",
     "term": "Term of use",
-    "policy": "Privacy policy"
+    "policy": "Terms of use & Privacy Policies"
   },
   "NotificationSetting": {
     "title": "Notification",
-    "desc": "Default notification"
+    "desc": "Push notification"
   },
   "CornerPage": {
     "title": "My Corner",
