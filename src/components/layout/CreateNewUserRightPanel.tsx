@@ -1,6 +1,12 @@
 "use client";
 
-import { deleteProfileCookie, getProfileCookieOnServer, getTokenCookieOnServer, setCookieTokenOnServer, setProfileCookieOnServer } from "@/app/actions";
+import {
+  deleteProfileCookie,
+  getProfileCookieOnServer,
+  getTokenCookieOnServer,
+  setCookieTokenOnServer,
+  setProfileCookieOnServer,
+} from "@/app/actions";
 import { UpdateMeInput } from "@/data-access/generated/controller-types";
 import authSlice from "@/features/auth/authSlice";
 import { useUpdateMeMutation } from "@/features/auth/hooks/model";
@@ -20,6 +26,7 @@ import NxDialog from "../common/NxDialog";
 import NxInput from "../common/NxInput";
 import WarningIcon from "../icon/WarningIcon";
 import { RootState } from "@/store/store";
+import { BProgress } from "@bprogress/core";
 
 const RightPanel = styled("div")(({ theme }) => ({
   display: "flex",
@@ -37,6 +44,10 @@ const RightPanel = styled("div")(({ theme }) => ({
 const ContentWrapper = styled("div")(({ theme }) => ({
   alignItems: "center",
   width: "30%",
+  [theme.breakpoints.down("md")]: {
+    width: "70%",
+    borderRadius: 0,
+  },
   [theme.breakpoints.down("sm")]: {
     width: "90%",
     borderRadius: 0,
@@ -49,6 +60,16 @@ const validationSchema = Yup.object({
   email: Yup.string().email("Invalid email address").required("Email is required"),
   phoneNumber: Yup.string(),
 });
+
+const StyledCreateAccountTitle = styled(Typography)(() => ({
+  fontWeight: 600,
+  fontSize: "24px",
+  lineHeight: "32px",
+  letterSpacing: 0,
+  textAlign: "center",
+  marginBottom: "24px",
+  color: "#141718",
+}));
 
 export default function CreateNewUserRightPanel({ accessToken }: { accessToken?: AccessToken }) {
   const router = useRouter();
@@ -88,9 +109,9 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
         if (result.data?.updateMe?.message) {
           toast.success(result.data.updateMe.message);
           await setProfileCookieOnServer({ ...profile, form });
-          
+
           const acccessToken = await getTokenCookieOnServer();
-          if(acccessToken){
+          if (acccessToken) {
             const updatedToken = {
               ...JSON.parse(acccessToken),
               isNewUser: false,
@@ -99,6 +120,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
           }
 
           setTimeout(() => {
+            BProgress.start();
             router.push("/");
           }, 300);
         }
@@ -144,6 +166,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
         callbackUrl: "/login",
       });
     } else {
+      BProgress.start();
       router.push("/login");
     }
   };
@@ -159,26 +182,30 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
             right: 16,
             textTransform: "none",
             color: "black",
+            padding: "6px 20px",
+            lineHeight: "20px",
+            height: "32px",
+            minHeight: "32px",
+            fontSize: "14px",
           }}
           onClick={() => setCancelDialogOpen(true)}
         >
           Close
         </NxButton>
-        <Box>
+        <Box sx={{ py: 4 }}>
           <Box sx={{ display: "flex", justifyContent: "center" }}>
-            <Image src="/images/create-your-account.svg" alt="Logo" width={150} height={150} />
+            <Image src="/images/create-your-account.svg" alt="Logo" width={250} height={250} />
           </Box>
-          <Typography variant="h4" component="h1" sx={{ fontWeight: "bold", textAlign: "center", mb: 3 }}>
-            Create your account
-          </Typography>
+          <StyledCreateAccountTitle>Create your account</StyledCreateAccountTitle>
           <form onSubmit={formik.handleSubmit}>
-            <Stack spacing={1}>
+            <Stack spacing={3}>
               <NxInput
                 formik={formik}
                 name="firstName"
                 label="First name"
                 placeholder="Enter first name"
                 labelColor="#777E90"
+                bold
               />
               <NxInput
                 formik={formik}
@@ -186,8 +213,9 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
                 label="Last name"
                 placeholder="Enter last name"
                 labelColor="#777E90"
+                bold
               />
-              <NxInput formik={formik} name="email" label="Email" placeholder="Enter email" labelColor="#777E90" />
+              <NxInput formik={formik} name="email" label="Email" placeholder="Enter email" labelColor="#777E90" bold />
               <NxInput
                 formik={formik}
                 name="phoneNumber"
@@ -195,6 +223,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
                 placeholder="Enter phone number"
                 disabled={!isSocialLogin}
                 labelColor="#777E90"
+                bold
               />
               <NxButton
                 type="submit"
@@ -204,6 +233,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
                 disabled={loading || !formik.isValid || !formik.dirty}
                 nxColor="white"
                 nxBackgroundColor="#BB2649"
+                sx={{ padding: "12px 24px", lineHeight: "24px", fontSize: "16px", fontWeight: 600 }}
               >
                 {loading ? <CircularProgress size={24} color="inherit" /> : "Create account"}
               </NxButton>
@@ -215,12 +245,12 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
         open={isCancelDialogOpen}
         onClose={() => setCancelDialogOpen(false)}
         onConfirm={handleConfirmCancel}
-        icon={<WarningIcon active={false} width={100} height={100} />}
+        icon={<WarningIcon active={false} width={52} height={52} />}
         title="Cancel Account Creation?"
         confirmText="Confirm"
         closeText="Close"
       >
-        <Typography>
+        <Typography sx={{ color: "#141718", fontSize: "14px", fontWeight: 400, lineHeight: "24px" }}>
           You're just a step away from sharing your victory moments. Are you sure you want to stop now?
         </Typography>
       </NxDialog>

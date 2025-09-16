@@ -123,7 +123,22 @@ export default function NxDialog({
       {title && <StyledDialogTitle id="dialog-title">{title}</StyledDialogTitle>}
       <DialogContent sx={{ textAlign: "center" }}>{children}</DialogContent>
       <StyledDialogActions sx={{ justifyContent: "center", p: 2, gap: 2 }}>
-        <NxButton variant="outlined" type="submit" size="large" nxColor="black" fullWidth onClick={onClose}>
+        <NxButton
+          variant="outlined"
+          type="submit"
+          size="large"
+          nxColor="black"
+          fullWidth
+          onClick={onClose}
+          sx={{
+            padding: "12px 24px",
+            lineHeight: "24px",
+            fontSize: "16px",
+            fontWeight: 600,
+            height: "48px",
+            minHeight: "48px",
+          }}
+        >
           {closeText}
         </NxButton>
         <NxButton
@@ -135,6 +150,7 @@ export default function NxDialog({
           fullWidth
           onClick={onConfirm}
           disabled={loading}
+          sx={{ padding: "12px 24px", lineHeight: "24px", fontSize: "16px", fontWeight: 600 }}
         >
           {confirmText}
         </NxButton>

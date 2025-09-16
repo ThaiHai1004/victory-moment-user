@@ -7,6 +7,7 @@ import Image from "next/image";
 import PhoneLoginForm from "./PhoneLoginForm";
 import SocialLoginButtons from "./SocialLoginButtons";
 import VerificationCode from "./VerificationCode";
+import theme from "@/utils/theme";
 
 const RightPanel = styled(Box, { shouldForwardProp: (prop) => prop !== "isOtp" })<{ isOtp?: boolean }>(
   ({ theme, isOtp }) => ({
@@ -18,7 +19,7 @@ const RightPanel = styled(Box, { shouldForwardProp: (prop) => prop !== "isOtp" }
     backgroundColor: "#ffffff",
     borderTopLeftRadius: theme.spacing(5),
     borderBottomLeftRadius: theme.spacing(5),
-    [theme.breakpoints.down("sm")]: {
+    [theme.breakpoints.down("md")]: {
       width: "100%",
       borderTopLeftRadius: 0,
       borderBottomLeftRadius: 0,
@@ -27,7 +28,16 @@ const RightPanel = styled(Box, { shouldForwardProp: (prop) => prop !== "isOtp" }
 );
 
 const ContentWrapper = styled("div")(() => ({
-  width: "90%",
+  width: "70%",
+  display: "flex",
+  flexDirection: "column",
+  gap: "24px",
+  [theme.breakpoints.between("sm", "md")]: {
+    width: "70%",
+  },
+  [theme.breakpoints.down("sm")]: {
+    width: "90%",
+  },
 }));
 
 const BoxLoading = styled("div")(() => ({
@@ -40,6 +50,45 @@ const BoxLoading = styled("div")(() => ({
   height: "-webkit-fill-available",
   top: 0,
   marginTop: "-250px",
+}));
+
+const StyledTitle = styled(Typography)(() => ({
+  fontWeight: 700,
+  fontSize: "32px",
+  lineHeight: "40px",
+  textAlign: "center",
+  color: "#141718",
+  fontStyle: "bold",
+  marginBottom: "0px",
+  [theme.breakpoints.down("sm")]: {
+    fontSize: "36px",
+  },
+}));
+
+const StyledSubTitle = styled(Typography)(() => ({
+  fontFamily: "SF Pro Text, Inter, Arial, sans-serif",
+  fontWeight: 400,
+  fontSize: "16px",
+  lineHeight: "24px",
+  letterSpacing: "0px",
+  textAlign: "center",
+  color: "#777E90",
+  verticalAlign: "middle",
+}));
+
+const StyledImageMobile = styled(Box)(({ theme }) => ({
+  display: "block",
+  textAlign: "center",
+  marginBottom: theme.spacing(3),
+  [theme.breakpoints.up("md")]: {
+    display: "none",
+  },
+}));
+
+const StyledLink = styled("a")(() => ({
+  color: "#0065FF",
+  textDecoration: "none",
+  cursor: "pointer",
 }));
 
 interface AuthRightPanelProps {
@@ -76,36 +125,27 @@ export default function AuthRightPanel({
         </Box>
       ) : (
         <ContentWrapper>
-          <Box sx={{ display: { xs: "block", sm: "none" }, textAlign: "center", mb: 2 }}>
-            <Image src="/images/login-illustration1.svg" alt="Login Illustration" width={300} height={200} />
-          </Box>
-          <Box textAlign="center" mb={3}>
-            <Typography variant="h4" fontWeight="bold" gutterBottom>
+          <StyledImageMobile>
+            <Image src="/images/login-illustration1.svg" alt="Login Illustration" width={315} height={200} />
+          </StyledImageMobile>
+          <Box textAlign="center" sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "12px" }}>
+            <StyledTitle gutterBottom>
               Welcome to <br />
               Victory Moments
-            </Typography>
-            <Typography variant="body1" mb={4} sx={{ color: "#777E90" }}>
-              Save and share your victory moments
-            </Typography>
+            </StyledTitle>
+            <StyledSubTitle>Save and share your victory moments</StyledSubTitle>
           </Box>
           <PhoneLoginForm handleSetOtp={handleSetOtp} setLoading={setLoading} setPhone={setPhone} />
 
           <Box width="100%">
-            <Divider sx={{ my: 2, color: "#777E90" }}>or continue with</Divider>
+            <Divider sx={{ color: "#777E90" }}>or continue with</Divider>
           </Box>
 
           <SocialLoginButtons />
 
-          <Typography variant="body2" color="text.secondary" mt={2} textAlign="center">
-            If you sign up,{" "}
-            <a style={{ color: "#0065FF" }} href="#">
-              Term & Conditions
-            </a>{" "}
-            and{" "}
-            <a style={{ color: "#0065FF" }} href="#">
-              Privacy Policy
-            </a>{" "}
-            apply.
+          <Typography variant="body2" color="text.secondary" textAlign="center" sx={{ fontSize: "12px" }}>
+            If you sign up, <StyledLink href="#">Term & Conditions</StyledLink> and{" "}
+            <StyledLink href="#">Privacy Policy</StyledLink> apply.
           </Typography>
         </ContentWrapper>
       )}

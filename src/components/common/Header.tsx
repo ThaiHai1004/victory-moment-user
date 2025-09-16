@@ -21,6 +21,7 @@ import WarningIcon from "../icon/WarningIcon";
 import SearchEditIcon from "../icon/SearchEditIcon";
 import { useTranslations } from "next-intl";
 import { handleLogout } from "@/utils/logout";
+import { BProgress } from "@bprogress/core";
 
 const AppBarHeader = styled(AppBar)(({ theme }) => ({
   background: "#ffff",
@@ -154,6 +155,7 @@ const Header: FC = () => {
   };
 
   const handleProfile = () => {
+    BProgress.start();
     router.push("/settings/personal");
     handleProfileMenuClose();
   };
@@ -173,6 +175,7 @@ const Header: FC = () => {
   };
 
   const handleMobileAvatarClick = () => {
+    BProgress.start();
     router.push("/settings/personal");
   };
   const handleMobileSearchClick = () => {
@@ -202,7 +205,7 @@ const Header: FC = () => {
 
         <RightIconsContainer
           sx={{
-            pr: { xs: 2, sm: 7, md: 0 }, 
+            pr: { xs: 2, sm: 7, md: 0 },
           }}
         >
           <MobileSearchIconButton

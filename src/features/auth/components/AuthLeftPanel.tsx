@@ -8,7 +8,7 @@ export default function AuthLeftPanel() {
     justifyContent: "center",
     alignItems: "center",
     width: "50%",
-    [theme.breakpoints.down("sm")]: {
+    [theme.breakpoints.down("md")]: {
       display: "none",
     },
   }));

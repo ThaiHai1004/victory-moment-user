@@ -28,7 +28,7 @@ export default function NxInput<T>({
 }: NxInputProps<T>) {
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
-      <Typography variant="subtitle2" sx={{ fontWeight: bold ? 600 : 500, color: labelColor }}>
+      <Typography variant="subtitle2" sx={{ fontWeight: bold ? 600 : 500, color: labelColor, lineHeight: "16px" }}>
         {label} {required && <span className="text-danger">*</span>}
       </Typography>
       <InputBase
@@ -41,12 +41,20 @@ export default function NxInput<T>({
         fullWidth
         placeholder={placeholder}
         sx={{
-          px: 2,
-          py: 0.9,
-          borderRadius: "50px",
+          px: "20px",
+          py: "12px",
+          borderRadius: "99px",
           border: "1px solid",
           borderColor: (theme) => alpha(theme.palette.grey[400], 0.8),
-          fontSize: 15,
+          fontSize: 14,
+          height: "48px",
+          "& .MuiInputBase-input": {
+            height: "24px", // đúng line-height cho text
+            lineHeight: "24px", // đúng line-height cho text
+            padding: 0, // bỏ padding mặc định của input
+            boxSizing: "border-box",
+          },
+          boxSizing: "border-box",
           "&.Mui-disabled": {
             backgroundColor: (theme) => alpha(theme.palette.grey[400], 0.2),
             color: (theme) => theme.palette.text.disabled,
