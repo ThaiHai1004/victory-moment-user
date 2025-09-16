@@ -1,23 +1,30 @@
 "use client";
 
 import NxModal from "@/components/common/NxModal";
+import { ROUTER_HOME } from "@/types/models/path";
 import { COLOR_BLACK, COLOR_PRIMARY } from "@/utils/theme";
 import { Box, Button, DialogActions, Typography } from "@mui/material";
 import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
 
 interface ProcessAwardProps {
   open: boolean;
-  onClose: () => void;
+  onClose?: () => void;
 }
 
 export default function AwardPendingDialog({ open, onClose }: ProcessAwardProps) {
   const t = useTranslations("common");
+  const router = useRouter();
+
+  const handleClose = () => {
+    typeof onClose === "function" ? onClose() : router.push(ROUTER_HOME);
+  };
 
   return (
     <NxModal
       open={open}
       maxWidth="xs"
-      onClose={onClose}
+      onClose={handleClose}
       confirmText="Confirm"
       cancelText="Skip"
       sx={{
@@ -54,7 +61,7 @@ export default function AwardPendingDialog({ open, onClose }: ProcessAwardProps)
             variant="contained"
             size="large"
             fullWidth
-            onClick={onClose}
+            onClick={handleClose}
           >
             {t("got_it")}
           </Button>

@@ -114,7 +114,7 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
 
   const handleDetail = (id: string) => {
     if (idUser) {
-      router.push(`/corner/${id}/${idUser}`);
+      // router.push(`/corner/${id}/${idUser}`);
     } else {
       router.push(`/corner/${id}`);
     }
@@ -144,6 +144,8 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
+          borderRadius: "16px",
+          backgroundColor: "#f1f4f7ff",
         }}
         role="img"
         aria-label={item.name || "image"}
@@ -172,7 +174,7 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
         sx={{
           height: `${CAPTION_HEIGHT_PX}px`,
           boxSizing: "border-box",
-          p: 1.25,
+          py: 1.25,
           backgroundColor: "background.paper",
           display: "flex",
           flexDirection: "column",
@@ -180,12 +182,15 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
           gap: 0.5,
         }}
       >
-        <p className="m-0 pt-10 pointer" style={{ fontWeight: 600, margin: 0 }}>
-          {textSliceLimit(item.name, 50, false)}
+        <p
+          className="m-0 pt-10 pointer fs-medium"
+          style={{ fontWeight: 400, color: COLOR_BLACK, lineHeight: "24px", margin: 0 }}
+        >
+          {capitalizeWords(textSliceLimit(item.name, 50, false))}
         </p>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
           <Image src={CalenderIcon.src} width={15} height={15} alt="calender-icon" />
-          <p className="m-0 text-muted" style={{ fontSize: 13, margin: 0 }}>
+          <p className="m-0 text-muted fs-small" style={{ margin: 0 }}>
             {item.receivers?.[0]?.createdAt ? FormatDateTime(item.receivers[0].createdAt) : "--"}
           </p>
         </Box>
@@ -215,7 +220,7 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
     });
 
     return (
-      <CornerGridBox>
+      <CornerGridBox sx={{ marginLeft: "0px", marginRight: "0px" }}>
         <Box
           sx={{
             height: PAGE_HEIGHT,
@@ -238,7 +243,7 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
     const extraCount = length - 4;
 
     return (
-      <CornerGridBox>
+      <CornerGridBox sx={{ marginLeft: "0px", marginRight: "0px" }}>
         <Box
           sx={{
             height: PAGE_HEIGHT,
@@ -247,6 +252,7 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
             gridTemplateRows: "repeat(2, 1fr)",
             gap: 2,
             overflow: "hidden",
+            mt: 2,
           }}
         >
           {firstFour.map((item, idx) => {
@@ -282,12 +288,15 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
               />
             </Box>
 
-            <p className="m-0 pt-10 pointer" style={{ fontWeight: 400, color: COLOR_BLACK, lineHeight: "24px" }}>
+            <p
+              className="m-0 pt-10 pointer fs-medium"
+              style={{ fontWeight: 400, color: COLOR_BLACK, lineHeight: "24px" }}
+            >
               {capitalizeWords(item.name)}
             </p>
             <Box sx={{ display: "flex", alignItems: "center", mt: 0.7 }}>
               <Image src={CalenderIcon.src} width={15} height={15} alt="calender-icon" />
-              <p className="m-0 text-muted pl-6" style={{ fontWeight: 400 }}>
+              <p className="m-0 text-muted pl-6 fs-small" style={{ fontWeight: 400 }}>
                 {item.receivers?.[0]?.createdAt ? FormatDateTime(item.receivers[0].createdAt) : "--"}
               </p>
             </Box>

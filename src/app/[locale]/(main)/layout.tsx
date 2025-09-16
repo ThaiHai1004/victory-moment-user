@@ -33,15 +33,22 @@ const LayoutContainer = styled("div")(() => ({
 type LayoutContentProps = {
   open: boolean;
   isSetting: boolean;
+  isHeader: boolean;
 };
 
-const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open, isSetting }) => ({
+const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open, isSetting, isHeader }) => ({
   display: "flex",
   backgroundColor: "#f5f5f5",
-  height: "100vh",
   "& > div": {
     width: "100%",
     boxSizing: "border-box",
+    ...(isHeader
+      ? {
+          height: "calc(100vh -64px)",
+        }
+      : {
+          height: "100%",
+        }),
   },
   ...(!open && {
     width: "calc(100wh - 240)",
@@ -87,13 +94,14 @@ const MainContent = styled("main")<MainContentProps>(({ theme, sidebarOpen, open
 
 type WrapperProps = {
   notAllowPadding: boolean;
+  notAllowMargin: boolean;
 };
 
-const Wrapper = styled("div")<WrapperProps>(({ theme, notAllowPadding }) => ({
+const Wrapper = styled("div")<WrapperProps>(({ theme, notAllowPadding, notAllowMargin }) => ({
   fontFamily: "Inter !important",
   [theme.breakpoints.down("sm")]: {
     ...(notAllowPadding ? {} : { paddingBottom: "80px" }),
-    marginBottom: "100px",
+    ...(notAllowMargin ? {} : { marginBottom: "100px" }),
   },
 }));
 
@@ -207,7 +215,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   const shouldHideSidebar = hideSidebarPaths.some((path) => pathname.includes(path));
 
   return (
-    <Wrapper notAllowPadding={pathname.includes("/award/")}>
+    <Wrapper notAllowPadding={pathname.includes("/award/")} notAllowMargin={pathname.includes("/corner/")}>
       <LayoutContainer>
         <Box sx={{ display: "flex" }}>
           <Sidebar open={open} onToggle={handleToggle} />
@@ -224,7 +232,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
         </Box>
         <MainContent sidebarOpen={sidebarOpen} open={open} selectedItem={selectedItem}>
           {!shouldHideHeader && <Header />}
-          <LayoutContent open={open} isSetting={shouldHideSidebar}>
+          <LayoutContent open={open} isSetting={shouldHideSidebar} isHeader={!shouldHideHeader}>
             {children}
           </LayoutContent>
         </MainContent>

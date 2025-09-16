@@ -6,6 +6,7 @@ import UploadImages from "@/components/common/UploadImages";
 import { ReferenceFile } from "@/data-access/generated/controller-types";
 import PreviewAwardDialog from "@/features/award/components/PreviewAwardDialog";
 import { useGetAwardByPkQuery } from "@/features/award/hooks/model";
+import { useClaimAward } from "@/features/award/hooks/useClaimAward";
 import PostPreview, { PostPreviewActions } from "@/features/post/components/PostPreview";
 import { useCreatePostMutation } from "@/features/post/hooks/model";
 import { useGeneratedSignedUrlMutation } from "@/features/settings/hooks/model";
@@ -237,11 +238,15 @@ export default function CongratulationsPage() {
     setEditorContent(content);
   };
 
-  const { data: claimAwardData } = useGetAwardByPkQuery({
-    variables: {
-      id: id as string,
-    },
-    fetchPolicy: "cache-and-network",
+  // const { data: claimAwardData } = useGetAwardByPkQuery({
+  //   variables: {
+  //     id: id as string,
+  //   },
+  //   fetchPolicy: "cache-and-network",
+  // });
+
+  const { data: claimAwardData } = useClaimAward({
+    awardId: id as string,
   });
 
   const initialValue = `I feel incredibly honored and grateful to receive this award.
@@ -504,16 +509,17 @@ export default function CongratulationsPage() {
               Let’s share this amazing moment!
             </Typography>
 
-            {!claimAwardData?.awards_by_pk?.receivers?.length && (
-              <GlassCard elevation={0}>
-                <div style={{ textAlign: "left" }}>
-                  <NxEditor
-                    key={`editor-${id}`}
-                    initialContent={editorContent}
-                    onChange={handleContentChange}
-                    isCustomerBg={true}
-                    isAward={true}
-                  />
+            
+            {claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim && (
+                <GlassCard elevation={0}>
+                  <div style={{ textAlign: "left" }}>
+                    <NxEditor
+                      key={`editor-${id}`}
+                      initialContent={editorContent}
+                      onChange={handleContentChange}
+                      isCustomerBg={true}
+                      isAward={true}
+                    />
                 </div>
                 <Box sx={{ padding: "10px 14px", [theme.breakpoints.down("sm")]: { padding: "4px 14px" } }}>
                   <UploadImages

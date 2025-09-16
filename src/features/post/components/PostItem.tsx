@@ -100,6 +100,26 @@ const PostBody = styled("div")(({ theme }) => ({
     marginLeft: "4px",
   },
 }));
+const PostImage = styled("img")<{ isPreview?: boolean }>(({ theme, isPreview }) => ({
+  width: "100%",
+  maxHeight: isPreview ? "327px" : "468px",
+  borderRadius: "16px",
+  border: "1px solid #F4F5F6",
+  objectFit: "contain",
+  objectPosition: "center",
+  [theme.breakpoints.down("sm")]: {
+    maxHeight: "327px",
+  },
+}));
+const SwiperImage = styled("img")<{ isPreview?: boolean }>(({ theme, isPreview }) => ({
+  width: "100%",
+  maxHeight: isPreview ? "327px" : "468px",
+  objectFit: "cover",
+  objectPosition: "center",
+  [theme.breakpoints.down("sm")]: {
+    maxHeight: "327px",
+  },
+}));
 
 const defaultData = {
   id: "default",
@@ -157,10 +177,11 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
           />
         )}
         {data.thumbnail && (
-          <img
+          <PostImage
             ref={imgRef}
             src={data.thumbnail || postDefault.src}
             alt="post-img"
+            isPreview={isPreview}
             onLoad={() => {
               setLoaded(true);
             }}
@@ -168,16 +189,7 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
               setLoaded(true);
             }}
             style={{
-              width: "100%",
-              maxHeight: isPreview ? "327px" : "468px",
-              borderRadius: "16px",
               display: data.images && data.images.length !== 1 && data.images.length !== 0 ? "none" : "block",
-              border: "1px solid #F4F5F6",
-              objectFit: "contain",
-              objectPosition: "center",
-              [theme.breakpoints.down("sm")]: {
-                maxHeight: "327px",
-              },
             }}
           />
         )}
@@ -192,19 +204,11 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
           >
             {data.images.map((item, index) => (
               <SwiperSlide key={`slider_${index}`}>
-                <img
+                <SwiperImage
                   src={item}
                   alt={`post-img_${index}`}
                   className="br-16"
-                  style={{
-                    width: "100%",
-                    maxHeight: isPreview ? "327px" : "468px",
-                    objectFit: "cover",
-                    objectPosition: "center",
-                    [theme.breakpoints.down("sm")]: {
-                      maxHeight: "327px",
-                    },
-                  }}
+                  isPreview={isPreview}
                 />
               </SwiperSlide>
             ))}

@@ -1,7 +1,7 @@
 "use client";
 
-import { Box, Typography } from "@mui/material";
-import { styled } from "@mui/material/styles";
+import { Box, Typography, useMediaQuery } from "@mui/material";
+import { styled, useTheme } from "@mui/material/styles";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import CupImage from "../../../../public/images/cup.png";
@@ -42,9 +42,11 @@ const ImageEmpty = styled("img")(({ theme }) => ({
 export default function Corner() {
   const t = useTranslations("CornerPage");
   const { id } = useParams();
+  const theme = useTheme();
   const currentLocale = useLocale();
   const { getGraphQLErrorMessage } = useError();
   const profile = useSelector((state: RootState) => state.authUser.current);
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const idForCorner = useMemo<string>(() => (id ? (id as string) : profile?.id || ""), [id, profile]);
 
@@ -94,8 +96,12 @@ export default function Corner() {
             sx={{
               display: "flex",
               alignItems: "center",
-              mt: { sm: 0, xs: 1 },
-              mb: { xs: 2 },
+              mt: 1,
+              "@media (max-width:600px)": {
+                mt: 1,
+              },
+              // mb: { xs: 1, md: 1, lg: 1, xl: 1 },
+              mb: 2,
               backgroundColor: "#fff",
             }}
           >
@@ -119,7 +125,7 @@ export default function Corner() {
             >
               {Boolean(id) ? getTitle() : t("title")}
             </Typography>
-            <Image src={CupImage.src} width={80} height={80} alt="cup-image" />
+            {!Boolean(id) && <Image src={CupImage.src} width={80} height={80} alt="cup-image" />}
           </Box>
           {data?.awards?.length ? (
             <CornerGrid data={(data?.awards || []) as Awards[]} idUser={id as string} />
