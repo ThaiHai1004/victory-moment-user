@@ -18,14 +18,14 @@ import { useGetInfoUserByPkQuery } from "@/features/auth/hooks/model";
 import CornerLoading from "./CornerLoading";
 
 const CornerContainer = styled("div")(({ theme }) => ({
-  width: "65%",
+  width: "55%",
   display: "block",
   marginLeft: "auto",
   marginRight: "auto",
   padding: "14px 0px",
   [theme.breakpoints.down("sm")]: {
     width: "-webkit-fill-available",
-    padding: "0px 16px",
+    padding: "0px 24px",
   },
 }));
 
@@ -105,6 +105,14 @@ export default function Corner() {
                 fontWeight: 700,
                 lineHeight: 1,
                 fontSize: "40px",
+                "@media (max-width:390px)": {
+                  fontSize: "36px",
+                  lineHeight: "44px",
+                },
+                "@media (max-width:600px)": {
+                  fontSize: "36px",
+                  lineHeight: "44px",
+                },
                 mr: 3,
                 wordBreak: "break-word",
               }}

@@ -4,6 +4,7 @@ import NxButton from "@/components/common/NxButton";
 import NxEditor from "@/components/common/NxEditor";
 import UploadImages from "@/components/common/UploadImages";
 import { ReferenceFile } from "@/data-access/generated/controller-types";
+import { useGetAwardByPkQuery } from "@/features/award/hooks/model";
 import PostPreview, { PostPreviewActions } from "@/features/post/components/PostPreview";
 import { useCreatePostMutation } from "@/features/post/hooks/model";
 import { useGeneratedSignedUrlMutation } from "@/features/settings/hooks/model";
@@ -13,8 +14,7 @@ import useUploadMultipleFiles from "@/hooks/useUploadFiles";
 import { RootState } from "@/store/store";
 import { ROUTER_HOME } from "@/types/models/path";
 import { COLOR_BLACK, COLOR_ICON_LAYOUT, COLOR_PRIMARY, COLOR_WHITE } from "@/utils/theme";
-import { EmojiEvents as TrophyIcon } from "@mui/icons-material";
-import { alpha, Box, Button, Container, Paper, styled, Theme, Typography, } from "@mui/material";
+import { alpha, Box, Button, Container, Paper, styled, Theme, Typography } from "@mui/material";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
@@ -233,6 +233,13 @@ export default function CongratulationsPage() {
     setEditorContent(content);
   };
 
+  const { data: claimAwardData } = useGetAwardByPkQuery({
+    variables: {
+      id,
+    },
+    fetchPolicy: "cache-and-network",
+  });
+
   const initialValue = `I feel incredibly honored and grateful to receive this award.
   This achievement is not only a recognition of my efforts but also the support and
   encouragement from everyone around me. This moment will always be a special milestone in my journey.`;
@@ -449,72 +456,77 @@ export default function CongratulationsPage() {
               <Typography sx={{ fontSize: "32px", fontWeight: "600", lineHeight: "40px" }} gutterBottom>
                 Congratulations
               </Typography>
-              <Typography sx={{ fontSize: "14px", fontWeight: "400", lineHeight: "24px", color: COLOR_BLACK }} gutterBottom>
+              <Typography
+                sx={{ fontSize: "14px", fontWeight: "400", lineHeight: "24px", color: COLOR_BLACK }}
+                gutterBottom
+              >
                 Let’s share this amazing moment!
               </Typography>
 
-              <GlassCard elevation={0} >
-                <NxEditor initialContent={editorContent} onChange={handleContentChange} isCustomerBg={true} />
-                <Box sx={{ padding: "10px 14px" }}>
-                  <UploadImages
-                    values={images}
-                    onChange={(values: (File | string)[]) => {
-                      setImages(values);
-                    }}
-                  />
-                </Box>
+              {!claimAwardData?.awards_by_pk?.receivers?.length && (
+                <GlassCard elevation={0}>
+                  <NxEditor initialContent={editorContent} onChange={handleContentChange} isCustomerBg={true} />
+                  <Box sx={{ padding: "10px 14px" }}>
+                    <UploadImages
+                      values={images}
+                      onChange={(values: (File | string)[]) => {
+                        setImages(values);
+                      }}
+                    />
+                  </Box>
 
-                {/* Actions */}
-                <Box
-                  sx={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    gap: 2,
-                    mt: 4,
-                    mb: 1,
-                    padding: "10px 14px",
-                  }}
-                >
-                  <Button
-                    variant="outlined"
-                    startIcon={<Image src="/images/AI_Chatbot.svg" alt="AI Chatbot" width={20} height={20} />}
+                  {/* Actions */}
+                  <Box
                     sx={{
-                      borderRadius: "50px",
-                      textTransform: "none",
-                      "@media (max-width:390px)": {
-                        paddingLeft: "24px !important",
-                        paddingRight: "24px !important",
-                      },
-                      "@media (max-width:600px)": {
-                        px: 5,
-                      },
-                      px: 10.5,
-                      fontWeight: 500,
+                      display: "flex",
+                      justifyContent: "space-between",
+                      gap: 2,
+                      mt: 4,
+                      mb: 1,
+                      padding: "10px 14px",
                     }}
                   >
-                    Rewrite with AI
-                  </Button>
-                  <Button
-                    variant="contained"
-                    sx={{
-                      borderRadius: "50px",
-                      textTransform: "none",
-                      "@media (max-width:390px)": {
-                        px: 1,
-                      },
-                      "@media (max-width:600px)": {
-                        px: 5,
-                      },
-                      px: 10.5,
-                      fontWeight: 600,
-                      backgroundColor: COLOR_PRIMARY,
-                    }}
-                    onClick={handlePreview}
-                  >
-                    {t("preview")}
-                  </Button>
-                </Box>
-              </GlassCard>
+                    <Button
+                      variant="outlined"
+                      startIcon={<Image src="/images/AI_Chatbot.svg" alt="AI Chatbot" width={20} height={20} />}
+                      sx={{
+                        borderRadius: "50px",
+                        textTransform: "none",
+                        "@media (max-width:390px)": {
+                          paddingLeft: "24px !important",
+                          paddingRight: "24px !important",
+                        },
+                        "@media (max-width:600px)": {
+                          px: 5,
+                        },
+                        px: 10.5,
+                        fontWeight: 500,
+                      }}
+                    >
+                      Rewrite with AI
+                    </Button>
+                    <Button
+                      variant="contained"
+                      sx={{
+                        borderRadius: "50px",
+                        textTransform: "none",
+                        "@media (max-width:390px)": {
+                          px: 1,
+                        },
+                        "@media (max-width:600px)": {
+                          px: 5,
+                        },
+                        px: 10.5,
+                        fontWeight: 600,
+                        backgroundColor: COLOR_PRIMARY,
+                      }}
+                      onClick={handlePreview}
+                    >
+                      {t("preview")}
+                    </Button>
+                  </Box>
+                </GlassCard>
+              )}
             </Container>
           </StyledContainer>
         </MainContainer>

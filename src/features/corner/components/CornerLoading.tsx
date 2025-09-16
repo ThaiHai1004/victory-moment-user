@@ -4,14 +4,14 @@ import { Box, Skeleton } from "@mui/material";
 import { styled } from "@mui/material/styles";
 
 const CornerContainer = styled(Box)(({ theme }) => ({
-  width: "65%",
+  width: "55%",
   display: "block",
   marginLeft: "auto",
   marginRight: "auto",
   padding: "14px 0px",
   [theme.breakpoints.down("sm")]: {
     width: "-webkit-fill-available",
-    padding: "0px 12px",
+    padding: "0px 24px",
   },
 }));
 

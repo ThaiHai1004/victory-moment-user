@@ -28,9 +28,9 @@ const GoldenRing = styled("div")(({ theme }: { theme: Theme }) => ({
     left: "26px",
   },
   "@media (max-width:390px)": {
-    width: 33,
-    height: 33,
-    top: "14%",
+    width: 30,
+    height: 30,
+    top: "20%",
     left: "26px",
   },
 }));

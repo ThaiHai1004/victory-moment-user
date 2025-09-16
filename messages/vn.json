@@ -52,7 +52,10 @@
     "success": "Thành công",
     "ready_to_claim": "Sẵn sàng yêu cầu bồi thường?",
     "unclaimed": "Unclaimed",
-    "cancel": "Hủy"
+    "cancel": "Hủy",
+    "award_pending": "Giải thưởng đang chờ xác minh",
+    "award_pending_label": "Chúng tôi hiện đang xem xét yêu cầu xác minh của bạn. Sau khi được chấp thuận, giải thưởng này sẽ xuất hiện ở góc của bạn và bạn có thể chia sẻ với người khác.",
+    "got_it": "Đã hiểu"
   },
   "HomePage": {
     "title": "Trang chủ",

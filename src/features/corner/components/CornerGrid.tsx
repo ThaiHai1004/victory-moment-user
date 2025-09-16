@@ -78,12 +78,13 @@ import { Awards } from "@/data-access/generated/controller-types";
 import { capitalizeWords, FormatDateTime, textSliceLimit } from "@/utils/formatter";
 import Masonry from "@mui/lab/Masonry";
 import Box from "@mui/material/Box";
-import { styled } from "@mui/material/styles";
+import { styled, useTheme } from "@mui/material/styles";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import * as React from "react";
 import CalenderIcon from "../../../../public/icons/calender_corner.svg";
 import { COLOR_BLACK } from "@/utils/theme";
+import { useMediaQuery } from "@mui/material";
 
 type IProps = {
   data: Awards[];
@@ -93,12 +94,22 @@ type IProps = {
 const PAGE_HEIGHT = "calc(100vh - 64px - 130px)";
 const CAPTION_HEIGHT_PX = 72;
 
-const CornerGridBox = styled("div")(() => ({
+const CornerGridBox = styled("div")(({ theme }) => ({
   width: "100%",
+  marginLeft: "-10px",
+  marginRight: "-10px",
+  [theme.breakpoints.down("sm")]: {
+    width: "-webkit-fill-available",
+  },
+  "@media (max-width:390px)": {
+    width: "-webkit-fill-available",
+  },
 }));
 
 export default function CornerGrid({ data, idUser = "" }: IProps) {
   const router = useRouter();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const length = data.length;
 
   const handleDetail = (id: string) => {
@@ -250,25 +261,27 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
   // ========== CASE 3: >=6 images
   const colCount = React.useMemo(() => {
     if (length <= 8) return 2;
-    return 3;
+    return isMobile ? 2 : 3;
   }, [length]);
 
   return (
     <CornerGridBox>
-      <Masonry columns={colCount} spacing={2}>
+      <Masonry columns={colCount} spacing={isMobile ? 2 : 2.5} sx={{ margin: "0px" }}>
         {data.map((item) => (
           <div key={item.id} onClick={() => handleDetail(item.id)} style={{ cursor: "pointer" }}>
-            <img
-              src={item.imageUrl || ""}
-              alt={item.id}
-              loading="lazy"
-              style={{
-                borderRadius: "16px",
-                display: "block",
-                width: "100%",
-                objectFit: "cover",
-              }}
-            />
+            <Box sx={{ padding: "16px", backgroundColor: "#f1f4f7ff", borderRadius: "16px" }}>
+              <img
+                src={item.imageUrl || ""}
+                alt={item.id}
+                loading="lazy"
+                style={{
+                  display: "block",
+                  width: "100%",
+                  objectFit: "cover",
+                }}
+              />
+            </Box>
+
             <p className="m-0 pt-10 pointer" style={{ fontWeight: 400, color: COLOR_BLACK, lineHeight: "24px" }}>
               {capitalizeWords(item.name)}
             </p>
