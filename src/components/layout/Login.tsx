@@ -15,6 +15,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "react-toastify";
 import AuthLeftPanel from "../../features/auth/components/AuthLeftPanel";
+import { BProgress } from "@bprogress/core";
 
 const WrapperLogin = styled("div")(({ theme }) => {
   return {
@@ -115,13 +116,12 @@ export default function Login() {
 
         // Now you can safely parse the JSON
         // const result = await cookieResponse.json();
-        console.log("🚀 ~ file: Login.tsx:123 ~ verifyOTP ~ profile:", profile);
-        
 
         await setProfileCookieOnServer(profile);
         setLoading(false);
         setTimeout(() => {
           // router.push(`/`);
+          BProgress.start();
           data.isNewUser ? router.push(`/create-new-user`) : router.push(`/`);
         }, 300);
 

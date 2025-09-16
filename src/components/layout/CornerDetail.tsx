@@ -66,6 +66,7 @@ const MainContainer = styled("div")(({ theme }: { theme: Theme }) => ({
   backgroundImage: `url(${"/images/corner-bg.svg"})`,
   backgroundSize: "cover",
   backgroundRepeat: "no-repeat",
+  objectFit: "cover",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",

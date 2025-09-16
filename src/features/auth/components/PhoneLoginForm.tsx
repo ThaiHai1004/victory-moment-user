@@ -63,7 +63,15 @@ export default function PhoneLoginForm({ handleSetOtp, setLoading, setPhone }: I
         />
       </Box>
 
-      <NxButton variant="primary" fullWidth type="submit" size="large" nxColor="white" nxBackgroundColor="#BB2649">
+      <NxButton
+        variant="primary"
+        fullWidth
+        type="submit"
+        size="large"
+        nxColor="white"
+        nxBackgroundColor="#BB2649"
+        sx={{ padding: "12px 24px", lineHeight: "24px", fontSize: "16px", fontWeight: 600 }}
+      >
         Login
       </NxButton>
     </form>

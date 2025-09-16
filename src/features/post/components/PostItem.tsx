@@ -15,6 +15,7 @@ import { Pagination, Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
+import theme, { COLOR_BLACK } from "@/utils/theme";
 
 export type IDataPost = {
   id: string;
@@ -37,12 +38,15 @@ type IProps = {
   data: IDataPost;
 };
 
-const PostContainer = styled("div")(({}) => ({
+const PostContainer = styled("div")(({ }) => ({
   width: "100%",
   marginTop: "20px",
-  marginBottom: "12px",
-  paddingBottom: "12px",
+  // marginBottom: "12px",
+  // paddingBottom: "12px",
   borderBottom: "1px solid #F4F5F6",
+  [theme.breakpoints.down("sm")]: {
+    borderBottom: "none",
+  },
 }));
 
 const PostHeader = styled("div")(({ theme }) => ({
@@ -168,6 +172,8 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
               width: "100%",
               borderRadius: "16px",
               display: data.images && data.images.length !== 1 && data.images.length !== 0 ? "none" : "block",
+              border: "1px solid #F4F5F6",
+              maxHeight: "390px",
             }}
           />
         )}
@@ -188,7 +194,9 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
           </Swiper>
         )}
         {show ? (
-          <Box sx={{ wordBreak: "break-word" }}>
+          <Box sx={{
+            wordBreak: "break-word", fontSize: "14px", lineHeight: "24px", fontWeight: 400, color: COLOR_BLACK,
+          }}>
             {isHtml ? (
               <div
                 className="data--inline w-fit"
@@ -202,7 +210,7 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
             </p>
           </Box>
         ) : (
-          <Box sx={{ wordBreak: "break-word" }}>
+          <Box sx={{ wordBreak: "break-word", fontSize: "14px", lineHeight: "24px", fontWeight: 400, color: COLOR_BLACK }}>
             {isHtml ? (
               <div
                 className="data--inline w-fit"
@@ -215,7 +223,6 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
                 {textSliceLimit(data.description || defaultData.description, 200, true)}
               </p>
             )}
-
             {(data.description || defaultData.description).length > 200 && (
               <p onClick={() => setShow(true)} className="data--content data--inline pl-8 pointer fw-600">
                 {t("see_more")}

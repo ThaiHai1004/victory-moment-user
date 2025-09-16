@@ -15,7 +15,9 @@
     "change_wallpaper": {
       "title": "Thay đổi hình nền",
       "description": "Chọn một hình nền hoặc tải lên từ ảnh của bạn",
-      "description_scale": "Bạn có thể di chuyển và thay đổi kích thước hình ảnh bên trong khung"
+      "description_scale": "Bạn có thể di chuyển và thay đổi kích thước hình ảnh bên trong khung",
+      "cancel": "Hủy",
+      "apply": "Áp dụng"
     },
     "confirm_logout": {
       "title": "Đăng xuất",
@@ -45,7 +47,7 @@
     "months_ago": "tháng trước",
     "years_ago": "năm trước",
     "close": "Đóng",
-    "verify_now": "Xác minh ngay",
+    "verify_now": "Xác minh",
     "later": "Để sau",
     "progress_verify_label": "Phần thưởng của bạn đã được nhận thành công. Để đảm bảo quyền lợi của bạn và kích hoạt phần thưởng này, vui lòng hoàn tất quy trình xác minh.",
     "ready_verify_label": "Giải thưởng này đang chờ bạn! Vui lòng xác minh thông tin của bạn để chính thức nhận giải thưởng",
@@ -74,7 +76,8 @@
       "name": "Tên",
       "displayName": "Tên hiển thị",
       "email": "Email",
-      "phoneNumber": "Số điện thoại"
+      "phoneNumber": "Số điện thoại",
+      "interests": "Sở thích"
     },
     "placeholder": {
       "firstName": "Nhập họ",
@@ -83,6 +86,21 @@
       "displayName": "Nhập tên hiển thị",
       "email": "Nhập email",
       "phoneNumber": "Nhập số điện thoại"
+    },
+    "button": {
+      "save": "Lưu"
+    },
+    "interestsModal": {
+      "title": "Sở thích",
+      "description": "Chọn tối đa năm chủ đề bạn muốn",
+      "cancel": "Hủy",
+      "save": "Lưu"
+    },
+    "scaleAvatar": {
+      "title": "Điều chỉnh ảnh đại diện",
+      "description": "Bạn có thể di chuyển và thay đổi kích thước hình ảnh bên trong khung",
+      "cancel": "Hủy",
+      "apply": "Áp dụng"
     }
   },
   "LanguageSetting": {
@@ -96,11 +114,14 @@
   },
   "NotificationSetting": {
     "title": "Thông báo",
-    "desc": "Thông báo mặc định"
+    "desc": "Thông báo đẩy"
   },
   "CornerPage": {
     "title": "Giải thưởng của tôi",
     "title_other": "Giải thưởng của ",
     "empty_text": "Hãy cùng mở khóa thành tựu đầu tiên của bạn!"
+  },
+  "AwardCongratulationsPage": {
+    "share_your_feelings": "Hãy chia sẻ cảm xúc của bạn...✍️"
   }
 }

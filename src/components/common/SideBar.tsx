@@ -11,6 +11,7 @@ import {
 } from "@/types/models/path";
 import { getYearCurrent } from "@/utils/formatter";
 import { COLOR_BLACK, COLOR_ICON_LAYOUT, COLOR_PRIMARY, COLOR_PRIMARY_BG, COLOR_WHITE } from "@/utils/theme";
+import { BProgress } from "@bprogress/core";
 import { Box, Drawer, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
@@ -34,7 +35,7 @@ const StyledDrawer = styled(Drawer)(({ theme }) => ({
       easing: theme.transitions.easing.sharp,
       duration: theme.transitions.duration.enteringScreen,
     }),
-    [theme.breakpoints.down("sm")]: {
+    [theme.breakpoints.down("md")]: {
       display: "none",
     },
   },
@@ -139,8 +140,10 @@ const Sidebar: React.FC<SidebarProps> = ({ onSelect, onToggle }) => {
                 selected={selectedItem === item.id}
                 onClick={() => {
                   if (item.subItems?.length) {
+                    BProgress.start();
                     router.push(item.subItems[0].link);
                   } else {
+                    BProgress.start();
                     router.push(item.link);
                   }
                 }}

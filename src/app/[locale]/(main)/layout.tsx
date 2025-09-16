@@ -28,7 +28,6 @@ import { ReactNode, useEffect, useState } from "react";
 
 const LayoutContainer = styled("div")(() => ({
   display: "flex",
-  backgroundColor: "#EBEDF0",
 }));
 
 type LayoutContentProps = {
@@ -61,7 +60,7 @@ const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open, isSettin
 
 const PanelContainer = styled("div")(({ theme }) => ({
   display: "none",
-  [theme.breakpoints.up("sm")]: {
+  [theme.breakpoints.up("md")]: {
     display: "block",
     height: "100%",
     borderRight: "1px solid #E5E7EB",
@@ -93,6 +92,7 @@ const Wrapper = styled("div")<WrapperProps>(({ theme, notAllowPadding }) => ({
   fontFamily: "Inter !important",
   [theme.breakpoints.down("sm")]: {
     ...(notAllowPadding ? {} : { paddingBottom: "80px" }),
+    marginBottom: "100px",
   },
 }));
 

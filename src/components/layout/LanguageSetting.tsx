@@ -16,11 +16,33 @@ import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 
 const PersonalSettingContainer = styled("div")(({ theme }) => ({
+  color: "#141718",
   position: "relative",
-  width: "500px",
-  [theme.breakpoints.down("sm")]: {
+  width: "472px",
+  [theme.breakpoints.down("md")]: {
     width: "100%",
     padding: "10px 14px",
+  },
+}));
+
+export const StyledTitle = styled(Typography)(({ theme }) => ({
+  fontWeight: 600,
+  lineHeight: "32px",
+  marginTop: theme.breakpoints.up("lg") ? 16 : 8,
+  [theme.breakpoints.down("sm")]: {
+    fontSize: "20px",
+    textAlign: "center",
+    lineHeight: "28px",
+  },
+}));
+
+const StyledDesc = styled(Typography)(({ theme }) => ({
+  marginTop: 8,
+  fontSize: 14,
+  fontWeight: 400,
+  lineHeight: "24px",
+  [theme.breakpoints.down("sm")]: {
+    lineHeight: "20px",
   },
 }));
 
@@ -64,26 +86,10 @@ export default function LanguageSetting() {
   return (
     <Box sx={{ backgroundColor: "#fff", display: "flex", justifyContent: "center" }}>
       <PersonalSettingContainer>
-        <Typography
-          variant="h5"
-          sx={{
-            fontWeight: 550,
-            mt: {
-              sm: 1,
-              lg: 2,
-            },
-            "@media (max-width:600px)": {
-              textAlign: "center",
-            },
-          }}
-        >
-          {t("title")}
-        </Typography>
-        <Divider sx={{ mt: 1, mb: 1 }} />
+        <StyledTitle variant="h5">{t("title")}</StyledTitle>
+        <Divider sx={{ mt: 1, mb: 1, color: "#E0E2E5" }} />
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <Typography variant="body1" sx={{ mt: 1 }}>
-            {t("desc")}
-          </Typography>
+          <StyledDesc variant="body1">{t("desc")}</StyledDesc>
           <LanguageSwitcher value={value} setValue={handleChange} isChange={false} loading={loading} />
         </Box>
       </PersonalSettingContainer>

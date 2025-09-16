@@ -1,7 +1,63 @@
 "use client";
 
-import { Box, Button, Grid, Stack, TextField, Typography } from "@mui/material";
+import { Box, Button, Grid, Stack, styled, TextField, Typography } from "@mui/material";
 import { useEffect, useRef, useState } from "react";
+
+const StyledVerificationTitle = styled(Typography)(() => ({
+  fontWeight: 600,
+  fontSize: "24px",
+  lineHeight: "32px",
+  letterSpacing: 0,
+  textAlign: "center",
+  color: "#141718",
+}));
+
+const StyledVerificationDesc = styled(Typography)(() => ({
+  fontWeight: 400,
+  fontSize: "14px",
+  lineHeight: "24px",
+  letterSpacing: 0,
+  textAlign: "center",
+  color: "#777E90",
+}));
+
+const StyledCodeInput = styled(TextField)(() => ({
+  width: "56px",
+  height: "56px",
+  "& .MuiInputBase-input": {
+    textAlign: "center",
+    fontSize: "22px",
+    height: "56px",
+    boxSizing: "border-box",
+    padding: "16px",
+  },
+  "& .MuiOutlinedInput-root": {
+    borderRadius: "8px",
+  },
+  "& .MuiOutlinedInput-notchedOutline": {
+    border: "1px solid #D9DBE9",
+  },
+}));
+
+const StyledResendText = styled(Typography)(() => ({
+  fontWeight: 400,
+  fontSize: "14px",
+  lineHeight: "24px",
+  letterSpacing: 0,
+  color: "#141718",
+  textAlign: "center",
+}));
+
+const StyledSendAgainButton = styled(Button)(() => ({
+  color: "#0065FF",
+  textTransform: "none",
+  fontWeight: 600,
+  fontSize: "14px",
+  lineHeight: "20px",
+  letterSpacing: 0,
+  padding: 0,
+  minWidth: "unset",
+}));
 
 type IProps = {
   phoneValue: string;
@@ -78,21 +134,24 @@ const VerificationCode = ({ handleVerifyOTP, phoneValue }: IProps) => {
 
       <Stack spacing={4} alignItems="center">
         {/* Image */}
-        <Box component="img" src="/images/verification-illustration.svg" alt="Verify" sx={{ width: 160 }} />
+        <Box
+          component="img"
+          src="/images/verification-illustration.svg"
+          alt="Verify"
+          sx={{ width: 200, height: 200 }}
+        />
 
         {/* Texts */}
         <Stack spacing={1} alignItems="center">
-          <Typography variant="h6" fontWeight="bold" color="#141718">
-            Verification code
-          </Typography>
-          <Typography variant="body2" color="#777E90" align="center">
+          <StyledVerificationTitle>Verification code</StyledVerificationTitle>
+          <StyledVerificationDesc>
             Please enter the code just sent to your <br />
             phone number <strong>{phoneValue}</strong>
-          </Typography>
+          </StyledVerificationDesc>
         </Stack>
 
         {/* Code Input */}
-        <Grid container spacing={1} justifyContent="center">
+        {/* <Grid container spacing={1} justifyContent="center">
           {code.map((digit, index) => (
             <Grid key={index}>
               <TextField
@@ -116,6 +175,21 @@ const VerificationCode = ({ handleVerifyOTP, phoneValue }: IProps) => {
               />
             </Grid>
           ))}
+        </Grid> */}
+        <Grid container spacing={1} justifyContent="center">
+          {code.map((digit, index) => (
+            <Grid key={index}>
+              <StyledCodeInput
+                inputRef={(el) => (inputRefs.current[index] = el)}
+                value={digit}
+                onChange={(e) => handleChange(e, index)}
+                inputProps={{
+                  maxLength: 1,
+                  onKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => handleKeyDown(e, index),
+                }}
+              />
+            </Grid>
+          ))}
         </Grid>
 
         {/* Timer */}
@@ -124,12 +198,12 @@ const VerificationCode = ({ handleVerifyOTP, phoneValue }: IProps) => {
         </Typography>
 
         {/* Resend */}
-        <Typography variant="body2" color="#141718">
+        <StyledResendText>
           Didn’t get the code?{" "}
-          <Button variant="text" size="small" onClick={resendCode} sx={{ textTransform: "none", color: "#0065FF" }}>
+          <StyledSendAgainButton variant="text" size="small" onClick={resendCode}>
             <strong>Send again</strong>
-          </Button>
-        </Typography>
+          </StyledSendAgainButton>
+        </StyledResendText>
       </Stack>
     </Box>
   );

@@ -12,11 +12,11 @@ function ProfileIcon({ active = false, ...props }: ProfileIconProps) {
       {active ? (
         <></>
       ) : (
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="10" cy="7.5" r="2.5" stroke="#777E90" strokeWidth="1.25" />
-          <circle cx="10.0003" cy="9.99935" r="8.33333" stroke="#777E90" strokeWidth="1.25" />
+          <circle cx="9.99935" cy="9.99935" r="8.33333" stroke="#777E90" strokeWidth="1.25" />
           <path
-            d="M14.975 16.6667C14.8424 14.2571 14.1046 12.5 10.0007 12.5C5.89674 12.5 5.15899 14.2571 5.02637 16.6667"
+            d="M14.974 16.6667C14.8414 14.2571 14.1037 12.5 9.99971 12.5C5.89576 12.5 5.15801 14.2571 5.02539 16.6667"
             stroke="#777E90"
             strokeWidth="1.25"
             strokeLinecap="round"

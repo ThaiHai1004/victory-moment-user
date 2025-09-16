@@ -1,9 +1,56 @@
 "use client";
 
 import { WIDTH_LAYOUT_PANEL } from "@/utils/theme";
-import { Box, List, ListItem, ListItemIcon, ListItemText, Typography } from "@mui/material";
+import { Box, List, ListItem, ListItemIcon, ListItemText, styled, Typography } from "@mui/material";
+import { BProgress } from "@bprogress/core";
 import { usePathname, useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
+
+const StyledHeadline = styled(Typography)(({ theme }) => ({
+  fontFamily: "Inter",
+  fontWeight: 600,
+  fontSize: 24,
+  lineHeight: "32px",
+  letterSpacing: 0,
+}));
+
+const StyledListItem = styled(ListItem, {
+  shouldForwardProp: (prop) => prop !== "active",
+})<{ active: boolean }>(({ active }) => ({
+  padding: "12px 20px",
+  gap: 12,
+  border: "1px solid",
+  color: "#141718",
+  borderColor: active ? "#EBEDF0" : "transparent",
+  borderRadius: 99,
+  cursor: "pointer",
+  transition: "background-color 0.3s ease",
+  backgroundColor: active ? "#F4F5F6" : "transparent",
+  "&:hover": {
+    backgroundColor: active ? "#F4F5F6" : "#F4F5F6",
+  },
+  minHeight: 52,
+}));
+
+const StyledSubItemText = styled(Typography, {
+  shouldForwardProp: (prop) => prop !== "active",
+})<{ active: boolean }>(({ active }) => ({
+  fontWeight: active ? 600 : 400,
+  cursor: "pointer",
+}));
+
+const StyledListItemText = styled(ListItemText, {
+  shouldForwardProp: (prop) => prop !== "active",
+})<{ active: boolean }>(({ active }) => ({
+  fontSize: 14,
+  margin: 0,
+  cursor: "pointer",
+  paddingLeft: 5,
+  "& .MuiTypography-root": {
+    fontWeight: active ? 600 : 400,
+      lineHeight: "20px",
+  },
+}));
 
 interface PanelProps {
   menuItems?: {
@@ -55,45 +102,29 @@ const Panel: React.FC<PanelProps> = ({ menuItems, onSelect, open }) => {
 
     if (currentItem?.subItems) {
       return (
-        <Box sx={{ p: 3, marginLeft: 8 }}>
-          <Typography variant="h6">{currentItem.label}</Typography>
-          <List>
+        <Box sx={{ p: 4, marginLeft: 8, width: "236px" }}>
+          <StyledHeadline variant="h6">{currentItem.label}</StyledHeadline>
+          <List sx={{ mt: 2, }}>
             {currentItem.subItems.map((subItem) => (
-              <ListItem
-                key={subItem.id}
-                disablePadding
-                sx={{
-                  p: 1,
-                  pl: 3,
-                  mb: 1,
-                  borderRadius: 6,
-                  transition: "background-color 0.3s ease",
-                  backgroundColor: selectedItem === subItem.id ? "#E3F2FD" : "transparent",
-                  "&:hover": {
-                    backgroundColor: selectedItem === subItem.id ? "#BBDEFB" : "#F4F5F6",
-                  },
-                }}
-              >
+              <StyledListItem key={subItem.id} disablePadding active={selectedSubItem === subItem.id}>
                 <ListItemIcon sx={{ minWidth: open ? 36 : 0, justifyContent: "center" }}>
                   {subItem.icon && React.cloneElement(subItem.icon)}
                 </ListItemIcon>
-                <ListItemText
-                  primary={subItem.label}
+                <StyledListItemText
+                  disableTypography
+                  active={selectedSubItem === subItem.id}
+                  primary={
+                    <StyledSubItemText active={selectedSubItem === subItem.id}>{subItem.label}</StyledSubItemText>
+                  }
                   onClick={() => {
                     setSelectedItem(selectedItem);
                     setSelectedSubItem(subItem.id);
                     onSelect && onSelect(selectedItem, subItem.id);
+                    BProgress.start();
                     subItem.link && router.push(subItem.link);
                   }}
-                  sx={{
-                    cursor: "pointer",
-                    pl: 2,
-                    "& .MuiTypography-root": {
-                      fontWeight: selectedSubItem === subItem.id ? 600 : 400,
-                    },
-                  }}
                 />
-              </ListItem>
+              </StyledListItem>
             ))}
           </List>
         </Box>

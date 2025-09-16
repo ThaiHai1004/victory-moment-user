@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import bannerBg from "../../../../public/images/Award.svg";
 import cupBg from "../../../../public/images/Badge.svg";
 import BannerLoading from "./BannerLoading";
+import { COLOR_BLACK } from "@/utils/theme";
 
 const GoldenRing = styled("div")(({ theme }: { theme: Theme }) => ({
   width: 40,
@@ -16,8 +17,10 @@ const GoldenRing = styled("div")(({ theme }: { theme: Theme }) => ({
   alignItems: "center",
   justifyContent: "center",
   position: "absolute",
-  top: "10%",
+  // top: "10%",
+  top: "50%",
   left: "26px",
+  transform: "translateY(-50%)",
   backgroundSize: "cover",
   backgroundRepeat: "no-repeat",
   backgroundImage: `url(${cupBg.src})`,
@@ -32,36 +35,47 @@ const GoldenRing = styled("div")(({ theme }: { theme: Theme }) => ({
     height: 30,
     top: "20%",
     left: "26px",
+    transform: "translateY(-50%)",
   },
+  // "@media (max-width:390px)": {
+  //   width: 33,
+  //   height: 33,
+  //   // top: "14%",
+  //   top: "50%",
+  //   left: "26px",
+  //   transform: "translateY(-50%)",
+  // },
 }));
 
 const ImageBg = styled("img")(({ theme }) => ({
   display: "block",
   width: "100%",
   minWidth: "100%",
-  height: "48px",
+  height: "48px ",
+  maxHeight: "48px ",
   objectFit: "cover",
   margin: "12px 0px",
+  borderRadius: "60px",
   // /* 13 inch laptop */
-  "@media screen and (max-width: 1366px)": {
-    objectFit: "contain",
-  },
+  // "@media screen and (max-width: 1366px)": {
+  //   objectFit: "contain",
+  // },
   // /* 14 inch laptop */
   "@media screen and (max-width: 1440px) and (min-width: 1367px)": {
     objectFit: "contain",
   },
   [theme.breakpoints.down("sm")]: {
-    height: "100%",
-    maxHeight: "100%",
-    objectFit: "fill",
+    height: "48px",
+    maxHeight: "48px",
+    objectFit: "cover",
     marginBottom: 0,
   },
-  "@media (max-width:390px)": {
-    height: "100%",
-    maxHeight: "100%",
-    objectFit: "fill",
-    marginBottom: 0,
-  },
+  // "@media (max-width:390px)": {
+  //   height: "100%",
+  //   maxHeight: "100%",
+  //   objectFit: "fill",
+  //   marginBottom: 0,
+  // },
 }));
 
 const ImageCup = styled(Image)(({ theme }) => ({
@@ -74,9 +88,20 @@ const ImageCup = styled(Image)(({ theme }) => ({
 const TextAwardName = styled(Typography)(({ theme }) => ({
   fontWeight: 500,
   position: "absolute",
-  top: "26%",
+  // top: "26%",
+  top: "50%",
+  transform: "translateY(-50%)",
   left: "76px",
   fontSize: "14px",
+  lineHeight: "20px",
+  whiteSpace: "nowrap",
+  overflow: "hidden",
+  textOverflow: "ellipsis",
+  width: "calc(100% - 92px)",
+  color: COLOR_BLACK,
+  [theme.breakpoints.down("sm")]: {
+    left: "55px",
+  },
   // /* 13 inch laptop */
   // "@media screen and (max-width: 1366px)": {
   //   left: "18.5%",
@@ -113,7 +138,7 @@ export default function Banner({ imgAward, awardName }: { imgAward: string; awar
   return (
     <>
       {loaded ? (
-        <Box sx={{ position: "relative", height: "48px" }}>
+        <Box sx={{ position: "relative", height: "48px", width: "100%" }}>
           <ImageBg src={bannerBg.src} alt="banner" />
           <GoldenRing>
             {imgAward && !imageError ? (
@@ -139,7 +164,7 @@ export default function Banner({ imgAward, awardName }: { imgAward: string; awar
             )}
           </GoldenRing>
           <TextAwardName variant="subtitle1">
-            {capitalizeWords(textSliceLimit(awardName, isMobile ? 20 : 55, false))}
+            {capitalizeWords(textSliceLimit(awardName, isMobile ? 20 : 25, false))}
           </TextAwardName>
         </Box>
       ) : (
