@@ -44,7 +44,7 @@ const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open, isSettin
     boxSizing: "border-box",
     ...(isHeader
       ? {
-          height: "calc(100vh -64px)",
+          height: "calc(100vh - 65px)",
         }
       : {
           height: "100%",
@@ -239,9 +239,9 @@ export default function MainLayout({ children }: { children: ReactNode }) {
           </PanelContainer>
         </Box>
         <MainContent sidebarOpen={sidebarOpen} open={open} selectedItem={selectedItem}>
-          {/* {!shouldHideHeader && <Header />} */}
+          {!shouldHideHeader && <Header />}
           {/* <Header /> */}
-          {!shouldHideHeader && (
+          {/* {!shouldHideHeader && (
             <Box
               sx={{
                 display: {
@@ -252,7 +252,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
             >
               <Header />
             </Box>
-          )}
+          )} */}
           <LayoutContent open={open} isSetting={shouldHideSidebar} isHeader={!shouldHideHeader}>
             {children}
           </LayoutContent>

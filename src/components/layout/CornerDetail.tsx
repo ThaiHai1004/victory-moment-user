@@ -355,9 +355,12 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
   const { catchError, getGraphQLErrorMessage } = useError();
 
   const onComplete = (result: GetAwardDetailQuery) => {
-    console.log("onComplete", result);
+    console.log("onComplete", result, Boolean(userId));
     const isVerify = result?.awards_by_pk?.receivers.some((it) => it.claimStatusId === ClaimStatus.Verified);
-    if ((!Boolean(userId) && !isVerify) || (Boolean(userId) && userId === profile?.id && !isVerify)) {
+    if (
+      (!Boolean(userId) && !result?.awards_by_pk?.receivers?.[0].firstClaim) ||
+      (Boolean(userId) && userId === profile?.id && !isVerify)
+    ) {
       setIsShowPendingDialog(true);
     }
   };
@@ -534,7 +537,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
           </Box>
         )}
 
-        {claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim && !isPreview && !Boolean(dataPost?.length) ? (
+        {claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim ? (
           <GlassCard elevation={0} sx={{ mt: 4, paddingBottom: "6px", backgroundColor: "rgba(255, 255, 255, 0.8)" }}>
             {isPreview ? (
               <Box
@@ -592,7 +595,8 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
                     borderRadius: "50px",
                     textTransform: "none",
                     "@media (max-width:390px)": {
-                      px: 8,
+                      paddingLeft: "60px !important",
+                      paddingRight: "60px !important",
                     },
                     "@media (max-width:600px)": {
                       px: 8.7,
@@ -612,7 +616,8 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
                     borderRadius: "50px",
                     textTransform: "none",
                     "@media (max-width:390px)": {
-                      px: 8,
+                      paddingLeft: "60px !important",
+                      paddingRight: "60px !important",
                     },
                     "@media (max-width:600px)": {
                       px: 8.7,
