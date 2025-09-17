@@ -3,22 +3,19 @@ import authSlice from "@/features/auth/authSlice";
 import { BProgress } from "@bprogress/core";
 import { signOut } from "next-auth/react";
 
-
-
-
 export async function handleLogout({
-    dispatch,
-    router,
-    profile,
-    handleProfileMenuClose
-}:{
-    dispatch: any,
-    router: any,
-    profile: any,
-    handleProfileMenuClose?: () => void
-}){
-    const handleLocalLogout = async () => {
-      BProgress.start();
+  dispatch,
+  router,
+  profile,
+  handleProfileMenuClose,
+}: {
+  dispatch: any;
+  router: any;
+  profile: any;
+  handleProfileMenuClose?: () => void;
+}) {
+  const handleLocalLogout = async () => {
+    BProgress.start();
     dispatch(authSlice.actions.logout());
     await deleteProfileCookie();
 
