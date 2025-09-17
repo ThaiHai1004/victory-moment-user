@@ -11,6 +11,7 @@ import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { ToastContainer } from "react-toastify";
 import { ProviderApollo } from "../../components/common/ProviderApollo";
+import Script from "next/script";
 
 interface Props {
   children: React.ReactNode;
@@ -167,6 +168,9 @@ export default async function LocaleLayout({ children, params }: Props) {
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />
+
+        {/* Sdk */}
+        <Script src="https://cdn.onesignal.com/sdks/OneSignalSDK.js" strategy="afterInteractive" />
 
         {/* Victory Moments specific meta tags */}
         <meta name="mobile-web-app-capable" content="yes" />
