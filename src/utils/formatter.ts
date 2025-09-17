@@ -78,3 +78,35 @@ export function capitalizeWords(str: string): string {
     return sep + ch.toLocaleUpperCase("vi");
   });
 }
+
+
+export function validateEmail(value: string | undefined): boolean {
+  if (!value) return false;
+  
+  if (value.trim().length === 0) return false;
+  
+  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  
+  const trimmedValue = value.trim();
+  
+  if (trimmedValue.startsWith('.') || trimmedValue.endsWith('.')) return false;
+  if (trimmedValue.includes('..')) return false; 
+  if (trimmedValue.split('@').length !== 2) return false; 
+  
+  const [localPart, domainPart] = trimmedValue.split('@');
+
+  if (!localPart || localPart.length === 0) return false;
+  if (localPart.startsWith('.') || localPart.endsWith('.')) return false;
+  
+  if (!domainPart || domainPart.length === 0) return false;
+  if (!domainPart.includes('.')) return false;
+  if (domainPart.startsWith('.') || domainPart.endsWith('.')) return false;
+  
+  return emailRegex.test(trimmedValue);
+};
+
+
+export function validateNotOnlySpaces(value: string | undefined, required = false) : boolean {
+  if (!required && !value) return true; 
+  return value ? value.trim().length > 0 : false;
+};
