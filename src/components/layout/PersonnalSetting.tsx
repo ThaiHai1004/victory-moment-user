@@ -109,10 +109,10 @@ const EditImgButton = styled(IconButton)({
   position: "absolute",
   top: "16px",
   right: "16px",
-  backgroundColor: "rgba(255, 255, 255, 0.2)",
+  backgroundColor: "#0000004D",
   backdropFilter: "blur(4px)",
   "&:hover": {
-    backgroundColor: "rgba(255, 255, 255, 0.3)",
+    backgroundColor: "#5050504d",
   },
 });
 const ProfileAvatar = styled(Avatar)(({ theme }) => ({
