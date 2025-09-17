@@ -16,6 +16,7 @@ import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 import theme, { COLOR_BLACK } from "@/utils/theme";
+import NxShare from "@/components/common/NxShare";
 
 export type IDataPost = {
   id: string;
@@ -38,7 +39,7 @@ type IProps = {
   data: IDataPost;
 };
 
-const PostContainer = styled("div")(({ }) => ({
+const PostContainer = styled("div")(({}) => ({
   width: "100%",
   marginTop: "20px",
   // marginBottom: "12px",
@@ -136,6 +137,7 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
   const [show, setShow] = useState<boolean>(false);
   const [loaded, setLoaded] = useState(!data.thumbnail);
   const router = useRouter();
+  const [isShareModalOpen, setIsShareModalOpen] = useState(false);
 
   useEffect(() => {
     if (imgRef.current?.complete) {
@@ -164,6 +166,7 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
           </Box>
         </Box>
         <img
+          onClick={() => setIsShareModalOpen(true)}
           src="/icons/share.svg"
           alt="share-icon"
           style={{ height: "22px", width: "22px", cursor: "pointer", marginRight: "3px" }}
@@ -204,25 +207,26 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
           >
             {data.images.map((item, index) => (
               <SwiperSlide key={`slider_${index}`}>
-                <SwiperImage
-                  src={item}
-                  alt={`post-img_${index}`}
-                  className="br-16"
-                  isPreview={isPreview}
-                />
+                <SwiperImage src={item} alt={`post-img_${index}`} className="br-16" isPreview={isPreview} />
               </SwiperSlide>
             ))}
           </Swiper>
         )}
         {show ? (
-          <Box sx={{
-            wordBreak: "break-word", fontSize: "14px", lineHeight: "24px", fontWeight: 400, color: COLOR_BLACK,
-            "& p": {
-              margin: 0,
-              display: "inline"
-            },
-            my: (data.description || defaultData.description).length > 0 ? 2 : undefined
-          }}>
+          <Box
+            sx={{
+              wordBreak: "break-word",
+              fontSize: "14px",
+              lineHeight: "24px",
+              fontWeight: 400,
+              color: COLOR_BLACK,
+              "& p": {
+                margin: 0,
+                display: "inline",
+              },
+              my: (data.description || defaultData.description).length > 0 ? 2 : undefined,
+            }}
+          >
             {isHtml ? (
               <div
                 className="data--inline w-fit"
@@ -241,14 +245,20 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
             </span>
           </Box>
         ) : (
-          <Box sx={{
-            wordBreak: "break-word", fontSize: "14px", lineHeight: "24px", fontWeight: 400, color: COLOR_BLACK,
-            "& p": {
-              margin: 0,
-              display: "inline"
-            },
-            my: (data.description || defaultData.description).length > 0 ? 2 : undefined
-          }}>
+          <Box
+            sx={{
+              wordBreak: "break-word",
+              fontSize: "14px",
+              lineHeight: "24px",
+              fontWeight: 400,
+              color: COLOR_BLACK,
+              "& p": {
+                margin: 0,
+                display: "inline",
+              },
+              my: (data.description || defaultData.description).length > 0 ? 2 : undefined,
+            }}
+          >
             {isHtml ? (
               <div
                 className="data--inline w-fit"
@@ -274,6 +284,12 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
           </Box>
         )}
       </PostBody>
-    </PostContainer >
+      <NxShare
+        open={isShareModalOpen}
+        onClose={() => setIsShareModalOpen(false)}
+        title="The VAO and VLAO 2025 golf tournament..."
+        url=""
+      />
+    </PostContainer>
   );
 }
