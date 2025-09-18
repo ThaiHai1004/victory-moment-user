@@ -176,9 +176,9 @@ export default async function LocaleLayout({ children, params }: Props) {
         <link rel="manifest" href="/manifest.json" />
 
         {/* Victory Moments specific meta tags */}
-        <meta name="mobile-web-app-capable" content="yes" />
+        {/* <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" /> */}
       </head>
       <body className="antialiased bg-gray-50 dark:bg-gray-900">
         <AppRouterCacheProvider>
