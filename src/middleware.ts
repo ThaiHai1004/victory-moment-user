@@ -5,7 +5,7 @@ import { createDynamicRouting } from "./i18n/routing";
 import { ENV_PROD } from "./types/auth/auth";
 import { cookieExpires, CookiesKey } from "./types/models";
 
-const PUBLIC_ROUTES = ["/login"];
+const PUBLIC_ROUTES = ["/login", "/"];
 
 export default async function middleware(request: NextRequest) {
   const cookieStore = await cookies();

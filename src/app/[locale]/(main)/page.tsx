@@ -16,7 +16,7 @@ export const metadata = {
         alt: "Victory Moment Preview",
       },
     ],
-    locale: "vi_VN",
+    locale: "vi",
     type: "website",
   },
 };
