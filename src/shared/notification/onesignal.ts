@@ -22,10 +22,8 @@ const OneSignalService = (appId: string): NotificationService<OneSignal> => {
 
       oneSignal.init({ appId });
 
-      void oneSignal.isPushNotificationsEnabled().then((isEnabled) => {
-        if (!isEnabled) {
-          oneSignal.registerForPushNotifications();
-        }
+      void oneSignal.isPushNotificationsEnabled().then(() => {
+        //todo
       });
     });
   };
