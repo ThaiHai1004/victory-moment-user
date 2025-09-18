@@ -3,19 +3,19 @@ import { MessagePayload, NotificationService } from "./types";
 
 declare global {
   interface Window {
-    OneSignal: any;
+    OneSignal: any[] | undefined;
   }
 }
 
 const OneSignalService = (appId: string): NotificationService<OneSignal> => {
-  const oneSignal: OneSignal = typeof window === "object" ? window.OneSignal || [] : [];
+  const oneSignal: any = typeof window !== "undefined" ? (window.OneSignal = window.OneSignal || []) : [];
   let eventHandlers: [any, any][] = [];
 
   const isSupported = () =>
     typeof oneSignal.isPushNotificationsSupported === "function" && oneSignal.isPushNotificationsSupported();
 
   const init = () => {
-    oneSignal.push(() => {
+    oneSignal.push?.(() => {
       if (!isSupported()) {
         return;
       }
