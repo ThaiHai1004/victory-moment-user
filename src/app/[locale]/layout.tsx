@@ -175,6 +175,57 @@ export default async function LocaleLayout({ children, params }: Props) {
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />
 
+        {/* Facebook Open Graph */}
+        <meta property="og:title" content="Victory Moment - Your Success Stories" />
+        <meta
+          property="og:description"
+          content="Share and celebrate your victory moments with the world. Connect, inspire, and grow together."
+        />
+        <meta property="og:image" content="https://victory-moment-user.vercel.app/og-image.jpg" />
+        <meta property="og:url" content="https://victory-moment-user.vercel.app" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Victory Moment" />
+        <meta property="og:locale" content="en_US" />
+
+        {/* Facebook App ID */}
+        <meta property="fb:app_id" content="574341375609784" />
+
+        {/* Twitter Cards */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Victory Moment - Your Success Stories" />
+        <meta
+          name="twitter:description"
+          content="Share and celebrate your victory moments with the world. Connect, inspire, and grow together."
+        />
+        <meta name="twitter:image" content="https://victory-moment-user.vercel.app/og-image.jpg" />
+
+        {/* Additional Meta Tags */}
+        <meta
+          name="description"
+          content="Share and celebrate your victory moments with the world. Connect, inspire, and grow together."
+        />
+        <meta name="keywords" content="victory, success, achievement, milestone, celebration" />
+        <meta name="author" content="Victory Moment Team" />
+
+        {/* Canonical URL */}
+        <link rel="canonical" href="https://victory-moment-user.vercel.app" />
+
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.fbAsyncInit = function() {
+                FB.init({
+                  appId: '574341375609784',
+                  cookie: true,
+                  xfbml: true,
+                  version: 'v18.0'
+                });
+              };
+            `,
+          }}
+        />
+        <script async defer crossOrigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js" />
+
         {/* Victory Moments specific meta tags */}
         {/* <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
