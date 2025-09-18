@@ -23,6 +23,7 @@ import { useTranslations } from "next-intl";
 import { handleLogout } from "@/utils/logout";
 import { BProgress } from "@bprogress/core";
 import { boolean } from "yup";
+import { useNotificationContext } from "@/shared/notification/useNotificationContext";
 
 const AppBarHeader = styled(AppBar)(({ theme }) => ({
   background: "#ffff",
@@ -121,6 +122,7 @@ const Header: FC = () => {
   const [isLogoutDialogOpen, setLogoutDialogOpen] = useState(false);
   const pathname = usePathname();
   const shouldHideSearch = pathname === "/settings/personal";
+  const { notificationService } = useNotificationContext();
 
   // useEffect(() => {
   //   if (notificationData?.notification_users) {
@@ -170,6 +172,7 @@ const Header: FC = () => {
   };
 
   const handleConfirmLogout = async () => {
+    notificationService.unsubscribe();
     setLogoutDialogOpen(false);
     await handleLogout({
       dispatch,
