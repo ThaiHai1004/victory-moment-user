@@ -28,11 +28,13 @@ export default async function middleware(request: NextRequest) {
   const user = JSON.parse(request.cookies.get(CookiesKey.AuthUser)?.value || "{}");
   const isAuthenticated = Boolean(user?.id);
 
-  const isPublicRoute = PUBLIC_ROUTES.some((route) => pathname.startsWith(route));
+  const isPublicRoute = PUBLIC_ROUTES.includes(pathname);
   const language = user?.settings?.language;
   if (isAuthenticated && (pathname === `${language}/login` || pathname === "/login")) {
     return NextResponse.redirect(new URL(`/${language}`, request.url));
   }
+
+  console.log("isAuthenticated =====>", isAuthenticated);
 
   if (!isAuthenticated && !isPublicRoute) {
     return NextResponse.redirect(new URL(`/login`, request.url));
