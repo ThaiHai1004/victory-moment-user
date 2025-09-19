@@ -108,7 +108,6 @@ const authOptions: NextAuthOptions = {
       // issuer: "https://www.linkedin.com",
       // jwks_endpoint: "https://www.linkedin.com/oauth/openid/jwks",
       profile(profile) {
-        console.log("profile profile", profile);
         return {
           id: profile.sub,
           name: profile.name,
@@ -141,6 +140,8 @@ const authOptions: NextAuthOptions = {
     },
     async session({ session, token }) {
       session.authMethod = token.authMethod;
+      session.sub = token.sub;
+      session.accessTokenProvider = token.accessToken as string;
       if (token.isNewUser) {
         session.isNewUser = token.isNewUser;
       }

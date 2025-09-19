@@ -30,6 +30,7 @@ export type IDataPost = {
   images: string[];
   updatedAt?: string;
   award: {
+    id: string;
     imageUrl: string;
     name: string;
   };
@@ -286,21 +287,18 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
           </Box>
         )}
       </PostBody>
-      <NxShare
-        open={isShareModalOpen}
-        onClose={() => setIsShareModalOpen(false)}
-        title="The VAO and VLAO 2025 golf tournament..."
-        url="https://victory-moment-user.vercel.app"
-      />
+      {isShareModalOpen && (
+        <NxShare
+          open={isShareModalOpen}
+          onClose={() => setIsShareModalOpen(false)}
+          title={`${data?.award?.name || "Victory Moment"}`}
+          url={`${process.env.NEXT_PUBLIC_USER_DOMAIN}/corner/${data.award.id}/${data.userId}`}
+          thumbnail={data.thumbnail || data?.award?.imageUrl || ""}
+        />
+      )}
       <FacebookShareButton href="https://victory-moment-user.vercel.app">
         Share this page on Facebook
       </FacebookShareButton>
-      {/* <FacebookShare
-        url="https://victory-moment-user.vercel.app"
-        quote={`Check out this incredible victory story #! 🎉`}
-        hashtag="#VictoryMoment"
-        className="bg-green-600 hover:bg-green-700"
-      /> */}
       <LinkedInShareButton url="https://victory-moment-user.vercel.app" />
     </PostContainer>
   );

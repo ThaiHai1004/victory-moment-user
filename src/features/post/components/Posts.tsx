@@ -22,6 +22,7 @@ export default function Posts({ data }: IProps) {
       images: it.media && it.media.length ? it.media.map((e) => e.url || "") : [],
       updatedAt: it.createdAt,
       award: {
+        id: it.awardId,
         imageUrl: it.awardImageUrl || "",
         name: it.awardName,
       },

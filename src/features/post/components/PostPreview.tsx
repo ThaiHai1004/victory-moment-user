@@ -86,12 +86,14 @@ export default function PostPreview({
                 color: COLOR_BLACK,
                 textAlign: "center",
                 padding: "16px 24px",
-                ...(!isPreview ? { mt: {
-                    sm: 1,
-                    lg: 2,
-                  }} : { mt: "none"
-                 
-                }),
+                ...(!isPreview
+                  ? {
+                      mt: {
+                        sm: 1,
+                        lg: 2,
+                      },
+                    }
+                  : { mt: "none" }),
                 [theme.breakpoints.down("sm")]: {
                   padding: "0",
                 },
@@ -115,7 +117,7 @@ export default function PostPreview({
             description,
             thumbnail,
             images,
-            award: { imageUrl: "", name: "" },
+            award: { id: "", imageUrl: "", name: "" },
           }}
         />
       </PostPreviewContainer>
