@@ -5,7 +5,6 @@ import Image from "next/image";
 import CopyLinkIcon from "../icon/CopyLinkIcon";
 import FacebookIcon from "../icon/FacebookIcon";
 import LinkedInIcon from "../icon/LinkedInIcon";
-import ZaloIcon from "../icon/ZaloIcon";
 import { useTranslations } from "next-intl";
 
 const StyledTitleText = styled(Typography)(({ theme }) => ({
@@ -60,12 +59,21 @@ export default function NxShare({ open, onClose, title, url }: ShareBaseProps) {
   const translate = useTranslations("common.share");
 
   const handleFacebookShare = () => {
-    window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, "_blank");
+    // window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, "_blank");
+    const params = new URLSearchParams({
+      app_id: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!,
+      display: "popup",
+      href: url,
+    });
+
+    const shareUrl = `https://www.facebook.com/dialog/share?${params.toString()}`;
+    window.open(shareUrl, "fbShareDialog", "width=600,height=400,scrollbars=yes,resizable=yes");
   };
 
   const handleLinkedInShare = () => {
-    window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, "_blank");
-    console.log("sharing");
+    // window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, "_blank");
+    const shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+    window.open(shareUrl, "_blank", "noopener,noreferrer,width=600,height=600");
   };
 
   return (

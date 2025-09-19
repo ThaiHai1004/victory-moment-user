@@ -17,6 +17,8 @@ import "swiper/css/pagination";
 import "swiper/css/navigation";
 import theme, { COLOR_BLACK } from "@/utils/theme";
 import NxShare from "@/components/common/NxShare";
+import LinkedInShareButton from "@/components/common/LinkedShareBtn";
+import FacebookShareButton from "@/components/common/FacebookShareBtn";
 
 export type IDataPost = {
   id: string;
@@ -288,8 +290,18 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
         open={isShareModalOpen}
         onClose={() => setIsShareModalOpen(false)}
         title="The VAO and VLAO 2025 golf tournament..."
-        url=""
+        url="https://victory-moment-user.vercel.app"
       />
+      <FacebookShareButton href="https://victory-moment-user.vercel.app">
+        Share this page on Facebook
+      </FacebookShareButton>
+      {/* <FacebookShare
+        url="https://victory-moment-user.vercel.app"
+        quote={`Check out this incredible victory story #! 🎉`}
+        hashtag="#VictoryMoment"
+        className="bg-green-600 hover:bg-green-700"
+      /> */}
+      <LinkedInShareButton url="https://victory-moment-user.vercel.app" />
     </PostContainer>
   );
 }

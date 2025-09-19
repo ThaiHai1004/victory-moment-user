@@ -108,6 +108,7 @@ const authOptions: NextAuthOptions = {
       // issuer: "https://www.linkedin.com",
       // jwks_endpoint: "https://www.linkedin.com/oauth/openid/jwks",
       profile(profile) {
+        console.log("profile profile", profile);
         return {
           id: profile.sub,
           name: profile.name,
