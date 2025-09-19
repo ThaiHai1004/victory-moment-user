@@ -13,7 +13,6 @@ import useError from "@/hooks/useError";
 import { toast } from "react-toastify";
 import { motion } from "framer-motion";
 
-
 const HomeContainer = styled("div")(({ theme }) => ({
   width: "40%",
   display: "block",

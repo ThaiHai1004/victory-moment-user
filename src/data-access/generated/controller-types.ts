@@ -28,7 +28,9 @@ export type ApproveClaimRequestInput = {
 
 export type AwardInput = {
   fileName: Scalars['String']['input'];
+  imageHeight?: InputMaybe<Scalars['Float']['input']>;
   imageUrl: Scalars['String']['input'];
+  imageWidth?: InputMaybe<Scalars['Float']['input']>;
   name: Scalars['String']['input'];
   receiverName: Scalars['String']['input'];
 };
@@ -120,6 +122,7 @@ export type FilterNewFeed = {
 };
 
 export type GenerateAiStoryInput = {
+  awardId: Scalars['uuid']['input'];
   request: Scalars['String']['input'];
 };
 
@@ -173,6 +176,7 @@ export type PostResponse = {
   media?: Maybe<Array<Maybe<MediaFile>>>;
   privacy: Scalars['String']['output'];
   privacyId: Scalars['String']['output'];
+  sharingUrl: Scalars['String']['output'];
   userId: Scalars['uuid']['output'];
 };
 
@@ -1186,8 +1190,11 @@ export type Awards = {
   createdUser?: Maybe<System_Users>;
   fileName?: Maybe<Scalars['String']['output']>;
   id: Scalars['uuid']['output'];
+  imageHeight?: Maybe<Scalars['numeric']['output']>;
   imageUrl?: Maybe<Scalars['String']['output']>;
+  imageWidth?: Maybe<Scalars['numeric']['output']>;
   name: Scalars['String']['output'];
+  number: Scalars['Int']['output'];
   /** An object relationship */
   order: Orders;
   orderId: Scalars['uuid']['output'];
@@ -1202,6 +1209,7 @@ export type Awards = {
   /** An aggregate relationship */
   receivers_aggregate: Award_Receivers_Aggregate;
   searchKeywords?: Maybe<Scalars['String']['output']>;
+  slug?: Maybe<Scalars['String']['output']>;
   status: Scalars['String']['output'];
   updatedAt?: Maybe<Scalars['timestamptz']['output']>;
   updatedBy?: Maybe<Scalars['uuid']['output']>;
@@ -1270,9 +1278,17 @@ export type Awards_Aggregate_Bool_Exp_Count = {
 /** aggregate fields of "awards" */
 export type Awards_Aggregate_Fields = {
   __typename?: 'awards_aggregate_fields';
+  avg?: Maybe<Awards_Avg_Fields>;
   count: Scalars['Int']['output'];
   max?: Maybe<Awards_Max_Fields>;
   min?: Maybe<Awards_Min_Fields>;
+  stddev?: Maybe<Awards_Stddev_Fields>;
+  stddev_pop?: Maybe<Awards_Stddev_Pop_Fields>;
+  stddev_samp?: Maybe<Awards_Stddev_Samp_Fields>;
+  sum?: Maybe<Awards_Sum_Fields>;
+  var_pop?: Maybe<Awards_Var_Pop_Fields>;
+  var_samp?: Maybe<Awards_Var_Samp_Fields>;
+  variance?: Maybe<Awards_Variance_Fields>;
 };
 
 
@@ -1284,9 +1300,17 @@ export type Awards_Aggregate_FieldsCountArgs = {
 
 /** order by aggregate values of table "awards" */
 export type Awards_Aggregate_Order_By = {
+  avg?: InputMaybe<Awards_Avg_Order_By>;
   count?: InputMaybe<Order_By>;
   max?: InputMaybe<Awards_Max_Order_By>;
   min?: InputMaybe<Awards_Min_Order_By>;
+  stddev?: InputMaybe<Awards_Stddev_Order_By>;
+  stddev_pop?: InputMaybe<Awards_Stddev_Pop_Order_By>;
+  stddev_samp?: InputMaybe<Awards_Stddev_Samp_Order_By>;
+  sum?: InputMaybe<Awards_Sum_Order_By>;
+  var_pop?: InputMaybe<Awards_Var_Pop_Order_By>;
+  var_samp?: InputMaybe<Awards_Var_Samp_Order_By>;
+  variance?: InputMaybe<Awards_Variance_Order_By>;
 };
 
 /** input type for inserting array relation for remote table "awards" */
@@ -1294,6 +1318,21 @@ export type Awards_Arr_Rel_Insert_Input = {
   data: Array<Awards_Insert_Input>;
   /** upsert condition */
   on_conflict?: InputMaybe<Awards_On_Conflict>;
+};
+
+/** aggregate avg on columns */
+export type Awards_Avg_Fields = {
+  __typename?: 'awards_avg_fields';
+  imageHeight?: Maybe<Scalars['Float']['output']>;
+  imageWidth?: Maybe<Scalars['Float']['output']>;
+  number?: Maybe<Scalars['Float']['output']>;
+};
+
+/** order by avg() on columns of table "awards" */
+export type Awards_Avg_Order_By = {
+  imageHeight?: InputMaybe<Order_By>;
+  imageWidth?: InputMaybe<Order_By>;
+  number?: InputMaybe<Order_By>;
 };
 
 /** Boolean expression to filter rows from the table "awards". All fields are combined with a logical 'AND'. */
@@ -1308,8 +1347,11 @@ export type Awards_Bool_Exp = {
   createdUser?: InputMaybe<System_Users_Bool_Exp>;
   fileName?: InputMaybe<String_Comparison_Exp>;
   id?: InputMaybe<Uuid_Comparison_Exp>;
+  imageHeight?: InputMaybe<Numeric_Comparison_Exp>;
   imageUrl?: InputMaybe<String_Comparison_Exp>;
+  imageWidth?: InputMaybe<Numeric_Comparison_Exp>;
   name?: InputMaybe<String_Comparison_Exp>;
+  number?: InputMaybe<Int_Comparison_Exp>;
   order?: InputMaybe<Orders_Bool_Exp>;
   orderId?: InputMaybe<Uuid_Comparison_Exp>;
   posts?: InputMaybe<Posts_Bool_Exp>;
@@ -1319,6 +1361,7 @@ export type Awards_Bool_Exp = {
   receivers?: InputMaybe<Award_Receivers_Bool_Exp>;
   receivers_aggregate?: InputMaybe<Award_Receivers_Aggregate_Bool_Exp>;
   searchKeywords?: InputMaybe<String_Comparison_Exp>;
+  slug?: InputMaybe<String_Comparison_Exp>;
   status?: InputMaybe<String_Comparison_Exp>;
   updatedAt?: InputMaybe<Timestamptz_Comparison_Exp>;
   updatedBy?: InputMaybe<Uuid_Comparison_Exp>;
@@ -1330,6 +1373,13 @@ export type Awards_Constraint =
   /** unique or primary key constraint on columns "id" */
   | 'awards_pkey';
 
+/** input type for incrementing numeric columns in table "awards" */
+export type Awards_Inc_Input = {
+  imageHeight?: InputMaybe<Scalars['numeric']['input']>;
+  imageWidth?: InputMaybe<Scalars['numeric']['input']>;
+  number?: InputMaybe<Scalars['Int']['input']>;
+};
+
 /** input type for inserting data into table "awards" */
 export type Awards_Insert_Input = {
   claimStatus?: InputMaybe<Claim_Status_Obj_Rel_Insert_Input>;
@@ -1339,8 +1389,11 @@ export type Awards_Insert_Input = {
   createdUser?: InputMaybe<System_Users_Obj_Rel_Insert_Input>;
   fileName?: InputMaybe<Scalars['String']['input']>;
   id?: InputMaybe<Scalars['uuid']['input']>;
+  imageHeight?: InputMaybe<Scalars['numeric']['input']>;
   imageUrl?: InputMaybe<Scalars['String']['input']>;
+  imageWidth?: InputMaybe<Scalars['numeric']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
+  number?: InputMaybe<Scalars['Int']['input']>;
   order?: InputMaybe<Orders_Obj_Rel_Insert_Input>;
   orderId?: InputMaybe<Scalars['uuid']['input']>;
   posts?: InputMaybe<Posts_Arr_Rel_Insert_Input>;
@@ -1348,6 +1401,7 @@ export type Awards_Insert_Input = {
   receiverName?: InputMaybe<Scalars['String']['input']>;
   receivers?: InputMaybe<Award_Receivers_Arr_Rel_Insert_Input>;
   searchKeywords?: InputMaybe<Scalars['String']['input']>;
+  slug?: InputMaybe<Scalars['String']['input']>;
   status?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
   updatedBy?: InputMaybe<Scalars['uuid']['input']>;
@@ -1362,12 +1416,16 @@ export type Awards_Max_Fields = {
   createdBy?: Maybe<Scalars['uuid']['output']>;
   fileName?: Maybe<Scalars['String']['output']>;
   id?: Maybe<Scalars['uuid']['output']>;
+  imageHeight?: Maybe<Scalars['numeric']['output']>;
   imageUrl?: Maybe<Scalars['String']['output']>;
+  imageWidth?: Maybe<Scalars['numeric']['output']>;
   name?: Maybe<Scalars['String']['output']>;
+  number?: Maybe<Scalars['Int']['output']>;
   orderId?: Maybe<Scalars['uuid']['output']>;
   qrCodeUrl?: Maybe<Scalars['String']['output']>;
   receiverName?: Maybe<Scalars['String']['output']>;
   searchKeywords?: Maybe<Scalars['String']['output']>;
+  slug?: Maybe<Scalars['String']['output']>;
   status?: Maybe<Scalars['String']['output']>;
   updatedAt?: Maybe<Scalars['timestamptz']['output']>;
   updatedBy?: Maybe<Scalars['uuid']['output']>;
@@ -1380,12 +1438,16 @@ export type Awards_Max_Order_By = {
   createdBy?: InputMaybe<Order_By>;
   fileName?: InputMaybe<Order_By>;
   id?: InputMaybe<Order_By>;
+  imageHeight?: InputMaybe<Order_By>;
   imageUrl?: InputMaybe<Order_By>;
+  imageWidth?: InputMaybe<Order_By>;
   name?: InputMaybe<Order_By>;
+  number?: InputMaybe<Order_By>;
   orderId?: InputMaybe<Order_By>;
   qrCodeUrl?: InputMaybe<Order_By>;
   receiverName?: InputMaybe<Order_By>;
   searchKeywords?: InputMaybe<Order_By>;
+  slug?: InputMaybe<Order_By>;
   status?: InputMaybe<Order_By>;
   updatedAt?: InputMaybe<Order_By>;
   updatedBy?: InputMaybe<Order_By>;
@@ -1399,12 +1461,16 @@ export type Awards_Min_Fields = {
   createdBy?: Maybe<Scalars['uuid']['output']>;
   fileName?: Maybe<Scalars['String']['output']>;
   id?: Maybe<Scalars['uuid']['output']>;
+  imageHeight?: Maybe<Scalars['numeric']['output']>;
   imageUrl?: Maybe<Scalars['String']['output']>;
+  imageWidth?: Maybe<Scalars['numeric']['output']>;
   name?: Maybe<Scalars['String']['output']>;
+  number?: Maybe<Scalars['Int']['output']>;
   orderId?: Maybe<Scalars['uuid']['output']>;
   qrCodeUrl?: Maybe<Scalars['String']['output']>;
   receiverName?: Maybe<Scalars['String']['output']>;
   searchKeywords?: Maybe<Scalars['String']['output']>;
+  slug?: Maybe<Scalars['String']['output']>;
   status?: Maybe<Scalars['String']['output']>;
   updatedAt?: Maybe<Scalars['timestamptz']['output']>;
   updatedBy?: Maybe<Scalars['uuid']['output']>;
@@ -1417,12 +1483,16 @@ export type Awards_Min_Order_By = {
   createdBy?: InputMaybe<Order_By>;
   fileName?: InputMaybe<Order_By>;
   id?: InputMaybe<Order_By>;
+  imageHeight?: InputMaybe<Order_By>;
   imageUrl?: InputMaybe<Order_By>;
+  imageWidth?: InputMaybe<Order_By>;
   name?: InputMaybe<Order_By>;
+  number?: InputMaybe<Order_By>;
   orderId?: InputMaybe<Order_By>;
   qrCodeUrl?: InputMaybe<Order_By>;
   receiverName?: InputMaybe<Order_By>;
   searchKeywords?: InputMaybe<Order_By>;
+  slug?: InputMaybe<Order_By>;
   status?: InputMaybe<Order_By>;
   updatedAt?: InputMaybe<Order_By>;
   updatedBy?: InputMaybe<Order_By>;
@@ -1460,8 +1530,11 @@ export type Awards_Order_By = {
   createdUser?: InputMaybe<System_Users_Order_By>;
   fileName?: InputMaybe<Order_By>;
   id?: InputMaybe<Order_By>;
+  imageHeight?: InputMaybe<Order_By>;
   imageUrl?: InputMaybe<Order_By>;
+  imageWidth?: InputMaybe<Order_By>;
   name?: InputMaybe<Order_By>;
+  number?: InputMaybe<Order_By>;
   order?: InputMaybe<Orders_Order_By>;
   orderId?: InputMaybe<Order_By>;
   posts_aggregate?: InputMaybe<Posts_Aggregate_Order_By>;
@@ -1469,6 +1542,7 @@ export type Awards_Order_By = {
   receiverName?: InputMaybe<Order_By>;
   receivers_aggregate?: InputMaybe<Award_Receivers_Aggregate_Order_By>;
   searchKeywords?: InputMaybe<Order_By>;
+  slug?: InputMaybe<Order_By>;
   status?: InputMaybe<Order_By>;
   updatedAt?: InputMaybe<Order_By>;
   updatedBy?: InputMaybe<Order_By>;
@@ -1493,9 +1567,15 @@ export type Awards_Select_Column =
   /** column name */
   | 'id'
   /** column name */
+  | 'imageHeight'
+  /** column name */
   | 'imageUrl'
   /** column name */
+  | 'imageWidth'
+  /** column name */
   | 'name'
+  /** column name */
+  | 'number'
   /** column name */
   | 'orderId'
   /** column name */
@@ -1504,6 +1584,8 @@ export type Awards_Select_Column =
   | 'receiverName'
   /** column name */
   | 'searchKeywords'
+  /** column name */
+  | 'slug'
   /** column name */
   | 'status'
   /** column name */
@@ -1518,15 +1600,64 @@ export type Awards_Set_Input = {
   createdBy?: InputMaybe<Scalars['uuid']['input']>;
   fileName?: InputMaybe<Scalars['String']['input']>;
   id?: InputMaybe<Scalars['uuid']['input']>;
+  imageHeight?: InputMaybe<Scalars['numeric']['input']>;
   imageUrl?: InputMaybe<Scalars['String']['input']>;
+  imageWidth?: InputMaybe<Scalars['numeric']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
+  number?: InputMaybe<Scalars['Int']['input']>;
   orderId?: InputMaybe<Scalars['uuid']['input']>;
   qrCodeUrl?: InputMaybe<Scalars['String']['input']>;
   receiverName?: InputMaybe<Scalars['String']['input']>;
   searchKeywords?: InputMaybe<Scalars['String']['input']>;
+  slug?: InputMaybe<Scalars['String']['input']>;
   status?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
   updatedBy?: InputMaybe<Scalars['uuid']['input']>;
+};
+
+/** aggregate stddev on columns */
+export type Awards_Stddev_Fields = {
+  __typename?: 'awards_stddev_fields';
+  imageHeight?: Maybe<Scalars['Float']['output']>;
+  imageWidth?: Maybe<Scalars['Float']['output']>;
+  number?: Maybe<Scalars['Float']['output']>;
+};
+
+/** order by stddev() on columns of table "awards" */
+export type Awards_Stddev_Order_By = {
+  imageHeight?: InputMaybe<Order_By>;
+  imageWidth?: InputMaybe<Order_By>;
+  number?: InputMaybe<Order_By>;
+};
+
+/** aggregate stddev_pop on columns */
+export type Awards_Stddev_Pop_Fields = {
+  __typename?: 'awards_stddev_pop_fields';
+  imageHeight?: Maybe<Scalars['Float']['output']>;
+  imageWidth?: Maybe<Scalars['Float']['output']>;
+  number?: Maybe<Scalars['Float']['output']>;
+};
+
+/** order by stddev_pop() on columns of table "awards" */
+export type Awards_Stddev_Pop_Order_By = {
+  imageHeight?: InputMaybe<Order_By>;
+  imageWidth?: InputMaybe<Order_By>;
+  number?: InputMaybe<Order_By>;
+};
+
+/** aggregate stddev_samp on columns */
+export type Awards_Stddev_Samp_Fields = {
+  __typename?: 'awards_stddev_samp_fields';
+  imageHeight?: Maybe<Scalars['Float']['output']>;
+  imageWidth?: Maybe<Scalars['Float']['output']>;
+  number?: Maybe<Scalars['Float']['output']>;
+};
+
+/** order by stddev_samp() on columns of table "awards" */
+export type Awards_Stddev_Samp_Order_By = {
+  imageHeight?: InputMaybe<Order_By>;
+  imageWidth?: InputMaybe<Order_By>;
+  number?: InputMaybe<Order_By>;
 };
 
 /** Streaming cursor of the table "awards" */
@@ -1544,15 +1675,34 @@ export type Awards_Stream_Cursor_Value_Input = {
   createdBy?: InputMaybe<Scalars['uuid']['input']>;
   fileName?: InputMaybe<Scalars['String']['input']>;
   id?: InputMaybe<Scalars['uuid']['input']>;
+  imageHeight?: InputMaybe<Scalars['numeric']['input']>;
   imageUrl?: InputMaybe<Scalars['String']['input']>;
+  imageWidth?: InputMaybe<Scalars['numeric']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
+  number?: InputMaybe<Scalars['Int']['input']>;
   orderId?: InputMaybe<Scalars['uuid']['input']>;
   qrCodeUrl?: InputMaybe<Scalars['String']['input']>;
   receiverName?: InputMaybe<Scalars['String']['input']>;
   searchKeywords?: InputMaybe<Scalars['String']['input']>;
+  slug?: InputMaybe<Scalars['String']['input']>;
   status?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
   updatedBy?: InputMaybe<Scalars['uuid']['input']>;
+};
+
+/** aggregate sum on columns */
+export type Awards_Sum_Fields = {
+  __typename?: 'awards_sum_fields';
+  imageHeight?: Maybe<Scalars['numeric']['output']>;
+  imageWidth?: Maybe<Scalars['numeric']['output']>;
+  number?: Maybe<Scalars['Int']['output']>;
+};
+
+/** order by sum() on columns of table "awards" */
+export type Awards_Sum_Order_By = {
+  imageHeight?: InputMaybe<Order_By>;
+  imageWidth?: InputMaybe<Order_By>;
+  number?: InputMaybe<Order_By>;
 };
 
 /** update columns of table "awards" */
@@ -1568,9 +1718,15 @@ export type Awards_Update_Column =
   /** column name */
   | 'id'
   /** column name */
+  | 'imageHeight'
+  /** column name */
   | 'imageUrl'
   /** column name */
+  | 'imageWidth'
+  /** column name */
   | 'name'
+  /** column name */
+  | 'number'
   /** column name */
   | 'orderId'
   /** column name */
@@ -1580,6 +1736,8 @@ export type Awards_Update_Column =
   /** column name */
   | 'searchKeywords'
   /** column name */
+  | 'slug'
+  /** column name */
   | 'status'
   /** column name */
   | 'updatedAt'
@@ -1587,10 +1745,57 @@ export type Awards_Update_Column =
   | 'updatedBy';
 
 export type Awards_Updates = {
+  /** increments the numeric columns with given value of the filtered values */
+  _inc?: InputMaybe<Awards_Inc_Input>;
   /** sets the columns of the filtered rows to the given values */
   _set?: InputMaybe<Awards_Set_Input>;
   /** filter the rows which have to be updated */
   where: Awards_Bool_Exp;
+};
+
+/** aggregate var_pop on columns */
+export type Awards_Var_Pop_Fields = {
+  __typename?: 'awards_var_pop_fields';
+  imageHeight?: Maybe<Scalars['Float']['output']>;
+  imageWidth?: Maybe<Scalars['Float']['output']>;
+  number?: Maybe<Scalars['Float']['output']>;
+};
+
+/** order by var_pop() on columns of table "awards" */
+export type Awards_Var_Pop_Order_By = {
+  imageHeight?: InputMaybe<Order_By>;
+  imageWidth?: InputMaybe<Order_By>;
+  number?: InputMaybe<Order_By>;
+};
+
+/** aggregate var_samp on columns */
+export type Awards_Var_Samp_Fields = {
+  __typename?: 'awards_var_samp_fields';
+  imageHeight?: Maybe<Scalars['Float']['output']>;
+  imageWidth?: Maybe<Scalars['Float']['output']>;
+  number?: Maybe<Scalars['Float']['output']>;
+};
+
+/** order by var_samp() on columns of table "awards" */
+export type Awards_Var_Samp_Order_By = {
+  imageHeight?: InputMaybe<Order_By>;
+  imageWidth?: InputMaybe<Order_By>;
+  number?: InputMaybe<Order_By>;
+};
+
+/** aggregate variance on columns */
+export type Awards_Variance_Fields = {
+  __typename?: 'awards_variance_fields';
+  imageHeight?: Maybe<Scalars['Float']['output']>;
+  imageWidth?: Maybe<Scalars['Float']['output']>;
+  number?: Maybe<Scalars['Float']['output']>;
+};
+
+/** order by variance() on columns of table "awards" */
+export type Awards_Variance_Order_By = {
+  imageHeight?: InputMaybe<Order_By>;
+  imageWidth?: InputMaybe<Order_By>;
+  number?: InputMaybe<Order_By>;
 };
 
 /** columns and relationships of "claim_status" */
@@ -3072,6 +3277,7 @@ export type Mutation_RootUpdate_Award_Request_Logs_ManyArgs = {
 
 /** mutation root */
 export type Mutation_RootUpdate_AwardsArgs = {
+  _inc?: InputMaybe<Awards_Inc_Input>;
   _set?: InputMaybe<Awards_Set_Input>;
   where: Awards_Bool_Exp;
 };
@@ -3079,6 +3285,7 @@ export type Mutation_RootUpdate_AwardsArgs = {
 
 /** mutation root */
 export type Mutation_RootUpdate_Awards_By_PkArgs = {
+  _inc?: InputMaybe<Awards_Inc_Input>;
   _set?: InputMaybe<Awards_Set_Input>;
   pk_columns: Awards_Pk_Columns_Input;
 };
@@ -5814,6 +6021,7 @@ export type Reference_Files = {
   __typename?: 'reference_files';
   createdAt?: Maybe<Scalars['timestamptz']['output']>;
   createdBy?: Maybe<Scalars['uuid']['output']>;
+  height?: Maybe<Scalars['numeric']['output']>;
   id: Scalars['uuid']['output'];
   mimeType?: Maybe<Scalars['String']['output']>;
   name?: Maybe<Scalars['String']['output']>;
@@ -5824,6 +6032,7 @@ export type Reference_Files = {
   updatedAt?: Maybe<Scalars['timestamptz']['output']>;
   updatedBy?: Maybe<Scalars['uuid']['output']>;
   url?: Maybe<Scalars['String']['output']>;
+  width?: Maybe<Scalars['numeric']['output']>;
 };
 
 /** aggregated selection of "reference_files" */
@@ -5892,12 +6101,16 @@ export type Reference_Files_Arr_Rel_Insert_Input = {
 /** aggregate avg on columns */
 export type Reference_Files_Avg_Fields = {
   __typename?: 'reference_files_avg_fields';
+  height?: Maybe<Scalars['Float']['output']>;
   size?: Maybe<Scalars['Float']['output']>;
+  width?: Maybe<Scalars['Float']['output']>;
 };
 
 /** order by avg() on columns of table "reference_files" */
 export type Reference_Files_Avg_Order_By = {
+  height?: InputMaybe<Order_By>;
   size?: InputMaybe<Order_By>;
+  width?: InputMaybe<Order_By>;
 };
 
 /** Boolean expression to filter rows from the table "reference_files". All fields are combined with a logical 'AND'. */
@@ -5907,6 +6120,7 @@ export type Reference_Files_Bool_Exp = {
   _or?: InputMaybe<Array<Reference_Files_Bool_Exp>>;
   createdAt?: InputMaybe<Timestamptz_Comparison_Exp>;
   createdBy?: InputMaybe<Uuid_Comparison_Exp>;
+  height?: InputMaybe<Numeric_Comparison_Exp>;
   id?: InputMaybe<Uuid_Comparison_Exp>;
   mimeType?: InputMaybe<String_Comparison_Exp>;
   name?: InputMaybe<String_Comparison_Exp>;
@@ -5917,6 +6131,7 @@ export type Reference_Files_Bool_Exp = {
   updatedAt?: InputMaybe<Timestamptz_Comparison_Exp>;
   updatedBy?: InputMaybe<Uuid_Comparison_Exp>;
   url?: InputMaybe<String_Comparison_Exp>;
+  width?: InputMaybe<Numeric_Comparison_Exp>;
 };
 
 /** unique or primary key constraints on table "reference_files" */
@@ -5926,13 +6141,16 @@ export type Reference_Files_Constraint =
 
 /** input type for incrementing numeric columns in table "reference_files" */
 export type Reference_Files_Inc_Input = {
+  height?: InputMaybe<Scalars['numeric']['input']>;
   size?: InputMaybe<Scalars['numeric']['input']>;
+  width?: InputMaybe<Scalars['numeric']['input']>;
 };
 
 /** input type for inserting data into table "reference_files" */
 export type Reference_Files_Insert_Input = {
   createdAt?: InputMaybe<Scalars['timestamptz']['input']>;
   createdBy?: InputMaybe<Scalars['uuid']['input']>;
+  height?: InputMaybe<Scalars['numeric']['input']>;
   id?: InputMaybe<Scalars['uuid']['input']>;
   mimeType?: InputMaybe<Scalars['String']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
@@ -5943,6 +6161,7 @@ export type Reference_Files_Insert_Input = {
   updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
   updatedBy?: InputMaybe<Scalars['uuid']['input']>;
   url?: InputMaybe<Scalars['String']['input']>;
+  width?: InputMaybe<Scalars['numeric']['input']>;
 };
 
 /** aggregate max on columns */
@@ -5950,6 +6169,7 @@ export type Reference_Files_Max_Fields = {
   __typename?: 'reference_files_max_fields';
   createdAt?: Maybe<Scalars['timestamptz']['output']>;
   createdBy?: Maybe<Scalars['uuid']['output']>;
+  height?: Maybe<Scalars['numeric']['output']>;
   id?: Maybe<Scalars['uuid']['output']>;
   mimeType?: Maybe<Scalars['String']['output']>;
   name?: Maybe<Scalars['String']['output']>;
@@ -5960,12 +6180,14 @@ export type Reference_Files_Max_Fields = {
   updatedAt?: Maybe<Scalars['timestamptz']['output']>;
   updatedBy?: Maybe<Scalars['uuid']['output']>;
   url?: Maybe<Scalars['String']['output']>;
+  width?: Maybe<Scalars['numeric']['output']>;
 };
 
 /** order by max() on columns of table "reference_files" */
 export type Reference_Files_Max_Order_By = {
   createdAt?: InputMaybe<Order_By>;
   createdBy?: InputMaybe<Order_By>;
+  height?: InputMaybe<Order_By>;
   id?: InputMaybe<Order_By>;
   mimeType?: InputMaybe<Order_By>;
   name?: InputMaybe<Order_By>;
@@ -5976,6 +6198,7 @@ export type Reference_Files_Max_Order_By = {
   updatedAt?: InputMaybe<Order_By>;
   updatedBy?: InputMaybe<Order_By>;
   url?: InputMaybe<Order_By>;
+  width?: InputMaybe<Order_By>;
 };
 
 /** aggregate min on columns */
@@ -5983,6 +6206,7 @@ export type Reference_Files_Min_Fields = {
   __typename?: 'reference_files_min_fields';
   createdAt?: Maybe<Scalars['timestamptz']['output']>;
   createdBy?: Maybe<Scalars['uuid']['output']>;
+  height?: Maybe<Scalars['numeric']['output']>;
   id?: Maybe<Scalars['uuid']['output']>;
   mimeType?: Maybe<Scalars['String']['output']>;
   name?: Maybe<Scalars['String']['output']>;
@@ -5993,12 +6217,14 @@ export type Reference_Files_Min_Fields = {
   updatedAt?: Maybe<Scalars['timestamptz']['output']>;
   updatedBy?: Maybe<Scalars['uuid']['output']>;
   url?: Maybe<Scalars['String']['output']>;
+  width?: Maybe<Scalars['numeric']['output']>;
 };
 
 /** order by min() on columns of table "reference_files" */
 export type Reference_Files_Min_Order_By = {
   createdAt?: InputMaybe<Order_By>;
   createdBy?: InputMaybe<Order_By>;
+  height?: InputMaybe<Order_By>;
   id?: InputMaybe<Order_By>;
   mimeType?: InputMaybe<Order_By>;
   name?: InputMaybe<Order_By>;
@@ -6009,6 +6235,7 @@ export type Reference_Files_Min_Order_By = {
   updatedAt?: InputMaybe<Order_By>;
   updatedBy?: InputMaybe<Order_By>;
   url?: InputMaybe<Order_By>;
+  width?: InputMaybe<Order_By>;
 };
 
 /** response of any mutation on the table "reference_files" */
@@ -6031,6 +6258,7 @@ export type Reference_Files_On_Conflict = {
 export type Reference_Files_Order_By = {
   createdAt?: InputMaybe<Order_By>;
   createdBy?: InputMaybe<Order_By>;
+  height?: InputMaybe<Order_By>;
   id?: InputMaybe<Order_By>;
   mimeType?: InputMaybe<Order_By>;
   name?: InputMaybe<Order_By>;
@@ -6041,6 +6269,7 @@ export type Reference_Files_Order_By = {
   updatedAt?: InputMaybe<Order_By>;
   updatedBy?: InputMaybe<Order_By>;
   url?: InputMaybe<Order_By>;
+  width?: InputMaybe<Order_By>;
 };
 
 /** primary key columns input for table: reference_files */
@@ -6055,6 +6284,8 @@ export type Reference_Files_Select_Column =
   /** column name */
   | 'createdBy'
   /** column name */
+  | 'height'
+  /** column name */
   | 'id'
   /** column name */
   | 'mimeType'
@@ -6073,12 +6304,15 @@ export type Reference_Files_Select_Column =
   /** column name */
   | 'updatedBy'
   /** column name */
-  | 'url';
+  | 'url'
+  /** column name */
+  | 'width';
 
 /** input type for updating data in table "reference_files" */
 export type Reference_Files_Set_Input = {
   createdAt?: InputMaybe<Scalars['timestamptz']['input']>;
   createdBy?: InputMaybe<Scalars['uuid']['input']>;
+  height?: InputMaybe<Scalars['numeric']['input']>;
   id?: InputMaybe<Scalars['uuid']['input']>;
   mimeType?: InputMaybe<Scalars['String']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
@@ -6089,39 +6323,52 @@ export type Reference_Files_Set_Input = {
   updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
   updatedBy?: InputMaybe<Scalars['uuid']['input']>;
   url?: InputMaybe<Scalars['String']['input']>;
+  width?: InputMaybe<Scalars['numeric']['input']>;
 };
 
 /** aggregate stddev on columns */
 export type Reference_Files_Stddev_Fields = {
   __typename?: 'reference_files_stddev_fields';
+  height?: Maybe<Scalars['Float']['output']>;
   size?: Maybe<Scalars['Float']['output']>;
+  width?: Maybe<Scalars['Float']['output']>;
 };
 
 /** order by stddev() on columns of table "reference_files" */
 export type Reference_Files_Stddev_Order_By = {
+  height?: InputMaybe<Order_By>;
   size?: InputMaybe<Order_By>;
+  width?: InputMaybe<Order_By>;
 };
 
 /** aggregate stddev_pop on columns */
 export type Reference_Files_Stddev_Pop_Fields = {
   __typename?: 'reference_files_stddev_pop_fields';
+  height?: Maybe<Scalars['Float']['output']>;
   size?: Maybe<Scalars['Float']['output']>;
+  width?: Maybe<Scalars['Float']['output']>;
 };
 
 /** order by stddev_pop() on columns of table "reference_files" */
 export type Reference_Files_Stddev_Pop_Order_By = {
+  height?: InputMaybe<Order_By>;
   size?: InputMaybe<Order_By>;
+  width?: InputMaybe<Order_By>;
 };
 
 /** aggregate stddev_samp on columns */
 export type Reference_Files_Stddev_Samp_Fields = {
   __typename?: 'reference_files_stddev_samp_fields';
+  height?: Maybe<Scalars['Float']['output']>;
   size?: Maybe<Scalars['Float']['output']>;
+  width?: Maybe<Scalars['Float']['output']>;
 };
 
 /** order by stddev_samp() on columns of table "reference_files" */
 export type Reference_Files_Stddev_Samp_Order_By = {
+  height?: InputMaybe<Order_By>;
   size?: InputMaybe<Order_By>;
+  width?: InputMaybe<Order_By>;
 };
 
 /** Streaming cursor of the table "reference_files" */
@@ -6136,6 +6383,7 @@ export type Reference_Files_Stream_Cursor_Input = {
 export type Reference_Files_Stream_Cursor_Value_Input = {
   createdAt?: InputMaybe<Scalars['timestamptz']['input']>;
   createdBy?: InputMaybe<Scalars['uuid']['input']>;
+  height?: InputMaybe<Scalars['numeric']['input']>;
   id?: InputMaybe<Scalars['uuid']['input']>;
   mimeType?: InputMaybe<Scalars['String']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
@@ -6146,17 +6394,22 @@ export type Reference_Files_Stream_Cursor_Value_Input = {
   updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
   updatedBy?: InputMaybe<Scalars['uuid']['input']>;
   url?: InputMaybe<Scalars['String']['input']>;
+  width?: InputMaybe<Scalars['numeric']['input']>;
 };
 
 /** aggregate sum on columns */
 export type Reference_Files_Sum_Fields = {
   __typename?: 'reference_files_sum_fields';
+  height?: Maybe<Scalars['numeric']['output']>;
   size?: Maybe<Scalars['numeric']['output']>;
+  width?: Maybe<Scalars['numeric']['output']>;
 };
 
 /** order by sum() on columns of table "reference_files" */
 export type Reference_Files_Sum_Order_By = {
+  height?: InputMaybe<Order_By>;
   size?: InputMaybe<Order_By>;
+  width?: InputMaybe<Order_By>;
 };
 
 /** update columns of table "reference_files" */
@@ -6165,6 +6418,8 @@ export type Reference_Files_Update_Column =
   | 'createdAt'
   /** column name */
   | 'createdBy'
+  /** column name */
+  | 'height'
   /** column name */
   | 'id'
   /** column name */
@@ -6184,7 +6439,9 @@ export type Reference_Files_Update_Column =
   /** column name */
   | 'updatedBy'
   /** column name */
-  | 'url';
+  | 'url'
+  /** column name */
+  | 'width';
 
 export type Reference_Files_Updates = {
   /** increments the numeric columns with given value of the filtered values */
@@ -6198,34 +6455,46 @@ export type Reference_Files_Updates = {
 /** aggregate var_pop on columns */
 export type Reference_Files_Var_Pop_Fields = {
   __typename?: 'reference_files_var_pop_fields';
+  height?: Maybe<Scalars['Float']['output']>;
   size?: Maybe<Scalars['Float']['output']>;
+  width?: Maybe<Scalars['Float']['output']>;
 };
 
 /** order by var_pop() on columns of table "reference_files" */
 export type Reference_Files_Var_Pop_Order_By = {
+  height?: InputMaybe<Order_By>;
   size?: InputMaybe<Order_By>;
+  width?: InputMaybe<Order_By>;
 };
 
 /** aggregate var_samp on columns */
 export type Reference_Files_Var_Samp_Fields = {
   __typename?: 'reference_files_var_samp_fields';
+  height?: Maybe<Scalars['Float']['output']>;
   size?: Maybe<Scalars['Float']['output']>;
+  width?: Maybe<Scalars['Float']['output']>;
 };
 
 /** order by var_samp() on columns of table "reference_files" */
 export type Reference_Files_Var_Samp_Order_By = {
+  height?: InputMaybe<Order_By>;
   size?: InputMaybe<Order_By>;
+  width?: InputMaybe<Order_By>;
 };
 
 /** aggregate variance on columns */
 export type Reference_Files_Variance_Fields = {
   __typename?: 'reference_files_variance_fields';
+  height?: Maybe<Scalars['Float']['output']>;
   size?: Maybe<Scalars['Float']['output']>;
+  width?: Maybe<Scalars['Float']['output']>;
 };
 
 /** order by variance() on columns of table "reference_files" */
 export type Reference_Files_Variance_Order_By = {
+  height?: InputMaybe<Order_By>;
   size?: InputMaybe<Order_By>;
+  width?: InputMaybe<Order_By>;
 };
 
 /** columns and relationships of "request_status" */
@@ -7948,7 +8217,7 @@ export type Timestamptz_Comparison_Exp = {
 export type Token_Usage_Logs = {
   __typename?: 'token_usage_logs';
   completionTokens: Scalars['Int']['output'];
-  costUsd: Scalars['numeric']['output'];
+  costUsd?: Maybe<Scalars['numeric']['output']>;
   createdAt: Scalars['timestamptz']['output'];
   createdBy: Scalars['uuid']['output'];
   id: Scalars['uuid']['output'];
@@ -7957,7 +8226,7 @@ export type Token_Usage_Logs = {
   status?: Maybe<Scalars['String']['output']>;
   totalTokens: Scalars['Int']['output'];
   updatedAt: Scalars['timestamptz']['output'];
-  updatedBy: Scalars['uuid']['output'];
+  updatedBy?: Maybe<Scalars['uuid']['output']>;
   userId: Scalars['uuid']['output'];
 };
 
@@ -9800,8 +10069,8 @@ export type GetPostPaginationQueryVariables = Exact<{
 
 export type GetPostPaginationQuery = (
   { posts: Array<(
-    { id: string, userId: string, caption: string, updatedAt: string, award: (
-      { name: string, imageUrl?: string | null | undefined }
+    { id: string, awardId: string, userId: string, caption: string, updatedAt: string, award: (
+      { id: string, name: string, imageUrl?: string | null | undefined }
       & { __typename?: 'awards' }
     ), user: (
       { firstName?: string | null | undefined, lastName?: string | null | undefined, displayName?: string | null | undefined, avatarUrl?: string | null | undefined }

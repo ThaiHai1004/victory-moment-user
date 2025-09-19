@@ -62,11 +62,13 @@ interface AwardDetailProps {
 }
 
 // Styled Components
-const MainContainer = styled("div")(({ theme }: { theme: Theme }) => ({
+const MainContainer = styled(Box)(({ theme }: { theme: Theme }) => ({
   backgroundImage: `url(${"/images/corner-bg.svg"})`,
   backgroundSize: "cover",
   backgroundRepeat: "no-repeat",
   objectFit: "cover",
+  height: "100vh !important",
+  minHeight: "100vh !important",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
@@ -99,9 +101,6 @@ const StyledContainer = styled(Container)(({ theme }: { theme: Theme }) => ({
     maxWidth: "100% !important",
     padding: 0,
     paddingTop: "80px",
-  },
-  "@media (max-width:390px)": {
-    paddingTop: "150px",
   },
 }));
 
@@ -355,11 +354,13 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
   const { catchError, getGraphQLErrorMessage } = useError();
 
   const onComplete = (result: GetAwardDetailQuery) => {
-    console.log("onComplete", result, Boolean(userId));
     const isVerify = result?.awards_by_pk?.receivers.some((it) => it.claimStatusId === ClaimStatus.Verified);
     if (
       (!Boolean(userId) && !result?.awards_by_pk?.receivers?.[0].firstClaim) ||
-      (Boolean(userId) && userId === profile?.id && !isVerify)
+      (Boolean(userId) &&
+        userId === profile?.id &&
+        Boolean((result?.awards_by_pk?.receivers?.length || 0) > 1) &&
+        !isVerify)
     ) {
       setIsShowPendingDialog(true);
     }
@@ -530,14 +531,15 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
           </ContentBox>
         </GlassCard>
 
-        {claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim && !isPreview && !Boolean(dataPost?.length) && (
+        {((claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim && !isPreview && !Boolean(dataPost?.length)) ||
+          Boolean(dataPost?.length)) && (
           <Box sx={{ position: "relative" }}>
             <NutOne src="/images/nut.svg" alt="nut1" />
             <NutTwo src="/images/nut.svg" alt="nut2" />
           </Box>
         )}
 
-        {claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim ? (
+        {claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim || Boolean(dataPost?.length) ? (
           <GlassCard elevation={0} sx={{ mt: 4, paddingBottom: "6px", backgroundColor: "rgba(255, 255, 255, 0.8)" }}>
             {isPreview ? (
               <Box
@@ -680,13 +682,13 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
           <Box sx={{ paddingBottom: "460px" }}></Box>
         )}
 
-        <AwardPendingDialog
+        {/* <AwardPendingDialog
           open={isShowPendingDialog}
           onClose={() => {
             router.push(ROUTER_MY_CORNER);
             setIsShowPendingDialog(false);
           }}
-        />
+        /> */}
       </StyledContainer>
     </MainContainer>
   );

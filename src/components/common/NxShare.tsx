@@ -1,12 +1,12 @@
-import { Box, IconButton, styled, SxProps, Typography } from "@mui/material";
-import { Theme } from "react-toastify";
-import NxModal from "./NxModal";
+import { Box, styled, Typography } from "@mui/material";
+import { useSession } from "next-auth/react";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import CopyLinkIcon from "../icon/CopyLinkIcon";
 import FacebookIcon from "../icon/FacebookIcon";
 import LinkedInIcon from "../icon/LinkedInIcon";
-import ZaloIcon from "../icon/ZaloIcon";
-import { useTranslations } from "next-intl";
+import NxModal from "./NxModal";
+import { capitalizeWords, textSliceLimit } from "@/utils/formatter";
 
 const StyledTitleText = styled(Typography)(({ theme }) => ({
   fontWeight: 500,
@@ -54,18 +54,45 @@ export interface ShareBaseProps {
   onClose: () => void;
   title?: string;
   url: string;
+  thumbnail: string;
 }
 
-export default function NxShare({ open, onClose, title, url }: ShareBaseProps) {
+export default function NxShare({ open, onClose, title, url, thumbnail }: ShareBaseProps) {
   const translate = useTranslations("common.share");
+  const { data: session } = useSession();
+  console.log("url", url);
 
   const handleFacebookShare = () => {
-    window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, "_blank");
+    // window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, "_blank");
+    const params = new URLSearchParams({
+      app_id: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!,
+      display: "popup",
+      href: url,
+    });
+
+    const shareUrl = `https://www.facebook.com/dialog/share?${params.toString()}`;
+    window.open(shareUrl, "fbShareDialog", "width=600,height=400,scrollbars=yes,resizable=yes");
   };
 
-  const handleLinkedInShare = () => {
-    window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, "_blank");
-    console.log("sharing");
+  const handleLinkedInShare = async () => {
+    // window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, "_blank");
+    // const res = await fetch("/api/linkedin/share", {
+    //   method: "POST",
+    //   headers: { "Content-Type": "application/json" },
+    //   body: JSON.stringify({
+    //     sub: session?.sub,
+    //     access_token: session?.accessTokenProvider,
+    //     text: "Custom post 🚀",
+    //     url: "https://mywebsite.com/article",
+    //     title: "Amazing Blog Post",
+    //   }),
+    // });
+
+    // const data = await res.json();
+    // console.log("LinkedIn post result:", data);
+
+    const shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+    window.open(shareUrl, "_blank", "noopener,noreferrer,width=600,height=600");
   };
 
   return (
@@ -85,14 +112,15 @@ export default function NxShare({ open, onClose, title, url }: ShareBaseProps) {
       {title && (
         <StyledInfoPostBox sx={{ mb: 3 }}>
           <Image
-            src="/images/post-default.png"
+            src={thumbnail || "/images/post-default.png"}
             alt="Post thumbnail"
+            loading="lazy"
             width={56}
             height={56}
             style={{ borderRadius: "8px" }}
           />
           <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
-            <StyledTitleText variant="body1">{title}</StyledTitleText>
+            <StyledTitleText variant="body1">{capitalizeWords(textSliceLimit(title, 45, false))}</StyledTitleText>
             <StyledSubtitleText variant="body2">Victorymoments</StyledSubtitleText>
           </Box>
         </StyledInfoPostBox>

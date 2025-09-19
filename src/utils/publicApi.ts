@@ -47,6 +47,32 @@ const GET_AWARD_TO_CHECK = `query GetAwardToCheck($id: uuid!) {
 }
 `;
 
+const GET_AWARD_BY_PK_FOR_SEO = `query GetAwardByPkForSeo($id: uuid!) {
+  awards_by_pk(id: $id) {
+    id
+    name
+    imageUrl
+    order {
+      code
+      year
+    }
+    posts {
+      id
+      user {
+        firstName
+        lastName
+        displayName
+        avatarUrl
+      }
+      caption
+      media {
+        url
+      }
+    }
+  }
+}
+`;
+
 export async function getPostPagination(
   variables: GetPostPaginationQueryVariables,
   token?: string,
@@ -92,6 +118,38 @@ export async function getAwardToCheck(
     },
     body: JSON.stringify({
       query: GET_AWARD_TO_CHECK,
+      variables,
+    }),
+    cache: "no-store",
+  });
+
+  if (!res.ok) {
+    console.error(`GraphQL request failed: ${res.status}`);
+    return null;
+  }
+
+  const json = (await res.json()) as { data: GetPostPaginationQuery; errors?: any };
+  if (json.errors) {
+    console.log("GraphQL errors:", json.errors);
+    return null;
+  }
+
+  return json.data;
+}
+
+export async function getAwardByPkForSeo(
+  variables: GetAwardByPkQueryVariables,
+  token?: string,
+): Promise<GetAwardByPkQuery | null> {
+  const res = await fetch(process.env.NEXT_PUBLIC_CONTROLLER_URL!, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      platform: "web",
+      ...(token ? { authorization: `Bearer ${token}` } : {}),
+    },
+    body: JSON.stringify({
+      query: GET_AWARD_BY_PK_FOR_SEO,
       variables,
     }),
     cache: "no-store",

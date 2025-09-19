@@ -140,6 +140,8 @@ const authOptions: NextAuthOptions = {
     },
     async session({ session, token }) {
       session.authMethod = token.authMethod;
+      session.sub = token.sub;
+      session.accessTokenProvider = token.accessToken as string;
       if (token.isNewUser) {
         session.isNewUser = token.isNewUser;
       }
