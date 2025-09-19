@@ -156,13 +156,6 @@ const authOptions: NextAuthOptions = {
         token.authMethod = result?.authMethod;
         if (result?.success && result.isNewUser) {
           token.isNewUser = true;
-          const cookieStore = await cookies();
-          cookieStore.set("isNewUser", "true", {
-            path: "/",
-            maxAge: 60,
-            sameSite: "lax",
-            secure: process.env.NODE_ENV === "production",
-          });
         }
       }
       return token;

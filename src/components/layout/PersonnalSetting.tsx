@@ -126,6 +126,8 @@ export default function PersonalSetting() {
   const tConfirmLogout = useTranslations("common.confirm_logout");
   const t = useTranslations("common.bar");
   const profile = useSelector((state: RootState) => state.authUser.current);
+  console.log("profile in PersonalSetting", profile);
+  
 
   const [avatarData, setAvatarData] = useState<IAvatarData>({
     file: null,

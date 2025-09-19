@@ -27,6 +27,7 @@ import NxInput from "../common/NxInput";
 import WarningIcon from "../icon/WarningIcon";
 import { RootState } from "@/store/store";
 import { BProgress } from "@bprogress/core";
+import { AuthUser } from "@/store/types";
 
 const RightPanel = styled("div")(({ theme }) => ({
   display: "flex",
@@ -77,6 +78,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
   const { getGraphQLErrorMessage } = useError();
   const [isCancelDialogOpen, setCancelDialogOpen] = useState(false);
   const profile = useSelector((state: RootState) => state.authUser.current);
+  
   const [updateMe, { loading }] = useUpdateMeMutation();
 
   const isSocialLogin = accessToken?.authMethod !== "local";
@@ -93,6 +95,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
       const { phoneNumber, ...restValues } = values;
       const form: UpdateMeInput = {
         ...restValues,
+        displayName: `${values.firstName} ${values.lastName}`,
         firstLoginAt: new Date().toISOString(),
       };
       if (isSocialLogin) {
@@ -109,14 +112,28 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
         if (result.data?.updateMe?.message) {
           toast.success(result.data.updateMe.message);
           await setProfileCookieOnServer({ ...profile, form });
+          
+          dispatch(
+            authSlice.actions.setProfile({
+              ...profile,
+              ...form,
+            } as AuthUser),
+          );
 
-          const acccessToken = await getTokenCookieOnServer();
-          if (acccessToken) {
-            const updatedToken = {
-              ...JSON.parse(acccessToken),
-              isNewUser: false,
-            };
-            setCookieTokenOnServer(updatedToken);
+
+          const tokenFromCookie = await getTokenCookieOnServer();
+          if (tokenFromCookie) {
+            try {
+              const currentToken = typeof tokenFromCookie === "string" ? JSON.parse(tokenFromCookie) : tokenFromCookie;
+
+              const updatedToken = {
+                ...currentToken,
+                isNewUser: false,
+              };
+              setCookieTokenOnServer(updatedToken);
+            } catch (parseError) {
+              console.error("Error parsing token:", parseError);
+            }
           }
 
           setTimeout(() => {
