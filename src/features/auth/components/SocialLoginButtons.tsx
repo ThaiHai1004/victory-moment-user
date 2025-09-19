@@ -17,7 +17,7 @@ export default function SocialLoginButtons() {
         variant="social"
         socialProvider="linkedin"
         // fullWidth
-        onClick={() => signIn("linkedin")}
+        onClick={() => signIn("linkedin", { callbackUrl: "/create-new-user" })}
         size="large"
         sx={{ py: 1.5 }}
       >
@@ -33,7 +33,7 @@ export default function SocialLoginButtons() {
         //     callbackUrl: "/",
         //   })
         // }
-        onClick={() => signIn("google")}
+        onClick={() => signIn("google", { callbackUrl: "/create-new-user" })}
         size="large"
         sx={{ py: 1.5 }}
       >

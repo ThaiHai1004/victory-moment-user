@@ -24,17 +24,45 @@ export default async function middleware(request: NextRequest) {
   });
 
   const accessToken = request.cookies.get(CookiesKey.AccessToken);
+  const authUser = request.cookies.get(CookiesKey.AuthUser);
+
+  let isNewUser = accessToken?.value ? JSON.parse(accessToken?.value ?? "").isNewUser : "";
+  let authMethod = accessToken?.value ? JSON.parse(accessToken?.value ?? "").authMethod : "";
 
   const user = JSON.parse(request.cookies.get(CookiesKey.AuthUser)?.value || "{}");
   const isAuthenticated = Boolean(user?.id);
 
-  const isPublicRoute = PUBLIC_ROUTES.includes(pathname);
+  const isCreatingProfile = request.cookies.get("creating-profile")?.value === "true";
+
+  if (isAuthenticated && isNewUser) {
+    if (pathname === "/create-new-user") {
+      cookieStore.set("creating-profile", "true", {
+        expires: cookieExpires,
+      });
+    } else if (pathname === "/" && !isCreatingProfile) {
+      return NextResponse.redirect(new URL("/create-new-user", request.url));
+    } else if (pathname === "/" && isCreatingProfile) {
+      cookieStore.delete("creating-profile");
+      return NextResponse.redirect(new URL("/login", request.url));
+    } else if (pathname !== "/create-new-user" && pathname !== "/login") {
+      return NextResponse.redirect(new URL("/create-new-user", request.url));
+    }
+  }
+
+  if (!isNewUser) {
+    cookieStore.delete("creating-profile");
+  }
+
+  const isPublicRoute = PUBLIC_ROUTES.some((route) => pathname.startsWith(route));
   const language = user?.settings?.language;
   if (isAuthenticated && (pathname === `${language}/login` || pathname === "/login")) {
     return NextResponse.redirect(new URL(`/${language}`, request.url));
   }
 
-  console.log("isAuthenticated =====>", isAuthenticated);
+  if (isAuthenticated && !isNewUser && (pathname === "/create-new-user" || pathname.includes("/create-new-user"))) {
+    const language = user?.settings?.language || "vi";
+    return NextResponse.redirect(new URL(`/${language}`, request.url));
+  }
 
   if (!isAuthenticated && !isPublicRoute) {
     return NextResponse.redirect(new URL(`/login`, request.url));
