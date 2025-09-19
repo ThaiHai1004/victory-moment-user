@@ -22,9 +22,10 @@ export function AuthProvider({ children }: AuthProviderProps) {
   };
 
   useEffect(() => {
-    if (!tokenData) {
+    if (!tokenData?.access_token) {
       return;
     }
+
     reGetMe();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

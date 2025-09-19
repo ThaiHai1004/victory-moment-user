@@ -41,7 +41,7 @@ export const setAccessToken = (token: Omit<AccessToken, "expiry">): void => {
 
   const newToken: AccessToken = {
     ...token,
-    expiry: new Date().getTime() + (token.expires_in ?? 60) * 1000,
+    expiry: new Date().getTime() + (token?.expires_in ?? 60) * 1000,
   };
 
   localStorage.setItem(AppAccessToken, JSON.stringify(newToken));

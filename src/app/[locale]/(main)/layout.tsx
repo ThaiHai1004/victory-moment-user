@@ -11,7 +11,7 @@ import ProfileIcon from "@/components/icon/ProfileIcon";
 import Image from "next/image";
 import TranslateIcon from "@/components/icon/TranslateIcon";
 import { useGetConfigurationQuery } from "@/features/settings/hooks/model";
-import { setAccessToken } from "@/graphql/jwt/storage";
+import { getAccessToken, setAccessToken } from "@/graphql/jwt/storage";
 import {
   ROUTER_SCAN,
   ROUTER_SETTING_LANGUAGE,
@@ -138,12 +138,13 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
+  const tokenData = getAccessToken();
 
   const getCookieOnServer = async () => {
     const cookie = await getTokenCookieOnServer();
     setAccessToken(cookie);
   };
-  const config = useGetConfigurationQuery({});
+  const config = useGetConfigurationQuery({ skip: !tokenData?.access_token });
   useEffect(() => {
     if (config.data?.configurations) {
       localStorage.setItem("configurations", JSON.stringify(config.data.configurations));

@@ -5,7 +5,7 @@ import { createDynamicRouting } from "./i18n/routing";
 import { ENV_PROD } from "./types/auth/auth";
 import { cookieExpires, CookiesKey } from "./types/models";
 
-const PUBLIC_ROUTES = ["/login"];
+const PUBLIC_ROUTES = ["/login", "/"];
 
 export default async function middleware(request: NextRequest) {
   const cookieStore = await cookies();
@@ -25,40 +25,16 @@ export default async function middleware(request: NextRequest) {
 
   const accessToken = request.cookies.get(CookiesKey.AccessToken);
 
-  let isNewUser = accessToken?.value ? JSON.parse(accessToken?.value ?? "").isNewUser : "";
-  let authMethod = accessToken?.value ? JSON.parse(accessToken?.value ?? "").authMethod : "";
-
   const user = JSON.parse(request.cookies.get(CookiesKey.AuthUser)?.value || "{}");
   const isAuthenticated = Boolean(user?.id);
 
-  const isSpecialRedirect = request.cookies.get("specialRedirect")?.value === "true";
-
-  if (isAuthenticated && isNewUser) {
-    if (pathname === "/") {
-      cookieStore.set("specialRedirect", "true", {
-        expires: cookieExpires,
-      });
-      return NextResponse.redirect(new URL("/login", request.url));
-    } else if (pathname === "/login" && isSpecialRedirect) {
-      cookieStore.delete("specialRedirect");
-    } else if (pathname !== "/create-new-user" && pathname !== "/login") {
-      return NextResponse.redirect(new URL("/create-new-user", request.url));
-    }
-  }
-
-  if (!isAuthenticated || !isNewUser) {
-    cookieStore.delete("specialRedirect");
-  }
-
-  // if (isAuthenticated && isNewUser && pathname !== "/create-new-user") {
-  //   return NextResponse.redirect(new URL("/create-new-user", request.url));
-  // }
-
-  const isPublicRoute = PUBLIC_ROUTES.some((route) => pathname.startsWith(route));
+  const isPublicRoute = PUBLIC_ROUTES.includes(pathname);
   const language = user?.settings?.language;
-  if (isAuthenticated && !isNewUser && (pathname === `${language}/login` || pathname === "/login")) {
+  if (isAuthenticated && (pathname === `${language}/login` || pathname === "/login")) {
     return NextResponse.redirect(new URL(`/${language}`, request.url));
   }
+
+  console.log("isAuthenticated =====>", isAuthenticated);
 
   if (!isAuthenticated && !isPublicRoute) {
     return NextResponse.redirect(new URL(`/login`, request.url));
