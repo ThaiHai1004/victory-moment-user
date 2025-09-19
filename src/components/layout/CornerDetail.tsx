@@ -502,7 +502,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
               </GoldenRing>
             </TrophyContainer>
 
-            <YearText variant="h6">{claimAwardData?.awards_by_pk?.order.year || "--"}</YearText>
+            <YearText variant="h6">{claimAwardData?.awards_by_pk?.order?.year || "--"}</YearText>
 
             <TitleText variant="h3">{capitalizeWords(claimAwardData?.awards_by_pk?.name || "")}</TitleText>
 

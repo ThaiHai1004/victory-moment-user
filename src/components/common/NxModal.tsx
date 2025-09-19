@@ -1,7 +1,7 @@
 "use client";
 
 import CloseIcon from "@mui/icons-material/Close";
-import { Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, SxProps, Theme } from "@mui/material";
+import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Divider, IconButton, SxProps, Theme } from "@mui/material";
 import * as React from "react";
 
 export interface ModalBaseProps {
@@ -86,7 +86,7 @@ export default function NxModal({
           </IconButton>
         </DialogTitle>
       )}
-
+      <Divider color="#F4F5F6" />
       <DialogContent 
         dividers={dividers}
         sx={{

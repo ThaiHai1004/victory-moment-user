@@ -10,9 +10,16 @@ import { userFormDefaultValues } from "../utils";
 import EditInterestIcon from "@/components/icon/EditInterestIcon";
 import { useState } from "react";
 import NxModal from "@/components/common/NxModal";
-import { BorderInput, StyledAvatarBox, StyledForm, StyledInputBase, StyledInterestListBox, StyledModalActionBox, StyledTitleModal } from "./components.style";
-
-
+import {
+  BorderInput,
+  StyledAvatarBox,
+  StyledForm,
+  StyledInputBase,
+  StyledInterestListBox,
+  StyledModalActionBox,
+  StyledTitleModal,
+} from "./components.style";
+import { validateEmail, validateNotOnlySpaces } from "@/utils/formatter";
 
 type IUserForm = {
   defaultValues?: IUserFormSubmit;
@@ -20,7 +27,6 @@ type IUserForm = {
   onFinish: (values: IUserFormSubmit) => void;
   loading: boolean;
 };
-
 
 const interestsList = [
   { icon: "⚽", name: "Football" },
@@ -48,9 +54,27 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm
   const validation = useFormik({
     initialValues: userFormDefaultValues(defaultValues),
     validationSchema: Yup.object({
-      firstName: Yup.string().required("First name is required"),
-      lastName: Yup.string().required("Last name is required"),
-      email: Yup.string().required("Email is required").email("Email is not in correct format"),
+      firstName: Yup.string()
+        .required("First name is required")
+        .test("not-only-spaces", "First name cannot contain only spaces", (value) => {
+          if (!value || value.trim().length === 0) return false;
+          return validateNotOnlySpaces(value, true);
+        }),
+      lastName: Yup.string()
+        .required("Last name is required")
+        .test("not-only-spaces", "Last name cannot contain only spaces", (value) => {
+          if (!value || value.trim().length === 0) return false;
+          return validateNotOnlySpaces(value, true);
+        }),
+      email: Yup.string()
+        .required("Email is required")
+        .test("not-empty", "Email is required", (value) => {
+          return !!value && value.trim().length > 0;
+        })
+        .test("valid-email", "Email is not in correct format", validateEmail),
+      displayName: Yup.string().test("not-only-spaces", "Display name cannot contain only spaces", (value) => {
+        return validateNotOnlySpaces(value);
+      }),
       // phoneNumber: Yup.string().required("Phone is required"),
     }),
     onSubmit,
@@ -82,6 +106,7 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm
             <StyledInputBase
               value={validation.values.firstName}
               onChange={(e) => validation.setFieldValue("firstName", e.target.value)}
+              onBlur={() => validation.setFieldTouched("firstName", true)}
               placeholder={t("placeholder.firstName")}
               inputProps={{ inputMode: "text" }}
             />
@@ -97,17 +122,22 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm
             <StyledInputBase
               value={validation.values.lastName}
               onChange={(e) => validation.setFieldValue("lastName", e.target.value)}
+              onBlur={() => validation.setFieldTouched("lastName", true)}
               placeholder={t("placeholder.lastName")}
               inputProps={{ inputMode: "text" }}
             />
           </BorderInput>
         </FormItem>
 
-        <FormItem label={t("label.displayName")}>
+        <FormItem
+          label={t("label.displayName")}
+          errorMessage={validation.touched.displayName ? validation.errors.displayName : ""}
+        >
           <BorderInput>
             <StyledInputBase
               value={validation.values.displayName}
               onChange={(e) => validation.setFieldValue("displayName", e.target.value)}
+              onBlur={() => validation.setFieldTouched("displayName", true)}
               placeholder={t("placeholder.displayName")}
               inputProps={{ inputMode: "text" }}
             />
@@ -123,6 +153,7 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm
             <StyledInputBase
               value={validation.values.email}
               onChange={(e) => validation.setFieldValue("email", e.target.value)}
+              onBlur={() => validation.setFieldTouched("email", true)}
               placeholder={t("placeholder.email")}
               inputProps={{ inputMode: "text" }}
             />
@@ -171,7 +202,7 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm
           size="large"
           nxColor="#FFFFFF"
           nxBackgroundColor="#BB2649"
-          sx={{padding: "12px 24px", lineHeight:"24px" }}
+          sx={{ padding: "12px 24px", lineHeight: "24px" }}
         >
           {t("button.save")}
         </NxButton>

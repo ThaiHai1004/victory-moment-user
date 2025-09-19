@@ -1,0 +1,122 @@
+import { Box, IconButton, styled, SxProps, Typography } from "@mui/material";
+import { Theme } from "react-toastify";
+import NxModal from "./NxModal";
+import Image from "next/image";
+import CopyLinkIcon from "../icon/CopyLinkIcon";
+import FacebookIcon from "../icon/FacebookIcon";
+import LinkedInIcon from "../icon/LinkedInIcon";
+import ZaloIcon from "../icon/ZaloIcon";
+import { useTranslations } from "next-intl";
+
+const StyledTitleText = styled(Typography)(({ theme }) => ({
+  fontWeight: 500,
+  fontSize: "14px",
+  lineHeight: "20px",
+  letterSpacing: 0,
+  fontStyle: "normal",
+}));
+
+const StyledSubtitleText = styled(Typography)(({ theme }) => ({
+  fontWeight: 400,
+  fontSize: "12px",
+  lineHeight: "16px",
+  letterSpacing: 0,
+  fontStyle: "normal",
+  color: "#141718",
+}));
+
+const StyledInfoPostBox = styled(Box)(({ theme }) => ({
+  display: "flex",
+  alignItems: "center",
+  border: "1px solid #E0E2E5",
+  borderRadius: "16px",
+  padding: "8px",
+  gap: "12px",
+}));
+
+const StyledShareName = styled(Typography)(({ theme }) => ({
+  lineHeight: "24px",
+  color: "#1B2A33",
+}));
+
+const StyledShareBox = styled(Box)(({ theme }) => ({
+  width: "67px",
+  height: "80px",
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  cursor: "pointer",
+  gap: 1,
+}));
+
+export interface ShareBaseProps {
+  open: boolean;
+  onClose: () => void;
+  title?: string;
+  url: string;
+}
+
+export default function NxShare({ open, onClose, title, url }: ShareBaseProps) {
+  const translate = useTranslations("common.share");
+
+  const handleFacebookShare = () => {
+    window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, "_blank");
+  };
+
+  const handleLinkedInShare = () => {
+    window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, "_blank");
+    console.log("sharing");
+  };
+
+  return (
+    <NxModal
+      open={open}
+      onClose={onClose}
+      title={translate("title")}
+      maxWidth="xs"
+      centerTitle={true}
+      childrenAction={<></>}
+      sx={{
+        "& .MuiDialog-paper": {
+          borderRadius: "16px",
+        },
+      }}
+    >
+      {title && (
+        <StyledInfoPostBox sx={{ mb: 3 }}>
+          <Image
+            src="/images/post-default.png"
+            alt="Post thumbnail"
+            width={56}
+            height={56}
+            style={{ borderRadius: "8px" }}
+          />
+          <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
+            <StyledTitleText variant="body1">{title}</StyledTitleText>
+            <StyledSubtitleText variant="body2">Victorymoments</StyledSubtitleText>
+          </Box>
+        </StyledInfoPostBox>
+      )}
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "space-around",
+          paddingBottom: 1,
+        }}
+      >
+        <StyledShareBox>
+          <CopyLinkIcon width={48} height={48} />
+          <StyledShareName variant="body2">{translate("copy_link")}</StyledShareName>
+        </StyledShareBox>
+        <StyledShareBox>
+          <FacebookIcon width={48} height={48} onClick={handleFacebookShare} />
+          <StyledShareName variant="body2">{translate("share_facebook")}</StyledShareName>
+        </StyledShareBox>
+        <StyledShareBox>
+          <LinkedInIcon width={48} height={48} onClick={handleLinkedInShare} />
+          <StyledShareName variant="body2">{translate("share_linkedin")}</StyledShareName>
+        </StyledShareBox>
+      </Box>
+    </NxModal>
+  );
+}

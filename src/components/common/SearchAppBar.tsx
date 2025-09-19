@@ -582,7 +582,7 @@ export default function SearchAppBar({
                         primary={result.name}
                         secondary={
                           <Typography variant="body2" color="text.secondary" component="span">
-                            {result.receiverName} · {result.order.year}
+                            {result.receiverName} · {result.order?.year}
                           </Typography>
                         }
                       />

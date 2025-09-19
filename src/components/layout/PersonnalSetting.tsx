@@ -68,6 +68,8 @@ interface DataSend {
   avatarUrl?: string;
 }
 import Cropper from "react-easy-crop";
+import authSlice from "@/features/auth/authSlice";
+import { AuthUser } from "@/store/types";
 
 const PersonalSettingContainer = styled("div")(({ theme }) => ({
   position: "relative",
@@ -107,10 +109,10 @@ const EditImgButton = styled(IconButton)({
   position: "absolute",
   top: "16px",
   right: "16px",
-  backgroundColor: "rgba(255, 255, 255, 0.2)",
+  backgroundColor: "#0000004D",
   backdropFilter: "blur(4px)",
   "&:hover": {
-    backgroundColor: "rgba(255, 255, 255, 0.3)",
+    backgroundColor: "#5050504d",
   },
 });
 const ProfileAvatar = styled(Avatar)(({ theme }) => ({
@@ -124,6 +126,7 @@ export default function PersonalSetting() {
   const tConfirmLogout = useTranslations("common.confirm_logout");
   const t = useTranslations("common.bar");
   const profile = useSelector((state: RootState) => state.authUser.current);
+
   const [avatarData, setAvatarData] = useState<IAvatarData>({
     file: null,
     preview: "",
@@ -202,6 +205,12 @@ export default function PersonalSetting() {
           ...profile,
           ...dataSend,
         });
+        dispatch(
+          authSlice.actions.setProfile({
+            ...profile,
+            ...dataSend,
+          } as AuthUser),
+        );
       })
       .catch((err) => {
         toast.error(getGraphQLErrorMessage(err));
@@ -236,6 +245,12 @@ export default function PersonalSetting() {
         ...profile,
         ...dataSend,
       });
+      dispatch(
+        authSlice.actions.setProfile({
+          ...profile,
+          ...dataSend,
+        } as AuthUser),
+      );
     } catch (err) {
       toast.error(getGraphQLErrorMessage(err as any));
     } finally {

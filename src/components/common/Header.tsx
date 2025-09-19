@@ -8,7 +8,7 @@ import { Notification } from "@/types/notifications/notification";
 import { AppBar, Avatar, Box, IconButton, Toolbar, Typography, useMediaQuery } from "@mui/material";
 import { styled, useTheme } from "@mui/material/styles";
 import { signOut } from "next-auth/react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { FC, MouseEvent, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import NotificationIcon from "../icon/NotificationIcon";
@@ -120,6 +120,8 @@ const Header: FC = () => {
   const { data: notificationData } = useNotification({});
 
   const [isLogoutDialogOpen, setLogoutDialogOpen] = useState(false);
+  const pathname = usePathname();
+  const shouldHideSearch = pathname === "/settings/personal";
   const { notificationService } = useNotificationContext();
 
   // useEffect(() => {
@@ -203,17 +205,19 @@ const Header: FC = () => {
           </IconButton>
         </MobileBox>
 
-        <Box
-          sx={{
-            flexGrow: 1,
-            width: "100%",
-            display: { xs: "none", sm: "none", md: "flex" },
-            justifyContent: "center",
-            marginLeft: "calc(215px + 96px + 24px)",
-          }}
-        >
-          <SearchAppBar isMobileView={true} />
-        </Box>
+        {!shouldHideSearch && (
+          <Box
+            sx={{
+              flexGrow: 1,
+              width: "100%",
+              display: { xs: "none", sm: "none", md: "flex" },
+              justifyContent: "center",
+              marginLeft: "calc(215px + 96px + 24px)",
+            }}
+          >
+            <SearchAppBar isMobileView={false} />
+          </Box>
+        )}
 
         <RightIconsContainer
         // sx={{
