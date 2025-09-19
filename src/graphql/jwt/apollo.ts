@@ -19,7 +19,7 @@ const getJwtIdToken = () => {
     return Promise.resolve(null);
   }
 
-  return Promise.resolve(genToken(data.access_token));
+  return data.access_token ? Promise.resolve(genToken(data.access_token)) : Promise.resolve("");
 };
 
 const apolloJwtConfig: ApolloAuthConfig = {
@@ -37,7 +37,6 @@ const apolloJwtConfig: ApolloAuthConfig = {
     onError(({ graphQLErrors, networkError, operation, forward }) => {
       if (graphQLErrors) {
         const tokenData = getAccessToken();
-        
 
         if (
           graphQLErrors.some(
