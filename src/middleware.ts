@@ -5,7 +5,7 @@ import { createDynamicRouting } from "./i18n/routing";
 import { ENV_PROD } from "./types/auth/auth";
 import { cookieExpires, CookiesKey } from "./types/models";
 
-const PUBLIC_ROUTES = ["/login"];
+const PUBLIC_ROUTES = ["/login", "/"];
 
 export default async function middleware(request: NextRequest) {
   const cookieStore = await cookies();
@@ -31,7 +31,6 @@ export default async function middleware(request: NextRequest) {
 
   const user = JSON.parse(request.cookies.get(CookiesKey.AuthUser)?.value || "{}");
   const isAuthenticated = Boolean(user?.id);
-  
 
   const isCreatingProfile = request.cookies.get("creating-profile")?.value === "true";
 
@@ -54,10 +53,9 @@ export default async function middleware(request: NextRequest) {
     cookieStore.delete("creating-profile");
   }
 
-
   const isPublicRoute = PUBLIC_ROUTES.some((route) => pathname.startsWith(route));
   const language = user?.settings?.language;
-  if (isAuthenticated && !isNewUser && (pathname === `${language}/login` || pathname === "/login")) {
+  if (isAuthenticated && (pathname === `${language}/login` || pathname === "/login")) {
     return NextResponse.redirect(new URL(`/${language}`, request.url));
   }
 
