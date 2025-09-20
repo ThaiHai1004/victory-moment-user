@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: data.title,
       description: data.description,
-      url: `${baseUrl}/${id}/${userId}`,
+      url: `${baseUrl}/corner/${id}/${userId}`,
       siteName: "Your Site Name",
       type: "website",
       images: [
@@ -65,7 +65,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       "og:image:height": "630",
       "og:image:alt": data.title,
       "og:image:type": "image/jpeg",
-      "og:url": `${baseUrl}/${id}/${userId}`,
+      "og:url": `${baseUrl}/corner/${id}/${userId}`,
       "og:type": "article",
       "og:site_name": "Your Site Name",
       "og:locale": "en_US",
@@ -75,9 +75,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       "twitter:description": data.description,
       "twitter:image": imageUrl,
       "twitter:image:alt": data.title,
-      "twitter:url": `${baseUrl}/${id}/${userId}`,
+      "twitter:url": `${baseUrl}/corner/${id}/${userId}`,
 
-      canonical: `${baseUrl}/${id}/${userId}`,
+      canonical: `${baseUrl}/corner/${id}/${userId}`,
     },
   };
 }
