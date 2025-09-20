@@ -56,6 +56,7 @@ export default function Login() {
         body: JSON.stringify({ phoneNumber: phone, otp: otpCode }),
       });
       const data = await result.json();
+
       if (result.status === 200) {
         setCookie(
           CookiesKey.AccessToken,
@@ -93,6 +94,7 @@ export default function Login() {
           expires_in: data.expiresIn,
         });
         const profile = await authenticate();
+        
         // const cookieResponse = await fetch('api/set-cookies', {
         //   method: 'POST',
         //   headers: {
