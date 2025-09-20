@@ -16,15 +16,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const createVariables = {
     id,
   } as GetAwardByPkQueryVariables;
-  const award = await getAwardByPkForSeo(createVariables, accessToken.access_token);
+  const award = await getAwardByPkForSeo(createVariables, accessToken?.access_token);
 
   const data = {
     title: award?.awards_by_pk?.name || "",
     description: `${award?.awards_by_pk?.posts?.[0]?.user?.displayName} - Save and share your victory moments`,
     image: award?.awards_by_pk?.posts?.[0]?.media?.[0]?.url || award?.awards_by_pk?.imageUrl || "",
   };
-
-  console.log("`${process.env.NEXTAUTH_URL}/${id}/${userId}`", `${process.env.NEXTAUTH_URL}/${id}/${userId}`);
 
   return {
     title: data.title ?? "Victory Moment",
