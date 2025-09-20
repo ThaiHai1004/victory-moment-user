@@ -24,6 +24,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     image: award?.awards_by_pk?.posts?.[0]?.media?.[0]?.url || award?.awards_by_pk?.imageUrl || "",
   };
 
+  console.log("`${process.env.NEXTAUTH_URL}/${id}/${userId}`", `${process.env.NEXTAUTH_URL}/${id}/${userId}`);
+
   return {
     title: data.title ?? "Victory Moment",
     description: data.description ?? "Save and share your victory moments",

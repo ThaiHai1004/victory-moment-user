@@ -17,8 +17,6 @@ import "swiper/css/pagination";
 import "swiper/css/navigation";
 import theme, { COLOR_BLACK } from "@/utils/theme";
 import NxShare from "@/components/common/NxShare";
-import LinkedInShareButton from "@/components/common/LinkedShareBtn";
-import FacebookShareButton from "@/components/common/FacebookShareBtn";
 
 export type IDataPost = {
   id: string;
@@ -292,14 +290,10 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
           open={isShareModalOpen}
           onClose={() => setIsShareModalOpen(false)}
           title={`${data?.award?.name || "Victory Moment"}`}
-          url={`${process.env.NEXT_PUBLIC_USER_DOMAIN}/corner/${data.award.id}/${data.userId}`}
+          url={`https://victory-moment-user.vercel.app/corner/${data.award.id}/${data.userId}`}
           thumbnail={data.thumbnail || data?.award?.imageUrl || ""}
         />
       )}
-      <FacebookShareButton href="https://victory-moment-user.vercel.app">
-        Share this page on Facebook
-      </FacebookShareButton>
-      <LinkedInShareButton url="https://victory-moment-user.vercel.app" />
     </PostContainer>
   );
 }
