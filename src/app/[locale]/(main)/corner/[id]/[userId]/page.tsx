@@ -53,10 +53,31 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [data.image],
     },
     other: {
-      "og:image": data.image,
+      // Facebook App ID
+      "fb:app_id": process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID || process.env.FACEBOOK_CLIENT_ID || "",
+      // Open Graph tags
+      "og:title": data.title,
+      "og:description": data.description,
+      "og:image": imageUrl,
+      "og:image:url": imageUrl,
+      "og:image:secure_url": imageUrl,
       "og:image:width": "1200",
       "og:image:height": "630",
-      "og:image:type": "image/jpeg", // hoặc image/png
+      "og:image:alt": data.title,
+      "og:image:type": "image/jpeg",
+      "og:url": `${baseUrl}/${id}/${userId}`,
+      "og:type": "article",
+      "og:site_name": "Your Site Name",
+      "og:locale": "en_US",
+      // Twitter tags
+      "twitter:card": "summary_large_image",
+      "twitter:title": data.title,
+      "twitter:description": data.description,
+      "twitter:image": imageUrl,
+      "twitter:image:alt": data.title,
+      "twitter:url": `${baseUrl}/${id}/${userId}`,
+
+      canonical: `${baseUrl}/${id}/${userId}`,
     },
   };
 }
