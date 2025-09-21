@@ -9972,7 +9972,7 @@ export type SearchAwardQuery = (
       { name: string }
       & { __typename?: 'system_users' }
     ) | null | undefined, receivers: Array<(
-      { createdAt: string, claimStatusId?: string | null | undefined, claimStatus?: (
+      { receiverId: string, createdAt: string, claimStatusId?: string | null | undefined, claimStatus?: (
         { id: string, name?: any | null | undefined }
         & { __typename?: 'claim_status' }
       ) | null | undefined, receiver: (
@@ -10097,12 +10097,28 @@ export type GetNewsFeedQueryVariables = Exact<{
 
 export type GetNewsFeedQuery = (
   { getNewsFeed?: Array<(
-    { id: string, userId: string, displayName: string, avatarUrl?: string | null | undefined, caption: string, privacyId: string, privacy: string, awardId: string, awardName: string, awardImageUrl: string, createdAt: string, duration: string, media?: Array<(
+    { id: string, userId: string, displayName: string, avatarUrl?: string | null | undefined, caption: string, privacyId: string, privacy: string, awardId: string, awardName: string, awardImageUrl: string, createdAt: string, duration: string, sharingUrl: string, media?: Array<(
       { name?: string | null | undefined, url?: string | null | undefined, mimeType?: string | null | undefined, size?: number | null | undefined }
       & { __typename?: 'MediaFile' }
     ) | null | undefined> | null | undefined }
     & { __typename?: 'PostResponse' }
   ) | null | undefined> | null | undefined }
+  & { __typename?: 'query_root' }
+);
+
+export type ParseAwardSlugQueryVariables = Exact<{
+  where: Awards_Bool_Exp;
+}>;
+
+
+export type ParseAwardSlugQuery = (
+  { awards: Array<(
+    { id: string, receivers: Array<(
+      { receiverId: string }
+      & { __typename?: 'award_receivers' }
+    )> }
+    & { __typename?: 'awards' }
+  )> }
   & { __typename?: 'query_root' }
 );
 

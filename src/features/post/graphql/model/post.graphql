@@ -56,5 +56,15 @@ query GetNewsFeed($form: FilterNewFeed!) {
     awardImageUrl
     createdAt
     duration
+    sharingUrl
+  }
+}
+
+query ParseAwardSlug($where: awards_bool_exp!) {
+  awards(where: $where) {
+    id
+    receivers(where: { firstClaim: { _eq: true } }) {
+      receiverId
+    }
   }
 }

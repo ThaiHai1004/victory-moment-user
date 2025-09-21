@@ -160,6 +160,7 @@ query SearchAward($where: awards_bool_exp!, $orderBy: [awards_order_by!], $limit
       name
     }
     receivers {
+      receiverId
       createdAt # ngay claim
       claimStatusId
       claimStatus {
