@@ -224,16 +224,20 @@ export default function MainLayout({ children }: { children: ReactNode }) {
       <LayoutContainer>
         <Box sx={{ display: "flex" }}>
           <Sidebar open={open} onToggle={handleToggle} />
-          <PanelContainer>
-            <Panel
-              selectedItem={selectedItem}
-              setSelectedItem={setSelectedItem}
-              selectedSubItem={selectedSubItem}
-              setSelectedSubItem={setSelectedSubItem}
-              menuItems={subMenuItems}
-              onToggle={handleChangeOpen}
-            />
-          </PanelContainer>
+          {shouldHideSidebar ? (
+            <PanelContainer>
+              <Panel
+                selectedItem={selectedItem}
+                setSelectedItem={setSelectedItem}
+                selectedSubItem={selectedSubItem}
+                setSelectedSubItem={setSelectedSubItem}
+                menuItems={subMenuItems}
+                onToggle={handleChangeOpen}
+              />
+            </PanelContainer>
+          ) : (
+            <></>
+          )}
         </Box>
         <MainContent sidebarOpen={sidebarOpen} open={open} selectedItem={selectedItem}>
           {/* {!shouldHideHeader && <Header />} */}

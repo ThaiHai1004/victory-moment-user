@@ -10000,7 +10000,7 @@ export type GetPersonalAwardQueryVariables = Exact<{
 
 export type GetPersonalAwardQuery = (
   { awards: Array<(
-    { id: string, name: string, imageUrl?: string | null | undefined, receiverName?: string | null | undefined, status: string, createdAt: string, updatedAt?: string | null | undefined, createdBy?: string | null | undefined, updatedBy?: string | null | undefined, fileName?: string | null | undefined, createdUser?: (
+    { id: string, name: string, imageUrl?: string | null | undefined, receiverName?: string | null | undefined, status: string, createdAt: string, updatedAt?: string | null | undefined, createdBy?: string | null | undefined, updatedBy?: string | null | undefined, fileName?: string | null | undefined, imageHeight?: number | null | undefined, imageWidth?: number | null | undefined, createdUser?: (
       { name: string }
       & { __typename?: 'system_users' }
     ) | null | undefined, updatedUser?: (

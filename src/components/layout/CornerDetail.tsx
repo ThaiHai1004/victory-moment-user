@@ -68,7 +68,7 @@ const MainContainer = styled(Box)(({ theme }: { theme: Theme }) => ({
   backgroundRepeat: "no-repeat",
   objectFit: "cover",
   // height: "100vh !important",
-  // minHeight: "100vh !important",
+  minHeight: "100vh !important",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
@@ -479,17 +479,18 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
             <TrophyContainer>
               <GoldenRing elevation={0}>
                 <TrophyImageBox>
-                  {claimAwardData?.awards_by_pk?.imageUrl && !imageError ? (
+                  {claimAwardData?.awards_by_pk?.imageUrl ? (
                     <ImageCup
                       src={claimAwardData?.awards_by_pk?.imageUrl ?? "/images/cup.png"}
                       alt="Trophy"
+                      loading="lazy"
                       width={148}
                       height={148}
                       style={{
                         objectFit: "contain",
                       }}
-                      onError={() => setImageError(true)}
-                      priority
+                      // onError={() => setImageError(true)}
+                      // priority
                     />
                   ) : (
                     <TrophyIcon
@@ -552,7 +553,8 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
               >
                 <PostPreview
                   isNotTitle={true}
-                  fullWidth={true}
+                  fullWidth={!isMobile}
+                  isPreview={true}
                   description={editorContent}
                   thumbnail={images && images[0] ? window.URL.createObjectURL(images[0] as File) : ""}
                   images={images.map((it) => window.URL.createObjectURL(it as File))}
@@ -564,8 +566,8 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
               <Box sx={{ padding: "22px 14px 0px 14px" }}>
                 {dataPost.map((post) => (
                   <Box key={post.id}>
-                    <Banner imgAward={post?.award?.imageUrl || ""} awardName={post?.award?.name || ""} />
-                    <PostItem data={post} isHtml />
+                    {/* <Banner imgAward={post?.award?.imageUrl || ""} awardName={post?.award?.name || ""} /> */}
+                    <PostItem data={post} isHtml hideShare />
                   </Box>
                 ))}
               </Box>

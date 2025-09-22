@@ -255,6 +255,8 @@ export const GetPersonalAwardDocument = gql`
     createdBy
     updatedBy
     fileName
+    imageHeight
+    imageWidth
     createdUser {
       name
     }
