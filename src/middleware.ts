@@ -2,8 +2,7 @@ import createMiddleware from "next-intl/middleware";
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 import { createDynamicRouting } from "./i18n/routing";
-import { ENV_PROD } from "./types/auth/auth";
-import { cookieExpires, CookiesKey } from "./types/models";
+import { CookiesKey } from "./types/models";
 
 const PUBLIC_ROUTES = ["/login", "/", "/corner/"];
 
@@ -34,26 +33,26 @@ export default async function middleware(request: NextRequest) {
 
   const isCreatingProfile = request.cookies.get("creating-profile")?.value === "true";
 
-  if (isAuthenticated && isNewUser) {
-    if (pathname === "/create-new-user") {
-      cookieStore.set("creating-profile", "true", {
-        expires: cookieExpires,
-      });
-    } else if (pathname === "/" && !isCreatingProfile) {
-      return NextResponse.redirect(new URL("/create-new-user", request.url));
-    } else if (pathname === "/" && isCreatingProfile) {
-      cookieStore.delete("creating-profile");
-      return NextResponse.redirect(new URL("/login", request.url));
-    } else if (pathname !== "/create-new-user" && pathname !== "/login") {
-      return NextResponse.redirect(new URL("/create-new-user", request.url));
-    }
-  }
+  // if (isAuthenticated && isNewUser) {
+  //   if (pathname === "/create-new-user") {
+  //     cookieStore.set("creating-profile", "true", {
+  //       expires: cookieExpires,
+  //     });
+  //   } else if (pathname === "/" && !isCreatingProfile) {
+  //     return NextResponse.redirect(new URL("/create-new-user", request.url));
+  //   } else if (pathname === "/" && isCreatingProfile) {
+  //     cookieStore.delete("creating-profile");
+  //     return NextResponse.redirect(new URL("/login", request.url));
+  //   } else if (pathname !== "/create-new-user" && pathname !== "/login") {
+  //     return NextResponse.redirect(new URL("/create-new-user", request.url));
+  //   }
+  // }
 
   if (!isNewUser) {
     cookieStore.delete("creating-profile");
   }
 
-  const isPublicRoute = PUBLIC_ROUTES.some((route) => pathname.startsWith(route));
+  const isPublicRoute = PUBLIC_ROUTES.includes(pathname);
   const language = user?.settings?.language;
   if (isAuthenticated && (pathname === `${language}/login` || pathname === "/login")) {
     return NextResponse.redirect(new URL(`/${language}`, request.url));
