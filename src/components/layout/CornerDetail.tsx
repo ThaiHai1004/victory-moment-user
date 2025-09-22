@@ -68,7 +68,7 @@ const MainContainer = styled(Box)(({ theme }: { theme: Theme }) => ({
   backgroundRepeat: "no-repeat",
   objectFit: "cover",
   // height: "100vh !important",
-  // minHeight: "100vh !important",
+  minHeight: "100vh !important",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
@@ -388,6 +388,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
           avatarUrl: it.user?.avatarUrl || "",
           description: it.caption || "",
           thumbnail: it.media && it.media.length && it.media[0] && it.media[0].url ? it.media[0].url : "",
+          images: it.media && it.media.length ? it.media.map((e) => e.url || "") : [],
           updatedAt: it.updatedAt || "",
           award: it.award,
         } as IDataPost),
@@ -468,7 +469,11 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
     <MainContainer>
       <CloseButton
         onClick={() => {
-          router.push(ROUTER_MY_CORNER);
+          if (!profile) {
+            router.push(ROUTER_HOME);
+          } else {
+            router.push(ROUTER_MY_CORNER);
+          }
         }}
       >
         {isMobile ? <CloseIcon /> : t("close")}
@@ -479,17 +484,18 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
             <TrophyContainer>
               <GoldenRing elevation={0}>
                 <TrophyImageBox>
-                  {claimAwardData?.awards_by_pk?.imageUrl && !imageError ? (
+                  {claimAwardData?.awards_by_pk?.imageUrl ? (
                     <ImageCup
                       src={claimAwardData?.awards_by_pk?.imageUrl ?? "/images/cup.png"}
                       alt="Trophy"
-                      width={148}
-                      height={148}
+                      loading="lazy"
+                      width={124}
+                      height={124}
                       style={{
                         objectFit: "contain",
                       }}
-                      onError={() => setImageError(true)}
-                      priority
+                      // onError={() => setImageError(true)}
+                      // priority
                     />
                   ) : (
                     <TrophyIcon
@@ -508,12 +514,13 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
             <TitleText variant="h3">{capitalizeWords(claimAwardData?.awards_by_pk?.name || "")}</TitleText>
 
             <StatusBox>
-              <img
+              <Image
                 src={`${
                   Boolean(claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.avatarUrl)
                     ? claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.avatarUrl
                     : "/images/avatar-default.png"
                 }`}
+                loading="lazy"
                 width={24}
                 height={24}
                 style={{ borderRadius: "50%" }}
@@ -522,9 +529,23 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
               <StatusText>{claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.displayName}</StatusText>
               <Tooltip title={getClaimStatus} placement="top">
                 {claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatusId === ClaimStatus.Verified ? (
-                  <img src="/icons/claimed.svg" width={22} height={22} className="avatar-img" alt="icon-verify" />
+                  <Image
+                    src="/icons/claimed.svg"
+                    loading="lazy"
+                    width={22}
+                    height={22}
+                    className="avatar-img"
+                    alt="icon-verify"
+                  />
                 ) : (
-                  <img src="/icons/unclaimed.svg" width={22} height={22} className="avatar-img" alt="icon-un-verify" />
+                  <Image
+                    src="/icons/unclaimed.svg"
+                    width={22}
+                    height={22}
+                    loading="lazy"
+                    className="avatar-img"
+                    alt="icon-un-verify"
+                  />
                 )}
               </Tooltip>
             </StatusBox>
@@ -552,7 +573,8 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
               >
                 <PostPreview
                   isNotTitle={true}
-                  fullWidth={true}
+                  fullWidth={!isMobile}
+                  isPreview={true}
                   description={editorContent}
                   thumbnail={images && images[0] ? window.URL.createObjectURL(images[0] as File) : ""}
                   images={images.map((it) => window.URL.createObjectURL(it as File))}
@@ -564,8 +586,8 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
               <Box sx={{ padding: "22px 14px 0px 14px" }}>
                 {dataPost.map((post) => (
                   <Box key={post.id}>
-                    <Banner imgAward={post?.award?.imageUrl || ""} awardName={post?.award?.name || ""} />
-                    <PostItem data={post} isHtml />
+                    {/* <Banner imgAward={post?.award?.imageUrl || ""} awardName={post?.award?.name || ""} /> */}
+                    <PostItem data={post} isHtml hideShare />
                   </Box>
                 ))}
               </Box>

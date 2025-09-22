@@ -270,6 +270,17 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
     return isMobile ? 2 : 3;
   }, [length]);
 
+  const [containerWidth, setContainerWidth] = React.useState(0);
+
+  React.useEffect(() => {
+    const el = document.querySelector<HTMLDivElement>(".MuiMasonry-root");
+    if (el) {
+      setContainerWidth(el.clientWidth);
+    }
+  }, []);
+
+  const columnWidth = Math.round(containerWidth / colCount - 52);
+
   return (
     <CornerGridBox>
       <Masonry columns={colCount} spacing={isMobile ? 2 : 2.5} sx={{ margin: "0px" }}>
@@ -280,15 +291,17 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
                 src={item.imageUrl || ""}
                 alt={item.id}
                 loading="lazy"
-                width={0}
+                width={columnWidth}
                 height={0}
                 sizes="100vw"
                 style={{
                   display: "block",
-                  width: "100%",
+                  // width: "100%", // vẫn cho auto scale theo cột
                   height: "auto",
-                  maxWidth: "100%",
-                  maxHeight: "100%",
+                  // width: "100%",
+                  // height: "auto",
+                  // maxWidth: "100%",
+                  // maxHeight: "100%",
                   objectFit: "cover",
                   borderRadius: "8px",
                 }}

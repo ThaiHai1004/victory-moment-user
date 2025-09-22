@@ -55,20 +55,21 @@
     "ready_to_claim": "Sẵn sàng yêu cầu bồi thường?",
     "unclaimed": "Unclaimed",
     "cancel": "Hủy",
-    "notification":{
+    "notification": {
       "title": "Thông báo",
       "no_notification": "Chưa có thông báo nào"
     },
     "award_pending": "Giải thưởng đang chờ xác minh",
     "award_pending_label": "Chúng tôi hiện đang xem xét yêu cầu xác minh của bạn. Sau khi được chấp thuận, giải thưởng này sẽ xuất hiện ở góc của bạn và bạn có thể chia sẻ với người khác.",
     "got_it": "Đã hiểu",
-    "share" : {
+    "share": {
       "title": "Chia sẻ bài viết",
       "copy_link": "Sao chép liên kết",
       "share_facebook": "Facebook",
       "share_twitter": "Twitter",
       "share_linkedin": "LinkedIn",
-      "share_zalo": "Zalo"
+      "share_zalo": "Zalo",
+      "copy_clipboard_success": "Sao chép vào bảng tạm thành công!"
     }
   },
   "HomePage": {

@@ -1,6 +1,6 @@
 import CornerDetail from "@/components/layout/CornerDetail";
 import { GetAwardByPkQueryVariables } from "@/data-access/generated/controller-types";
-import { capitalizeWords } from "@/utils/formatter";
+import { capitalizeWords, convertHtmlToPlainText, textSliceLimit } from "@/utils/formatter";
 import { getAwardByPkForSeo } from "@/utils/publicApi";
 import { getTokenInfo } from "@/utils/refreshToken";
 import type { Metadata } from "next";
@@ -24,7 +24,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const data = {
     title: capitalizeWords(award?.awards_by_pk?.name || "Victory Moment"),
-    description: `${award?.awards_by_pk?.posts?.[0]?.user?.displayName} - Save and share your victory moments`,
+    description: textSliceLimit(convertHtmlToPlainText(award?.awards_by_pk?.posts?.[0]?.caption || ""), 500, false),
+    // description: `${award?.awards_by_pk?.posts?.[0]?.user?.displayName} - Save and share your victory moments`,
     image: absoluteImageUrl,
   };
 
