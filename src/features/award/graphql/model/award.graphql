@@ -87,7 +87,6 @@ query GetAwardByPk($id: uuid!) {
       }
       receiverId
       receiver {
-        id
         displayName # ten nguoi claim
         avatarUrl
       }

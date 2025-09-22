@@ -7,6 +7,7 @@ import FacebookIcon from "../icon/FacebookIcon";
 import LinkedInIcon from "../icon/LinkedInIcon";
 import NxModal from "./NxModal";
 import { capitalizeWords, textSliceLimit } from "@/utils/formatter";
+import { toast } from "react-toastify";
 
 const StyledTitleText = styled(Typography)(({ theme }) => ({
   fontWeight: 500,
@@ -60,7 +61,6 @@ export interface ShareBaseProps {
 export default function NxShare({ open, onClose, title, url, thumbnail }: ShareBaseProps) {
   const translate = useTranslations("common.share");
   const { data: session } = useSession();
-  console.log("url", url);
 
   const handleFacebookShare = () => {
     // window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, "_blank");
@@ -97,6 +97,15 @@ export default function NxShare({ open, onClose, title, url, thumbnail }: ShareB
     window.open(shareUrl, "_blank", "noopener,noreferrer,width=600,height=600");
   };
 
+  const copyUrl = () => {
+    window.navigator["clipboard"].writeText(url);
+    toast.success(translate("copy_clipboard_success"));
+  };
+
+  const redirectLink = () => {
+    window.open(url, "_blank");
+  };
+
   return (
     <NxModal
       open={open}
@@ -112,7 +121,7 @@ export default function NxShare({ open, onClose, title, url, thumbnail }: ShareB
       }}
     >
       {title && (
-        <StyledInfoPostBox sx={{ mb: 3 }}>
+        <StyledInfoPostBox sx={{ mb: 3, cursor: "pointer" }} onClick={redirectLink}>
           <Image
             src={thumbnail || "/images/post-default.png"}
             alt="Post thumbnail"
@@ -134,7 +143,7 @@ export default function NxShare({ open, onClose, title, url, thumbnail }: ShareB
           paddingBottom: 1,
         }}
       >
-        <StyledShareBox>
+        <StyledShareBox onClick={copyUrl}>
           <CopyLinkIcon width={48} height={48} />
           <StyledShareName variant="body2">{translate("copy_link")}</StyledShareName>
         </StyledShareBox>

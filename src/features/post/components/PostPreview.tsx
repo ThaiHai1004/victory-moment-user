@@ -59,7 +59,7 @@ export default function PostPreview({
 
   return (
     <Box sx={{ backgroundColor: "#fff", display: "flex", justifyContent: "center" }}>
-      <PostPreviewContainer sx={{ ...(fullWidth && { width: "100%" }) }}>
+      <PostPreviewContainer sx={{ ...(fullWidth && { maxWidth: "100% !important" }) }}>
         {!isNotTitle && (
           <>
             {/* <Typography
@@ -109,6 +109,7 @@ export default function PostPreview({
         <PostItem
           isHtml
           isPreview={isPreview}
+          hideShare
           data={{
             id: "preview",
             userId: profile?.id || "",

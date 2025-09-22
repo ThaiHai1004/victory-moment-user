@@ -137,7 +137,6 @@ export const GetAwardByPkDocument = gql`
       }
       receiverId
       receiver {
-        id
         displayName
         avatarUrl
       }
@@ -255,6 +254,8 @@ export const GetPersonalAwardDocument = gql`
     createdBy
     updatedBy
     fileName
+    imageHeight
+    imageWidth
     createdUser {
       name
     }

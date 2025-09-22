@@ -85,6 +85,7 @@ import * as React from "react";
 import CalenderIcon from "../../../../public/icons/calender_corner.svg";
 import { COLOR_BLACK } from "@/utils/theme";
 import { useMediaQuery } from "@mui/material";
+import { useEffect, useRef, useState } from "react";
 
 type IProps = {
   data: Awards[];
@@ -270,9 +271,30 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
     return isMobile ? 2 : 3;
   }, [length]);
 
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [containerWidth, setContainerWidth] = useState(0);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const resizeObserver = new ResizeObserver(() => {
+      setContainerWidth(el.clientWidth);
+    });
+
+    resizeObserver.observe(el);
+    setContainerWidth(el.clientWidth);
+
+    return () => resizeObserver.disconnect();
+  }, []);
+
+  const columnWidth = Math.round(containerWidth / colCount - 52);
+
+  console.log("columnWidth", columnWidth, containerWidth);
+
   return (
     <CornerGridBox>
-      <Masonry columns={colCount} spacing={isMobile ? 2 : 2.5} sx={{ margin: "0px" }}>
+      <Masonry ref={containerRef} columns={colCount} spacing={isMobile ? 2 : 2.5} sx={{ margin: "0px" }}>
         {data.map((item) => (
           <div key={item.id} onClick={() => handleDetail(item.id)} style={{ cursor: "pointer" }}>
             <Box sx={{ padding: "16px", backgroundColor: "#f1f4f7ff", borderRadius: "16px" }}>
@@ -280,15 +302,17 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
                 src={item.imageUrl || ""}
                 alt={item.id}
                 loading="lazy"
-                width={0}
+                width={columnWidth}
                 height={0}
                 sizes="100vw"
                 style={{
                   display: "block",
-                  width: "100%",
+                  // width: "100%", // vẫn cho auto scale theo cột
                   height: "auto",
-                  maxWidth: "100%",
-                  maxHeight: "100%",
+                  // width: "100%",
+                  // height: "auto",
+                  // maxWidth: "100%",
+                  // maxHeight: "100%",
                   objectFit: "cover",
                   borderRadius: "8px",
                 }}

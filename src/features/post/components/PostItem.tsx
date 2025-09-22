@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import avatarDefault from "../../../../public/images/avatar-default.svg";
 import postDefault from "../../../../public/images/post-default.png";
-import { ROUTER_SOMEONE_CORNER } from "@/types/models/path";
+import { ROUTER_MY_CORNER, ROUTER_SOMEONE_CORNER } from "@/types/models/path";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Navigation } from "swiper/modules";
 import "swiper/css";
@@ -37,7 +37,10 @@ export type IDataPost = {
 type IProps = {
   isHtml?: boolean;
   isPreview?: boolean;
+  hideShare?: boolean;
+  isRedirect?: boolean;
   data: IDataPost;
+  idAuth?: string;
 };
 
 const PostContainer = styled("div")(({}) => ({
@@ -132,7 +135,14 @@ const defaultData = {
   thumbnail: postDefault.src,
 };
 
-export default function PostItem({ data, isHtml = false, isPreview = false }: IProps) {
+export default function PostItem({
+  data,
+  isHtml = false,
+  isPreview = false,
+  hideShare = false,
+  isRedirect = false,
+  idAuth,
+}: IProps) {
   const t = useTranslations("common");
   const imgRef = useRef<HTMLImageElement | null>(null);
   const [show, setShow] = useState<boolean>(false);
@@ -147,7 +157,13 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
   }, [data.thumbnail]);
 
   const handleRedirectCorner = () => {
-    router.push(`${ROUTER_SOMEONE_CORNER}/${data.userId}`);
+    if (!isRedirect) return;
+
+    if (idAuth === data.userId) {
+      router.push(ROUTER_MY_CORNER);
+    } else {
+      router.push(`${ROUTER_SOMEONE_CORNER}/${data.userId}`);
+    }
   };
 
   return (
@@ -166,12 +182,14 @@ export default function PostItem({ data, isHtml = false, isPreview = false }: IP
             <p className="text-muted fs-medium m-0">{isPreview ? t("default_ago") : timeAgo(data.updatedAt ?? "")}</p>
           </Box>
         </Box>
-        <img
-          onClick={() => setIsShareModalOpen(true)}
-          src="/icons/share.svg"
-          alt="share-icon"
-          style={{ height: "22px", width: "22px", cursor: "pointer", marginRight: "3px" }}
-        />
+        {!hideShare && (
+          <img
+            onClick={() => setIsShareModalOpen(true)}
+            src="/icons/share.svg"
+            alt="share-icon"
+            style={{ height: "22px", width: "22px", cursor: "pointer", marginRight: "3px" }}
+          />
+        )}
       </PostHeader>
       <PostBody>
         {!loaded && (

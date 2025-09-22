@@ -209,7 +209,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
     router.push(ROUTER_SCAN);
   };
 
-  const hideHeaderPaths = ["/scan", "/corner/", "/corner-slug"];
+  const hideHeaderPaths = ["/scan", "/corner/", "/c/"];
   const shouldHideHeader = hideHeaderPaths.some((path) => pathname.includes(path));
 
   const isSettingsPageOnMobile =
@@ -227,16 +227,20 @@ export default function MainLayout({ children }: { children: ReactNode }) {
       <LayoutContainer>
         <Box sx={{ display: "flex" }}>
           <Sidebar open={open} onToggle={handleToggle} />
-          <PanelContainer>
-            <Panel
-              selectedItem={selectedItem}
-              setSelectedItem={setSelectedItem}
-              selectedSubItem={selectedSubItem}
-              setSelectedSubItem={setSelectedSubItem}
-              menuItems={subMenuItems}
-              onToggle={handleChangeOpen}
-            />
-          </PanelContainer>
+          {shouldHideSidebar ? (
+            <PanelContainer>
+              <Panel
+                selectedItem={selectedItem}
+                setSelectedItem={setSelectedItem}
+                selectedSubItem={selectedSubItem}
+                setSelectedSubItem={setSelectedSubItem}
+                menuItems={subMenuItems}
+                onToggle={handleChangeOpen}
+              />
+            </PanelContainer>
+          ) : (
+            <></>
+          )}
         </Box>
         <MainContent sidebarOpen={sidebarOpen} open={open} selectedItem={selectedItem}>
           {/* {!shouldHideHeader && <Header />} */}

@@ -68,7 +68,8 @@
       "share_facebook": "Facebook",
       "share_twitter": "Twitter",
       "share_linkedin": "LinkedIn",
-      "share_zalo": "Zalo"
+      "share_zalo": "Zalo",
+      "copy_clipboard_success": "Copy to clipboard successfully!"
     }
   },
   "HomePage": {

@@ -18,7 +18,7 @@ export default async function AwardPage({ params }: { params: Promise<{ id: stri
     id,
   } as GetAwardByPkQueryVariables;
   let isPending = false;
-  const award = await getAwardToCheck(createVariables, accessToken.access_token);
+  const award = await getAwardToCheck(createVariables, accessToken?.access_token);
 
   if (award) {
     const idsClaimed = (award.awards_by_pk?.receivers || []).map((it) => it.receiverId);

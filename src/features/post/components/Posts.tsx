@@ -5,12 +5,16 @@ import { useMemo } from "react";
 import PostItem, { IDataPost } from "./PostItem";
 import Banner from "./Banner";
 import { INewFeed } from "@/types/models/post";
+import { useSelector } from "react-redux";
+import { RootState } from "@/store/store";
 
 type IProps = {
   data: INewFeed[];
 };
 
 export default function Posts({ data }: IProps) {
+  const profile = useSelector((state: RootState) => state.authUser.current);
+
   const dataPost = useMemo<IDataPost[]>(() => {
     return (data || []).map((it) => ({
       id: it.id,
@@ -34,7 +38,7 @@ export default function Posts({ data }: IProps) {
       {dataPost.map((post) => (
         <Box key={post.id}>
           <Banner imgAward={post?.award.imageUrl || ""} awardName={post?.award?.name || ""} />
-          <PostItem data={post} isHtml />
+          <PostItem data={post} isHtml isRedirect idAuth={profile?.id || ""} />
         </Box>
       ))}
     </Box>
