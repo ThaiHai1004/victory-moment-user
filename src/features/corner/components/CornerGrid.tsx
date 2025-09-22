@@ -85,6 +85,7 @@ import * as React from "react";
 import CalenderIcon from "../../../../public/icons/calender_corner.svg";
 import { COLOR_BLACK } from "@/utils/theme";
 import { useMediaQuery } from "@mui/material";
+import { useEffect, useState } from "react";
 
 type IProps = {
   data: Awards[];
@@ -270,16 +271,29 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
     return isMobile ? 2 : 3;
   }, [length]);
 
-  const [containerWidth, setContainerWidth] = React.useState(0);
+  const [containerWidth, setContainerWidth] = useState(0);
 
-  React.useEffect(() => {
+  useEffect(() => {
     const el = document.querySelector<HTMLDivElement>(".MuiMasonry-root");
-    if (el) {
+    if (!el) return;
+
+    const resizeObserver = new ResizeObserver(() => {
       setContainerWidth(el.clientWidth);
-    }
+    });
+
+    resizeObserver.observe(el);
+
+    // set initial width
+    setContainerWidth(el.clientWidth);
+
+    return () => {
+      resizeObserver.disconnect();
+    };
   }, []);
 
   const columnWidth = Math.round(containerWidth / colCount - 52);
+
+  console.log("columnWidth", columnWidth);
 
   return (
     <CornerGridBox>

@@ -9891,7 +9891,7 @@ export type GetAwardByPkQuery = (
         { id: string, name?: any | null | undefined }
         & { __typename?: 'claim_status' }
       ) | null | undefined, receiver: (
-        { id: string, displayName?: string | null | undefined, avatarUrl?: string | null | undefined }
+        { displayName?: string | null | undefined, avatarUrl?: string | null | undefined }
         & { __typename?: 'users' }
       ) }
       & { __typename?: 'award_receivers' }

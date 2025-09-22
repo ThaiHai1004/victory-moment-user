@@ -137,7 +137,6 @@ export const GetAwardByPkDocument = gql`
       }
       receiverId
       receiver {
-        id
         displayName
         avatarUrl
       }
