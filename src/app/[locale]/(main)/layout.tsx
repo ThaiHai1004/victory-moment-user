@@ -206,7 +206,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
     router.push(ROUTER_SCAN);
   };
 
-  const hideHeaderPaths = ["/scan", "/corner/"];
+  const hideHeaderPaths = ["/scan", "/corner/", "/corner-slug"];
   const shouldHideHeader = hideHeaderPaths.some((path) => pathname.includes(path));
 
   const isSettingsPageOnMobile =

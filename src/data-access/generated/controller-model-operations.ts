@@ -222,6 +222,7 @@ export const SearchAwardDocument = gql`
       name
     }
     receivers {
+      receiverId
       createdAt
       claimStatusId
       claimStatus {
@@ -377,10 +378,22 @@ export const GetNewsFeedDocument = gql`
     awardImageUrl
     createdAt
     duration
+    sharingUrl
   }
 }
     `;
 export type GetNewsFeedQueryResult = Apollo.QueryResult<gqlTypes.GetNewsFeedQuery, gqlTypes.GetNewsFeedQueryVariables>;
+export const ParseAwardSlugDocument = gql`
+    query ParseAwardSlug($where: awards_bool_exp!) {
+  awards(where: $where) {
+    id
+    receivers(where: {firstClaim: {_eq: true}}) {
+      receiverId
+    }
+  }
+}
+    `;
+export type ParseAwardSlugQueryResult = Apollo.QueryResult<gqlTypes.ParseAwardSlugQuery, gqlTypes.ParseAwardSlugQueryVariables>;
 export const GetConfigurationDocument = gql`
     query GetConfiguration {
   configurations {
