@@ -140,10 +140,13 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   const router = useRouter();
   const tokenData = getAccessToken();
 
-  const getCookieOnServer = async () => {
-    const cookie = await getTokenCookieOnServer();
-    setAccessToken(cookie);
-  };
+  // const getCookieOnServer = async () => {
+  //   const cookie = await getTokenCookieOnServer();
+  //   console.log("cookie ====>", cookie);
+  //   if (cookie?.access_token) {
+  //     setAccessToken(cookie);
+  //   }
+  // };
   const config = useGetConfigurationQuery({ skip: !tokenData?.access_token });
   useEffect(() => {
     if (config.data?.configurations) {
@@ -151,9 +154,9 @@ export default function MainLayout({ children }: { children: ReactNode }) {
     }
   }, [config.data?.configurations]);
 
-  useEffect(() => {
-    getCookieOnServer();
-  }, []);
+  // useEffect(() => {
+  //   getCookieOnServer();
+  // }, []);
 
   const subMenuItems = [
     {

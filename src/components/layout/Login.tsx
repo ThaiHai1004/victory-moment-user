@@ -16,6 +16,9 @@ import { useState } from "react";
 import { toast } from "react-toastify";
 import AuthLeftPanel from "../../features/auth/components/AuthLeftPanel";
 import { BProgress } from "@bprogress/core";
+import { useDispatch } from "react-redux";
+import { AuthUser } from "@/store/types";
+import authSlice from "@/features/auth/authSlice";
 
 const WrapperLogin = styled("div")(({ theme }) => {
   return {
@@ -32,7 +35,7 @@ export default function Login() {
   const router = useRouter();
   const locale = useLocale();
   const { authenticate } = useAuthenticate();
-
+  const dispatch = useDispatch();
   const [isOtp, setIsOtp] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [phone, setPhone] = useState<string>("");
@@ -57,25 +60,27 @@ export default function Login() {
       });
       const data = await result.json();
 
+      console.log("data verifyOTP", data);
+
       if (result.status === 200) {
-        setCookie(
-          CookiesKey.AccessToken,
-          {
-            access_token: data.accessToken,
-            refresh_token: data.refreshToken,
-            expires_in: data.expiresIn,
-            expiry: new Date().getTime() + (data.expires_in ?? 60) * 1000,
-          },
-          {
-            ...(process.env.NEXT_PUBLIC_ENV === ENV_PROD
-              ? {
-                  httpOnly: true,
-                  sameSite: "lax",
-                }
-              : {}),
-            expires: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
-          },
-        );
+        // setCookie(
+        //   CookiesKey.AccessToken,
+        //   {
+        //     access_token: data.accessToken,
+        //     refresh_token: data.refreshToken,
+        //     expires_in: data.expiresIn,
+        //     expiry: new Date().getTime() + (data.expires_in ?? 60) * 1000,
+        //   },
+        //   {
+        //     ...(process.env.NEXT_PUBLIC_ENV === ENV_PROD
+        //       ? {
+        //           httpOnly: true,
+        //           sameSite: "lax",
+        //         }
+        //       : {}),
+        //     expires: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
+        //   },
+        // );
         // const cookieResponse = await fetch('/api/auth/set-token', {
         //   method: 'POST',
         //   headers: {
@@ -87,14 +92,13 @@ export default function Login() {
         // if (!cookieResponse.ok) {
         //   throw new Error('Failed to set authentication cookie');
         // }
-        const handleToken = await setCookieTokenOnServer(data);
         await setAccessToken({
           access_token: data.accessToken,
           refresh_token: data.refreshToken,
           expires_in: data.expiresIn,
         });
         const profile = await authenticate();
-        
+        // dispatch(authSlice.actions.setProfile(profile as AuthUser));
         // const cookieResponse = await fetch('api/set-cookies', {
         //   method: 'POST',
         //   headers: {
@@ -118,8 +122,11 @@ export default function Login() {
 
         // Now you can safely parse the JSON
         // const result = await cookieResponse.json();
-
-        await setProfileCookieOnServer(profile);
+        if (data.isNewUser === false) {
+          await setCookieTokenOnServer(data);
+          await setProfileCookieOnServer(profile);
+        }
+        localStorage.setItem("dataToken", JSON.stringify(data));
         setLoading(false);
         setTimeout(() => {
           // router.push(`/`);

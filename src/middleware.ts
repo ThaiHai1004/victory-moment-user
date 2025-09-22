@@ -13,15 +13,15 @@ export default async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   const pathNameBefore = request.cookies.get(CookiesKey.PathName)?.value;
-  cookieStore.set(CookiesKey.PathName, pathname, {
-    ...(process.env.NEXT_PUBLIC_ENV === ENV_PROD
-      ? {
-          httpOnly: true,
-          sameSite: "lax",
-        }
-      : {}),
-    expires: cookieExpires,
-  });
+  // cookieStore.set(CookiesKey.PathName, pathname, {
+  //   ...(process.env.NEXT_PUBLIC_ENV === ENV_PROD
+  //     ? {
+  //         httpOnly: true,
+  //         sameSite: "lax",
+  //       }
+  //     : {}),
+  //   expires: cookieExpires,
+  // });
 
   const accessToken = request.cookies.get(CookiesKey.AccessToken);
   const authUser = request.cookies.get(CookiesKey.AuthUser);

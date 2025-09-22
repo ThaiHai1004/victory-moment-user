@@ -28,6 +28,7 @@ import WarningIcon from "../icon/WarningIcon";
 import { RootState } from "@/store/store";
 import { BProgress } from "@bprogress/core";
 import { AuthUser } from "@/store/types";
+import { updateMe } from "@/utils/authApi";
 
 const RightPanel = styled("div")(({ theme }) => ({
   display: "flex",
@@ -78,8 +79,10 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
   const { getGraphQLErrorMessage } = useError();
   const [isCancelDialogOpen, setCancelDialogOpen] = useState(false);
   const profile = useSelector((state: RootState) => state.authUser.current);
-  
-  const [updateMe, { loading }] = useUpdateMeMutation();
+
+  useEffect(() => {
+    localStorage.removeItem("app-access-token");
+  }, []);
 
   const isSocialLogin = accessToken?.authMethod !== "local";
 
@@ -88,7 +91,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
       firstName: "",
       lastName: "",
       email: "",
-      phoneNumber: "",
+      phoneNumber: profile?.phoneNumber || "",
     },
     validationSchema: validationSchema,
     onSubmit: async (values) => {
@@ -98,21 +101,17 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
         displayName: `${values.firstName} ${values.lastName}`,
         firstLoginAt: new Date().toISOString(),
       };
-      if (isSocialLogin) {
-        form.phoneNumber = phoneNumber;
-      }
-
+      // form.phoneNumber = profile?.phoneNumber || "";
+      const tokenFromLocal = localStorage.getItem("dataToken")
+        ? JSON.parse(localStorage.getItem("dataToken") || "{}")
+        : null;
       try {
-        const result = await updateMe({
-          variables: {
-            form: form,
-          },
-        });
+        const result = await updateMe(tokenFromLocal.accessToken, form);
 
-        if (result.data?.updateMe?.message) {
-          toast.success(result.data.updateMe.message);
-          await setProfileCookieOnServer({ ...profile, form });
-          
+        if (result?.message) {
+          toast.success(result.message);
+          await setProfileCookieOnServer({ ...profile, ...form });
+
           dispatch(
             authSlice.actions.setProfile({
               ...profile,
@@ -120,21 +119,26 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
             } as AuthUser),
           );
 
-
-          const tokenFromCookie = await getTokenCookieOnServer();
-          if (tokenFromCookie) {
+          if (tokenFromLocal) {
             try {
-              const currentToken = typeof tokenFromCookie === "string" ? JSON.parse(tokenFromCookie) : tokenFromCookie;
+              const currentToken = typeof tokenFromLocal === "string" ? JSON.parse(tokenFromLocal) : tokenFromLocal;
 
               const updatedToken = {
                 ...currentToken,
                 isNewUser: false,
               };
               setCookieTokenOnServer(updatedToken);
+              await setAccessToken({
+                access_token: tokenFromLocal.accessToken,
+                refresh_token: tokenFromLocal.refreshToken,
+                expires_in: tokenFromLocal.expiresIn,
+              });
             } catch (parseError) {
               console.error("Error parsing token:", parseError);
             }
           }
+
+          localStorage.removeItem("dataToken");
 
           setTimeout(() => {
             BProgress.start();
@@ -166,11 +170,11 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
     fetchProfile();
   }, [isSocialLogin]);
 
-  useEffect(() => {
-    if (accessToken) {
-      setAccessToken(accessToken);
-    }
-  }, [accessToken]);
+  // useEffect(() => {
+  //   if (accessToken) {
+  //     setAccessToken(accessToken);
+  //   }
+  // }, [accessToken]);
 
   const handleConfirmCancel = async () => {
     setCancelDialogOpen(false);
@@ -238,7 +242,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
                 name="phoneNumber"
                 label="Phone number"
                 placeholder="Enter phone number"
-                disabled={!isSocialLogin}
+                disabled={profile?.phoneNumber ? true : false}
                 labelColor="#777E90"
                 bold
               />
@@ -247,12 +251,13 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
                 variant="primary"
                 fullWidth
                 size="large"
-                disabled={loading || !formik.isValid || !formik.dirty}
+                // disabled={loading || !formik.isValid || !formik.dirty}
                 nxColor="white"
                 nxBackgroundColor="#BB2649"
                 sx={{ padding: "12px 24px", lineHeight: "24px", fontSize: "16px", fontWeight: 600 }}
               >
-                {loading ? <CircularProgress size={24} color="inherit" /> : "Create account"}
+                {/* {loading ? <CircularProgress size={24} color="inherit" /> : "Create account"} */}
+                Create account
               </NxButton>
             </Stack>
           </form>
