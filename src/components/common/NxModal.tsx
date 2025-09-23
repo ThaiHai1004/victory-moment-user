@@ -1,7 +1,17 @@
 "use client";
 
 import CloseIcon from "@mui/icons-material/Close";
-import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Divider, IconButton, SxProps, Theme } from "@mui/material";
+import {
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  Divider,
+  IconButton,
+  SxProps,
+  Theme,
+} from "@mui/material";
 import * as React from "react";
 
 export interface ModalBaseProps {
@@ -18,10 +28,10 @@ export interface ModalBaseProps {
   maxWidth?: "xs" | "sm" | "md" | "lg" | "xl" | false;
   dividers?: boolean;
   sx?: SxProps<Theme>;
-  titleSx?: SxProps<Theme>; 
+  titleSx?: SxProps<Theme>;
   contentSx?: SxProps<Theme>;
-  actionsSx?: SxProps<Theme>; 
-  confirmButtonSx?: SxProps<Theme>; 
+  actionsSx?: SxProps<Theme>;
+  confirmButtonSx?: SxProps<Theme>;
   cancelButtonSx?: SxProps<Theme>;
   closeIconSx?: SxProps<Theme>;
 }
@@ -60,14 +70,14 @@ export default function NxModal({
       }}
     >
       {title && (
-        <DialogTitle 
-          id="dialog-title" 
-          sx={{ 
-            m: 0, 
-            p: 2, 
+        <DialogTitle
+          id="dialog-title"
+          sx={{
+            m: 0,
+            p: 2,
             fontWeight: "600",
             textAlign: centerTitle ? "center" : "left",
-            ...titleSx, 
+            ...titleSx,
           }}
         >
           {title}
@@ -79,15 +89,15 @@ export default function NxModal({
               right: 8,
               top: 8,
               color: (theme) => theme.palette.grey[500],
-              ...closeIconSx, 
+              ...closeIconSx,
             }}
           >
             <CloseIcon />
           </IconButton>
         </DialogTitle>
       )}
-      <Divider color="#F4F5F6" />
-      <DialogContent 
+      {title && <Divider color="#F4F5F6" />}
+      <DialogContent
         dividers={dividers}
         sx={{
           ...contentSx,
@@ -99,13 +109,13 @@ export default function NxModal({
       {childrenAction ? (
         childrenAction
       ) : (
-        <DialogActions 
+        <DialogActions
           sx={{
-            ...actionsSx, 
+            ...actionsSx,
           }}
         >
-          <Button 
-            onClick={onClose} 
+          <Button
+            onClick={onClose}
             disabled={loading}
             sx={{
               ...cancelButtonSx,
