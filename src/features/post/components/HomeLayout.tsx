@@ -75,7 +75,7 @@ export default function HomeLayout() {
         >
           <WelcomeText variant="h4">
             {textSliceLimit(
-              `${t("welcome")}${Boolean(profile?.displayName) ? `, ${profile?.displayName} Long` : ""}`,
+              `${t("welcome")}${Boolean(profile?.displayName) ? `, ${profile?.displayName}` : ""}`,
               isMobile ? 14 : 30,
               false,
             )}
