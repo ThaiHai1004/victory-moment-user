@@ -84,39 +84,40 @@ const Sidebar: React.FC<SidebarProps> = ({ onSelect, onToggle }) => {
   const [open, setOpen] = useState(false);
   const [selectedItem, setSelectedItem] = useState<string | null>(null);
   const menuItems = useMemo(
-    () => [
-      {
-        id: "home",
-        icon: <HomeIcon active={pathname === ROUTER_HOME}></HomeIcon>,
-        label: t("home"),
-        link: ROUTER_HOME,
-      },
-      {
-        id: "scan-qr",
-        icon: <ScanQrIcon active={pathname === ROUTER_SCAN}></ScanQrIcon>,
-        label: t("scan_qr"),
-        link: ROUTER_SCAN,
-      },
-      {
-        id: "corner",
-        icon: <MyConnerIcon active={pathname === ROUTER_MY_CORNER}></MyConnerIcon>,
-        label: t("my_corner"),
-        link: ROUTER_MY_CORNER,
-        activeMatch: /^\/corner(\/(?!someone$)[^/]+)?$/,
-      },
-      {
-        id: "settings",
-        icon: <SettingIcon active={pathname.includes("setting")}></SettingIcon>,
-        label: t("settings"),
-        link: "/settings",
-        subItems: [
-          { id: "personal", label: t("personal"), link: ROUTER_SETTING_PERSONAL },
-          { id: "language", label: t("language"), link: ROUTER_SETTING_LANGUAGE },
-          { id: "terms", label: t("terms"), link: ROUTER_SETTING_POLICY },
-          { id: "notification", label: t("notification"), link: ROUTER_SETTING_NOTIFICATION },
-        ],
-      },
-    ],
+    () =>
+      [
+        {
+          id: "home",
+          icon: <HomeIcon active={pathname === ROUTER_HOME} />,
+          label: t("home"),
+          link: ROUTER_HOME,
+        },
+        {
+          id: "scan-qr",
+          icon: <ScanQrIcon active={pathname === ROUTER_SCAN} />,
+          label: t("scan_qr"),
+          link: ROUTER_SCAN,
+        },
+        {
+          id: "corner",
+          icon: <MyConnerIcon active={pathname === ROUTER_MY_CORNER} />,
+          label: t("my_corner"),
+          link: ROUTER_MY_CORNER,
+          activeMatch: /^\/corner(\/(?!someone$)[^/]+)?$/,
+        },
+        {
+          id: "settings",
+          icon: <SettingIcon active={pathname.includes("setting")} />,
+          label: t("settings"),
+          link: "/settings",
+          subItems: [
+            { id: "personal", label: t("personal"), link: ROUTER_SETTING_PERSONAL },
+            { id: "language", label: t("language"), link: ROUTER_SETTING_LANGUAGE },
+            { id: "terms", label: t("terms"), link: ROUTER_SETTING_POLICY },
+            { id: "notification", label: t("notification"), link: ROUTER_SETTING_NOTIFICATION },
+          ],
+        },
+      ] as Array<Omit<MenuItem, "icon"> & { icon: React.ReactElement<{ active: boolean }> }>,
     [pathname],
   );
 
@@ -192,7 +193,7 @@ const Sidebar: React.FC<SidebarProps> = ({ onSelect, onToggle }) => {
                   }}
                 >
                   <ListItemIcon sx={{ minWidth: open ? 36 : 0, justifyContent: "center" }}>
-                    {React.cloneElement(item.icon)}
+                    {React.cloneElement(item.icon, { active })}
                   </ListItemIcon>
                   <ListItemText
                     sx={{
