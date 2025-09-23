@@ -290,8 +290,6 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
 
   const columnWidth = Math.round(containerWidth / colCount - 52);
 
-  console.log("data", data);
-
   return (
     <CornerGridBox>
       <Masonry ref={containerRef} columns={colCount} spacing={isMobile ? 2 : 2.5} sx={{ margin: "0px" }}>
