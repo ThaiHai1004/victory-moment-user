@@ -222,6 +222,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   const hideSidebarPaths = ["/settings/personal", "/settings/language", "/settings/policies", "/settings/notification"];
 
   const shouldHideSidebar = hideSidebarPaths.some((path) => pathname.includes(path));
+  const pathHideBottomBar = ["/scan"];
 
   return (
     <Wrapper notAllowPadding={pathname.includes("/award/")} notAllowMargin={pathname.includes("/corner/")}>
@@ -261,10 +262,6 @@ export default function MainLayout({ children }: { children: ReactNode }) {
           </LayoutContent>
         </MainContent>
       </LayoutContainer> */}
-      <ButtonScan variant="contained" onClick={redirectScan}>
-        <Image src="/icons/scan.svg" alt="AI Chatbot" width={28} height={28} />
-      </ButtonScan>
-      <BottomBar />
       <LayoutContainer>
         <Box sx={{ display: "flex" }}>
           <Sidebar open={open} onToggle={handleToggle} />
@@ -301,6 +298,10 @@ export default function MainLayout({ children }: { children: ReactNode }) {
           </LayoutContent>
         </MainContent>
       </LayoutContainer>
+      <ButtonScan variant="contained" onClick={redirectScan}>
+        <Image src="/icons/scan.svg" alt="AI Chatbot" width={28} height={28} />
+      </ButtonScan>
+      {pathHideBottomBar.includes(pathname) ? <></> : <BottomBar />}
     </Wrapper>
   );
 }

@@ -5,7 +5,7 @@ import { createDynamicRouting } from "./i18n/routing";
 import { CookiesKey } from "./types/models";
 
 const PUBLIC_ROUTES = ["/login", "/"];
-const PUBLIC_START_ROUTES = ["/corner/", "/c/"];
+const PUBLIC_START_ROUTES = ["/corner/", "/c/", "/award/"];
 
 export default async function middleware(request: NextRequest) {
   const cookieStore = await cookies();
