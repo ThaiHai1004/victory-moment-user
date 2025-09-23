@@ -4,7 +4,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { createDynamicRouting } from "./i18n/routing";
 import { CookiesKey } from "./types/models";
 
-const PUBLIC_ROUTES = ["/login", "/", "/corner/"];
+const PUBLIC_ROUTES = ["/login", "/"];
+const PUBLIC_START_ROUTES = ["/corner/", "/c/"];
 
 export default async function middleware(request: NextRequest) {
   const cookieStore = await cookies();
@@ -52,7 +53,8 @@ export default async function middleware(request: NextRequest) {
     cookieStore.delete("creating-profile");
   }
 
-  const isPublicRoute = PUBLIC_ROUTES.includes(pathname);
+  const isPublicRoute =
+    PUBLIC_ROUTES.includes(pathname) || PUBLIC_START_ROUTES.some((route) => pathname.startsWith(route));
   const language = user?.settings?.language;
   if (isAuthenticated && (pathname === `${language}/login` || pathname === "/login")) {
     return NextResponse.redirect(new URL(`/${language}`, request.url));
