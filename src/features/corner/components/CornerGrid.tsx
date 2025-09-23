@@ -76,16 +76,16 @@
 
 import { Awards } from "@/data-access/generated/controller-types";
 import { capitalizeWords, FormatDateTime, textSliceLimit } from "@/utils/formatter";
+import { COLOR_BLACK } from "@/utils/theme";
 import Masonry from "@mui/lab/Masonry";
+import { useMediaQuery } from "@mui/material";
 import Box from "@mui/material/Box";
 import { styled, useTheme } from "@mui/material/styles";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import * as React from "react";
-import CalenderIcon from "../../../../public/icons/calender_corner.svg";
-import { COLOR_BLACK } from "@/utils/theme";
-import { useMediaQuery } from "@mui/material";
 import { useEffect, useRef, useState } from "react";
+import CalenderIcon from "../../../../public/icons/calender_corner.svg";
 
 type IProps = {
   data: Awards[];
@@ -290,7 +290,7 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
 
   const columnWidth = Math.round(containerWidth / colCount - 52);
 
-  console.log("columnWidth", columnWidth, containerWidth);
+  console.log("data", data);
 
   return (
     <CornerGridBox>
@@ -298,25 +298,24 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
         {data.map((item) => (
           <div key={item.id} onClick={() => handleDetail(item.id)} style={{ cursor: "pointer" }}>
             <Box sx={{ padding: "16px", backgroundColor: "#f1f4f7ff", borderRadius: "16px" }}>
-              <Image
-                src={item.imageUrl || ""}
-                alt={item.id}
-                loading="lazy"
-                width={columnWidth}
-                height={0}
-                sizes="100vw"
+              <div
                 style={{
-                  display: "block",
-                  // width: "100%", // vẫn cho auto scale theo cột
-                  height: "auto",
-                  // width: "100%",
-                  // height: "auto",
-                  // maxWidth: "100%",
-                  // maxHeight: "100%",
-                  objectFit: "cover",
-                  borderRadius: "8px",
+                  position: "relative",
+                  width: "100%",
+                  aspectRatio: `${item.imageWidth} / ${item.imageHeight}`,
                 }}
-              />
+              >
+                <Image
+                  src={item.imageUrl || ""}
+                  alt={item.id}
+                  fill
+                  sizes="100vw"
+                  style={{
+                    objectFit: "cover",
+                    borderRadius: "8px",
+                  }}
+                />
+              </div>
             </Box>
 
             <p

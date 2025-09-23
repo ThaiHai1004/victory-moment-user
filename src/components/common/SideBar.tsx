@@ -26,6 +26,15 @@ import NxDialog from "./NxDialog";
 import WarningIcon from "../icon/WarningIcon";
 import NoteIcon from "../icon/NoteIcon";
 
+interface MenuItem {
+  id: string;
+  icon: React.ReactNode;
+  label: string;
+  link: string;
+  subItems?: MenuItem[];
+  activeMatch?: RegExp; // optional để custom rule active
+}
+
 // Styled components
 const StyledDrawer = styled(Drawer)(({ theme }) => ({
   flexShrink: 0,
@@ -65,14 +74,6 @@ const FooterSidebar = styled("div")(({ theme }) => ({
   fontSize: "12px",
 }));
 
-interface MenuItem {
-  id: string;
-  icon: React.ReactElement;
-  label: string;
-  link: string;
-  subItems?: { id: string; label: string; content?: React.ReactNode; link: string }[];
-}
-
 interface SidebarProps {
   menuItems?: MenuItem[];
   onSelect?: (itemId: string, subItemId?: string) => void;
@@ -82,7 +83,7 @@ interface SidebarProps {
 
 const Sidebar: React.FC<SidebarProps> = ({ onSelect, onToggle }) => {
   const t = useTranslations("common.bar");
-    const tGuestLogin = useTranslations("common.popup_login_guest");
+  const tGuestLogin = useTranslations("common.popup_login_guest");
   const router = useRouter();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -91,40 +92,49 @@ const Sidebar: React.FC<SidebarProps> = ({ onSelect, onToggle }) => {
   const { requireLogin, GuestDialogProps, profile: guestProfile } = useGuestDialog();
 
   const menuItems = useMemo(
-    () => [
-      {
-        id: "home",
-        icon: <HomeIcon active={pathname === ROUTER_HOME}></HomeIcon>,
-        label: t("home"),
-        link: ROUTER_HOME,
-      },
-      {
-        id: "scan-qr",
-        icon: <ScanQrIcon active={pathname === ROUTER_SCAN}></ScanQrIcon>,
-        label: t("scan_qr"),
-        link: ROUTER_SCAN,
-      },
-      {
-        id: "corner",
-        icon: <MyConnerIcon active={pathname === ROUTER_MY_CORNER}></MyConnerIcon>,
-        label: t("my_corner"),
-        link: ROUTER_MY_CORNER,
-      },
-      {
-        id: "settings",
-        icon: <SettingIcon active={pathname.includes("setting")}></SettingIcon>,
-        label: t("settings"),
-        link: "/settings",
-        subItems: [
-          { id: "personal", label: t("personal"), link: ROUTER_SETTING_PERSONAL },
-          { id: "language", label: t("language"), link: ROUTER_SETTING_LANGUAGE },
-          { id: "terms", label: t("terms"), link: ROUTER_SETTING_POLICY },
-          { id: "notification", label: t("notification"), link: ROUTER_SETTING_NOTIFICATION },
-        ],
-      },
-    ],
+    () =>
+      [
+        {
+          id: "home",
+          icon: <HomeIcon active={pathname === ROUTER_HOME} />,
+          label: t("home"),
+          link: ROUTER_HOME,
+        },
+        {
+          id: "scan-qr",
+          icon: <ScanQrIcon active={pathname === ROUTER_SCAN} />,
+          label: t("scan_qr"),
+          link: ROUTER_SCAN,
+        },
+        {
+          id: "corner",
+          icon: <MyConnerIcon active={pathname === ROUTER_MY_CORNER} />,
+          label: t("my_corner"),
+          link: ROUTER_MY_CORNER,
+          activeMatch: /^\/corner(\/(?!someone$)[^/]+)?$/,
+        },
+        {
+          id: "settings",
+          icon: <SettingIcon active={pathname.includes("setting")} />,
+          label: t("settings"),
+          link: "/settings",
+          subItems: [
+            { id: "personal", label: t("personal"), link: ROUTER_SETTING_PERSONAL },
+            { id: "language", label: t("language"), link: ROUTER_SETTING_LANGUAGE },
+            { id: "terms", label: t("terms"), link: ROUTER_SETTING_POLICY },
+            { id: "notification", label: t("notification"), link: ROUTER_SETTING_NOTIFICATION },
+          ],
+        },
+      ] as Array<Omit<MenuItem, "icon"> & { icon: React.ReactElement<{ active: boolean }> }>,
     [pathname],
   );
+
+  const isActive = (item: MenuItem, pathname: string) => {
+    if (item.activeMatch) {
+      return item.activeMatch.test(pathname);
+    }
+    return pathname === item.link || item.subItems?.some((sub) => sub.link === pathname);
+  };
 
   return (
     <>
@@ -142,74 +152,78 @@ const Sidebar: React.FC<SidebarProps> = ({ onSelect, onToggle }) => {
           <Logo src="/images/victory_logo.svg" alt="logo" open={open} />
         </Box>
         <List sx={{ flexGrow: 1 }}>
-          {menuItems.map((item) => (
-            <React.Fragment key={item.id}>
-              <ListItem disablePadding>
-                <ListItemButton
-                  selected={selectedItem === item.id}
-                  onClick={() => {
-                    if (["scan-qr", "corner", "settings"].includes(item.id)) {
-                      requireLogin(() => {
-                        if (item.subItems?.length) {
-                          BProgress.start();
-                          router.push(item.subItems[0].link);
-                        } else {
-                          BProgress.start();
-                          router.push(item.link);
-                        }
-                      });
-                    } else {
-                      // Menu không cần đăng nhập
-                      BProgress.start();
-                      router.push(item.link);
-                    }
-                  }}
-                  sx={{
-                    mb: 0.6,
-                    "&.Mui-selected": {
-                      backgroundColor: "rgba(255, 255, 255, 0.1)",
-                    },
-                    "&.Mui-selected:hover": {
-                      backgroundColor: "rgba(255, 255, 255, 0.2)",
-                    },
-                    justifyContent: open ? "flex-start" : "center",
-                    padding: open ? "8px 16px" : "8px 24px",
-                    "&:hover": {
-                      backgroundColor: COLOR_PRIMARY_BG,
-                      color: COLOR_PRIMARY,
-                      borderRight: "4px solid #BB2649",
-                      span: {
-                        fontWeight: "600",
-                      },
-                    },
-                    ...(pathname === item.link || item.subItems?.some((sub) => sub.link === pathname)
-                      ? {
-                          backgroundColor: COLOR_PRIMARY_BG,
-                          color: COLOR_PRIMARY,
-                          borderRight: "4px solid #BB2649",
-                          span: {
-                            fontWeight: "600",
-                          },
-                        }
-                      : {
-                          color: COLOR_BLACK,
-                        }),
-                  }}
-                >
-                  <ListItemIcon sx={{ minWidth: open ? 36 : 0, justifyContent: "center" }}>
-                    {React.cloneElement(item.icon)}
-                  </ListItemIcon>
-                  <ListItemText
+          {menuItems.map((item: any) => {
+            const active = isActive(item, pathname);
+
+            return (
+              <React.Fragment key={item.id}>
+                <ListItem disablePadding>
+                  <ListItemButton
+                    selected={selectedItem === item.id}
+                    onClick={() => {
+                      if (["scan-qr", "corner", "settings"].includes(item.id)) {
+                        requireLogin(() => {
+                          if (item.subItems?.length) {
+                            BProgress.start();
+                            router.push(item.subItems[0].link);
+                          } else {
+                            BProgress.start();
+                            router.push(item.link);
+                          }
+                        });
+                      } else {
+                        // Menu không cần đăng nhập
+                        BProgress.start();
+                        router.push(item.link);
+                      }
+                    }}
                     sx={{
-                      pl: 2,
+                      mb: 0.6,
+                      "&.Mui-selected": {
+                        backgroundColor: "rgba(255, 255, 255, 0.1)",
+                      },
+                      "&.Mui-selected:hover": {
+                        backgroundColor: "rgba(255, 255, 255, 0.2)",
+                      },
+                      justifyContent: open ? "flex-start" : "center",
+                      padding: open ? "8px 16px" : "8px 24px",
+                      "&:hover": {
+                        backgroundColor: COLOR_PRIMARY_BG,
+                        color: COLOR_PRIMARY,
+                        borderRight: "4px solid #BB2649",
+                        span: {
+                          fontWeight: "600",
+                        },
+                      },
+                      ...(active
+                        ? {
+                            backgroundColor: COLOR_PRIMARY_BG,
+                            color: COLOR_PRIMARY,
+                            borderRight: "4px solid #BB2649",
+                            span: {
+                              fontWeight: "600",
+                            },
+                          }
+                        : {
+                            color: COLOR_BLACK,
+                          }),
                     }}
                   >
-                    {item.label}
-                  </ListItemText>
-                </ListItemButton>
-              </ListItem>
-            </React.Fragment>
-          ))}
+                    <ListItemIcon sx={{ minWidth: open ? 36 : 0, justifyContent: "center" }}>
+                      {React.cloneElement(item.icon, { active })}
+                    </ListItemIcon>
+                    <ListItemText
+                      sx={{
+                        pl: 2,
+                      }}
+                    >
+                      {item.label}
+                    </ListItemText>
+                  </ListItemButton>
+                </ListItem>
+              </React.Fragment>
+            );
+          })}
         </List>
         {<FooterSidebar>Victory Moments © {getYearCurrent()}</FooterSidebar>}
       </ExpandedDrawer>
@@ -220,9 +234,7 @@ const Sidebar: React.FC<SidebarProps> = ({ onSelect, onToggle }) => {
         confirmText={tGuestLogin("confirmText")}
         closeText={tGuestLogin("closeText")}
       >
-        <Typography>
-          {tGuestLogin("description")}
-        </Typography>
+        <Typography>{tGuestLogin("description")}</Typography>
       </NxDialog>
     </>
   );

@@ -2,10 +2,10 @@ import createMiddleware from "next-intl/middleware";
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 import { createDynamicRouting } from "./i18n/routing";
-import { ENV_PROD } from "./types/auth/auth";
-import { cookieExpires, CookiesKey } from "./types/models";
+import { CookiesKey } from "./types/models";
 
-const PUBLIC_ROUTES = ["/login", "/", "/corner/"];
+const PUBLIC_ROUTES = ["/login", "/"];
+const PUBLIC_START_ROUTES = ["/corner/", "/c/"];
 
 export default async function middleware(request: NextRequest) {
   const cookieStore = await cookies();
@@ -34,7 +34,8 @@ export default async function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL(`/create-new-user`, request.url));
   }
 
-  const isPublicRoute = PUBLIC_ROUTES.some((route) => pathname.startsWith(route));
+  const isPublicRoute =
+    PUBLIC_ROUTES.includes(pathname) || PUBLIC_START_ROUTES.some((route) => pathname.startsWith(route));
   const language = user?.settings?.language;
 
   if (isAuthenticated && !isNewUser && pathname === "/create-new-user") {
