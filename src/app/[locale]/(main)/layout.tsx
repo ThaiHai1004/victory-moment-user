@@ -1,6 +1,5 @@
 "use client";
 
-import { getTokenCookieOnServer } from "@/app/actions";
 import BottomBar from "@/components/common/BottomBar";
 import Header from "@/components/common/Header";
 import Panel from "@/components/common/Panel";
@@ -8,7 +7,6 @@ import Sidebar from "@/components/common/SideBar";
 import NotificationIcon from "@/components/icon/NotificationIcon";
 import PolicyIcon from "@/components/icon/PolicyIcon";
 import ProfileIcon from "@/components/icon/ProfileIcon";
-import Image from "next/image";
 import TranslateIcon from "@/components/icon/TranslateIcon";
 import { useGetConfigurationQuery } from "@/features/settings/hooks/model";
 import { getAccessToken, setAccessToken } from "@/graphql/jwt/storage";
@@ -23,12 +21,14 @@ import { COLOR_PRIMARY, COLOR_WHITE } from "@/utils/theme";
 import { Box, Button, Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { ReactNode, useEffect, useState } from "react";
 import { useGuestDialog } from "@/hooks/useGuestDialog";
 import NxDialog from "@/components/common/NxDialog";
 import WarningIcon from "@/components/icon/WarningIcon";
 import NoteIcon from "@/components/icon/NoteIcon";
+import { getTokenCookieOnServer } from "@/app/actions";
 
 const LayoutContainer = styled("div")(() => ({
   display: "flex",
@@ -41,24 +41,23 @@ type LayoutContentProps = {
 };
 
 const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open, isSetting, isHeader }) => ({
-  display: "flex",
-  backgroundColor: "white",
-  "& > div": {
-    width: "100%",
-    boxSizing: "border-box",
-    ...(isHeader
-      ? {
-          height: "calc(100vh - 65px)",
-        }
-      : {
-          height: "100%",
-        }),
-  },
+  // display: "flex",
+  // "& > div": {
+  //   width: "100%",
+  //   boxSizing: "border-box",
+  //   // ...(isHeader
+  //   //   ? {
+  //   //       height: "calc(100vh - 65px)",
+  //   //     }
+  //   //   : {
+  //   //       height: "100%",
+  //   //     }),
+  // },
   ...(!open && {
     width: "calc(100wh - 240)",
     ...(isSetting
       ? {
-          height: "100%",
+          // height: "100%",
           marginLeft: 0,
         }
       : {
@@ -71,13 +70,13 @@ const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open, isSettin
 }));
 
 const PanelContainer = styled("div")(({ theme }) => ({
-  borderTop: "1px solid #E5E7EB",
-  marginTop: "64px",
-  display: "none",
-  [theme.breakpoints.up("md")]: {
-    display: "block",
-    height: "100%",
-    borderRight: "1px solid #E5E7EB",
+  display: "block",
+  height: "100%",
+  borderRight: "1px solid #E5E7EB",
+  [theme.breakpoints.down("sm")]: {
+    borderTop: "1px solid #E5E7EB",
+    marginTop: "64px",
+    display: "none",
   },
 }));
 
@@ -229,6 +228,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   const hideSidebarPaths = ["/settings/personal", "/settings/language", "/settings/policies", "/settings/notification"];
 
   const shouldHideSidebar = hideSidebarPaths.some((path) => pathname.includes(path));
+  const pathHideBottomBar = ["/scan"];
 
   return (
     <Wrapper notAllowPadding={pathname.includes("/award/")} notAllowMargin={pathname.includes("/corner/")}>
@@ -251,8 +251,6 @@ export default function MainLayout({ children }: { children: ReactNode }) {
           )}
         </Box>
         <MainContent sidebarOpen={sidebarOpen} open={open} selectedItem={selectedItem}>
-          {/* {!shouldHideHeader && <Header />} */}
-          {/* <Header /> */}
           {!shouldHideHeader && (
             <Box
               sx={{
@@ -282,7 +280,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
       >
         <Typography>{tGuestLogin("description")}</Typography>
       </NxDialog>
-      <BottomBar />
+      {pathHideBottomBar.includes(pathname) ? <></> : <BottomBar />}
     </Wrapper>
   );
 }

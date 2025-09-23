@@ -1,33 +1,30 @@
 "use client";
 
-import { deleteProfileCookie } from "@/app/actions";
-import authSlice from "@/features/auth/authSlice";
 import { useNotification } from "@/features/notifications/hooks/useNotification";
 import { RootState } from "@/store/store";
 import { Notification } from "@/types/notifications/notification";
 import { AppBar, Avatar, Box, IconButton, Toolbar, Typography, useMediaQuery } from "@mui/material";
 import { styled, useTheme } from "@mui/material/styles";
-import { signOut } from "next-auth/react";
 import { usePathname, useRouter } from "next/navigation";
-import { FC, MouseEvent, useEffect, useState } from "react";
+import { FC, MouseEvent, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import NotificationIcon from "../icon/NotificationIcon";
 import NotificationMenu from "./NotificationMenu";
 import ProfileMenu from "./ProfileMenu";
 import SearchAppBar from "./SearchAppBar";
 
-import NxDialog from "./NxDialog";
-import WarningIcon from "../icon/WarningIcon";
-import SearchEditIcon from "../icon/SearchEditIcon";
-import { useTranslations } from "next-intl";
+import { useNotificationContext } from "@/shared/notification/useNotificationContext";
 import { handleLogout } from "@/utils/logout";
 import { BProgress } from "@bprogress/core";
 import { boolean } from "yup";
-import { useNotificationContext } from "@/shared/notification/useNotificationContext";
 import AvatarGuest from "../icon/AvatarGuest";
 import NoteIcon from "../icon/NoteIcon";
 import { useGuestDialog } from "@/hooks/useGuestDialog";
 import { SETTINGS_PATH } from "@/utils/constant";
+import { useTranslations } from "next-intl";
+import SearchEditIcon from "../icon/SearchEditIcon";
+import WarningIcon from "../icon/WarningIcon";
+import NxDialog from "./NxDialog";
 
 const AppBarHeader = styled(AppBar)(({ theme }) => ({
   background: "#ffff",

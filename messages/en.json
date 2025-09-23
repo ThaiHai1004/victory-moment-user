@@ -65,9 +65,9 @@
     "share": {
       "title": "Share post",
       "copy_link": "Copy link",
-      "share_facebook": "Facebook",
+      "share_facebook": "Post",
       "share_twitter": "Twitter",
-      "share_linkedin": "LinkedIn",
+      "share_linkedin": "Honors & Awards",
       "share_zalo": "Zalo",
       "copy_clipboard_success": "Copy to clipboard successfully!"
     },
