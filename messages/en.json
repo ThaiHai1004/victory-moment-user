@@ -70,6 +70,12 @@
       "share_linkedin": "Honors & Awards",
       "share_zalo": "Zalo",
       "copy_clipboard_success": "Copy to clipboard successfully!"
+    },
+    "popup_login_guest": {
+      "title": "Log in to Continue",
+      "confirmText": "Log in",
+      "closeText": "Later",
+      "description": "You’re in guest mode right now. Log in to join the community and enjoy all the fun features!"
     }
   },
   "HomePage": {

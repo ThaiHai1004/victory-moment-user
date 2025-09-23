@@ -10,7 +10,7 @@ export type AccessToken = {
   authMethod?: Maybe<string>;
 };
 
-const AppAccessToken = `${process.env.REACT_APP_APP_NAME || "app"}-access-token`;
+export const AppAccessToken = `${process.env.REACT_APP_APP_NAME || "app"}-access-token`;
 
 const isServer = () => typeof window === "object";
 
