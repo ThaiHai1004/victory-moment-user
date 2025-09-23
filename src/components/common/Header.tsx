@@ -24,6 +24,10 @@ import { handleLogout } from "@/utils/logout";
 import { BProgress } from "@bprogress/core";
 import { boolean } from "yup";
 import { useNotificationContext } from "@/shared/notification/useNotificationContext";
+import AvatarGuest from "../icon/AvatarGuest";
+import NoteIcon from "../icon/NoteIcon";
+import { useGuestDialog } from "@/hooks/useGuestDialog";
+import { SETTINGS_PATH } from "@/utils/constant";
 
 const AppBarHeader = styled(AppBar)(({ theme }) => ({
   background: "#ffff",
@@ -106,6 +110,7 @@ const PAGE_SIZE = 6;
 
 const Header: FC = () => {
   const tConfirmLogout = useTranslations("common.confirm_logout");
+  const tGuestLogin = useTranslations("common.popup_login_guest");
   const dispatch = useDispatch();
   const router = useRouter();
   const profile = useSelector((state: RootState) => state.authUser.current);
@@ -121,7 +126,7 @@ const Header: FC = () => {
 
   const [isLogoutDialogOpen, setLogoutDialogOpen] = useState(false);
   const pathname = usePathname();
-  const shouldHideSearch = pathname === "/settings/personal";
+  const shouldHideSearch = pathname === SETTINGS_PATH;
   const { notificationService } = useNotificationContext();
 
   // useEffect(() => {
@@ -145,6 +150,8 @@ const Header: FC = () => {
   const openProfile = Boolean(profileAnchorEl);
   const openNotification = Boolean(notificationAnchorEl);
 
+  const { requireLogin, GuestDialogProps, profile: guestProfile } = useGuestDialog();
+
   const handleAvatarClick = (event: MouseEvent<HTMLElement>) => {
     setprofileAnchorEl(event.currentTarget);
   };
@@ -163,7 +170,7 @@ const Header: FC = () => {
 
   const handleProfile = () => {
     BProgress.start();
-    router.push("/settings/personal");
+    router.push(SETTINGS_PATH);
     handleProfileMenuClose();
   };
   const handleLogoutClick = () => {
@@ -184,7 +191,7 @@ const Header: FC = () => {
 
   const handleMobileAvatarClick = () => {
     BProgress.start();
-    router.push("/settings/personal");
+    router.push(SETTINGS_PATH);
   };
   const handleMobileSearchClick = () => {
     setShowMobileSearch(true);
@@ -196,7 +203,7 @@ const Header: FC = () => {
         <MobileBox>
           <IconButton color="inherit" onClick={handleMobileAvatarClick}>
             <Avatar
-              src={profile?.avatarUrl ?? "images/avatar-default.png"}
+              src={profile?.avatarUrl ?? "images/avatar-default.svg"}
               sx={{
                 width: { xs: 48, sm: 48, md: 32 },
                 height: { xs: 48, sm: 48, md: 32 },
@@ -236,13 +243,17 @@ const Header: FC = () => {
           >
             <SearchEditIcon sx={{ fontSize: "18px" }} />
           </MobileSearchIconButton>
-          <StyledNotificationBox onClick={handleNotificationClick}>
+          <StyledNotificationBox onClick={(e) => requireLogin(() => handleAvatarClick(e))}>
             <NotificationIcon active={false} badgeContent={notifications.length} sx={{ fontSize: "18px" }} />
           </StyledNotificationBox>
 
           <DesktopBox>
-            <IconButton color="inherit" sx={{ ml: 1 }} onClick={handleAvatarClick}>
-              <Avatar src={profile?.avatarUrl ?? "images/avatar-default.png"} />
+            <IconButton color="inherit" sx={{ ml: 1 }} onClick={(e) => requireLogin(() => handleAvatarClick(e))}>
+              {profile ? (
+                <Avatar src={profile.avatarUrl ?? "images/avatar-default.svg"} />
+              ) : (
+                <AvatarGuest width={40} height={40} />
+              )}
             </IconButton>
           </DesktopBox>
         </RightIconsContainer>
@@ -282,6 +293,15 @@ const Header: FC = () => {
         closeText={tConfirmLogout("cancel")}
       >
         <Typography>{tConfirmLogout("description")}</Typography>
+      </NxDialog>
+      <NxDialog
+        {...GuestDialogProps}
+        icon={<NoteIcon active={false} width={50} height={50} />}
+        title={tGuestLogin("title")}
+        confirmText={tGuestLogin("confirmText")}
+        closeText={tGuestLogin("closeText")}
+      >
+        <Typography>{tGuestLogin("description")}</Typography>
       </NxDialog>
     </AppBarHeader>
   );

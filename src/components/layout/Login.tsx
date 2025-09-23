@@ -19,6 +19,7 @@ import { BProgress } from "@bprogress/core";
 import { useDispatch } from "react-redux";
 import { AuthUser } from "@/store/types";
 import authSlice from "@/features/auth/authSlice";
+import NxButton from "../common/NxButton";
 
 const WrapperLogin = styled("div")(({ theme }) => {
   return {
@@ -59,8 +60,6 @@ export default function Login() {
         body: JSON.stringify({ phoneNumber: phone, otp: otpCode }),
       });
       const data = await result.json();
-
-      console.log("data verifyOTP", data);
 
       if (result.status === 200) {
         // setCookie(
@@ -148,6 +147,24 @@ export default function Login() {
   return (
     <div>
       <WrapperLogin>
+        <NxButton
+          variant="outlined"
+          sx={{
+            position: "absolute",
+            top: 16,
+            right: 16,
+            textTransform: "none",
+            color: "black",
+            padding: "6px 20px",
+            lineHeight: "20px",
+            height: "32px",
+            minHeight: "32px",
+            fontSize: "14px",
+          }}
+          onClick={() => router.push("/")}
+        >
+          Skip
+        </NxButton>
         {!isOtp && <AuthLeftPanel />}
         <AuthRightPanel
           isOtp={isOtp}

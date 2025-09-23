@@ -20,11 +20,15 @@ import {
   ROUTER_SETTING_POLICY,
 } from "@/types/models/path";
 import { COLOR_PRIMARY, COLOR_WHITE } from "@/utils/theme";
-import { Box, Button } from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import { usePathname, useRouter } from "next/navigation";
 import { ReactNode, useEffect, useState } from "react";
+import { useGuestDialog } from "@/hooks/useGuestDialog";
+import NxDialog from "@/components/common/NxDialog";
+import WarningIcon from "@/components/icon/WarningIcon";
+import NoteIcon from "@/components/icon/NoteIcon";
 
 const LayoutContainer = styled("div")(() => ({
   display: "flex",
@@ -132,6 +136,7 @@ const ButtonScan = styled(Button)(({ theme }) => ({
 
 export default function MainLayout({ children }: { children: ReactNode }) {
   const t = useTranslations("common.bar");
+  const tGuestLogin = useTranslations("common.popup_login_guest");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [selectedItem, setSelectedItem] = useState<string | undefined>();
   const [selectedSubItem, setSelectedSubItem] = useState<string | undefined>();
@@ -140,13 +145,14 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   const router = useRouter();
   const tokenData = getAccessToken();
 
-  // const getCookieOnServer = async () => {
-  //   const cookie = await getTokenCookieOnServer();
-  //   console.log("cookie ====>", cookie);
-  //   if (cookie?.access_token) {
-  //     setAccessToken(cookie);
-  //   }
-  // };
+  const { requireLogin, GuestDialogProps } = useGuestDialog();
+
+  const getCookieOnServer = async () => {
+    const cookie = await getTokenCookieOnServer();
+    if (cookie?.access_token) {
+      setAccessToken(cookie);
+    }
+  };
   const config = useGetConfigurationQuery({ skip: !tokenData?.access_token });
   useEffect(() => {
     if (config.data?.configurations) {
@@ -154,9 +160,9 @@ export default function MainLayout({ children }: { children: ReactNode }) {
     }
   }, [config.data?.configurations]);
 
-  // useEffect(() => {
-  //   getCookieOnServer();
-  // }, []);
+  useEffect(() => {
+    getCookieOnServer();
+  }, []);
 
   const subMenuItems = [
     {
@@ -206,7 +212,9 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   };
 
   const redirectScan = () => {
-    router.push(ROUTER_SCAN);
+    requireLogin(() => {
+      router.push(ROUTER_SCAN);
+    });
   };
 
   const hideHeaderPaths = ["/scan", "/corner/", "/c/"];
@@ -265,6 +273,15 @@ export default function MainLayout({ children }: { children: ReactNode }) {
       <ButtonScan variant="contained" onClick={redirectScan}>
         <Image src="/icons/scan.svg" alt="AI Chatbot" width={28} height={28} />
       </ButtonScan>
+      <NxDialog
+        {...GuestDialogProps}
+        icon={<NoteIcon active={false} width={50} height={50} />}
+        title={tGuestLogin("title")}
+        confirmText={tGuestLogin("confirmText")}
+        closeText={tGuestLogin("closeText")}
+      >
+        <Typography>{tGuestLogin("description")}</Typography>
+      </NxDialog>
       <BottomBar />
     </Wrapper>
   );

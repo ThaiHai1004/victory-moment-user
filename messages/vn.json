@@ -70,6 +70,12 @@
       "share_linkedin": "LinkedIn",
       "share_zalo": "Zalo",
       "copy_clipboard_success": "Sao chép vào bảng tạm thành công!"
+    },
+    "popup_login_guest": {
+      "title": "Đăng nhập để tiếp tục",
+      "confirmText": "Đăng nhập",
+      "closeText": "Để sau",
+      "description": "Bạn đang ở chế độ khách ngay bây giờ. Đăng nhập để tham gia cộng đồng và tận hưởng tất cả các tính năng thú vị!"
     }
   },
   "HomePage": {

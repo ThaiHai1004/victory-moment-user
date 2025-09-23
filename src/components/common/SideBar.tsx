@@ -12,7 +12,7 @@ import {
 import { getYearCurrent } from "@/utils/formatter";
 import { COLOR_BLACK, COLOR_ICON_LAYOUT, COLOR_PRIMARY, COLOR_PRIMARY_BG, COLOR_WHITE } from "@/utils/theme";
 import { BProgress } from "@bprogress/core";
-import { Box, Drawer, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from "@mui/material";
+import { Box, Drawer, List, ListItem, ListItemButton, ListItemIcon, ListItemText, Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import { usePathname, useRouter } from "next/navigation";
@@ -21,6 +21,10 @@ import HomeIcon from "../icon/HomeIcon";
 import MyConnerIcon from "../icon/MyConnerIcon";
 import ScanQrIcon from "../icon/ScanQRIcon";
 import SettingIcon from "../icon/SettingIcon";
+import { useGuestDialog } from "@/hooks/useGuestDialog";
+import NxDialog from "./NxDialog";
+import WarningIcon from "../icon/WarningIcon";
+import NoteIcon from "../icon/NoteIcon";
 
 // Styled components
 const StyledDrawer = styled(Drawer)(({ theme }) => ({
@@ -78,10 +82,14 @@ interface SidebarProps {
 
 const Sidebar: React.FC<SidebarProps> = ({ onSelect, onToggle }) => {
   const t = useTranslations("common.bar");
+    const tGuestLogin = useTranslations("common.popup_login_guest");
   const router = useRouter();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [selectedItem, setSelectedItem] = useState<string | null>(null);
+
+  const { requireLogin, GuestDialogProps, profile: guestProfile } = useGuestDialog();
+
   const menuItems = useMemo(
     () => [
       {
@@ -119,83 +127,104 @@ const Sidebar: React.FC<SidebarProps> = ({ onSelect, onToggle }) => {
   );
 
   return (
-    <ExpandedDrawer variant="permanent" open={open}>
-      <Box
-        sx={{
-          borderBottom: "1px solid #EBEDF0",
-          height: "64px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "left",
-          paddingLeft: "24px",
-        }}
-      >
-        <Logo src="/images/victory_logo.svg" alt="logo" open={open} />
-      </Box>
-      <List sx={{ flexGrow: 1 }}>
-        {menuItems.map((item) => (
-          <React.Fragment key={item.id}>
-            <ListItem disablePadding>
-              <ListItemButton
-                selected={selectedItem === item.id}
-                onClick={() => {
-                  if (item.subItems?.length) {
-                    BProgress.start();
-                    router.push(item.subItems[0].link);
-                  } else {
-                    BProgress.start();
-                    router.push(item.link);
-                  }
-                }}
-                sx={{
-                  mb: 0.6,
-                  "&.Mui-selected": {
-                    backgroundColor: "rgba(255, 255, 255, 0.1)",
-                  },
-                  "&.Mui-selected:hover": {
-                    backgroundColor: "rgba(255, 255, 255, 0.2)",
-                  },
-                  justifyContent: open ? "flex-start" : "center",
-                  padding: open ? "8px 16px" : "8px 24px",
-                  "&:hover": {
-                    backgroundColor: COLOR_PRIMARY_BG,
-                    color: COLOR_PRIMARY,
-                    borderRight: "4px solid #BB2649",
-                    span: {
-                      fontWeight: "600",
-                    },
-                  },
-                  ...(pathname === item.link || item.subItems?.some((sub) => sub.link === pathname)
-                    ? {
-                        backgroundColor: COLOR_PRIMARY_BG,
-                        color: COLOR_PRIMARY,
-                        borderRight: "4px solid #BB2649",
-                        span: {
-                          fontWeight: "600",
-                        },
-                      }
-                    : {
-                        color: COLOR_BLACK,
-                      }),
-                }}
-              >
-                <ListItemIcon sx={{ minWidth: open ? 36 : 0, justifyContent: "center" }}>
-                  {React.cloneElement(item.icon)}
-                </ListItemIcon>
-                <ListItemText
+    <>
+      <ExpandedDrawer variant="permanent" open={open}>
+        <Box
+          sx={{
+            borderBottom: "1px solid #EBEDF0",
+            height: "64px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "left",
+            paddingLeft: "24px",
+          }}
+        >
+          <Logo src="/images/victory_logo.svg" alt="logo" open={open} />
+        </Box>
+        <List sx={{ flexGrow: 1 }}>
+          {menuItems.map((item) => (
+            <React.Fragment key={item.id}>
+              <ListItem disablePadding>
+                <ListItemButton
+                  selected={selectedItem === item.id}
+                  onClick={() => {
+                    if (["scan-qr", "corner", "settings"].includes(item.id)) {
+                      requireLogin(() => {
+                        if (item.subItems?.length) {
+                          BProgress.start();
+                          router.push(item.subItems[0].link);
+                        } else {
+                          BProgress.start();
+                          router.push(item.link);
+                        }
+                      });
+                    } else {
+                      // Menu không cần đăng nhập
+                      BProgress.start();
+                      router.push(item.link);
+                    }
+                  }}
                   sx={{
-                    pl: 2,
+                    mb: 0.6,
+                    "&.Mui-selected": {
+                      backgroundColor: "rgba(255, 255, 255, 0.1)",
+                    },
+                    "&.Mui-selected:hover": {
+                      backgroundColor: "rgba(255, 255, 255, 0.2)",
+                    },
+                    justifyContent: open ? "flex-start" : "center",
+                    padding: open ? "8px 16px" : "8px 24px",
+                    "&:hover": {
+                      backgroundColor: COLOR_PRIMARY_BG,
+                      color: COLOR_PRIMARY,
+                      borderRight: "4px solid #BB2649",
+                      span: {
+                        fontWeight: "600",
+                      },
+                    },
+                    ...(pathname === item.link || item.subItems?.some((sub) => sub.link === pathname)
+                      ? {
+                          backgroundColor: COLOR_PRIMARY_BG,
+                          color: COLOR_PRIMARY,
+                          borderRight: "4px solid #BB2649",
+                          span: {
+                            fontWeight: "600",
+                          },
+                        }
+                      : {
+                          color: COLOR_BLACK,
+                        }),
                   }}
                 >
-                  {item.label}
-                </ListItemText>
-              </ListItemButton>
-            </ListItem>
-          </React.Fragment>
-        ))}
-      </List>
-      {<FooterSidebar>Victory Moments © {getYearCurrent()}</FooterSidebar>}
-    </ExpandedDrawer>
+                  <ListItemIcon sx={{ minWidth: open ? 36 : 0, justifyContent: "center" }}>
+                    {React.cloneElement(item.icon)}
+                  </ListItemIcon>
+                  <ListItemText
+                    sx={{
+                      pl: 2,
+                    }}
+                  >
+                    {item.label}
+                  </ListItemText>
+                </ListItemButton>
+              </ListItem>
+            </React.Fragment>
+          ))}
+        </List>
+        {<FooterSidebar>Victory Moments © {getYearCurrent()}</FooterSidebar>}
+      </ExpandedDrawer>
+      <NxDialog
+        {...GuestDialogProps}
+        icon={<NoteIcon active={false} width={50} height={50} />}
+        title={tGuestLogin("title")}
+        confirmText={tGuestLogin("confirmText")}
+        closeText={tGuestLogin("closeText")}
+      >
+        <Typography>
+          {tGuestLogin("description")}
+        </Typography>
+      </NxDialog>
+    </>
   );
 };
 
