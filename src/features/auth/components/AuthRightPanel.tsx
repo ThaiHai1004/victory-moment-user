@@ -1,13 +1,13 @@
 "use client";
 
 import Loading from "@/components/common/Loading";
+import theme from "@/utils/theme";
 import { Box, Divider, Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import Image from "next/image";
 import PhoneLoginForm from "./PhoneLoginForm";
 import SocialLoginButtons from "./SocialLoginButtons";
 import VerificationCode from "./VerificationCode";
-import theme from "@/utils/theme";
 
 const RightPanel = styled(Box, { shouldForwardProp: (prop) => prop !== "isOtp" })<{ isOtp?: boolean }>(
   ({ theme, isOtp }) => ({
@@ -114,7 +114,7 @@ export default function AuthRightPanel({
     <RightPanel isOtp={isOtp}>
       {loading ? (
         <BoxLoading>
-          <Loading loading />
+          <Loading />
         </BoxLoading>
       ) : (
         <></>
