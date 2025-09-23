@@ -4,7 +4,9 @@ import { useGetAwardDetailForCheckLazyQuery } from "@/features/award/hooks/model
 import { withLazyQuery } from "@/graphql/graphql-utils";
 import useError from "@/hooks/useError";
 import { ClaimStatus } from "@/types/models/claim";
-import { Box, Typography } from "@mui/material";
+import { ROUTER_HOME } from "@/types/models/path";
+import { ChevronLeft } from "@mui/icons-material";
+import { Box, IconButton, Typography, useMediaQuery, useTheme } from "@mui/material";
 import { BrowserQRCodeReader } from "@zxing/browser";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
@@ -21,6 +23,8 @@ export default function QrScanner() {
   const streamRef = useRef<MediaStream | null>(null);
   const controlsRef = useRef<any>(null);
   const router = useRouter();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const [getQuery] = useGetAwardDetailForCheckLazyQuery();
   const { getGraphQLErrorMessage } = useError();
@@ -229,9 +233,32 @@ export default function QrScanner() {
   return (
     <Box sx={{ marginLeft: { xs: 0, md: "240px" }, padding: { xs: 2 } }}>
       <div style={{ maxWidth: "586px", margin: "0 auto" }}>
-        <Typography sx={{ textAlign: "start", my: 3, fontWeight: 700, fontSize: 40, lineHeight: "44px" }}>
-          {t("title")}
-        </Typography>
+        <Box sx={{ display: "flex", position: "relative" }}>
+          <IconButton
+            sx={{ position: "absolute", top: "10%" }}
+            onClick={() => {
+              router.push(ROUTER_HOME);
+            }}
+          >
+            <ChevronLeft sx={{ fontSize: "30px" }} />
+          </IconButton>
+          <Typography
+            sx={{
+              ...(isMobile
+                ? {
+                    width: "100%",
+                  }
+                : {}),
+              textAlign: isMobile ? "center" : "start",
+              my: isMobile ? 1 : 3,
+              fontWeight: 700,
+              fontSize: isMobile ? 20 : 40,
+              lineHeight: "44px",
+            }}
+          >
+            {t("title")}
+          </Typography>
+        </Box>
 
         <div style={{ position: "relative" }}>
           <video
@@ -242,7 +269,6 @@ export default function QrScanner() {
               borderRadius: window.innerWidth < 600 ? 30 : 10,
               display: isScanning ? "block" : "none",
             }}
-
           />
 
           {!isScanning && !error && (

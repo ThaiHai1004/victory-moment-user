@@ -1,4 +1,5 @@
 export const ROUTER_HOME = "/";
+export const ROUTER_LOGIN = "/login";
 export const ROUTER_SETTING_PERSONAL = "/settings/personal";
 export const ROUTER_SETTING_LANGUAGE = "/settings/language";
 export const ROUTER_SETTING_POLICY = "/settings/policies";

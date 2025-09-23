@@ -39,6 +39,7 @@ import { toast } from "react-toastify";
 import Loading from "../common/Loading";
 import SkeletonNxEditor from "../common/SkeletonNxEditor";
 import UploadImages from "../common/UploadImages";
+import AwardPendingDialog from "@/features/corner/components/AwardPendingDialog";
 
 const NxEditor = dynamic(() => import("../common/NxEditor"), {
   ssr: false,
@@ -391,7 +392,12 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
           thumbnail: it.media && it.media.length && it.media[0] && it.media[0].url ? it.media[0].url : "",
           images: it.media && it.media.length ? it.media.map((e) => e.url || "") : [],
           updatedAt: it.updatedAt || "",
-          award: it.award,
+          userId,
+          award: {
+            id,
+            name: claimAwardData?.awards_by_pk?.name,
+            imageUrl: claimAwardData?.awards_by_pk?.imageUrl,
+          },
         } as IDataPost),
     );
   }, [claimAwardData?.awards_by_pk?.posts]);
@@ -591,7 +597,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
                     {dataPost.map((post) => (
                       <Box key={post.id}>
                         {/* <Banner imgAward={post?.award?.imageUrl || ""} awardName={post?.award?.name || ""} /> */}
-                        <PostItem data={post} isHtml hideShare />
+                        <PostItem data={post} isHtml />
                       </Box>
                     ))}
                   </Box>
@@ -710,13 +716,13 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
           </>
         )}
 
-        {/* <AwardPendingDialog
+        <AwardPendingDialog
           open={isShowPendingDialog}
           onClose={() => {
             router.push(ROUTER_MY_CORNER);
             setIsShowPendingDialog(false);
           }}
-        /> */}
+        />
       </StyledContainer>
     </MainContainer>
   );
