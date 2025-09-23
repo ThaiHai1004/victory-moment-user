@@ -48,17 +48,17 @@ const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open, isSettin
   //   //       height: "100%",
   //   //     }),
   // },
-  // ...(!open && {
-  //   width: "calc(100wh - 240)",
-  //   ...(isSetting
-  //     ? {
-  //         height: "100%",
-  //         marginLeft: 0,
-  //       }
-  //     : {
-  //         marginLeft: 239,
-  //       }),
-  // }),
+  ...(!open && {
+    width: "calc(100wh - 240)",
+    ...(isSetting
+      ? {
+          // height: "100%",
+          marginLeft: 0,
+        }
+      : {
+          marginLeft: 239,
+        }),
+  }),
   [theme.breakpoints.down("sm")]: {
     marginLeft: 0,
   },
