@@ -115,7 +115,7 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
 
   const handleDetail = (id: string) => {
     if (idUser) {
-      // router.push(`/corner/${id}/${idUser}`);
+      router.push(`/corner/${id}/${idUser}`);
     } else {
       router.push(`/corner/${id}`);
     }

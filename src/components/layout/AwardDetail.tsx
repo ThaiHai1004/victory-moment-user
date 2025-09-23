@@ -42,6 +42,7 @@ import { useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import Loading from "../common/Loading";
+import AwardPendingDialog from "@/features/corner/components/AwardPendingDialog";
 
 // Define interface for rewardData prop
 interface RewardData {
@@ -507,6 +508,7 @@ export default function AwardDetail({
   const dispatch = useDispatch();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [isClaimed, setIsClaimed] = useState<boolean>(false);
+  const [isShowPendingDialog, setIsShowPendingDialog] = useState<boolean>(false);
 
   // const { data: claimAwardData } = useClaimAward({
   //   awardId: id,
@@ -521,6 +523,9 @@ export default function AwardDetail({
       const idsClaimed = (result.awards_by_pk?.receivers || []).map((it) => it.receiverId);
       if (idsClaimed.includes(profile?.id || "")) {
         setIsClaimed(true);
+      }
+      if ((result.awards_by_pk?.receivers || []).length > 0) {
+        setIsShowPendingDialog(true);
       }
     },
   });
@@ -786,6 +791,12 @@ export default function AwardDetail({
           }}
           onClose={() => {
             setIsShowReadyDialog(false);
+          }}
+        />
+        <AwardPendingDialog
+          open={isShowPendingDialog}
+          onClose={() => {
+            setIsShowPendingDialog(false);
           }}
         />
       </StyledContainer>

@@ -723,7 +723,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
         <AwardPendingDialog
           open={isShowPendingDialog}
           onClose={() => {
-            router.push(ROUTER_MY_CORNER);
+            // router.push(ROUTER_MY_CORNER);
             setIsShowPendingDialog(false);
           }}
         />

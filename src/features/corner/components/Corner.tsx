@@ -89,7 +89,9 @@ export default function Corner() {
   return (
     <Box sx={{ backgroundColor: "#fff", height: "100%" }}>
       {loading ? (
-        <Loading />
+        <Box sx={{ height: "100vh", display: "flex", alignItems: "center" }}>
+          <Loading />
+        </Box>
       ) : (
         <CornerContainer>
           <Box
