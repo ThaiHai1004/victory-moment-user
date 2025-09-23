@@ -7,6 +7,8 @@ import NxDialog from "@/components/common/NxDialog";
 import GalleryRoundIcon from "@/components/icon/GalleryRoundIcon";
 import backgroundPersonal from "../../../../public/images/background-personal.jpg";
 import { styled } from "@mui/system";
+import { useDispatch, useSelector } from "react-redux";
+import { RootState } from "@/store/store";
 
 interface WallpaperEditorProps {
   open: boolean;
@@ -119,8 +121,9 @@ const SliderContainer = styled(Box)({
 export default function WallpaperEditor({ open, onClose, onConfirm, defaultWallpaper, loading }: WallpaperEditorProps) {
   const tChangeWallpaper = useTranslations("common.change_wallpaper");
   const [wallpaperUrls, setWallpaperUrls] = useState<string[]>([]);
+  const profile = useSelector((state: RootState) => state.authUser.current);
   const [selectedWallpaper, setSelectedWallpaper] = useState({
-    index: 1,
+    index: 0,
     url: "",
   });
   const [wallpaperData, setWallpaperData] = useState<IAvatarData>({
@@ -130,6 +133,12 @@ export default function WallpaperEditor({ open, onClose, onConfirm, defaultWallp
   const [scaleDialogImg, setScaleDialogImg] = useState(false);
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
+  const findWallpaperSelection = (targetUrl: string, urls: string[]) => {
+  const foundIndex = urls.findIndex(url => url === targetUrl);
+  return foundIndex !== -1 
+    ? { index: foundIndex + 1, url: urls[foundIndex] }
+    : { index: 0, url: "" };
+};
 
   useEffect(() => {
     const configurations = JSON.parse(localStorage.getItem("configurations") ?? "[]");
@@ -138,16 +147,16 @@ export default function WallpaperEditor({ open, onClose, onConfirm, defaultWallp
       try {
         const urls = JSON.parse(wallpaperConfig.value);
         setWallpaperUrls(urls);
-        setSelectedWallpaper({ index: 1, url: urls[0] });
+        setSelectedWallpaper(findWallpaperSelection(profile?.wallpaperUrl || "", urls));
       } catch {
         setWallpaperUrls([]);
       }
     }
-  }, []);
+  }, [profile?.wallpaperUrl]);
 
   const handleCancel = () => {
     setScaleDialogImg(false);
-    setSelectedWallpaper({ index: 1, url: wallpaperUrls[0] });
+    setSelectedWallpaper(findWallpaperSelection(profile?.wallpaperUrl || "", wallpaperUrls));
     setWallpaperData({ file: null, preview: "" });
     onClose();
   };
@@ -174,6 +183,7 @@ export default function WallpaperEditor({ open, onClose, onConfirm, defaultWallp
       dataToSend = wallpaperData;
     }
     await onConfirm(dataToSend);
+    setScaleDialogImg(false);
   };
 
   return (
