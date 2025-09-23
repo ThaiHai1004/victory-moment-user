@@ -13,6 +13,8 @@ import useError from "@/hooks/useError";
 import { toast } from "react-toastify";
 import { motion } from "framer-motion";
 import { textSliceLimit } from "@/utils/formatter";
+import Image from "next/image";
+import { DurationFilter, InputMaybe } from "@/data-access/generated/controller-types";
 
 const HomeContainer = styled("div")(({ theme }) => ({
   width: "40%",
@@ -54,6 +56,12 @@ export default function HomeLayout() {
     },
     fetchPolicy: "cache-and-network",
   });
+
+  const handleFilter = (val: string) => {
+    void refetch({
+      form: { duration: val as InputMaybe<DurationFilter>, limit: 100, offset: 0 },
+    });
+  };
 
   if (error) {
     toast.error(getGraphQLErrorMessage(error));
@@ -98,7 +106,7 @@ export default function HomeLayout() {
             }}
           />
         </Box>
-        <FilterSuggestionDate />
+        <FilterSuggestionDate onFilter={handleFilter} />
         <Box
           sx={{
             mt: {
@@ -166,8 +174,13 @@ export default function HomeLayout() {
                 </Box>
               </Box>
             ))
-          ) : (
+          ) : data?.getNewsFeed?.length ? (
             <Posts data={data?.getNewsFeed as unknown as INewFeed[]} />
+          ) : (
+            <Box sx={{ display: "flex", justifyContent: "center", marginTop: "40px" }}>
+              <Image src="/images/corner_empty.svg" alt="empty" width={320} height={320} />
+              {/* <p className="text-muted fs-medium data--content text-center m-0">{t("empty_text")}</p> */}
+            </Box>
           )}
         </Box>
       </HomeContainer>

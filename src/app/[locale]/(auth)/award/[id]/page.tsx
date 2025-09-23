@@ -31,9 +31,9 @@ export default async function AwardPage({ params }: { params: Promise<{ id: stri
       redirect(`/corner/${id}/${awardVerify?.receiverId}`);
     }
 
-    if ((award.awards_by_pk?.receivers || []).length > 1) {
-      isPending = true;
-    }
+    // if ((award.awards_by_pk?.receivers || []).length > 1) {
+    //   isPending = true;
+    // }
   }
 
   return <div>{isPending ? <AwardPendingDialog open={true} /> : <AwardDetail id={id} />}</div>;

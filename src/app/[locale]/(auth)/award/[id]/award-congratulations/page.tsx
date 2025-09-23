@@ -20,7 +20,7 @@ import { alpha, Box, Button, Container, Paper, styled, Theme, Typography } from 
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 
@@ -249,6 +249,15 @@ export default function CongratulationsPage() {
     awardId: id as string,
   });
 
+  const isFirstClaim = useMemo(
+    () => claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim,
+    [claimAwardData?.awards_by_pk],
+  );
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
   const initialValue = `I feel incredibly honored and grateful to receive this award.
   This achievement is not only a recognition of my efforts but also the support and
   encouragement from everyone around me. This moment will always be a special milestone in my journey.`;
@@ -422,9 +431,7 @@ export default function CongratulationsPage() {
         onPost={handlePost}
         loading={loading}
         editorContent={editorContent}
-        images={images.map((img) =>
-          typeof img === "string" ? img : window.URL.createObjectURL(img)
-        )}
+        images={images.map((img) => (typeof img === "string" ? img : window.URL.createObjectURL(img)))}
         claimedAward={claimedAward}
       />
       <MainContainer>
@@ -457,6 +464,11 @@ export default function CongratulationsPage() {
                 pt: 8,
                 pb: 4,
               },
+              ...(!isFirstClaim
+                ? {
+                    marginTop: "-110px",
+                  }
+                : {}),
             }}
           >
             {/* Trophy */}
@@ -472,13 +484,6 @@ export default function CongratulationsPage() {
                       priority
                     />
                   ) : (
-                    // <TrophyIcon
-                    //   sx={{
-                    //     fontSize: { xs: 100, sm: 120, md: 140 },
-                    //     color: "#ffd700",
-                    //     filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
-                    //   }}
-                    // />
                     <ImageCup
                       src={claimedAward?.awards_by_pk?.imageUrl ?? "/images/bg_removal.svg"}
                       alt="Trophy"
@@ -486,7 +491,6 @@ export default function CongratulationsPage() {
                       height={200}
                       style={{
                         objectFit: "contain",
-                        filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
                       }}
                       priority
                     />
@@ -509,17 +513,16 @@ export default function CongratulationsPage() {
               Let’s share this amazing moment!
             </Typography>
 
-            
-            {claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim && (
-                <GlassCard elevation={0}>
-                  <div style={{ textAlign: "left" }}>
-                    <NxEditor
-                      key={`editor-${id}`}
-                      initialContent={editorContent}
-                      onChange={handleContentChange}
-                      isCustomerBg={true}
-                      isAward={true}
-                    />
+            {isFirstClaim && (
+              <GlassCard elevation={0}>
+                <div style={{ textAlign: "left" }}>
+                  <NxEditor
+                    key={`editor-${id}`}
+                    initialContent={editorContent}
+                    onChange={handleContentChange}
+                    isCustomerBg={true}
+                    isAward={true}
+                  />
                 </div>
                 <Box sx={{ padding: "10px 14px", [theme.breakpoints.down("sm")]: { padding: "4px 14px" } }}>
                   <UploadImages
