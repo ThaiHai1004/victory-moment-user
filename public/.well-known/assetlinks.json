@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "com.quaviet.victorymoments",
+      "package_name": "com.quaviet.victorymomentsDev",
+      "sha256_cert_fingerprints": [
+        "24:14:E4:20:08:B5:5E:9A:FA:EC:EF:F7:75:A7:3F:BB:E8:8A:BB:4B:02:DA:2C:53:E5:D5:8E:C6:FE:90:3C:58"
+      ]
+    }
+  }
+]
