@@ -1,11 +1,63 @@
-import CircularProgress from '@mui/material/CircularProgress';
+import { Box, keyframes } from "@mui/material";
 
-type IProps = {
-  loading: boolean;
-};
+const rotateAnimation = keyframes`
+  to {
+    transform: rotate(360deg);
+  }
+`;
 
-const Loading = (props: IProps) => {
-  return props.loading ? <CircularProgress color="success" /> : <></>;
+const Loading = ({ size = 50 }) => {
+  const loaderSize = size / 10; // --s variable equivalent
+
+  return (
+    <Box
+      sx={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        width: "100%",
+        height: "100%",
+      }}
+    >
+      <Box
+        sx={{
+          width: `${size}px`,
+          height: `${size}px`,
+          display: "grid",
+          borderRadius: "50%",
+          WebkitMask: `radial-gradient(50% 50%, transparent calc(99% - ${loaderSize * 2}px), black calc(101% - ${
+            loaderSize * 2
+          }px))`,
+          mask: `radial-gradient(50% 50%, transparent calc(99% - ${loaderSize * 2}px), black calc(101% - ${
+            loaderSize * 2
+          }px))`,
+          animation: `${rotateAnimation} 4s linear infinite`,
+          "&::before": {
+            content: '""',
+            background: `conic-gradient(from 25deg, #f8a201 25%, #fa2402 0 50%, #fdb3b0 0 75%, #02dde1 0)`,
+            WebkitMask: [
+              `repeating-conic-gradient(transparent 0 25deg, black 23% 25%)`,
+              `radial-gradient(${loaderSize}px at ${loaderSize}px 50%, black 97%, transparent) left / calc(100% - ${
+                loaderSize * 2
+              }px) 100% repeat-x`,
+              `radial-gradient(${loaderSize}px at 50% ${loaderSize}px, black 97%, transparent) top / 100% calc(100% - ${
+                loaderSize * 2
+              }px) repeat-y`,
+            ].join(", "),
+            mask: [
+              `repeating-conic-gradient(transparent 0 25deg, black 23% 25%)`,
+              `radial-gradient(${loaderSize}px at ${loaderSize}px 50%, black 97%, transparent) left / calc(100% - ${
+                loaderSize * 2
+              }px) 100% repeat-x`,
+              `radial-gradient(${loaderSize}px at 50% ${loaderSize}px, black 97%, transparent) top / 100% calc(100% - ${
+                loaderSize * 2
+              }px) repeat-y`,
+            ].join(", "),
+          },
+        }}
+      />
+    </Box>
+  );
 };
 
 export default Loading;

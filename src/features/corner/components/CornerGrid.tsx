@@ -298,25 +298,6 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
         {data.map((item) => (
           <div key={item.id} onClick={() => handleDetail(item.id)} style={{ cursor: "pointer" }}>
             <Box sx={{ padding: "16px", backgroundColor: "#f1f4f7ff", borderRadius: "16px" }}>
-              {/* <Image
-                src={item.imageUrl || ""}
-                alt={item.id}
-                loading="lazy"
-                width={item.imageWidth as number}
-                height={item.imageHeight as number}
-                sizes="100vw"
-                style={{
-                  display: "block",
-                  // width: "100%", // vẫn cho auto scale theo cột
-                  height: "auto",
-                  // width: "100%",
-                  // height: "auto",
-                  // maxWidth: "100%",
-                  // maxHeight: "100%",
-                  objectFit: "cover",
-                  borderRadius: "8px",
-                }}
-              /> */}
               <div
                 style={{
                   position: "relative",

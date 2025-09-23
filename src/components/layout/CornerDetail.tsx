@@ -2,7 +2,6 @@
 
 import { GetAwardDetailQuery, ReferenceFile } from "@/data-access/generated/controller-types";
 import { useClaimAward } from "@/features/award/hooks/useClaimAward";
-import Banner from "@/features/post/components/Banner";
 import PostItem, { IDataPost } from "@/features/post/components/PostItem";
 import PostPreview from "@/features/post/components/PostPreview";
 import { useCreatePostMutation } from "@/features/post/hooks/model";
@@ -10,10 +9,12 @@ import { useGeneratedSignedUrlMutation } from "@/features/settings/hooks/model";
 import { withMutation } from "@/graphql/graphql-utils";
 import useError from "@/hooks/useError";
 import useUploadMultipleFiles from "@/hooks/useUploadFiles";
+import { RootState } from "@/store/store";
 import { ClaimStatus } from "@/types/models/claim";
 import { ROUTER_HOME, ROUTER_MY_CORNER } from "@/types/models/path";
-import { COLOR_BLACK, COLOR_ICON_LAYOUT, COLOR_PRIMARY, COLOR_WHITE } from "@/utils/theme";
-import { Close as CloseIcon, EmojiEvents as TrophyIcon } from "@mui/icons-material";
+import { capitalizeWords } from "@/utils/formatter";
+import { COLOR_BLACK, COLOR_PRIMARY, COLOR_WHITE } from "@/utils/theme";
+import { Close as CloseIcon } from "@mui/icons-material";
 import {
   alpha,
   Box,
@@ -33,15 +34,15 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import { toast } from "react-toastify";
-import UploadImages from "../common/UploadImages";
-import { capitalizeWords } from "@/utils/formatter";
-import AwardPendingDialog from "@/features/corner/components/AwardPendingDialog";
 import { useSelector } from "react-redux";
-import { RootState } from "@/store/store";
+import { toast } from "react-toastify";
+import Loading from "../common/Loading";
+import SkeletonNxEditor from "../common/SkeletonNxEditor";
+import UploadImages from "../common/UploadImages";
 
 const NxEditor = dynamic(() => import("../common/NxEditor"), {
   ssr: false,
+  loading: () => <SkeletonNxEditor></SkeletonNxEditor>,
 });
 
 // Define interface for rewardData prop
@@ -498,12 +499,9 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
                       // priority
                     />
                   ) : (
-                    <TrophyIcon
-                      sx={{
-                        fontSize: { xs: 100, sm: 120, md: 140 },
-                        color: "#ffd700",
-                      }}
-                    />
+                    <>
+                      <Loading></Loading>
+                    </>
                   )}
                 </TrophyImageBox>
               </GoldenRing>
