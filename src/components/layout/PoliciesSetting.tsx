@@ -2,11 +2,13 @@
 
 import { Policies } from "@apollo/client/cache";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import { Accordion, AccordionDetails, AccordionSummary, Box, Typography } from "@mui/material";
+import { Accordion, AccordionDetails, AccordionSummary, Box, IconButton, Typography } from "@mui/material";
 import Divider from "@mui/material/Divider";
 import { styled } from "@mui/material/styles";
 import { useLocale, useTranslations } from "next-intl";
 import { StyledTitle } from "./LanguageSetting";
+import ArrowBackIcon from "../icon/ArrowBackIcon";
+import { useRouter } from "next/navigation";
 
 const PoliciesSettingContainer = styled("div")(({ theme }) => ({
   position: "relative",
@@ -22,15 +24,31 @@ export default function PoliciesSetting() {
   const locale = useLocale();
   const policiesString = localStorage.getItem("configurations");
   const policies = policiesString ? JSON.parse(policiesString) : [];
-  console.log("policies", policies);
-
+  const router = useRouter();
   const policyKey = locale === "vi" ? "vi_term_and_policy" : "en_term_and_policy";
   const policyContent = policies.find((p: any) => p.key === policyKey)?.value;
 
   return (
     <Box sx={{ backgroundColor: "#fff", display: "flex", justifyContent: "center" }}>
       <PoliciesSettingContainer>
-        <StyledTitle variant="h5">{t("title")}</StyledTitle>
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            mb: 1,
+          }}
+        >
+          {/* Hiển thị nút back ở mobile */}
+          <Box sx={{ display: { xs: "block", sm: "none" }, mr: 1 }}>
+            <IconButton onClick={() => router.back()} sx={{ color: "#141718" }}>
+              <ArrowBackIcon sx={{ color: "#141718" }} width={24} height={24} />
+            </IconButton>
+          </Box>
+          <StyledTitle variant="h5" sx={{ flexGrow: 1 }}>
+            {t("title")}
+          </StyledTitle>
+          <Box sx={{ width: 40, height: 40 }}></Box>
+        </Box>
         <Divider sx={{ mt: 1, mb: 1 }} />
 
         <Box sx={{ mt: 3 }}>

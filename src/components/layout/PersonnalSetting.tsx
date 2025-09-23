@@ -126,7 +126,6 @@ export default function PersonalSetting() {
   const tConfirmLogout = useTranslations("common.confirm_logout");
   const t = useTranslations("common.bar");
   const profile = useSelector((state: RootState) => state.authUser.current);
-  console.log("profile in PersonalSetting", profile);
   
 
   const [avatarData, setAvatarData] = useState<IAvatarData>({
@@ -282,12 +281,12 @@ export default function PersonalSetting() {
   };
 
   const subItems = [
-    {
-      id: "personal",
-      label: t("personal"),
-      icon: <ProfileIcon></ProfileIcon>,
-      link: ROUTER_SETTING_PERSONAL,
-    },
+    // {
+    //   id: "personal",
+    //   label: t("personal"),
+    //   icon: <ProfileIcon></ProfileIcon>,
+    //   link: ROUTER_SETTING_PERSONAL,
+    // },
     {
       id: "language",
       label: t("language"),

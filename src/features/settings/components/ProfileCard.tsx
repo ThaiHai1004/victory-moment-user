@@ -1,10 +1,12 @@
 import EditImageIcon from "@/components/icon/EditImageIcon";
 import { IUserForm } from "@/types/models/user";
-import { LocalPhoneOutlined, MailOutline } from "@mui/icons-material";
+import { ArrowBack, LocalPhoneOutlined, MailOutline } from "@mui/icons-material";
 import EditIcon from "@mui/icons-material/Edit";
 import { Avatar, Box, IconButton, styled, Typography } from "@mui/material";
 import backgroundPersonal from "../../../../public/images/background-personal.jpg";
 import { useTranslations } from "next-intl";
+import ArrowBackIcon from "@/components/icon/ArrowBackIcon";
+import { useRouter } from "next/navigation";
 
 interface BackgroundContainerProps {
   src?: string;
@@ -79,14 +81,23 @@ const MobileHeader = styled("div")(({ theme }) => ({
 
 const ProfileCard = ({ onEdit, defaultValues, onEditImage, src }: ProfileCardProps) => {
   const t = useTranslations("common.bar");
+  const router = useRouter();
   return (
     <BackgroundContainer src={src}>
       <MobileHeader>
-        <Box sx={{ width: 40, height: 40 }}></Box>
+        <EditImgButton
+          onClick={() => router.push("/")}
+          sx={{ color: "white", width: 32, height: 32, backgroundColor: "#0000004D" }}
+        >
+          <ArrowBackIcon width={24} height={24} />
+        </EditImgButton>
         <Typography textAlign="center" color="white" fontWeight={600} fontSize={20} sx={{ flexGrow: 1 }}>
           {t("personal")}
         </Typography>
-        <EditImgButton onClick={onEditImage} sx={{ color: "white", width: 32, height: 32 ,  backgroundColor: "#0000004D"}}>
+        <EditImgButton
+          onClick={onEditImage}
+          sx={{ color: "white", width: 32, height: 32, backgroundColor: "#0000004D" }}
+        >
           <EditImageIcon />
         </EditImgButton>
       </MobileHeader>

@@ -5,7 +5,7 @@ import { useUpdateMeMutation } from "@/features/settings/hooks/model";
 import { withMutation } from "@/graphql/graphql-utils";
 import useError from "@/hooks/useError";
 import { RootState } from "@/store/store";
-import { Box, Typography } from "@mui/material";
+import { Box, IconButton, Typography } from "@mui/material";
 import Divider from "@mui/material/Divider";
 import { styled } from "@mui/material/styles";
 import Switch from "@mui/material/Switch";
@@ -14,6 +14,8 @@ import { useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import { StyledTitle } from "./LanguageSetting";
+import ArrowBackIcon from "../icon/ArrowBackIcon";
+import { useRouter } from "next/navigation";
 
 const NotificationSettingContainer = styled("div")(({ theme }) => ({
   position: "relative",
@@ -36,7 +38,7 @@ export default function NotificationSetting() {
   const t = useTranslations("NotificationSetting");
   const profile = useSelector((state: RootState) => state.authUser.current);
   const [loading, setLoading] = useState<boolean>(false);
-
+  const router = useRouter();
   const [updateMeMutation] = useUpdateMeMutation();
   const { getGraphQLErrorMessage } = useError();
 
@@ -68,22 +70,25 @@ export default function NotificationSetting() {
   return (
     <Box sx={{ backgroundColor: "#fff", display: "flex", justifyContent: "center" }}>
       <NotificationSettingContainer>
-        <StyledTitle
-          variant="h5"
-          // variant="h5"
-          // sx={{
-          //   fontWeight: 550,
-          //   mt: {
-          //     sm: 1,
-          //     lg: 2,
-          //   },
-          //   "@media (max-width:600px)": {
-          //     textAlign: "center",
-          //   },
-          // }}
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            mb: 1,
+          }}
         >
-          {t("title")}
-        </StyledTitle>
+          {/* Hiển thị nút back ở mobile */}
+          <Box sx={{ display: { xs: "block", sm: "none" }, mr: 1 }}>
+            <IconButton onClick={() => router.back()} sx={{ color: "#141718" }}>
+              <ArrowBackIcon sx={{ color: "#141718" }} width={24} height={24} />
+            </IconButton>
+          </Box>
+          <StyledTitle variant="h5" sx={{ flexGrow: 1 }}>
+            {t("title")}
+          </StyledTitle>
+          <Box sx={{ width: 40, height: 40 }}></Box>
+        </Box>
+
         <Divider sx={{ mt: 1, mb: 1 }} />
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
           <StyledDescTypography>{t("desc")}</StyledDescTypography>
