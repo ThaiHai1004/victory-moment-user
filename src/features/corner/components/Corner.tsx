@@ -1,21 +1,21 @@
 "use client";
 
+import Loading from "@/components/common/Loading";
+import { Awards } from "@/data-access/generated/controller-types";
+import { useGetInfoUserByPkQuery } from "@/features/auth/hooks/model";
+import useError from "@/hooks/useError";
+import { RootState } from "@/store/store";
 import { Box, Typography, useMediaQuery } from "@mui/material";
 import { styled, useTheme } from "@mui/material/styles";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
-import CupImage from "../../../../public/images/cup.png";
-import CornerGrid from "./CornerGrid";
-import { useGetPersonalAwardQuery } from "../hooks/model";
-import { useSelector } from "react-redux";
-import { RootState } from "@/store/store";
-import { Awards } from "@/data-access/generated/controller-types";
 import { useParams } from "next/navigation";
 import { useMemo } from "react";
-import useError from "@/hooks/useError";
+import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
-import { useGetInfoUserByPkQuery } from "@/features/auth/hooks/model";
-import CornerLoading from "./CornerLoading";
+import CupImage from "../../../../public/images/cup.png";
+import { useGetPersonalAwardQuery } from "../hooks/model";
+import CornerGrid from "./CornerGrid";
 
 const CornerContainer = styled("div")(({ theme }) => ({
   width: "55%",
@@ -89,7 +89,7 @@ export default function Corner() {
   return (
     <Box sx={{ backgroundColor: "#fff" }}>
       {loading ? (
-        <CornerLoading />
+        <Loading />
       ) : (
         <CornerContainer>
           <Box

@@ -22,6 +22,15 @@ import MyConnerIcon from "../icon/MyConnerIcon";
 import ScanQrIcon from "../icon/ScanQRIcon";
 import SettingIcon from "../icon/SettingIcon";
 
+interface MenuItem {
+  id: string;
+  icon: React.ReactNode;
+  label: string;
+  link: string;
+  subItems?: MenuItem[];
+  activeMatch?: RegExp; // optional để custom rule active
+}
+
 // Styled components
 const StyledDrawer = styled(Drawer)(({ theme }) => ({
   flexShrink: 0,
@@ -61,14 +70,6 @@ const FooterSidebar = styled("div")(({ theme }) => ({
   fontSize: "12px",
 }));
 
-interface MenuItem {
-  id: string;
-  icon: React.ReactElement;
-  label: string;
-  link: string;
-  subItems?: { id: string; label: string; content?: React.ReactNode; link: string }[];
-}
-
 interface SidebarProps {
   menuItems?: MenuItem[];
   onSelect?: (itemId: string, subItemId?: string) => void;
@@ -101,6 +102,7 @@ const Sidebar: React.FC<SidebarProps> = ({ onSelect, onToggle }) => {
         icon: <MyConnerIcon active={pathname === ROUTER_MY_CORNER}></MyConnerIcon>,
         label: t("my_corner"),
         link: ROUTER_MY_CORNER,
+        activeMatch: /^\/corner(\/(?!someone$)[^/]+)?$/,
       },
       {
         id: "settings",
@@ -118,6 +120,13 @@ const Sidebar: React.FC<SidebarProps> = ({ onSelect, onToggle }) => {
     [pathname],
   );
 
+  const isActive = (item: MenuItem, pathname: string) => {
+    if (item.activeMatch) {
+      return item.activeMatch.test(pathname);
+    }
+    return pathname === item.link || item.subItems?.some((sub) => sub.link === pathname);
+  };
+
   return (
     <ExpandedDrawer variant="permanent" open={open}>
       <Box
@@ -133,66 +142,70 @@ const Sidebar: React.FC<SidebarProps> = ({ onSelect, onToggle }) => {
         <Logo src="/images/victory_logo.svg" alt="logo" open={open} />
       </Box>
       <List sx={{ flexGrow: 1 }}>
-        {menuItems.map((item) => (
-          <React.Fragment key={item.id}>
-            <ListItem disablePadding>
-              <ListItemButton
-                selected={selectedItem === item.id}
-                onClick={() => {
-                  if (item.subItems?.length) {
-                    BProgress.start();
-                    router.push(item.subItems[0].link);
-                  } else {
-                    BProgress.start();
-                    router.push(item.link);
-                  }
-                }}
-                sx={{
-                  mb: 0.6,
-                  "&.Mui-selected": {
-                    backgroundColor: "rgba(255, 255, 255, 0.1)",
-                  },
-                  "&.Mui-selected:hover": {
-                    backgroundColor: "rgba(255, 255, 255, 0.2)",
-                  },
-                  justifyContent: open ? "flex-start" : "center",
-                  padding: open ? "8px 16px" : "8px 24px",
-                  "&:hover": {
-                    backgroundColor: COLOR_PRIMARY_BG,
-                    color: COLOR_PRIMARY,
-                    borderRight: "4px solid #BB2649",
-                    span: {
-                      fontWeight: "600",
-                    },
-                  },
-                  ...(pathname === item.link || item.subItems?.some((sub) => sub.link === pathname)
-                    ? {
-                        backgroundColor: COLOR_PRIMARY_BG,
-                        color: COLOR_PRIMARY,
-                        borderRight: "4px solid #BB2649",
-                        span: {
-                          fontWeight: "600",
-                        },
-                      }
-                    : {
-                        color: COLOR_BLACK,
-                      }),
-                }}
-              >
-                <ListItemIcon sx={{ minWidth: open ? 36 : 0, justifyContent: "center" }}>
-                  {React.cloneElement(item.icon)}
-                </ListItemIcon>
-                <ListItemText
+        {menuItems.map((item: any) => {
+          const active = isActive(item, pathname);
+
+          return (
+            <React.Fragment key={item.id}>
+              <ListItem disablePadding>
+                <ListItemButton
+                  selected={selectedItem === item.id}
+                  onClick={() => {
+                    if (item.subItems?.length) {
+                      BProgress.start();
+                      router.push(item.subItems[0].link);
+                    } else {
+                      BProgress.start();
+                      router.push(item.link);
+                    }
+                  }}
                   sx={{
-                    pl: 2,
+                    mb: 0.6,
+                    "&.Mui-selected": {
+                      backgroundColor: "rgba(255, 255, 255, 0.1)",
+                    },
+                    "&.Mui-selected:hover": {
+                      backgroundColor: "rgba(255, 255, 255, 0.2)",
+                    },
+                    justifyContent: open ? "flex-start" : "center",
+                    padding: open ? "8px 16px" : "8px 24px",
+                    "&:hover": {
+                      backgroundColor: COLOR_PRIMARY_BG,
+                      color: COLOR_PRIMARY,
+                      borderRight: "4px solid #BB2649",
+                      span: {
+                        fontWeight: "600",
+                      },
+                    },
+                    ...(active
+                      ? {
+                          backgroundColor: COLOR_PRIMARY_BG,
+                          color: COLOR_PRIMARY,
+                          borderRight: "4px solid #BB2649",
+                          span: {
+                            fontWeight: "600",
+                          },
+                        }
+                      : {
+                          color: COLOR_BLACK,
+                        }),
                   }}
                 >
-                  {item.label}
-                </ListItemText>
-              </ListItemButton>
-            </ListItem>
-          </React.Fragment>
-        ))}
+                  <ListItemIcon sx={{ minWidth: open ? 36 : 0, justifyContent: "center" }}>
+                    {React.cloneElement(item.icon)}
+                  </ListItemIcon>
+                  <ListItemText
+                    sx={{
+                      pl: 2,
+                    }}
+                  >
+                    {item.label}
+                  </ListItemText>
+                </ListItemButton>
+              </ListItem>
+            </React.Fragment>
+          );
+        })}
       </List>
       {<FooterSidebar>Victory Moments © {getYearCurrent()}</FooterSidebar>}
     </ExpandedDrawer>
