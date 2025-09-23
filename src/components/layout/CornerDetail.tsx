@@ -346,6 +346,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
   const [images, setImages] = useState<(File | string)[]>([]);
   const [isPreview, setIsPreview] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
+  const [imageLoaded, setImageLoaded] = useState<boolean>(false);
   const [isShowPendingDialog, setIsShowPendingDialog] = useState<boolean>(false);
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
@@ -466,6 +467,10 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
       });
   };
 
+  const handleImageLoad = () => {
+    setImageLoaded(true);
+  };
+
   return (
     <MainContainer>
       <CloseButton
@@ -489,22 +494,21 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
                 <TrophyContainer>
                   <GoldenRing elevation={0}>
                     <TrophyImageBox>
+                      {!imageLoaded && <Loading></Loading>}
                       {claimAwardData?.awards_by_pk?.imageUrl && (
-                        <>
-                          <ImageCup
-                            src={claimAwardData?.awards_by_pk?.imageUrl ?? "/images/cup.png"}
-                            alt="Trophy"
-                            loading="eager"
-                            priority={true}
-                            width={124}
-                            height={124}
-                            style={{
-                              objectFit: "contain",
-                            }}
-                            // onError={() => setImageError(true)}
-                            // priority
-                          />
-                        </>
+                        <Image
+                          src={claimAwardData?.awards_by_pk?.imageUrl ?? "/images/cup.png"}
+                          alt="Trophy"
+                          loading="eager"
+                          priority={true}
+                          width={124}
+                          height={124}
+                          style={{
+                            objectFit: "contain",
+                            display: imageLoaded ? "block" : "none",
+                          }}
+                          onLoadingComplete={handleImageLoad}
+                        />
                       )}
                     </TrophyImageBox>
                   </GoldenRing>

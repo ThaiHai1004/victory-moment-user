@@ -27,6 +27,7 @@ import { ReactNode, useEffect, useState } from "react";
 
 const LayoutContainer = styled("div")(() => ({
   display: "flex",
+  height: "100%",
 }));
 
 type LayoutContentProps = {
@@ -48,6 +49,7 @@ const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open, isSettin
   //   //       height: "100%",
   //   //     }),
   // },
+  height: "100%",
   ...(!open && {
     width: "calc(100wh - 240)",
     ...(isSetting
@@ -99,6 +101,7 @@ type WrapperProps = {
 
 const Wrapper = styled("div")<WrapperProps>(({ theme, notAllowPadding, notAllowMargin }) => ({
   fontFamily: "Inter !important",
+  height: "100%",
   [theme.breakpoints.down("sm")]: {
     ...(notAllowPadding ? {} : { paddingBottom: "80px" }),
     ...(notAllowMargin ? {} : { marginBottom: "100px" }),
@@ -222,6 +225,46 @@ export default function MainLayout({ children }: { children: ReactNode }) {
 
   return (
     <Wrapper notAllowPadding={pathname.includes("/award/")} notAllowMargin={pathname.includes("/corner/")}>
+      {/* <LayoutContainer>
+        <Box sx={{ display: "flex" }}>
+          <Sidebar open={open} onToggle={handleToggle} />
+          {shouldHideSidebar ? (
+            <PanelContainer>
+              <Panel
+                selectedItem={selectedItem}
+                setSelectedItem={setSelectedItem}
+                selectedSubItem={selectedSubItem}
+                setSelectedSubItem={setSelectedSubItem}
+                menuItems={subMenuItems}
+                onToggle={handleChangeOpen}
+              />
+            </PanelContainer>
+          ) : (
+            <></>
+          )}
+        </Box>
+        <MainContent sidebarOpen={sidebarOpen} open={open} selectedItem={selectedItem}>
+          {!shouldHideHeader && (
+            <Box
+              sx={{
+                display: {
+                  xs: isSettingsPageOnMobile ? "none" : "block",
+                  sm: "block",
+                },
+              }}
+            >
+              <Header />
+            </Box>
+          )}
+          <LayoutContent open={open} isSetting={shouldHideSidebar} isHeader={!shouldHideHeader}>
+            {children}
+          </LayoutContent>
+        </MainContent>
+      </LayoutContainer> */}
+      <ButtonScan variant="contained" onClick={redirectScan}>
+        <Image src="/icons/scan.svg" alt="AI Chatbot" width={28} height={28} />
+      </ButtonScan>
+      <BottomBar />
       <LayoutContainer>
         <Box sx={{ display: "flex" }}>
           <Sidebar open={open} onToggle={handleToggle} />
@@ -258,10 +301,6 @@ export default function MainLayout({ children }: { children: ReactNode }) {
           </LayoutContent>
         </MainContent>
       </LayoutContainer>
-      <ButtonScan variant="contained" onClick={redirectScan}>
-        <Image src="/icons/scan.svg" alt="AI Chatbot" width={28} height={28} />
-      </ButtonScan>
-      <BottomBar />
     </Wrapper>
   );
 }
