@@ -1,0 +1,21 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "34UH8L35TS.com.quaviet.victorymomentsDev",
+        "paths": [
+          "/post/*",
+          "/profile/*",
+          "/c/*",
+          "/corner/*"
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": [
+      "34UH8L35TS.com.quaviet.victorymomentsDev"
+    ]
+  }
+}
