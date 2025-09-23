@@ -1,6 +1,7 @@
 "use client";
 
 import { setProfileCookieOnServer } from "@/app/actions";
+import authSlice from "@/features/auth/authSlice";
 import ProfileCard from "@/features/settings/components/ProfileCard";
 import UserForm from "@/features/settings/components/UserForm";
 import WallpaperEditor from "@/features/settings/components/WallpaperEditor";
@@ -10,6 +11,7 @@ import { withMutation } from "@/graphql/graphql-utils";
 import useError from "@/hooks/useError";
 import useUploadFile from "@/hooks/useUploadFile";
 import { RootState } from "@/store/store";
+import { AuthUser } from "@/store/types";
 import {
   ROUTER_SETTING_LANGUAGE,
   ROUTER_SETTING_NOTIFICATION,
@@ -22,7 +24,6 @@ import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
 import {
   Avatar,
   Box,
-  CircularProgress,
   Dialog,
   DialogContent,
   DialogTitle,
@@ -31,22 +32,19 @@ import {
   ListItem,
   ListItemIcon,
   ListItemText,
-  Slider,
   Typography,
 } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { omit } from "radash";
-import React, { useEffect, useMemo, useState } from "react";
-import { ChangeEvent } from "react";
+import React, { useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import avatarDefault from "../../../public/images/avatar-default.svg";
 import backgroundPersonal from "../../../public/images/background-personal.jpg";
 import NxDialog from "../common/NxDialog";
 import EditImageIcon from "../icon/EditImageIcon";
-import GalleryRoundIcon from "../icon/GalleryRoundIcon";
 import LogoutIcon from "../icon/LogoutIcon";
 import NotificationIcon from "../icon/NotificationIcon";
 import PolicyIcon from "../icon/PolicyIcon";
@@ -67,9 +65,6 @@ interface DataSend {
   wallpaperUrl?: string;
   avatarUrl?: string;
 }
-import Cropper from "react-easy-crop";
-import authSlice from "@/features/auth/authSlice";
-import { AuthUser } from "@/store/types";
 
 const PersonalSettingContainer = styled("div")(({ theme }) => ({
   position: "relative",
@@ -125,7 +120,7 @@ const ProfileAvatar = styled(Avatar)(({ theme }) => ({
 export default function PersonalSetting() {
   const tConfirmLogout = useTranslations("common.confirm_logout");
   const t = useTranslations("common.bar");
-  const profile = useSelector((state: RootState) => state.authUser.current);
+  const profile = useSelector((state: RootState) => state.authUser.current);  
 
   const [avatarData, setAvatarData] = useState<IAvatarData>({
     file: null,

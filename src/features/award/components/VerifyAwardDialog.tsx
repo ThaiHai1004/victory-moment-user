@@ -10,23 +10,25 @@ import * as Yup from "yup";
 import NxModal from "@/components/common/NxModal";
 import { useTranslations } from "next-intl";
 import { COLOR_PRIMARY } from "@/utils/theme";
+import { AuthUser } from "@/store/types";
 
 interface VerifyAwardProps {
+  profile: AuthUser | null;
   open: boolean;
   onClose: () => void;
   onConfirm?: (data: { firstName: string; lastName: string; phone: string; photos: File[] }) => void;
 }
 
-export default function VerifyAwardDialog({ open, onClose, onConfirm }: VerifyAwardProps) {
+export default function VerifyAwardDialog({ open, onClose, onConfirm, profile }: VerifyAwardProps) {
   const t = useTranslations("PersonalSetting");
   const [photos, setPhotos] = useState<File[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const formik = useFormik({
     initialValues: {
-      firstName: "",
-      lastName: "",
-      phone: "",
+      firstName: profile?.firstName || "",
+      lastName: profile?.lastName || "",
+      phone: profile?.phoneNumber || "",
     },
     validationSchema: Yup.object({
       firstName: Yup.string().required("First name is required"),
@@ -67,7 +69,7 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm }: VerifyAw
       confirmText="Confirm"
       cancelText="Skip"
       titleSx={{ fontWeight: "600", fontSize: 20, lineHeight: "28px", textAlign: "center" }}
-      sx={{ "& .MuiPaper-root": { maxWidth: "400px !important" }}}
+      sx={{ "& .MuiPaper-root": { maxWidth: "400px !important" } }}
       childrenAction={
         <DialogActions sx={{ px: 3, py: 2 }}>
           <Button

@@ -87,7 +87,7 @@ export default function Corner() {
   }
 
   return (
-    <Box sx={{ backgroundColor: "#fff" }}>
+    <Box sx={{ backgroundColor: "#fff", height: "100%" }}>
       {loading ? (
         <Loading />
       ) : (

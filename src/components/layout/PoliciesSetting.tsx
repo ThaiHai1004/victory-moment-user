@@ -22,7 +22,6 @@ export default function PoliciesSetting() {
   const locale = useLocale();
   const policiesString = localStorage.getItem("configurations");
   const policies = policiesString ? JSON.parse(policiesString) : [];
-  console.log("policies", policies);
 
   const policyKey = locale === "vi" ? "vi_term_and_policy" : "en_term_and_policy";
   const policyContent = policies.find((p: any) => p.key === policyKey)?.value;
