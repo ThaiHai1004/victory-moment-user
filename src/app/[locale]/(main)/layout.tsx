@@ -86,16 +86,19 @@ interface MainContentProps {
   sidebarOpen: boolean;
   open: boolean;
   selectedItem?: string;
+  shouldHideHeader?: boolean;
 }
 
-const MainContent = styled("main")<MainContentProps>(({ theme, sidebarOpen, open, selectedItem }) => ({
+const MainContent = styled("main")<MainContentProps>(({ theme, sidebarOpen, open, selectedItem, shouldHideHeader }) => ({
   flexGrow: 1,
+  paddingTop: shouldHideHeader ? 0 : "65px",
   transition: theme.transitions.create("margin", {
     easing: theme.transitions.easing.sharp,
     duration: theme.transitions.duration.leavingScreen,
   }),
   [theme.breakpoints.down("sm")]: {
     marginLeft: 0,
+    paddingTop: shouldHideHeader ? 0 : "55px",
   },
 }));
 
@@ -289,7 +292,9 @@ export default function MainLayout({ children }: { children: ReactNode }) {
             <></>
           )}
         </Box>
-        <MainContent sidebarOpen={sidebarOpen} open={open} selectedItem={selectedItem}>
+        <MainContent sidebarOpen={sidebarOpen} open={open} selectedItem={selectedItem} shouldHideHeader={shouldHideHeader}>
+          {/* {!shouldHideHeader && <Header />} */}
+          {/* <Header /> */}
           {!shouldHideHeader && (
             <Box
               sx={{

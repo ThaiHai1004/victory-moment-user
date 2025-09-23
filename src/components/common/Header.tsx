@@ -31,7 +31,13 @@ const AppBarHeader = styled(AppBar)(({ theme }) => ({
   borderBottom: "1px solid #EBEDF0",
   [theme.breakpoints.down("sm")]: {
     // display: "none",
+     borderBottom: "none",
   },
+  position: "fixed",
+  top: 0,
+  left: 0,
+  right: 0,
+  zIndex: theme.zIndex.appBar,
 }));
 
 const StyledToolbar = styled(Toolbar)(({ theme }) => ({

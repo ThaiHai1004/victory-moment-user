@@ -275,12 +275,12 @@ export default function PersonalSetting() {
   };
 
   const subItems = [
-    {
-      id: "personal",
-      label: t("personal"),
-      icon: <ProfileIcon></ProfileIcon>,
-      link: ROUTER_SETTING_PERSONAL,
-    },
+    // {
+    //   id: "personal",
+    //   label: t("personal"),
+    //   icon: <ProfileIcon></ProfileIcon>,
+    //   link: ROUTER_SETTING_PERSONAL,
+    // },
     {
       id: "language",
       label: t("language"),
