@@ -3,6 +3,7 @@
 import NxModal from "@/components/common/NxModal";
 import { ROUTER_HOME } from "@/types/models/path";
 import { COLOR_BLACK, COLOR_PRIMARY } from "@/utils/theme";
+import { BProgress } from "@bprogress/core";
 import { Box, Button, DialogActions, Typography } from "@mui/material";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
@@ -15,9 +16,13 @@ interface ProcessAwardProps {
 export default function AwardPendingDialog({ open, onClose }: ProcessAwardProps) {
   const t = useTranslations("common");
   const router = useRouter();
-
+  const routerPush = () => {
+    BProgress.start();
+    router.push(ROUTER_HOME);
+  }
   const handleClose = () => {
-    typeof onClose === "function" ? onClose() : router.push(ROUTER_HOME);
+    
+    typeof onClose === "function" ? onClose() :  routerPush();
   };
 
   return (

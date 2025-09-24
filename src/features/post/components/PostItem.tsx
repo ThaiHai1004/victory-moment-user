@@ -1,10 +1,14 @@
 "use client";
 
+import NxDialog from "@/components/common/NxDialog";
 import NxShare from "@/components/common/NxShare";
+import NoteIcon from "@/components/icon/NoteIcon";
+import { useGuestDialog } from "@/hooks/useGuestDialog";
 import { ROUTER_MY_CORNER, ROUTER_SOMEONE_CORNER } from "@/types/models/path";
 import { textSliceLimit, timeAgo } from "@/utils/formatter";
 import theme, { COLOR_BLACK } from "@/utils/theme";
-import { Box } from "@mui/material";
+import { BProgress } from "@bprogress/core";
+import { Box, Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import Image, { ImageProps } from "next/image";
@@ -150,12 +154,13 @@ export default function PostItem({
   idAuth,
 }: IProps) {
   const t = useTranslations("common");
+  const tGuestLogin = useTranslations("common.popup_login_guest");
   const imgRef = useRef<HTMLImageElement | null>(null);
   const [show, setShow] = useState<boolean>(false);
   const [loaded, setLoaded] = useState(!data.thumbnail);
   const router = useRouter();
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
-
+  const { requireLogin, GuestDialogProps, profile: guestProfile } = useGuestDialog();
   useEffect(() => {
     if (imgRef.current?.complete) {
       setLoaded(true);
@@ -166,8 +171,10 @@ export default function PostItem({
     if (!isRedirect) return;
 
     if (idAuth === data.userId) {
+      BProgress.start();
       router.push(ROUTER_MY_CORNER);
     } else {
+      BProgress.start();
       router.push(`${ROUTER_SOMEONE_CORNER}/${data.userId}`);
     }
   };
@@ -191,7 +198,7 @@ export default function PostItem({
         </Box>
         {!hideShare && (
           <img
-            onClick={() => setIsShareModalOpen(true)}
+            onClick={() => requireLogin(() => setIsShareModalOpen(true))}
             src="/icons/share.svg"
             alt="share-icon"
             style={{ height: "22px", width: "22px", cursor: "pointer", marginRight: "3px" }}
@@ -317,6 +324,15 @@ export default function PostItem({
           thumbnail={data.thumbnail || data?.award?.imageUrl || ""}
         />
       )}
+      <NxDialog
+        {...GuestDialogProps}
+        icon={<NoteIcon active={false} width={50} height={50} />}
+        title={tGuestLogin("title")}
+        confirmText={tGuestLogin("confirmText")}
+        closeText={tGuestLogin("closeText")}
+      >
+        <Typography>{tGuestLogin("description")}</Typography>
+      </NxDialog>
     </PostContainer>
   );
 }

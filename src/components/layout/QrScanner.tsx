@@ -5,6 +5,7 @@ import { withLazyQuery } from "@/graphql/graphql-utils";
 import useError from "@/hooks/useError";
 import { ClaimStatus } from "@/types/models/claim";
 import { ROUTER_HOME } from "@/types/models/path";
+import { BProgress } from "@bprogress/core";
 import { ChevronLeft } from "@mui/icons-material";
 import { Box, IconButton, Typography, useMediaQuery, useTheme } from "@mui/material";
 import { BrowserQRCodeReader } from "@zxing/browser";
@@ -169,6 +170,7 @@ export default function QrScanner() {
                   },
                 })
                   .then((result) => {
+                    BProgress.start();
                     router.push(`/award/${id}`);
                     // if (result.awards_by_pk?.claimStatusId === ClaimStatus.Unclaimed) {
                     //   router.push(`/award/${id}`);
@@ -237,6 +239,7 @@ export default function QrScanner() {
           <IconButton
             sx={{ position: "absolute", top: "10%" }}
             onClick={() => {
+              BProgress.start();
               router.push(ROUTER_HOME);
             }}
           >

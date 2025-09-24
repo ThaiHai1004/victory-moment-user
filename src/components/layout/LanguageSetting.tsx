@@ -7,13 +7,14 @@ import { withMutation } from "@/graphql/graphql-utils";
 import useError from "@/hooks/useError";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { RootState } from "@/store/store";
-import { Box, Typography } from "@mui/material";
+import { Box, IconButton, Typography } from "@mui/material";
 import Divider from "@mui/material/Divider";
 import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
+import ArrowBackIcon from "../icon/ArrowBackIcon";
 
 const PersonalSettingContainer = styled("div")(({ theme }) => ({
   color: "#141718",
@@ -28,7 +29,7 @@ const PersonalSettingContainer = styled("div")(({ theme }) => ({
 export const StyledTitle = styled(Typography)(({ theme }) => ({
   fontWeight: 600,
   lineHeight: "32px",
-  marginTop: theme.breakpoints.up("lg") ? 16 : 8,
+  // marginTop: theme.breakpoints.up("lg") ? 16 : 8,
   [theme.breakpoints.down("sm")]: {
     fontSize: "20px",
     textAlign: "center",
@@ -86,7 +87,24 @@ export default function LanguageSetting() {
   return (
     <Box sx={{ backgroundColor: "#fff", display: "flex", justifyContent: "center" }}>
       <PersonalSettingContainer>
-        <StyledTitle variant="h5">{t("title")}</StyledTitle>
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            mb: 1,
+          }}
+        >
+          {/* Hiển thị nút back ở mobile */}
+          <Box sx={{ display: { xs: "block", sm: "none" }, mr: 1 }}>
+            <IconButton onClick={() => router.back()} sx={{ color: "#141718" }}>
+              <ArrowBackIcon sx={{ color: "#141718" }} width={24} height={24}/>
+            </IconButton>
+          </Box>
+          <StyledTitle variant="h5" sx={{ flexGrow: 1 }}>
+            {t("title")}
+          </StyledTitle>
+          <Box sx={{ width: 40, height: 40 }}></Box>
+        </Box>
         <Divider sx={{ mt: 1, mb: 1, color: "#E0E2E5" }} />
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
           <StyledDesc variant="body1">{t("desc")}</StyledDesc>

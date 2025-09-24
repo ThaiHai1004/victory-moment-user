@@ -161,7 +161,10 @@ export default function Login() {
             minHeight: "32px",
             fontSize: "14px",
           }}
-          onClick={() => router.push("/")}
+          onClick={() => {
+            BProgress.start();
+            router.push("/");
+          }}
         >
           Skip
         </NxButton>

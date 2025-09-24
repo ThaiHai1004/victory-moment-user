@@ -204,7 +204,7 @@ const Header: FC = () => {
     <AppBarHeader position="static" elevation={0}>
       <StyledToolbar>
         <MobileBox>
-          <IconButton color="inherit" onClick={handleMobileAvatarClick}>
+          <IconButton color="inherit" onClick={() => requireLogin(() => handleMobileAvatarClick())}>
             <Avatar
               src={profile?.avatarUrl ?? "images/avatar-default.svg"}
               sx={{

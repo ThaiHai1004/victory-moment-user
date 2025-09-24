@@ -25,6 +25,7 @@ import { useRouter } from "next/navigation";
 import * as React from "react";
 import { useEffect, useState } from "react";
 import SearchEditIcon from "../icon/SearchEditIcon";
+import { BProgress } from "@bprogress/core";
 
 const SEARCH_WIDTH = "496px";
 const LOCAL_STORAGE_KEY = "searchHistory";
@@ -401,6 +402,7 @@ export default function SearchAppBar({
                       <ListItem
                         sx={{ cursor: "pointer", py: 1.5, "&:hover": { bgcolor: "rgba(0, 0, 0, 0.04)" } }}
                         onClick={() => {
+                          BProgress.start();
                           router.push(`/corner/${result.id}`);
                           handleSearchSubmit();
                           handleCloseFullScreen();
@@ -563,6 +565,7 @@ export default function SearchAppBar({
                     <ListItem
                       sx={{ cursor: "pointer", padding: "10px 24px", "&:hover": { bgcolor: "rgba(0, 0, 0, 0.04)" } }}
                       onClick={() => {
+                        BProgress.start();
                         router.push(`/corner/${result.id}`);
                         handleSearchSubmit();
                         setShowResults(false);

@@ -4,6 +4,7 @@ import { refreshTokenAction } from "@/app/actions";
 import { GetPostPaginationQueryVariables, Posts } from "@/data-access/generated/controller-types";
 import HomeLayout from "@/features/post/components/HomeLayout";
 import { getPostPagination } from "@/utils/publicApi";
+import { BProgress } from "@bprogress/core";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -39,6 +40,7 @@ export default function ClientRefreshHomeWrapper({ refreshToken, createVariables
       } catch (err) {
         console.error("Error in refresh and fetch:", err);
         setError(err instanceof Error ? err.message : "An error occurred");
+        BProgress.start();
         router.push("/login");
       } finally {
         setLoading(false);
