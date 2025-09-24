@@ -11,7 +11,8 @@ import NotificationIcon from "@/components/icon/NotificationIcon";
 import PolicyIcon from "@/components/icon/PolicyIcon";
 import ProfileIcon from "@/components/icon/ProfileIcon";
 import TranslateIcon from "@/components/icon/TranslateIcon";
-import { getAccessToken, setAccessToken } from "@/graphql/jwt/storage";
+import { useGetConfigurationQuery } from "@/features/settings/hooks/model";
+import { AppAccessToken, getAccessToken, setAccessToken } from "@/graphql/jwt/storage";
 import { useGuestDialog } from "@/hooks/useGuestDialog";
 import {
   ROUTER_SCAN,
@@ -163,16 +164,17 @@ export default function MainLayout({ children }: { children: ReactNode }) {
 
   const getCookieOnServer = async () => {
     const cookie = await getTokenCookieOnServer();
-    if (cookie?.access_token) {
+    const localToken = localStorage.getItem(AppAccessToken);
+    if (cookie?.access_token && !localToken) {
       setAccessToken(cookie);
     }
   };
-  // const config = useGetConfigurationQuery({ skip: !tokenData?.access_token });
-  // useEffect(() => {
-  //   if (config.data?.configurations) {
-  //     localStorage.setItem("configurations", JSON.stringify(config.data.configurations));
-  //   }
-  // }, [config.data?.configurations]);
+  const config = useGetConfigurationQuery({ skip: !tokenData?.access_token });
+  useEffect(() => {
+    if (config.data?.configurations) {
+      localStorage.setItem("configurations", JSON.stringify(config.data.configurations));
+    }
+  }, [config.data?.configurations]);
 
   useEffect(() => {
     getCookieOnServer();
