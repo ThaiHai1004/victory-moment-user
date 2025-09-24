@@ -6,7 +6,7 @@ export const metadata = {
   openGraph: {
     title: "Victory Moment",
     description: "Victory moments - Chia sẻ khoảnh khắc chiến thắng",
-    url: "https://victory-moments-dev.web.app/",
+    url: "https://dev.victorymoments.com/",
     siteName: "Victory Moment",
     images: [
       {
