@@ -1,22 +1,22 @@
 "use client";
 
+import NxShare from "@/components/common/NxShare";
+import { ROUTER_MY_CORNER, ROUTER_SOMEONE_CORNER } from "@/types/models/path";
 import { textSliceLimit, timeAgo } from "@/utils/formatter";
-import { Box, Skeleton } from "@mui/material";
+import theme, { COLOR_BLACK } from "@/utils/theme";
+import { Box } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
-import Image from "next/image";
+import Image, { ImageProps } from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
+import { Navigation, Pagination } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
 import avatarDefault from "../../../../public/images/avatar-default.svg";
 import postDefault from "../../../../public/images/post-default.png";
-import { ROUTER_MY_CORNER, ROUTER_SOMEONE_CORNER } from "@/types/models/path";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination, Navigation } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/pagination";
-import "swiper/css/navigation";
-import theme, { COLOR_BLACK } from "@/utils/theme";
-import NxShare from "@/components/common/NxShare";
 
 export type IDataPost = {
   id: string;
@@ -105,8 +105,14 @@ const PostBody = styled("div")(({ theme }) => ({
     marginLeft: "4px",
   },
 }));
-const PostImage = styled("img")<{ isPreview?: boolean }>(({ theme, isPreview }) => ({
-  width: "100%",
+
+type PostImageProps = ImageProps & { isPreview?: boolean };
+
+const PostImage = styled(Image, {
+  shouldForwardProp: (prop) => prop !== "isPreview",
+})<PostImageProps>(({ theme, isPreview }) => ({
+  width: "100% !important",
+  height: "auto !important",
   maxHeight: isPreview ? "327px" : "468px",
   borderRadius: "16px",
   border: "1px solid #F4F5F6",
@@ -174,6 +180,7 @@ export default function PostItem({
             src={data.avatarUrl || avatarDefault.src}
             width={48}
             height={48}
+            loading="lazy"
             alt="user-avatar"
             style={{ borderRadius: "50%" }}
           />
@@ -192,24 +199,22 @@ export default function PostItem({
         )}
       </PostHeader>
       <PostBody>
-        {!loaded && (
+        {/* {!loaded && (
           <Skeleton
             variant="rectangular"
             sx={{ width: "100%", height: "150px", borderRadius: "12px", marginTop: "-5px" }}
           />
-        )}
+        )} */}
         {data.thumbnail && (
           <PostImage
             ref={imgRef}
             src={data.thumbnail || postDefault.src}
             alt="post-img"
             isPreview={isPreview}
-            onLoad={() => {
-              setLoaded(true);
-            }}
-            onError={() => {
-              setLoaded(true);
-            }}
+            width={800}
+            height={600}
+            onLoad={() => setLoaded(true)}
+            onError={() => setLoaded(true)}
             style={{
               display: data.images && data.images.length !== 1 && data.images.length !== 0 ? "none" : "block",
             }}

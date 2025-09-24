@@ -1,4 +1,4 @@
-import { Box, keyframes } from "@mui/material";
+import { Box, keyframes, useMediaQuery, useTheme } from "@mui/material";
 import Lottie from "lottie-react";
 import tropy from "./trophy.json";
 
@@ -10,7 +10,8 @@ const rotateAnimation = keyframes`
 
 const Loading = ({ size = 50 }) => {
   const loaderSize = size / 10; // --s variable equivalent
-
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   return (
     // <Box
     //   sx={{
@@ -70,7 +71,13 @@ const Loading = ({ size = 50 }) => {
     >
       <Lottie
         animationData={tropy}
-        style={{ width: 150, height: 150, display: "flex", justifyContent: "center", alignItems: "center" }}
+        style={{
+          width: isMobile ? 80 : 140,
+          height: isMobile ? 80 : 140,
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+        }}
       />
     </Box>
   );

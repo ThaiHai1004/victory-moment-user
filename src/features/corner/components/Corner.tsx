@@ -112,11 +112,11 @@ export default function Corner() {
                 lineHeight: 1,
                 fontSize: "40px",
                 "@media (max-width:390px)": {
-                  fontSize: "36px",
+                  fontSize: "24px",
                   lineHeight: "44px",
                 },
                 "@media (max-width:600px)": {
-                  fontSize: "36px",
+                  fontSize: "24px",
                   lineHeight: "44px",
                 },
                 mr: 3,
