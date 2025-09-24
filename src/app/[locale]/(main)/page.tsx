@@ -10,7 +10,7 @@ export const metadata = {
     siteName: "Victory Moment",
     images: [
       {
-        url: "https://cdn-media.sforum.vn/storage/app/media/1image/fIfa-club-world-cup-2025-thumbnail.jpg",
+        url: "https://firebasestorage.googleapis.com/v0/b/victory-moments-dev.firebasestorage.app/o/logo%2FLogo%20with%20text.png?alt=media&token=283d2914-c595-488b-8680-8ba854325e62",
         width: 1200,
         height: 630,
         alt: "Victory Moment Preview",
