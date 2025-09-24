@@ -30,18 +30,17 @@ export default async function middleware(request: NextRequest) {
   const user = JSON.parse(request.cookies.get(CookiesKey.AuthUser)?.value || "{}");
   const isAuthenticated = Boolean(user?.id);
 
-  if (isAuthenticated && isNewUser && pathname !== "/create-new-user" && authMethod != "local") {
-    return NextResponse.redirect(new URL(`/create-new-user`, request.url));
-  }
+  // if (isAuthenticated && isNewUser && pathname !== "/create-new-user" && authMethod != "local") {
+  //   return NextResponse.redirect(new URL(`/create-new-user`, request.url));
+  // }
 
-  const isPublicRoute =
-    PUBLIC_ROUTES.includes(pathname) || PUBLIC_START_ROUTES.some((route) => pathname.startsWith(route));
+  const isPublicRoute = PUBLIC_ROUTES.some((route) => pathname.startsWith(route));
   const language = user?.settings?.language;
 
-  if (isAuthenticated && !isNewUser && pathname === "/create-new-user") {
-    return NextResponse.redirect(new URL(`/${language || "vi"}`, request.url));
-  }
-  
+  // if (isAuthenticated && !isNewUser && pathname === "/create-new-user") {
+  //   return NextResponse.redirect(new URL(`/${language || "vi"}`, request.url));
+  // }
+
   if (isAuthenticated && (pathname === `${language}/login` || pathname === "/login")) {
     return NextResponse.redirect(new URL(`/${language}`, request.url));
   }

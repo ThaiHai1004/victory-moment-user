@@ -88,8 +88,22 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
     }
   };
   useEffect(() => {
-    localStorage.removeItem(AppAccessToken);
+    // localStorage.removeItem(AppAccessToken);
     getCookieOnServer();
+  }, []);
+
+  useEffect(() => {
+    const handleUnload = () => {
+      localStorage.removeItem(AppAccessToken);
+    };
+
+    window.addEventListener("pagehide", handleUnload);
+    window.addEventListener("beforeunload", handleUnload);
+
+    return () => {
+      window.removeEventListener("pagehide", handleUnload);
+      window.removeEventListener("beforeunload", handleUnload);
+    };
   }, []);
 
   const isSocialLogin = accessToken?.authMethod !== "local";
@@ -147,7 +161,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
             }
           }
 
-          localStorage.removeItem(DATA_TOKEN);
+          // localStorage.removeItem(DATA_TOKEN);
 
           setTimeout(() => {
             BProgress.start();
