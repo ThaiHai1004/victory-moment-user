@@ -8,27 +8,22 @@ import Image from "next/image";
 import { useRef } from "react";
 
 const MaterialUISwitch = styled(Switch)(({ theme }) => ({
-  width: 102,
-  height: 38,
-  padding: 0,
+  width: 62,
+  height: 34,
+  padding: 7,
   "& .MuiSwitch-switchBase": {
-    margin: 2,
+    margin: 1,
     padding: 0,
     transform: "translateX(6px)",
     "&.Mui-checked": {
-      transform: "translateX(38px)",
-      "& .MuiSwitch-thumb": {
-        "&::before": {
-          backgroundImage: `url('/images/vn-flag.svg')`,
-        },
-        "&::after": {
-          content: '"VI"',
-          fontSize: "12px",
-        },
+      color: "#fff",
+      transform: "translateX(22px)",
+      "& .MuiSwitch-thumb:before": {
+        backgroundImage: `url('/images/vn-flag.svg')`,
       },
       "& + .MuiSwitch-track": {
         opacity: 1,
-        backgroundColor: "#E0E2E5",
+        backgroundColor: "#e0e2e5",
         ...theme.applyStyles("dark", {
           backgroundColor: "#8796A5",
         }),
@@ -36,47 +31,32 @@ const MaterialUISwitch = styled(Switch)(({ theme }) => ({
     },
   },
   "& .MuiSwitch-thumb": {
-    width: 55,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: theme.palette.background.paper,
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: "4px",
-    fontSize: "10px",
-    fontWeight: "bold",
-    color: theme.palette.text.primary,
+    backgroundColor: "#fff",
+    width: 32,
+    height: 32,
+    borderRadius: "50%",
     position: "relative",
     "&::before": {
       content: "''",
-      display: "block",
-      width: "14px",
-      height: "14px",
+      position: "absolute",
+      width: "20px",
+      height: "20px",
+      left: "50%",
+      top: "50%",
+      transform: "translate(-50%, -50%)",
       backgroundRepeat: "no-repeat",
       backgroundPosition: "center",
       backgroundSize: "contain",
       backgroundImage: `url('/images/en-flag.svg')`,
     },
-    "&::after": {
-      content: '"EN"',
-      display: "block",
-      fontSize: "12px",
-    },
     ...theme.applyStyles("dark", {
-      backgroundColor: "#003892",
+      backgroundColor: "#e0e2e5",
     }),
   },
   "& .MuiSwitch-track": {
-    position: "absolute",
-    top: 0,
-    bottom: 0,
-    height: "84%",
-    width: "100%",
-    margin: 0,
     opacity: 1,
-    backgroundColor: "#E0E2E5",
-    borderRadius: 20,
+    backgroundColor: "#e0e2e5",
+    borderRadius: 20 / 2,
     ...theme.applyStyles("dark", {
       backgroundColor: "#8796A5",
     }),
