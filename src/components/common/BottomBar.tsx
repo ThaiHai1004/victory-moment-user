@@ -95,7 +95,7 @@ const TextQcCode = styled("span")(({}) => ({
   left: "50%",
   transform: "translateX(-50%)",
   top: "66px",
-  borderRadius: "10px",
+  borderRadius: "99px",
   fontSize: "12px",
   fontWeight: 400,
 }));

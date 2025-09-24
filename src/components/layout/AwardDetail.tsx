@@ -730,7 +730,7 @@ export default function AwardDetail({
                     <StatusMultipleBox key={`claim_${index}`}>
                       <img
                         src={`${
-                          Boolean(item?.receiver?.avatarUrl) ? item?.receiver?.avatarUrl : "/images/avatar-default.png"
+                          Boolean(item?.receiver?.avatarUrl) ? item?.receiver?.avatarUrl : "/images/avatar-default.svg"
                         }`}
                         width={24}
                         height={24}

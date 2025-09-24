@@ -505,6 +505,11 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
             router.push(ROUTER_HOME);
           } else {
             BProgress.start();
+            if (userId) {
+              router.push(ROUTER_HOME);
+
+              return;
+            }
             router.push(ROUTER_MY_CORNER);
           }
         }}
@@ -550,11 +555,12 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
 
                 <StatusBox>
                   <Image
-                    src={`${
-                      Boolean(claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.avatarUrl)
-                        ? claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.avatarUrl
-                        : "/images/avatar-default.png"
-                    }`}
+                    // src={`${
+                    //   Boolean(claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.avatarUrl)
+                    //     ? claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.avatarUrl
+                    //     : "/images/avatar-default.svg"
+                    // }`}
+                    src="/images/avatar-default.svg"
                     loading="lazy"
                     width={24}
                     height={24}
