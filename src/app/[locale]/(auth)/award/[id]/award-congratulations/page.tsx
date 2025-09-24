@@ -489,6 +489,7 @@ export default function CongratulationsPage() {
                       width={200}
                       height={200}
                       priority
+                      onClick={handleOpenImage}
                     />
                   ) : (
                     <ImageCup

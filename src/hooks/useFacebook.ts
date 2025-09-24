@@ -70,7 +70,7 @@ export const useFacebook = () => {
       {
         method: "feed",
         name: "Come Listen to this Song",
-        link: "https://victory-moment-user.vercel.app",
+        link: process.env.NEXT_PUBLIC_BASE_URL,
         picture: "https://cdn-media.sforum.vn/storage/app/media/1image/fIfa-club-world-cup-2025-thumbnail.jpg",
         caption: "mywebsite.com",
         description: "test",

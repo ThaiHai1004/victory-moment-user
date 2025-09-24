@@ -320,7 +320,7 @@ export default function PostItem({
           open={isShareModalOpen}
           onClose={() => setIsShareModalOpen(false)}
           title={`${data?.award?.name || "Victory Moment"}`}
-          url={`https://victory-moment-user.vercel.app/corner/${data.award.id}/${data.userId}`}
+          url={`${process.env.NEXT_PUBLIC_BASE_URL}/corner/${data.award.id}/${data.userId}`}
           thumbnail={data.thumbnail || data?.award?.imageUrl || ""}
         />
       )}

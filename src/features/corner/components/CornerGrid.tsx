@@ -94,6 +94,7 @@ type IProps = {
 };
 
 const PAGE_HEIGHT = "calc(100vh - 64px - 130px)";
+const PAGE_HEIGHT_MOBILE = "calc((100vh - 64px - 130px) / 2)";
 const CAPTION_HEIGHT_PX = 72;
 
 const CornerGridBox = styled("div")(({ theme }) => ({
@@ -124,7 +125,7 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
     }
   };
 
-  const renderCardWithBackground = (item: Awards, extraOverlay?: string | null) => (
+  const renderCardWithBackground = (item: Awards, extraOverlay?: string | null, isContain?: boolean) => (
     <Box
       key={item.id}
       onClick={() => handleDetail(item.id)}
@@ -142,10 +143,16 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
     >
       <Box
         sx={{
-          height: `calc(100% - ${CAPTION_HEIGHT_PX}px)`,
+          ...(isContain
+            ? {
+                aspectRatio: `${item.imageWidth} / ${item.imageHeight}`,
+              }
+            : {
+                height: `calc(100% - ${CAPTION_HEIGHT_PX}px)`,
+              }),
           width: "100%",
           backgroundImage: `url(${item.imageUrl || ""})`,
-          backgroundSize: "cover",
+          backgroundSize: isContain ? "contain" : "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
           borderRadius: "16px",
@@ -188,7 +195,13 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
       >
         <p
           className="m-0 pt-10 pointer fs-medium"
-          style={{ fontWeight: 400, color: COLOR_BLACK, lineHeight: "24px", margin: 0 }}
+          style={{
+            fontWeight: 400,
+            color: COLOR_BLACK,
+            lineHeight: "24px",
+            margin: 0,
+            ...(isMobile ? { marginTop: "20px" } : {}),
+          }}
         >
           {capitalizeWords(textSliceLimit(item.name, 50, false))}
         </p>
@@ -203,40 +216,117 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
   );
 
   // ========== CASE 1: 1 - 3 images => 1 column x 3 rows (fit PAGE_HEIGHT)
+  // if (length <= 3) {
+  //   if (isMobile) {
+  //     const cells = Array.from({ length }).map((_, i) => {
+  //       const item = data[i];
+  //       if (!item) return null;
+  //       return renderCardWithBackground(item, "", true);
+  //     });
+
+  //     return (
+  //       <CornerGridBox sx={{ marginLeft: "0px", marginRight: "0px", marginBottom: "54px !important" }}>
+  //         <Box
+  //           sx={{
+  //             height: PAGE_HEIGHT_MOBILE,
+  //             display: "grid",
+  //             gridTemplateColumns: "repeat(2, 1fr)", // 2 cột
+  //             gridAutoRows: "1fr",
+  //             gap: 2,
+  //             overflow: "hidden",
+  //             justifyItems: "center", // căn giữa khi chỉ có 1 item
+  //             alignItems: "stretch",
+  //           }}
+  //         >
+  //           {length === 1 ? <Box sx={{ gridColumn: "span 1", width: "100%" }}>{cells[0]}</Box> : cells}
+  //         </Box>
+  //       </CornerGridBox>
+  //     );
+  //   }
+
+  //   const cells = Array.from({ length: 3 }).map((_, i) => {
+  //     const item = data[i];
+  //     if (!item) {
+  //       return (
+  //         <Box key={`empty-${i}`}></Box>
+  //         // <Box
+  //         //   key={`empty-${i}`}
+  //         //   sx={{
+  //         //     borderRadius: 2,
+  //         //     border: "1px dashed #eee",
+  //         //     height: "100%",
+  //         //     backgroundColor: "#fafafa",
+  //         //   }}
+  //         // />
+  //       );
+  //     }
+  //     return renderCardWithBackground(item);
+  //   });
+
+  //   return (
+  //     <CornerGridBox sx={{ marginLeft: "0px", marginRight: "0px" }}>
+  //       <Box
+  //         sx={{
+  //           height: PAGE_HEIGHT,
+  //           display: "grid",
+  //           gridTemplateColumns: "1fr",
+  //           gridTemplateRows: "repeat(3, 1fr)", // chia đều thành 3 hàng
+  //           gap: 2,
+  //           overflow: "hidden", // khóa overflow để không scroll page
+  //         }}
+  //       >
+  //         {cells}
+  //       </Box>
+  //     </CornerGridBox>
+  //   );
+  // }
+
   if (length <= 3) {
-    const cells = Array.from({ length: 3 }).map((_, i) => {
-      const item = data[i];
-      if (!item) {
-        return (
-          <Box key={`empty-${i}`}></Box>
-          // <Box
-          //   key={`empty-${i}`}
-          //   sx={{
-          //     borderRadius: 2,
-          //     border: "1px dashed #eee",
-          //     height: "100%",
-          //     backgroundColor: "#fafafa",
-          //   }}
-          // />
-        );
-      }
-      return renderCardWithBackground(item);
-    });
+    const colCount = React.useMemo(() => {
+      return isMobile ? 2 : 3;
+    }, [length]);
 
     return (
-      <CornerGridBox sx={{ marginLeft: "0px", marginRight: "0px" }}>
-        <Box
-          sx={{
-            height: PAGE_HEIGHT,
-            display: "grid",
-            gridTemplateColumns: "1fr",
-            gridTemplateRows: "repeat(3, 1fr)", // chia đều thành 3 hàng
-            gap: 2,
-            overflow: "hidden", // khóa overflow để không scroll page
-          }}
-        >
-          {cells}
-        </Box>
+      <CornerGridBox>
+        <Masonry columns={colCount} spacing={isMobile ? 2 : 2.5} sx={{ margin: "0px" }}>
+          {data.map((item) => (
+            <div key={item.id} onClick={() => handleDetail(item.id)} style={{ cursor: "pointer" }}>
+              <Box sx={{ padding: "16px", backgroundColor: "#f1f4f7ff", borderRadius: "16px" }}>
+                <div
+                  style={{
+                    position: "relative",
+                    width: "100%",
+                    aspectRatio: `${item.imageWidth} / ${item.imageHeight}`,
+                  }}
+                >
+                  <Image
+                    src={item.imageUrl || ""}
+                    alt={item.id}
+                    fill
+                    sizes="100vw"
+                    style={{
+                      objectFit: "cover",
+                      borderRadius: "8px",
+                    }}
+                  />
+                </div>
+              </Box>
+
+              <p
+                className="m-0 pt-10 pointer fs-medium"
+                style={{ fontWeight: 400, color: COLOR_BLACK, lineHeight: "24px" }}
+              >
+                {capitalizeWords(item.name)}
+              </p>
+              <Box sx={{ display: "flex", alignItems: "center", mt: 0.7 }}>
+                <Image src={CalenderIcon.src} width={15} height={15} alt="calender-icon" />
+                <p className="m-0 text-muted pl-6 fs-small" style={{ fontWeight: 400 }}>
+                  {item.receivers?.[0]?.createdAt ? FormatDateTime(item.receivers[0].createdAt) : "--"}
+                </p>
+              </Box>
+            </div>
+          ))}
+        </Masonry>
       </CornerGridBox>
     );
   }
