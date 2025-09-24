@@ -74,8 +74,6 @@ export default function NxShare({ open, onClose, title, url, thumbnail }: ShareB
     window.open(shareUrl, "fbShareDialog", "width=600,height=400,scrollbars=yes,resizable=yes");
   };
 
-  console.log("encodeURIComponent(url)", encodeURIComponent(url));
-
   const handleLinkedInShare = async () => {
     // window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, "_blank");
     // const res = await fetch("/api/linkedin/share", {

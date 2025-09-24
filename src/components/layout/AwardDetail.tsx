@@ -42,6 +42,8 @@ import { useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import Loading from "../common/Loading";
+import Lightbox from "yet-another-react-lightbox";
+import "yet-another-react-lightbox/styles.css";
 import AwardPendingDialog from "@/features/corner/components/AwardPendingDialog";
 
 // Define interface for rewardData prop
@@ -509,6 +511,7 @@ export default function AwardDetail({
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [isClaimed, setIsClaimed] = useState<boolean>(false);
   const [isShowPendingDialog, setIsShowPendingDialog] = useState<boolean>(false);
+  const [openImage, setOpenImage] = useState(false);
 
   // const { data: claimAwardData } = useClaimAward({
   //   awardId: id,
@@ -564,6 +567,11 @@ export default function AwardDetail({
 
   const handleClose = () => {
     router.push(ROUTER_HOME);
+  };
+
+  const handleOpenImage = () => {
+    if (!claimAwardData?.awards_by_pk?.imageUrl) return;
+    setOpenImage(true);
   };
 
   const handleLater = async () => {
@@ -675,9 +683,11 @@ export default function AwardDetail({
                         height={200}
                         style={{
                           objectFit: "contain",
+                          cursor: "pointer",
                         }}
                         // onError={() => setImageError(true)}
                         priority={true}
+                        onClick={handleOpenImage}
                       />
                     )}
                   </TrophyImageBox>
@@ -767,6 +777,18 @@ export default function AwardDetail({
             </ContentBox>
           </GlassCard>
         )}
+        <Lightbox
+          open={openImage}
+          close={() => setOpenImage(false)}
+          slides={[
+            {
+              src: claimAwardData?.awards_by_pk?.imageUrl || "",
+              alt: "image 1",
+              width: 3840,
+              height: 2560,
+            },
+          ]}
+        />
         <VerifyAwardDialog
           profile={profile}
           open={isShowVerifyDialog}
