@@ -149,6 +149,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const tokenData = getAccessToken();
+  console.log("pathname", pathname);
 
   const { requireLogin, GuestDialogProps } = useGuestDialog();
 
@@ -234,7 +235,13 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   const hideSidebarPaths = ["/settings/personal", "/settings/language", "/settings/policies", "/settings/notification"];
 
   const shouldHideSidebar = hideSidebarPaths.some((path) => pathname.includes(path));
-  const pathHideBottomBar = ["/scan"];
+  const pathHideBottomBar = [
+    ROUTER_SCAN,
+    ROUTER_SETTING_PERSONAL,
+    ROUTER_SETTING_LANGUAGE,
+    ROUTER_SETTING_POLICY,
+    ROUTER_SETTING_NOTIFICATION,
+  ];
 
   return (
     <Wrapper notAllowPadding={pathname.includes("/award/")} notAllowMargin={pathname.includes("/corner/")}>
