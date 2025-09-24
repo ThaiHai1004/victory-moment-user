@@ -39,6 +39,8 @@ import { toast } from "react-toastify";
 import Loading from "../common/Loading";
 import SkeletonNxEditor from "../common/SkeletonNxEditor";
 import UploadImages from "../common/UploadImages";
+import Lightbox from "yet-another-react-lightbox";
+import "yet-another-react-lightbox/styles.css";
 import AwardPendingDialog from "@/features/corner/components/AwardPendingDialog";
 
 const NxEditor = dynamic(() => import("../common/NxEditor"), {
@@ -350,6 +352,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
   const [imageLoaded, setImageLoaded] = useState<boolean>(false);
   const [isShowPendingDialog, setIsShowPendingDialog] = useState<boolean>(false);
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const [openImage, setOpenImage] = useState(false);
 
   const [createPostMutation] = useCreatePostMutation();
   const [generatedSignedUrl] = useGeneratedSignedUrlMutation();
@@ -477,6 +480,11 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
     setImageLoaded(true);
   };
 
+  const handleOpenImage = () => {
+    if (!claimAwardData?.awards_by_pk?.imageUrl) return;
+    setOpenImage(true);
+  };
+
   return (
     <MainContainer>
       <CloseButton
@@ -512,8 +520,10 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
                           style={{
                             objectFit: "contain",
                             display: imageLoaded ? "block" : "none",
+                            cursor: "pointer",
                           }}
                           onLoadingComplete={handleImageLoad}
+                          onClick={handleOpenImage}
                         />
                       )}
                     </TrophyImageBox>
@@ -719,6 +729,19 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
             )}
           </>
         )}
+
+        <Lightbox
+          open={openImage}
+          close={() => setOpenImage(false)}
+          slides={[
+            {
+              src: claimAwardData?.awards_by_pk?.imageUrl || "",
+              alt: "image 1",
+              width: 3840,
+              height: 2560,
+            },
+          ]}
+        />
 
         <AwardPendingDialog
           open={isShowPendingDialog}
