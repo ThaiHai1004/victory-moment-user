@@ -1,15 +1,19 @@
 "use client";
 
+import { getTokenCookieOnServer } from "@/app/actions";
 import BottomBar from "@/components/common/BottomBar";
 import Header from "@/components/common/Header";
+import NxDialog from "@/components/common/NxDialog";
 import Panel from "@/components/common/Panel";
 import Sidebar from "@/components/common/SideBar";
+import NoteIcon from "@/components/icon/NoteIcon";
 import NotificationIcon from "@/components/icon/NotificationIcon";
 import PolicyIcon from "@/components/icon/PolicyIcon";
 import ProfileIcon from "@/components/icon/ProfileIcon";
 import TranslateIcon from "@/components/icon/TranslateIcon";
 import { useGetConfigurationQuery } from "@/features/settings/hooks/model";
 import { getAccessToken, setAccessToken } from "@/graphql/jwt/storage";
+import { useGuestDialog } from "@/hooks/useGuestDialog";
 import {
   ROUTER_SCAN,
   ROUTER_SETTING_LANGUAGE,
@@ -24,12 +28,6 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { ReactNode, useEffect, useState } from "react";
-import { useGuestDialog } from "@/hooks/useGuestDialog";
-import NxDialog from "@/components/common/NxDialog";
-import WarningIcon from "@/components/icon/WarningIcon";
-import NoteIcon from "@/components/icon/NoteIcon";
-import { getTokenCookieOnServer } from "@/app/actions";
-import { BProgress } from "@bprogress/core";
 
 const LayoutContainer = styled("div")(() => ({
   display: "flex",
@@ -56,6 +54,7 @@ const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open, isSettin
   //   //     }),
   // },
   height: "100%",
+  marginTop: isHeader ? "65px" : 0,
   ...(!open && {
     width: "calc(100wh - 240)",
     ...(isSetting
@@ -90,18 +89,20 @@ interface MainContentProps {
   shouldHideHeader?: boolean;
 }
 
-const MainContent = styled("main")<MainContentProps>(({ theme, sidebarOpen, open, selectedItem, shouldHideHeader }) => ({
-  flexGrow: 1,
-  paddingTop: shouldHideHeader ? 0 : "65px",
-  transition: theme.transitions.create("margin", {
-    easing: theme.transitions.easing.sharp,
-    duration: theme.transitions.duration.leavingScreen,
+const MainContent = styled("main")<MainContentProps>(
+  ({ theme, sidebarOpen, open, selectedItem, shouldHideHeader }) => ({
+    flexGrow: 1,
+    // paddingTop: shouldHideHeader ? 0 : "65px",
+    transition: theme.transitions.create("margin", {
+      easing: theme.transitions.easing.sharp,
+      duration: theme.transitions.duration.leavingScreen,
+    }),
+    [theme.breakpoints.down("sm")]: {
+      marginLeft: 0,
+      // paddingTop: shouldHideHeader ? 0 : "55px",
+    },
   }),
-  [theme.breakpoints.down("sm")]: {
-    marginLeft: 0,
-    paddingTop: 0,
-  },
-}));
+);
 
 type WrapperProps = {
   notAllowPadding: boolean;
@@ -220,12 +221,11 @@ export default function MainLayout({ children }: { children: ReactNode }) {
 
   const redirectScan = () => {
     requireLogin(() => {
-      BProgress.start();
       router.push(ROUTER_SCAN);
     });
   };
 
-  const hideHeaderPaths = ["/scan", "/corner/", "/c/"];
+  const hideHeaderPaths = ["/scan", "/corner/", "/c/", "/settings"];
   const shouldHideHeader = hideHeaderPaths.some((path) => pathname.includes(path));
 
   const isSettingsPageOnMobile =
@@ -301,7 +301,12 @@ export default function MainLayout({ children }: { children: ReactNode }) {
             <></>
           )}
         </Box>
-        <MainContent sidebarOpen={sidebarOpen} open={open} selectedItem={selectedItem} shouldHideHeader={shouldHideHeader}>
+        <MainContent
+          sidebarOpen={sidebarOpen}
+          open={open}
+          selectedItem={selectedItem}
+          shouldHideHeader={shouldHideHeader}
+        >
           {/* {!shouldHideHeader && <Header />} */}
           {/* <Header /> */}
           {!shouldHideHeader && (

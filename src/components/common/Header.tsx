@@ -13,15 +13,14 @@ import NotificationMenu from "./NotificationMenu";
 import ProfileMenu from "./ProfileMenu";
 import SearchAppBar from "./SearchAppBar";
 
+import { useGuestDialog } from "@/hooks/useGuestDialog";
 import { useNotificationContext } from "@/shared/notification/useNotificationContext";
+import { SETTINGS_PATH } from "@/utils/constant";
 import { handleLogout } from "@/utils/logout";
 import { BProgress } from "@bprogress/core";
-import { boolean } from "yup";
+import { useTranslations } from "next-intl";
 import AvatarGuest from "../icon/AvatarGuest";
 import NoteIcon from "../icon/NoteIcon";
-import { useGuestDialog } from "@/hooks/useGuestDialog";
-import { SETTINGS_PATH } from "@/utils/constant";
-import { useTranslations } from "next-intl";
 import SearchEditIcon from "../icon/SearchEditIcon";
 import WarningIcon from "../icon/WarningIcon";
 import NxDialog from "./NxDialog";
@@ -31,7 +30,7 @@ const AppBarHeader = styled(AppBar)(({ theme }) => ({
   borderBottom: "1px solid #EBEDF0",
   [theme.breakpoints.down("sm")]: {
     // display: "none",
-     borderBottom: "none",
+    borderBottom: "none",
   },
   position: "fixed",
   top: 0,
