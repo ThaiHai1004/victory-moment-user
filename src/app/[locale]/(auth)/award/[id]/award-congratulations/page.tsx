@@ -23,6 +23,8 @@ import { useParams, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
+import Lightbox from "yet-another-react-lightbox";
+import "yet-another-react-lightbox/styles.css";
 
 const MainContainer = styled("div")(({ theme }: { theme: Theme }) => ({
   backgroundImage: `url(${"/images/Ribbon.svg"})`,
@@ -228,6 +230,7 @@ export default function CongratulationsPage() {
   const router = useRouter();
   const [editorContent, setEditorContent] = useState<string>("");
   const [images, setImages] = useState<(File | string)[]>([]);
+  const [openImage, setOpenImage] = useState(false);
 
   const [createPostMutation] = useCreatePostMutation();
   const [generatedSignedUrl] = useGeneratedSignedUrlMutation();
@@ -258,9 +261,10 @@ export default function CongratulationsPage() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
-  const initialValue = `I feel incredibly honored and grateful to receive this award.
-  This achievement is not only a recognition of my efforts but also the support and
-  encouragement from everyone around me. This moment will always be a special milestone in my journey.`;
+  const handleOpenImage = () => {
+    if (!claimAwardData?.awards_by_pk?.imageUrl) return;
+    setOpenImage(true);
+  };
 
   const handlePreview = () => {
     setIsPreview(true);
@@ -611,6 +615,19 @@ export default function CongratulationsPage() {
               </GlassCard>
             )}
           </Container>
+
+          <Lightbox
+            open={openImage}
+            close={() => setOpenImage(false)}
+            slides={[
+              {
+                src: claimAwardData?.awards_by_pk?.imageUrl || "",
+                alt: "image 1",
+                width: 3840,
+                height: 2560,
+              },
+            ]}
+          />
         </StyledContainer>
       </MainContainer>
     </>
