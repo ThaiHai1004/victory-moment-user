@@ -11,6 +11,11 @@ import { UpdateMeInput } from "@/data-access/generated/controller-types";
 import authSlice from "@/features/auth/authSlice";
 import { AccessToken, AppAccessToken, setAccessToken } from "@/graphql/jwt/storage";
 import useError from "@/hooks/useError";
+import { RootState } from "@/store/store";
+import { AuthUser } from "@/store/types";
+import { updateMe } from "@/utils/authApi";
+import { DATA_TOKEN, HOME_PATH, LOGIN_PATH } from "@/utils/constant";
+import { BProgress } from "@bprogress/core";
 import { Box, Stack, styled, Typography } from "@mui/material";
 import { useFormik } from "formik";
 import { signOut } from "next-auth/react";
@@ -24,11 +29,6 @@ import NxButton from "../common/NxButton";
 import NxDialog from "../common/NxDialog";
 import NxInput from "../common/NxInput";
 import WarningIcon from "../icon/WarningIcon";
-import { RootState } from "@/store/store";
-import { BProgress } from "@bprogress/core";
-import { AuthUser } from "@/store/types";
-import { updateMe } from "@/utils/authApi";
-import { DATA_TOKEN, HOME_PATH, LOGIN_PATH } from "@/utils/constant";
 
 const RightPanel = styled("div")(({ theme }) => ({
   display: "flex",
@@ -131,17 +131,17 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
           if (tokenFromLocal) {
             try {
               const currentToken = typeof tokenFromLocal === "string" ? JSON.parse(tokenFromLocal) : tokenFromLocal;
-              
+
               const updatedToken = {
                 ...currentToken,
                 isNewUser: false,
               };
-              setCookieTokenOnServer(updatedToken);
-              await setAccessToken({
+              setAccessToken({
                 access_token: tokenFromLocal?.accessToken || tokenFromLocal?.access_token,
                 refresh_token: tokenFromLocal?.refreshToken || tokenFromLocal?.refresh_token,
                 expires_in: tokenFromLocal?.expiresIn || tokenFromLocal?.expires_in,
               });
+              setCookieTokenOnServer(updatedToken);
             } catch (parseError) {
               console.error("Error parsing token:", parseError);
             }
