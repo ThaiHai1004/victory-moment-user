@@ -236,15 +236,18 @@ export default function QrScanner() {
     <Box sx={{ marginLeft: { xs: 0, md: "240px" }, padding: { xs: 2 } }}>
       <div style={{ maxWidth: "586px", margin: "0 auto" }}>
         <Box sx={{ display: "flex", position: "relative" }}>
-          <IconButton
-            sx={{ position: "absolute", top: "10%" }}
-            onClick={() => {
-              BProgress.start();
-              router.push(ROUTER_HOME);
-            }}
-          >
-            <ChevronLeft sx={{ fontSize: "30px" }} />
-          </IconButton>
+          {isMobile ? (
+            <IconButton
+              sx={{ position: "absolute", top: "10%" }}
+              onClick={() => {
+                router.push(ROUTER_HOME);
+              }}
+            >
+              <ChevronLeft sx={{ fontSize: "30px" }} />
+            </IconButton>
+          ) : (
+            <></>
+          )}
           <Typography
             sx={{
               ...(isMobile

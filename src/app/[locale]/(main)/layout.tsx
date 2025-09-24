@@ -158,6 +158,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   const getCookieOnServer = async () => {
     const cookie = await getTokenCookieOnServer();
     if (cookie?.access_token) {
+      console.log("getCookieOnServergetCookieOnServer", cookie);
       setAccessToken(cookie);
     }
   };
