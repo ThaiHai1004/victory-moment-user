@@ -12,7 +12,7 @@ import PolicyIcon from "@/components/icon/PolicyIcon";
 import ProfileIcon from "@/components/icon/ProfileIcon";
 import TranslateIcon from "@/components/icon/TranslateIcon";
 import { useGetConfigurationQuery } from "@/features/settings/hooks/model";
-import { getAccessToken, setAccessToken } from "@/graphql/jwt/storage";
+import { AppAccessToken, getAccessToken, setAccessToken } from "@/graphql/jwt/storage";
 import { useGuestDialog } from "@/hooks/useGuestDialog";
 import {
   ROUTER_SCAN,
@@ -32,15 +32,17 @@ import { ReactNode, useEffect, useState } from "react";
 const LayoutContainer = styled("div")(() => ({
   display: "flex",
   height: "100%",
+  // paddingBottom: "200px",
 }));
 
 type LayoutContentProps = {
   open: boolean;
   isSetting: boolean;
   isHeader: boolean;
+  isHiddenBottombar: boolean;
 };
 
-const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open, isSetting, isHeader }) => ({
+const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open, isSetting, isHeader, isHiddenBottombar }) => ({
   // display: "flex",
   // "& > div": {
   //   width: "100%",
@@ -53,7 +55,12 @@ const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open, isSettin
   //   //       height: "100%",
   //   //     }),
   // },
+  // ...(isHiddenBottombar && {
+  //   height: "100%",
+  // }),
+  // paddingBottom: !isHiddenBottombar ? "100px" : 0,
   height: "100%",
+  overflow: "auto",
   marginTop: isHeader ? "65px" : 0,
   ...(!open && {
     width: "calc(100wh - 240)",
@@ -92,6 +99,7 @@ interface MainContentProps {
 const MainContent = styled("main")<MainContentProps>(
   ({ theme, sidebarOpen, open, selectedItem, shouldHideHeader }) => ({
     flexGrow: 1,
+    height: "100%",
     // paddingTop: shouldHideHeader ? 0 : "65px",
     transition: theme.transitions.create("margin", {
       easing: theme.transitions.easing.sharp,
@@ -151,14 +159,13 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const tokenData = getAccessToken();
-  console.log("pathname", pathname);
 
   const { requireLogin, GuestDialogProps } = useGuestDialog();
 
   const getCookieOnServer = async () => {
     const cookie = await getTokenCookieOnServer();
-    if (cookie?.access_token) {
-      console.log("getCookieOnServergetCookieOnServer", cookie);
+    const localToken = localStorage.getItem(AppAccessToken);
+    if (cookie?.access_token && !localToken) {
       setAccessToken(cookie);
     }
   };
@@ -322,9 +329,15 @@ export default function MainLayout({ children }: { children: ReactNode }) {
               <Header />
             </Box>
           )}
-          <LayoutContent open={open} isSetting={shouldHideSidebar} isHeader={!shouldHideHeader}>
+          <LayoutContent
+            open={open}
+            isSetting={shouldHideSidebar}
+            isHeader={!shouldHideHeader}
+            isHiddenBottombar={pathHideBottomBar.includes(pathname)}
+          >
             {children}
           </LayoutContent>
+          {pathHideBottomBar.includes(pathname) ? <></> : <BottomBar />}
         </MainContent>
       </LayoutContainer>
       <ButtonScan variant="contained" onClick={redirectScan}>
@@ -339,7 +352,6 @@ export default function MainLayout({ children }: { children: ReactNode }) {
       >
         <Typography>{tGuestLogin("description")}</Typography>
       </NxDialog>
-      {pathHideBottomBar.includes(pathname) ? <></> : <BottomBar />}
     </Wrapper>
   );
 }

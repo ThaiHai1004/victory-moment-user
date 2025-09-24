@@ -33,10 +33,11 @@ const HomeContainer = styled("div")(({ theme }) => ({
 const WelcomeText = styled(Typography)(({ theme }) => ({
   fontWeight: 700,
   fontSize: "40px",
-  wordBreak: "break-word",
+  // wordBreak: "break-word",
+  whiteSpace: "nowrap",
   marginRight: "16px",
   [theme.breakpoints.down("sm")]: {
-    fontSize: "32px",
+    fontSize: "28px",
   },
 }));
 
@@ -89,7 +90,7 @@ export default function HomeLayout() {
           <WelcomeText variant="h4">
             {textSliceLimit(
               `${t("welcome")}${Boolean(profile?.displayName) ? `, ${profile?.displayName}` : ""}`,
-              isMobile ? 14 : 30,
+              isMobile ? 17 : 30,
               false,
             )}
           </WelcomeText>

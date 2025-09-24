@@ -1,14 +1,14 @@
 "use client";
 
-import { ApolloClient, NormalizedCacheObject, Observable } from "@apollo/client";
-import { onError } from "@apollo/client/link/error";
-import { deleteAccessToken, getAccessToken, setAccessToken } from "./storage";
 import { ApolloAuthConfig } from "@/data-access/client";
 import { END_POINT_REFRESH_TOKEN } from "@/types/auth/api";
-import { toast } from "react-toastify";
-import { setCookie } from "cookies-next/client";
-import { CookiesKey } from "@/types/models";
 import { ENV_PROD } from "@/types/auth/auth";
+import { CookiesKey } from "@/types/models";
+import { ApolloClient, NormalizedCacheObject, Observable } from "@apollo/client";
+import { onError } from "@apollo/client/link/error";
+import { setCookie } from "cookies-next/client";
+import { toast } from "react-toastify";
+import { deleteAccessToken, getAccessToken, setAccessToken } from "./storage";
 
 const genToken = (token: string): string => `Bearer ${token}`;
 
@@ -115,6 +115,7 @@ const apolloJwtConfig: ApolloAuthConfig = {
 
                     toast.error(data.message);
                   } else {
+                    console.log("run =======>");
                     // otherwise, if refresh fails, log clear storage and log out
                     deleteAccessToken();
                     void client.clearStore();

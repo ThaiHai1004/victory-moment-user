@@ -18,7 +18,6 @@ import { DATA_TOKEN, HOME_PATH, LOGIN_PATH } from "@/utils/constant";
 import { BProgress } from "@bprogress/core";
 import { Box, Stack, styled, Typography } from "@mui/material";
 import { useFormik } from "formik";
-import { signOut } from "next-auth/react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -160,7 +159,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
             }
           }
 
-          // localStorage.removeItem(DATA_TOKEN);
+          localStorage.removeItem(DATA_TOKEN);
 
           setTimeout(() => {
             BProgress.start();
