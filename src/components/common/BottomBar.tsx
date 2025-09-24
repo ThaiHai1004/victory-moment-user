@@ -14,6 +14,12 @@ import ScanQrIcon from "../icon/ScanQRIcon";
 import Image from "next/image";
 import HomeIcon from "../icon/HomeIcon";
 import MyConnerIcon from "../icon/MyConnerIcon";
+import { useGuestDialog } from "@/hooks/useGuestDialog";
+import { BProgress } from "@bprogress/core";
+import { LOGIN_PATH } from "@/utils/constant";
+import NxDialog from "./NxDialog";
+import NoteIcon from "../icon/NoteIcon";
+import { Typography } from "@mui/material";
 
 // const BottomBarContainer = styled("div")(({ theme }) => ({
 //   display: "none",
@@ -96,21 +102,31 @@ const TextQcCode = styled("span")(({}) => ({
 
 export default function BottomBar() {
   const t = useTranslations("common.bar");
+  const tGuestLogin = useTranslations("common.popup_login_guest");
   const pathname = usePathname();
   const [value, setValue] = React.useState(pathname === ROUTER_HOME ? 0 : pathname === ROUTER_MY_CORNER ? 1 : -1);
   const router = useRouter();
 
+  const { requireLogin, GuestDialogProps } = useGuestDialog();
+
   const handleChange = (val: number) => {
     if (val === 0) {
+      BProgress.start();
       router.push(ROUTER_HOME);
     }
 
     if (val === 1) {
-      router.push(ROUTER_MY_CORNER);
+      requireLogin(() => {
+        BProgress.start();
+        router.push(ROUTER_MY_CORNER);
+      });
     }
 
     if (val === -1) {
-      router.push(ROUTER_SCAN);
+      requireLogin(() => {
+        BProgress.start();
+        router.push(ROUTER_SCAN);
+      });
     }
   };
 
@@ -184,6 +200,9 @@ export default function BottomBar() {
             }
           />
           <BottomNavigationAction
+            onClick={() => {
+              requireLogin(() => {});
+            }}
             sx={{
               mt: 1,
               ".MuiBottomNavigationAction-label": {
@@ -258,6 +277,15 @@ export default function BottomBar() {
         </FloatingBtn>
         <TextQcCode>{t("scan_qr")}</TextQcCode>
       </Box>
+      <NxDialog
+        {...GuestDialogProps}
+        icon={<NoteIcon active={false} width={50} height={50} />}
+        title={tGuestLogin("title")}
+        confirmText={tGuestLogin("confirmText")}
+        closeText={tGuestLogin("closeText")}
+      >
+        <Typography>{tGuestLogin("description")}</Typography>
+      </NxDialog>
     </BottomBarContainer>
   );
 }

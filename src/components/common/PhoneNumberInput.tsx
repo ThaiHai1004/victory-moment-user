@@ -11,7 +11,7 @@ interface PhoneNumberInputProps {
 
 const phonePrefixes = [
   { code: "+84", flag: "/images/vn-flag.svg" },
-  { code: "+1", flag: "/images/en-flag.svg" },
+  // { code: "+1", flag: "/images/en-flag.svg" },
 ];
 
 const BorderBox = styled("div")(() => ({
@@ -47,6 +47,8 @@ export const PhoneNumberInput: React.FC<PhoneNumberInputProps> = ({ prefix, phon
         onChange={handlePrefixChange}
         variant="standard"
         disableUnderline
+        disabled
+        IconComponent={() => null}
         sx={{
           display: "flex",
           alignItems: "center",

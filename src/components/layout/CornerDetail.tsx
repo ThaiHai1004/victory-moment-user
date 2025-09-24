@@ -42,6 +42,7 @@ import UploadImages from "../common/UploadImages";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import AwardPendingDialog from "@/features/corner/components/AwardPendingDialog";
+import { BProgress } from "@bprogress/core";
 
 const NxEditor = dynamic(() => import("../common/NxEditor"), {
   ssr: false,
@@ -477,6 +478,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
       .then(async (result) => {
         toast.success(result.createPost.message);
         setLoading(false);
+        BProgress.start();
         router.push(ROUTER_HOME);
       })
       .catch((err) => {
@@ -499,8 +501,10 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
       <CloseButton
         onClick={() => {
           if (!profile) {
+            BProgress.start();
             router.push(ROUTER_HOME);
           } else {
+            BProgress.start();
             router.push(ROUTER_MY_CORNER);
           }
         }}

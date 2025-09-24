@@ -45,6 +45,7 @@ import Loading from "../common/Loading";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import AwardPendingDialog from "@/features/corner/components/AwardPendingDialog";
+import { BProgress } from "@bprogress/core";
 
 // Define interface for rewardData prop
 interface RewardData {
@@ -553,6 +554,7 @@ export default function AwardDetail({
 
   const handleProcess = async () => {
     if (!profile) {
+      BProgress.start();
       router.push(ROUTER_LOGIN);
 
       return;
@@ -566,6 +568,7 @@ export default function AwardDetail({
   };
 
   const handleClose = () => {
+    BProgress.start();
     router.push(ROUTER_HOME);
   };
 
@@ -585,6 +588,7 @@ export default function AwardDetail({
       .then(async (result) => {
         toast.success(result.claimAward.message);
         setIsShowVerifyDialog(false);
+        BProgress.start();
         router.push(`/award/${id}/award-congratulations`);
       })
       .catch((err) => {
@@ -653,6 +657,7 @@ export default function AwardDetail({
           });
           setIsLoading(false);
           dispatch(awardSlice.actions.setAward(claimAwardData as GetAwardDetailQuery));
+          BProgress.start();
           router.push(`/award/${id}/award-congratulations`);
         } catch (err) {
           toast.error(getGraphQLErrorMessage(err as any));
