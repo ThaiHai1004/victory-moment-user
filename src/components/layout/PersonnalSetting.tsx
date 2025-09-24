@@ -52,6 +52,7 @@ import ProfileIcon from "../icon/ProfileIcon";
 import TranslateIcon from "../icon/TranslateIcon";
 import WarningIcon from "../icon/WarningIcon";
 import "./styles.css";
+import { BProgress } from "@bprogress/core";
 
 interface ImageProps {
   src: string;
@@ -375,7 +376,7 @@ export default function PersonalSetting() {
                       onClick={() => {
                         setSelectedItem(selectedItem);
                         setSelectedSubItem(subItem.id);
-
+                        BProgress.start();
                         subItem.link && router.push(subItem.link);
                       }}
                       sx={{

@@ -18,7 +18,6 @@ export async function handleLogout({
     BProgress.start();
     dispatch(authSlice.actions.logout());
     await deleteProfileCookie();
-
     router.push("/login");
   };
 

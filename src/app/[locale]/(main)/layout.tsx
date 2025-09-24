@@ -29,6 +29,7 @@ import NxDialog from "@/components/common/NxDialog";
 import WarningIcon from "@/components/icon/WarningIcon";
 import NoteIcon from "@/components/icon/NoteIcon";
 import { getTokenCookieOnServer } from "@/app/actions";
+import { BProgress } from "@bprogress/core";
 
 const LayoutContainer = styled("div")(() => ({
   display: "flex",
@@ -98,7 +99,7 @@ const MainContent = styled("main")<MainContentProps>(({ theme, sidebarOpen, open
   }),
   [theme.breakpoints.down("sm")]: {
     marginLeft: 0,
-    paddingTop: shouldHideHeader ? 0 : "55px",
+    paddingTop: 0,
   },
 }));
 
@@ -219,6 +220,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
 
   const redirectScan = () => {
     requireLogin(() => {
+      BProgress.start();
       router.push(ROUTER_SCAN);
     });
   };

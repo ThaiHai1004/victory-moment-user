@@ -7,6 +7,7 @@ import backgroundPersonal from "../../../../public/images/background-personal.jp
 import { useTranslations } from "next-intl";
 import ArrowBackIcon from "@/components/icon/ArrowBackIcon";
 import { useRouter } from "next/navigation";
+import { BProgress } from "@bprogress/core";
 
 interface BackgroundContainerProps {
   src?: string;
@@ -86,7 +87,10 @@ const ProfileCard = ({ onEdit, defaultValues, onEditImage, src }: ProfileCardPro
     <BackgroundContainer src={src}>
       <MobileHeader>
         <EditImgButton
-          onClick={() => router.push("/")}
+          onClick={() => {
+            BProgress.start();
+            router.push("/");
+          }}
           sx={{ color: "white", width: 32, height: 32, backgroundColor: "#0000004D" }}
         >
           <ArrowBackIcon width={24} height={24} />

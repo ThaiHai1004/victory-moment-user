@@ -86,6 +86,7 @@ import { useRouter } from "next/navigation";
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
 import CalenderIcon from "../../../../public/icons/calender_corner.svg";
+import { BProgress } from "@bprogress/core";
 
 type IProps = {
   data: Awards[];
@@ -115,8 +116,10 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
 
   const handleDetail = (id: string) => {
     if (idUser) {
+      BProgress.start();
       router.push(`/corner/${id}/${idUser}`);
     } else {
+      BProgress.start();
       router.push(`/corner/${id}`);
     }
   };

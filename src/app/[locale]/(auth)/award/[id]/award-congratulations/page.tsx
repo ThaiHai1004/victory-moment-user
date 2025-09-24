@@ -16,6 +16,7 @@ import useUploadMultipleFiles from "@/hooks/useUploadFiles";
 import { RootState } from "@/store/store";
 import { ROUTER_HOME } from "@/types/models/path";
 import theme, { COLOR_BLACK, COLOR_BORDER, COLOR_PRIMARY, COLOR_WHITE } from "@/utils/theme";
+import { BProgress } from "@bprogress/core";
 import { alpha, Box, Button, Container, Paper, styled, Theme, Typography } from "@mui/material";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
@@ -328,6 +329,7 @@ export default function CongratulationsPage() {
       .then(async (result) => {
         toast.success(result.createPost.message);
         setLoading(false);
+        BProgress.start();
         router.push(ROUTER_HOME);
       })
       .catch((err) => {
@@ -447,6 +449,7 @@ export default function CongratulationsPage() {
             right: 24,
           }}
           onClick={() => {
+            BProgress.start();
             router.push(`/`);
           }}
         >
