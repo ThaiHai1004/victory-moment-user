@@ -33,6 +33,9 @@ export default async function middleware(request: NextRequest) {
   if (isNewUser && pathname === "/login") {
     return NextResponse.redirect(new URL(`/create-new-user`, request.url));
   }
+  if (isAuthenticated && !isNewUser && pathname === "/create-new-user") {
+    return NextResponse.redirect(new URL(`/`, request.url));
+  }
 
   const isPublicRoute = PUBLIC_ROUTES.some((route) => pathname.startsWith(route));
   const language = user?.settings?.language;
