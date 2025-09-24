@@ -29,7 +29,11 @@ const FilterContainer = styled("div")(({ theme }) => ({
   },
 }));
 
-export default function FilterSuggestionDate() {
+type IProps = {
+  onFilter: (val: string) => void;
+};
+
+export default function FilterSuggestionDate({ onFilter }: IProps) {
   const t = useTranslations("common.filter");
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
@@ -98,7 +102,10 @@ export default function FilterSuggestionDate() {
             key={item.id}
             className="font-primary"
             variant="outlined"
-            onClick={() => setActive(item.id)}
+            onClick={() => {
+              setActive(item.id);
+              onFilter(item.id);
+            }}
             sx={{
               cursor: "pointer",
               borderRadius: "99px",

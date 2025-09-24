@@ -9,10 +9,14 @@ import {
 } from "@/app/actions";
 import { UpdateMeInput } from "@/data-access/generated/controller-types";
 import authSlice from "@/features/auth/authSlice";
-import { useUpdateMeMutation } from "@/features/auth/hooks/model";
-import { AccessToken, setAccessToken } from "@/graphql/jwt/storage";
+import { AccessToken, AppAccessToken, setAccessToken } from "@/graphql/jwt/storage";
 import useError from "@/hooks/useError";
-import { Box, CircularProgress, Stack, styled, Typography } from "@mui/material";
+import { RootState } from "@/store/store";
+import { AuthUser } from "@/store/types";
+import { updateMe } from "@/utils/authApi";
+import { DATA_TOKEN, HOME_PATH, LOGIN_PATH } from "@/utils/constant";
+import { BProgress } from "@bprogress/core";
+import { Box, Stack, styled, Typography } from "@mui/material";
 import { useFormik } from "formik";
 import { signOut } from "next-auth/react";
 import Image from "next/image";
@@ -25,10 +29,6 @@ import NxButton from "../common/NxButton";
 import NxDialog from "../common/NxDialog";
 import NxInput from "../common/NxInput";
 import WarningIcon from "../icon/WarningIcon";
-import { RootState } from "@/store/store";
-import { BProgress } from "@bprogress/core";
-import { AuthUser } from "@/store/types";
-import { updateMe } from "@/utils/authApi";
 
 const RightPanel = styled("div")(({ theme }) => ({
   display: "flex",
@@ -80,8 +80,29 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
   const [isCancelDialogOpen, setCancelDialogOpen] = useState(false);
   const profile = useSelector((state: RootState) => state.authUser.current);
 
+  const getCookieOnServer = async () => {
+    const cookie = await getTokenCookieOnServer();
+    if (cookie?.access_token && cookie?.authMethod !== "local") {
+      localStorage.setItem("dataToken", JSON.stringify(cookie));
+      deleteProfileCookie();
+    }
+  };
   useEffect(() => {
-    localStorage.removeItem("app-access-token");
+    getCookieOnServer();
+  }, []);
+
+  useEffect(() => {
+    const handleUnload = () => {
+      localStorage.removeItem(AppAccessToken);
+    };
+
+    window.addEventListener("pagehide", handleUnload);
+    window.addEventListener("beforeunload", handleUnload);
+
+    return () => {
+      window.removeEventListener("pagehide", handleUnload);
+      window.removeEventListener("beforeunload", handleUnload);
+    };
   }, []);
 
   const isSocialLogin = accessToken?.authMethod !== "local";
@@ -101,12 +122,13 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
         displayName: `${values.firstName} ${values.lastName}`,
         firstLoginAt: new Date().toISOString(),
       };
-      // form.phoneNumber = profile?.phoneNumber || "";
-      const tokenFromLocal = localStorage.getItem("dataToken")
-        ? JSON.parse(localStorage.getItem("dataToken") || "{}")
+      const tokenFromLocal = localStorage.getItem(DATA_TOKEN)
+        ? JSON.parse(localStorage.getItem(DATA_TOKEN) || "{}")
         : null;
+
       try {
-        const result = await updateMe(tokenFromLocal.accessToken, form);
+        const token = tokenFromLocal?.accessToken || tokenFromLocal?.access_token;
+        const result = await updateMe(token, form);
 
         if (result?.message) {
           toast.success(result.message);
@@ -127,22 +149,22 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
                 ...currentToken,
                 isNewUser: false,
               };
-              setCookieTokenOnServer(updatedToken);
-              await setAccessToken({
-                access_token: tokenFromLocal.accessToken,
-                refresh_token: tokenFromLocal.refreshToken,
-                expires_in: tokenFromLocal.expiresIn,
+              setAccessToken({
+                access_token: tokenFromLocal?.accessToken || tokenFromLocal?.access_token,
+                refresh_token: tokenFromLocal?.refreshToken || tokenFromLocal?.refresh_token,
+                expires_in: tokenFromLocal?.expiresIn || tokenFromLocal?.expires_in,
               });
+              setCookieTokenOnServer(updatedToken);
             } catch (parseError) {
               console.error("Error parsing token:", parseError);
             }
           }
 
-          localStorage.removeItem("dataToken");
+          // localStorage.removeItem(DATA_TOKEN);
 
           setTimeout(() => {
             BProgress.start();
-            router.push("/");
+            router.push(HOME_PATH);
           }, 300);
         }
       } catch (error) {
@@ -188,7 +210,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
       });
     } else {
       BProgress.start();
-      router.push("/login");
+      router.push(LOGIN_PATH);
     }
   };
 

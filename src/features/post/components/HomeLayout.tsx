@@ -2,8 +2,8 @@
 
 import { RootState } from "@/store/store";
 import { INewFeed } from "@/types/models/post";
-import { Box, Skeleton, Typography } from "@mui/material";
-import { styled } from "@mui/material/styles";
+import { Box, Skeleton, Typography, useMediaQuery } from "@mui/material";
+import { styled, useTheme } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import { useSelector } from "react-redux";
 import { useGetNewsFeedQuery } from "../hooks/model";
@@ -12,6 +12,10 @@ import Posts from "./Posts";
 import useError from "@/hooks/useError";
 import { toast } from "react-toastify";
 import { motion } from "framer-motion";
+import { textSliceLimit } from "@/utils/formatter";
+import Image from "next/image";
+import { DurationFilter, InputMaybe } from "@/data-access/generated/controller-types";
+import { useEffect } from "react";
 
 const HomeContainer = styled("div")(({ theme }) => ({
   width: "40%",
@@ -26,10 +30,22 @@ const HomeContainer = styled("div")(({ theme }) => ({
   },
 }));
 
+const WelcomeText = styled(Typography)(({ theme }) => ({
+  fontWeight: 700,
+  fontSize: "40px",
+  wordBreak: "break-word",
+  marginRight: "16px",
+  [theme.breakpoints.down("sm")]: {
+    fontSize: "36px",
+  },
+}));
+
 export default function HomeLayout() {
   const t = useTranslations("HomePage");
   const profile = useSelector((state: RootState) => state.authUser.current);
   const { getGraphQLErrorMessage } = useError();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const { data, loading, error, refetch } = useGetNewsFeedQuery({
     variables: {
@@ -41,6 +57,16 @@ export default function HomeLayout() {
     },
     fetchPolicy: "cache-and-network",
   });
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
+  const handleFilter = (val: string) => {
+    void refetch({
+      form: { duration: val as InputMaybe<DurationFilter>, limit: 100, offset: 0 },
+    });
+  };
 
   if (error) {
     toast.error(getGraphQLErrorMessage(error));
@@ -60,17 +86,13 @@ export default function HomeLayout() {
             },
           }}
         >
-          <Typography
-            variant="h4"
-            sx={{
-              fontWeight: 700,
-              fontSize: "40px",
-              wordBreak: "break-word",
-              mr: 1.5,
-            }}
-          >
-            {`${t("welcome")}${Boolean(profile?.displayName) ? `, ${profile?.displayName}` : ""}`}
-          </Typography>
+          <WelcomeText variant="h4">
+            {textSliceLimit(
+              `${t("welcome")}${Boolean(profile?.displayName) ? `, ${profile?.displayName}` : ""}`,
+              isMobile ? 14 : 30,
+              false,
+            )}
+          </WelcomeText>
           <motion.img
             src="/icons/hand_welcome.jpg"
             alt="hand"
@@ -89,7 +111,7 @@ export default function HomeLayout() {
             }}
           />
         </Box>
-        <FilterSuggestionDate />
+        <FilterSuggestionDate onFilter={handleFilter} />
         <Box
           sx={{
             mt: {
@@ -157,8 +179,13 @@ export default function HomeLayout() {
                 </Box>
               </Box>
             ))
-          ) : (
+          ) : data?.getNewsFeed?.length ? (
             <Posts data={data?.getNewsFeed as unknown as INewFeed[]} />
+          ) : (
+            <Box sx={{ display: "flex", justifyContent: "center", marginTop: "40px" }}>
+              <Image src="/images/corner_empty.svg" alt="empty" width={320} height={320} />
+              {/* <p className="text-muted fs-medium data--content text-center m-0">{t("empty_text")}</p> */}
+            </Box>
           )}
         </Box>
       </HomeContainer>

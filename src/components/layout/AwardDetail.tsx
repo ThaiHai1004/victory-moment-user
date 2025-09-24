@@ -16,7 +16,7 @@ import useError from "@/hooks/useError";
 import useUploadMultipleFiles from "@/hooks/useUploadFiles";
 import { RootState } from "@/store/store";
 import { ClaimStatus } from "@/types/models/claim";
-import { ROUTER_HOME } from "@/types/models/path";
+import { ROUTER_HOME, ROUTER_LOGIN } from "@/types/models/path";
 import { COLOR_BLACK, COLOR_WHITE } from "@/utils/theme";
 import { Close as CloseIcon } from "@mui/icons-material";
 import {
@@ -41,6 +41,10 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
+import Loading from "../common/Loading";
+import Lightbox from "yet-another-react-lightbox";
+import "yet-another-react-lightbox/styles.css";
+import AwardPendingDialog from "@/features/corner/components/AwardPendingDialog";
 
 // Define interface for rewardData prop
 interface RewardData {
@@ -300,9 +304,9 @@ const ImageCup = styled(Image)(({ theme }: { theme: Theme }) => ({
     // height: "60%",
     // maxWidth: "60%",
     // maxHeight: "60%",
-    height: "75%",
+    height: "70%",
     maxWidth: "70%",
-    maxHeight: "75%",
+    maxHeight: "70%",
   },
 }));
 
@@ -506,12 +510,14 @@ export default function AwardDetail({
   const dispatch = useDispatch();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [isClaimed, setIsClaimed] = useState<boolean>(false);
+  const [isShowPendingDialog, setIsShowPendingDialog] = useState<boolean>(false);
+  const [openImage, setOpenImage] = useState(false);
 
   // const { data: claimAwardData } = useClaimAward({
   //   awardId: id,
   // });
 
-  const { data: claimAwardData } = useGetAwardByPkQuery({
+  const { data: claimAwardData, loading: loadingAward } = useGetAwardByPkQuery({
     variables: {
       id,
     },
@@ -520,6 +526,9 @@ export default function AwardDetail({
       const idsClaimed = (result.awards_by_pk?.receivers || []).map((it) => it.receiverId);
       if (idsClaimed.includes(profile?.id || "")) {
         setIsClaimed(true);
+      }
+      if ((result.awards_by_pk?.receivers || []).length > 0) {
+        setIsShowPendingDialog(true);
       }
     },
   });
@@ -543,6 +552,11 @@ export default function AwardDetail({
   };
 
   const handleProcess = async () => {
+    if (!profile) {
+      router.push(ROUTER_LOGIN);
+
+      return;
+    }
     if (claimAwardData?.awards_by_pk?.receivers?.length) {
       setIsShowReadyDialog(true);
 
@@ -553,6 +567,11 @@ export default function AwardDetail({
 
   const handleClose = () => {
     router.push(ROUTER_HOME);
+  };
+
+  const handleOpenImage = () => {
+    if (!claimAwardData?.awards_by_pk?.imageUrl) return;
+    setOpenImage(true);
   };
 
   const handleLater = async () => {
@@ -647,126 +666,131 @@ export default function AwardDetail({
     <MainContainer>
       <CloseButton onClick={handleClose}>{isMobile ? <CloseIcon /> : t("close")}</CloseButton>
       <StyledContainer>
-        <GlassCard elevation={0}>
-          <ContentBox>
-            {/* <ClaimChip label="Claim reward" /> */}
-            <TrophyContainer>
-              <GoldenRing elevation={0}>
-                <TrophyImageBox>
-                  {claimAwardData?.awards_by_pk?.imageUrl && !imageError ? (
-                    <ImageCup
-                      src={claimAwardData?.awards_by_pk?.imageUrl ?? "/images/bg_removal.svg"}
-                      alt="Trophy"
-                      width={200}
-                      height={200}
-                      style={{
-                        objectFit: "contain",
-                        filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
-                      }}
-                      onError={() => setImageError(true)}
-                      priority
-                    />
-                  ) : (
-                    // <TrophyIcon
-                    //   sx={{
-                    //     fontSize: { xs: 100, sm: 120, md: 140 },
-                    //     color: "#ffd700",
-                    //     filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
-                    //   }}
-                    // />
-                    <ImageCup
-                      src={claimAwardData?.awards_by_pk?.imageUrl ?? "/images/bg_removal.svg"}
-                      alt="Trophy"
-                      width={200}
-                      height={200}
-                      style={{
-                        objectFit: "contain",
-                        filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
-                      }}
-                      priority
-                    />
-                  )}
-                </TrophyImageBox>
-              </GoldenRing>
-            </TrophyContainer>
+        {loadingAward ? (
+          <Loading></Loading>
+        ) : (
+          <GlassCard elevation={0}>
+            <ContentBox>
+              {/* <ClaimChip label="Claim reward" /> */}
+              <TrophyContainer>
+                <GoldenRing elevation={0}>
+                  <TrophyImageBox>
+                    {claimAwardData?.awards_by_pk?.imageUrl && (
+                      <ImageCup
+                        src={claimAwardData?.awards_by_pk?.imageUrl ?? "/images/bg_removal.svg"}
+                        alt="Trophy"
+                        width={200}
+                        height={200}
+                        style={{
+                          objectFit: "contain",
+                          cursor: "pointer",
+                        }}
+                        // onError={() => setImageError(true)}
+                        priority={true}
+                        onClick={handleOpenImage}
+                      />
+                    )}
+                  </TrophyImageBox>
+                </GoldenRing>
+              </TrophyContainer>
 
-            <InfoCard>
-              <YearText variant="h6">{claimAwardData?.awards_by_pk?.order?.year || "--"}</YearText>
+              <InfoCard>
+                <YearText variant="h6">{claimAwardData?.awards_by_pk?.order?.year || "--"}</YearText>
 
-              <TitleText variant="h6">{claimAwardData?.awards_by_pk?.name}</TitleText>
+                <TitleText variant="h6">{claimAwardData?.awards_by_pk?.name}</TitleText>
 
-              {Boolean(claimAwardData?.awards_by_pk?.receivers?.length) && (
-                <Typography
-                  variant="subtitle2"
-                  sx={{
-                    textAlign: "center",
-                    fontSize: "14px",
-                    fontWeight: "400",
-                    color: "#4E5466",
-                    marginTop: "4px",
-                    "@media (max-width:390px)": {
-                      marginTop: "2px",
-                    },
-                    "@media (max-width:600px)": {
-                      marginTop: "-2px",
-                    },
-                  }}
-                >
-                  Claimed by
-                </Typography>
-              )}
+                {Boolean(claimAwardData?.awards_by_pk?.receivers?.length) && (
+                  <Typography
+                    variant="subtitle2"
+                    sx={{
+                      textAlign: "center",
+                      fontSize: "14px",
+                      fontWeight: "400",
+                      color: "#4E5466",
+                      marginTop: "4px",
+                      "@media (max-width:390px)": {
+                        marginTop: "2px",
+                      },
+                      "@media (max-width:600px)": {
+                        marginTop: "-2px",
+                      },
+                    }}
+                  >
+                    Claimed by
+                  </Typography>
+                )}
 
-              {claimAwardData?.awards_by_pk?.receivers?.length ? (
-                claimAwardData?.awards_by_pk?.receivers.map((item, index) => (
-                  <StatusMultipleBox key={`claim_${index}`}>
-                    <img
-                      src={`${
-                        Boolean(item?.receiver?.avatarUrl) ? item?.receiver?.avatarUrl : "/images/avatar-default.png"
-                      }`}
-                      width={24}
-                      height={24}
-                      style={{ borderRadius: "50%" }}
-                      alt="avatar-default"
-                    />
-                    <StatusMultipleText>{item?.receiver?.displayName}</StatusMultipleText>
-                    <Tooltip title={getClaimStatus} placement="top">
-                      {item?.claimStatusId === ClaimStatus.Verified ? (
-                        <img src="/icons/claimed.svg" width={22} height={22} className="avatar-img" alt="icon-verify" />
-                      ) : (
-                        <img
-                          src="/icons/unclaimed.svg"
-                          width={22}
-                          height={22}
-                          className="avatar-img"
-                          alt="icon-un-verify"
-                        />
-                      )}
-                    </Tooltip>
-                  </StatusMultipleBox>
-                ))
-              ) : (
-                <StatusBox>
-                  <img src="/icons/clock.svg" width={24} height={24} className="avatar-img" alt="icon-clock" />
-                  <StatusText>{t("unclaimed")}</StatusText>
-                </StatusBox>
-              )}
-            </InfoCard>
+                {claimAwardData?.awards_by_pk?.receivers?.length ? (
+                  claimAwardData?.awards_by_pk?.receivers.map((item, index) => (
+                    <StatusMultipleBox key={`claim_${index}`}>
+                      <img
+                        src={`${
+                          Boolean(item?.receiver?.avatarUrl) ? item?.receiver?.avatarUrl : "/images/avatar-default.png"
+                        }`}
+                        width={24}
+                        height={24}
+                        style={{ borderRadius: "50%" }}
+                        alt="avatar-default"
+                      />
+                      <StatusMultipleText>{item?.receiver?.displayName}</StatusMultipleText>
+                      <Tooltip title={getClaimStatus} placement="top">
+                        {item?.claimStatusId === ClaimStatus.Verified ? (
+                          <img
+                            src="/icons/claimed.svg"
+                            width={22}
+                            height={22}
+                            className="avatar-img"
+                            alt="icon-verify"
+                          />
+                        ) : (
+                          <img
+                            src="/icons/unclaimed.svg"
+                            width={22}
+                            height={22}
+                            className="avatar-img"
+                            alt="icon-un-verify"
+                          />
+                        )}
+                      </Tooltip>
+                    </StatusMultipleBox>
+                  ))
+                ) : (
+                  <StatusBox>
+                    <img src="/icons/clock.svg" width={24} height={24} className="avatar-img" alt="icon-clock" />
+                    <StatusText>{t("unclaimed")}</StatusText>
+                  </StatusBox>
+                )}
+              </InfoCard>
 
-            <ClaimButton
-              variant="contained"
-              fullWidth
-              onClick={handleProcess}
-              disabled={isLoading || isClaimed || claimAwardMutationLoading}
-            >
-              {isLoading || claimAwardMutationLoading ? (
-                <CircularProgress size={28} sx={{ color: "white" }} />
-              ) : (
-                "Claim reward"
-              )}
-            </ClaimButton>
-          </ContentBox>
-        </GlassCard>
+              <ClaimButton
+                variant="contained"
+                fullWidth
+                onClick={handleProcess}
+                disabled={isLoading || isClaimed || claimAwardMutationLoading}
+              >
+                {isLoading || claimAwardMutationLoading ? (
+                  <CircularProgress size={28} sx={{ color: "white" }} />
+                ) : (
+                  "Claim reward"
+                )}
+              </ClaimButton>
+            </ContentBox>
+          </GlassCard>
+        )}
+        <Lightbox
+          open={openImage}
+          close={() => setOpenImage(false)}
+          slides={[
+            {
+              src: claimAwardData?.awards_by_pk?.imageUrl || "",
+              alt: "image 1",
+              width: 3840,
+              height: 2560,
+            },
+          ]}
+        />
         <VerifyAwardDialog
+          profile={profile}
           open={isShowVerifyDialog}
           onClose={() => setIsShowVerifyDialog(false)}
           onConfirm={handleRequestClaimAward}
@@ -789,6 +813,12 @@ export default function AwardDetail({
           }}
           onClose={() => {
             setIsShowReadyDialog(false);
+          }}
+        />
+        <AwardPendingDialog
+          open={isShowPendingDialog}
+          onClose={() => {
+            setIsShowPendingDialog(false);
           }}
         />
       </StyledContainer>

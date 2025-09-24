@@ -25,6 +25,7 @@ export default function PoliciesSetting() {
   const policiesString = localStorage.getItem("configurations");
   const policies = policiesString ? JSON.parse(policiesString) : [];
   const router = useRouter();
+
   const policyKey = locale === "vi" ? "vi_term_and_policy" : "en_term_and_policy";
   const policyContent = policies.find((p: any) => p.key === policyKey)?.value;
 
