@@ -15,6 +15,7 @@ import { motion } from "framer-motion";
 import { textSliceLimit } from "@/utils/formatter";
 import Image from "next/image";
 import { DurationFilter, InputMaybe } from "@/data-access/generated/controller-types";
+import { useEffect } from "react";
 
 const HomeContainer = styled("div")(({ theme }) => ({
   width: "40%",
@@ -56,6 +57,10 @@ export default function HomeLayout() {
     },
     fetchPolicy: "cache-and-network",
   });
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
 
   const handleFilter = (val: string) => {
     void refetch({
