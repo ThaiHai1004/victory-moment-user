@@ -199,19 +199,22 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
   // }, [accessToken]);
 
   const handleConfirmCancel = async () => {
+    console.log("isSocialLogin =====>", isSocialLogin);
     setCancelDialogOpen(false);
     dispatch(authSlice.actions.logout());
     await deleteProfileCookie();
 
-    if (isSocialLogin) {
-      await signOut({
-        redirect: true,
-        callbackUrl: "/login",
-      });
-    } else {
-      BProgress.start();
-      router.push(LOGIN_PATH);
-    }
+    // if (isSocialLogin) {
+    //   await signOut({
+    //     redirect: true,
+    //     callbackUrl: "/login",
+    //   });
+    // } else {
+    //   BProgress.start();
+    //   // router.push(LOGIN_PATH);
+    // }
+    BProgress.start();
+    router.push(LOGIN_PATH);
   };
 
   return (
