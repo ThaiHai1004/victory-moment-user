@@ -88,7 +88,6 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
     }
   };
   useEffect(() => {
-    // localStorage.removeItem(AppAccessToken);
     getCookieOnServer();
   }, []);
 
