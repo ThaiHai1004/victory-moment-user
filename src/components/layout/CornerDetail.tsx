@@ -2,6 +2,7 @@
 
 import { GetAwardDetailQuery, ReferenceFile } from "@/data-access/generated/controller-types";
 import { useClaimAward } from "@/features/award/hooks/useClaimAward";
+import AwardPendingDialog from "@/features/corner/components/AwardPendingDialog";
 import PostItem, { IDataPost } from "@/features/post/components/PostItem";
 import PostPreview from "@/features/post/components/PostPreview";
 import { useCreatePostMutation } from "@/features/post/hooks/model";
@@ -14,6 +15,7 @@ import { ClaimStatus } from "@/types/models/claim";
 import { ROUTER_HOME, ROUTER_MY_CORNER } from "@/types/models/path";
 import { capitalizeWords } from "@/utils/formatter";
 import { COLOR_BLACK, COLOR_PRIMARY, COLOR_WHITE } from "@/utils/theme";
+import { BProgress } from "@bprogress/core";
 import { Close as CloseIcon } from "@mui/icons-material";
 import {
   alpha,
@@ -36,13 +38,13 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
+import Lightbox from "yet-another-react-lightbox";
+import "yet-another-react-lightbox/styles.css";
 import Loading from "../common/Loading";
 import SkeletonNxEditor from "../common/SkeletonNxEditor";
 import UploadImages from "../common/UploadImages";
-import Lightbox from "yet-another-react-lightbox";
-import "yet-another-react-lightbox/styles.css";
-import AwardPendingDialog from "@/features/corner/components/AwardPendingDialog";
-import { BProgress } from "@bprogress/core";
+import ClaimedIcon from "../icon/ClaimedIcon";
+import UnClaimedIcon from "../icon/UnClaimedIcon";
 
 const NxEditor = dynamic(() => import("../common/NxEditor"), {
   ssr: false,
@@ -553,7 +555,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
 
                 <TitleText variant="h3">{capitalizeWords(claimAwardData?.awards_by_pk?.name || "")}</TitleText>
 
-                <StatusBox sx={{ display: "flex !important" }}>
+                <StatusBox>
                   <Image
                     src={`${
                       Boolean(claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.avatarUrl)
@@ -567,27 +569,15 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
                     alt="avatar-default"
                   />
                   <StatusText>{claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.displayName}</StatusText>
-                  <Tooltip title={getClaimStatus} placement="top">
-                    {claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatusId === ClaimStatus.Verified ? (
-                      <Image
-                        src="/icons/claimed.svg"
-                        loading="lazy"
-                        width={22}
-                        height={22}
-                        className="avatar-img"
-                        alt="icon-verify"
-                      />
-                    ) : (
-                      <Image
-                        src="/icons/unclaimed.svg"
-                        width={22}
-                        height={22}
-                        loading="lazy"
-                        className="avatar-img"
-                        alt="icon-un-verify"
-                      />
-                    )}
-                  </Tooltip>
+                  <div style={{ marginTop: "5px" }}>
+                    <Tooltip title={getClaimStatus} placement="top">
+                      {claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatusId === ClaimStatus.Verified ? (
+                        <ClaimedIcon></ClaimedIcon>
+                      ) : (
+                        <UnClaimedIcon></UnClaimedIcon>
+                      )}
+                    </Tooltip>
+                  </div>
                 </StatusBox>
               </ContentBox>
             </GlassCard>
