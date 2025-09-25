@@ -333,27 +333,72 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
 
   // ========== CASE 2: 4 - 5 images => 2 rows x 2 cols (fit PAGE_HEIGHT) ==========
   if (length >= 4 && length <= 5) {
-    const firstFour = data.slice(0, 4);
-    const extraCount = length - 4;
+    // const firstFour = data.slice(0, 4);
+    // const extraCount = length - 4;
+
+    // return (
+    //   <CornerGridBox sx={{ marginLeft: "0px", marginRight: "0px" }}>
+    //     <Box
+    //       sx={{
+    //         height: PAGE_HEIGHT,
+    //         display: "grid",
+    //         gridTemplateColumns: "repeat(2, 1fr)",
+    //         gridTemplateRows: "repeat(2, 1fr)",
+    //         gap: 2,
+    //         overflow: "hidden",
+    //         mt: 2,
+    //       }}
+    //     >
+    //       {firstFour.map((item, idx) => {
+    //         const isLast = idx === 3 && extraCount > 0;
+    //         return renderCardWithBackground(item, isLast ? `+${extraCount}` : null);
+    //       })}
+    //     </Box>
+    //   </CornerGridBox>
+    // );
+    const colCount = isMobile ? 2 : 3;
 
     return (
-      <CornerGridBox sx={{ marginLeft: "0px", marginRight: "0px" }}>
-        <Box
-          sx={{
-            height: PAGE_HEIGHT,
-            display: "grid",
-            gridTemplateColumns: "repeat(2, 1fr)",
-            gridTemplateRows: "repeat(2, 1fr)",
-            gap: 2,
-            overflow: "hidden",
-            mt: 2,
-          }}
-        >
-          {firstFour.map((item, idx) => {
-            const isLast = idx === 3 && extraCount > 0;
-            return renderCardWithBackground(item, isLast ? `+${extraCount}` : null);
-          })}
-        </Box>
+      <CornerGridBox>
+        <Masonry columns={colCount} spacing={isMobile ? 2 : 2.5} sx={{ margin: "0px" }}>
+          {data.map((item) => (
+            <div key={item.id} onClick={() => handleDetail(item.id)} style={{ cursor: "pointer" }}>
+              <Box sx={{ padding: "16px", backgroundColor: "#f1f4f7ff", borderRadius: "16px" }}>
+                <div
+                  style={{
+                    position: "relative",
+                    width: "100%",
+                    aspectRatio: `${item.imageWidth} / ${item.imageHeight}`,
+                  }}
+                >
+                  <Image
+                    src={item.imageUrl || ""}
+                    alt={item.id}
+                    fill
+                    sizes="100vw"
+                    style={{
+                      objectFit: "cover",
+                      borderRadius: "8px",
+                    }}
+                  />
+                </div>
+              </Box>
+
+              <p
+                className="m-0 pt-10 pointer fs-medium"
+                style={{ fontWeight: 400, color: COLOR_BLACK, lineHeight: "24px" }}
+              >
+                {capitalizeWords(item.name)}
+              </p>
+              <Box sx={{ display: "flex", alignItems: "center", mt: 0.7 }}>
+                <Image src={CalenderIcon.src} width={15} height={15} alt="calender-icon" />
+                <p className="m-0 text-muted pl-6 fs-small" style={{ fontWeight: 400 }}>
+                  {item.receivers?.[0]?.createdAt ? FormatDateTime(item.receivers[0].createdAt) : "--"}
+                </p>
+              </Box>
+            </div>
+          ))}
+        </Masonry>
       </CornerGridBox>
     );
   }
