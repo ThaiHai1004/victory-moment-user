@@ -403,7 +403,7 @@ export default function SearchAppBar({
                         sx={{ cursor: "pointer", py: 1.5, "&:hover": { bgcolor: "rgba(0, 0, 0, 0.04)" } }}
                         onClick={() => {
                           BProgress.start();
-                          router.push(`/corner/${result.id}`);
+                          router.push(`/award/${result.id}`);
                           handleSearchSubmit();
                           handleCloseFullScreen();
                         }}
@@ -566,7 +566,7 @@ export default function SearchAppBar({
                       sx={{ cursor: "pointer", padding: "10px 24px", "&:hover": { bgcolor: "rgba(0, 0, 0, 0.04)" } }}
                       onClick={() => {
                         BProgress.start();
-                        router.push(`/corner/${result.id}`);
+                        router.push(`/award/${result.id}`);
                         handleSearchSubmit();
                         setShowResults(false);
                       }}

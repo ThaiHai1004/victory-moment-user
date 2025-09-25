@@ -232,8 +232,8 @@ export default function PostItem({
             spaceBetween={10}
             slidesPerView={1}
             loop={true}
-            navigation={loaded}
-            pagination={loaded ? { clickable: true } : false}
+            navigation={true}
+            pagination={true ? { clickable: true } : false}
             modules={[Pagination, Navigation]}
           >
             {data.images.map((item, index) => (

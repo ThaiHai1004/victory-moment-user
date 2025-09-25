@@ -203,9 +203,9 @@ const TrophyImageBox = styled("div")(({ theme }: { theme: Theme }) => ({
 }));
 const ImageCup = styled(Image)(({ theme }: { theme: Theme }) => ({
   width: "auto",
-  height: "60%",
-  maxWidth: "60%",
-  maxHeight: "60%",
+  height: "50%",
+  maxWidth: "50%",
+  maxHeight: "50%",
   objectFit: "contain",
   filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
   [theme.breakpoints.down("md")]: {
@@ -214,9 +214,9 @@ const ImageCup = styled(Image)(({ theme }: { theme: Theme }) => ({
     maxHeight: "60%",
   },
   [theme.breakpoints.down("sm")]: {
-    height: "65%",
-    maxWidth: "65%",
-    maxHeight: "65%",
+    height: "50%",
+    maxWidth: "50%",
+    maxHeight: "50%",
   },
 }));
 
@@ -473,7 +473,7 @@ export default function CongratulationsPage() {
               },
               ...(!isFirstClaim
                 ? {
-                    marginTop: "-110px",
+                    marginTop: "-150px",
                   }
                 : {}),
             }}
@@ -482,9 +482,9 @@ export default function CongratulationsPage() {
             <TrophyContainer>
               <GoldenRing elevation={0}>
                 <TrophyImageBox>
-                  {claimedAward?.awards_by_pk?.imageUrl ? (
+                  {claimAwardData?.awards_by_pk?.imageUrl ? (
                     <ImageCup
-                      src={claimedAward?.awards_by_pk?.imageUrl ?? "/images/bg_removal.svg"}
+                      src={claimAwardData?.awards_by_pk?.imageUrl ?? "/images/bg_removal.svg"}
                       alt="Trophy"
                       width={200}
                       height={200}
@@ -493,7 +493,7 @@ export default function CongratulationsPage() {
                     />
                   ) : (
                     <ImageCup
-                      src={claimedAward?.awards_by_pk?.imageUrl ?? "/images/bg_removal.svg"}
+                      src={claimAwardData?.awards_by_pk?.imageUrl ?? "/images/bg_removal.svg"}
                       alt="Trophy"
                       width={200}
                       height={200}
