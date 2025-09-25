@@ -50,6 +50,8 @@ const UploadImages = ({
         onChange(updatedList);
       }
     }
+
+    event.target.value = "";
   };
 
   const handleSetDefault = (index: number) => {

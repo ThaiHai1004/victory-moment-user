@@ -471,7 +471,7 @@ export default function CongratulationsPage() {
                 pt: 8,
                 pb: 4,
               },
-              ...(isFirstClaim
+              ...(!isFirstClaim
                 ? {
                     marginTop: "-150px",
                   }
@@ -521,7 +521,7 @@ export default function CongratulationsPage() {
               Let’s share this amazing moment!
             </Typography>
 
-            {!isFirstClaim && (
+            {isFirstClaim && (
               <GlassCard elevation={0}>
                 <div style={{ textAlign: "left" }}>
                   <NxEditor
