@@ -20,6 +20,7 @@ import { LOGIN_PATH } from "@/utils/constant";
 import NxDialog from "./NxDialog";
 import NoteIcon from "../icon/NoteIcon";
 import { Typography } from "@mui/material";
+import { useEffect } from "react";
 
 // const BottomBarContainer = styled("div")(({ theme }) => ({
 //   display: "none",
@@ -109,14 +110,22 @@ export default function BottomBar() {
 
   const { requireLogin, GuestDialogProps } = useGuestDialog();
 
+  useEffect(() => {
+    if (![ROUTER_HOME, ROUTER_MY_CORNER, ROUTER_SCAN].includes(pathname)) {
+      setValue(-2);
+    }
+  }, [pathname]);
+
   const handleChange = (val: number) => {
     if (val === 0) {
+      setValue(val);
       BProgress.start();
       router.push(ROUTER_HOME);
     }
 
     if (val === 1) {
       requireLogin(() => {
+        setValue(val);
         BProgress.start();
         router.push(ROUTER_MY_CORNER);
       });
@@ -124,6 +133,7 @@ export default function BottomBar() {
 
     if (val === -1) {
       requireLogin(() => {
+        setValue(val);
         BProgress.start();
         router.push(ROUTER_SCAN);
       });
@@ -138,7 +148,6 @@ export default function BottomBar() {
           showLabels
           value={value}
           onChange={(_, newValue) => {
-            setValue(newValue);
             handleChange(newValue);
           }}
           sx={{
