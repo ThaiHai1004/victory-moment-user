@@ -92,7 +92,7 @@ const MobileSearchIconButton = styled(IconButton)(({ theme }) => ({
   "&:hover": {
     backgroundColor: "#EEEEEE",
   },
-  [theme.breakpoints.up("lg")]: {
+  [theme.breakpoints.up("md")]: {
     display: "none",
   },
 }));
