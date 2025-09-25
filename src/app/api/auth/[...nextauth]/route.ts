@@ -5,7 +5,6 @@ import NextAuth, { NextAuthOptions } from "next-auth";
 import FacebookProvider from "next-auth/providers/facebook";
 import GoogleProvider from "next-auth/providers/google";
 import LinkedInProvider from "next-auth/providers/linkedin";
-import { cookies } from "next/headers";
 
 console.log("Check NextAuth Environment Status:", {
   NEXTAUTH_URL: process.env.NEXTAUTH_URL || "Not set",
@@ -36,6 +35,8 @@ const handleSocialLogin = async (provider: "linkedin" | "facebook" | "google", a
 
     const data = await result.json();
 
+    console.log("data =====>", data);
+
     const profile = await fetchMe(data.accessToken);
 
     if (typeof profile !== "number" && profile?.user_profile) {
@@ -51,6 +52,7 @@ const handleSocialLogin = async (provider: "linkedin" | "facebook" | "google", a
       data: data,
     };
   } catch (error) {
+    console.log("run ========>", error);
     console.error(`[${provider}] login error`, error);
   }
 };

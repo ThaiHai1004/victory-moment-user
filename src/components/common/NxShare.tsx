@@ -1,4 +1,4 @@
-import { Box, styled, Typography } from "@mui/material";
+import { Box, styled, Typography, useMediaQuery, useTheme } from "@mui/material";
 import { useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
@@ -60,10 +60,23 @@ export interface ShareBaseProps {
 
 export default function NxShare({ open, onClose, title, url, thumbnail }: ShareBaseProps) {
   const translate = useTranslations("common.share");
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const { data: session } = useSession();
 
+  // const handleFacebookShare = () => {
+  //   // window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, "_blank");
+  //   const params = new URLSearchParams({
+  //     app_id: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!,
+  //     display: "popup",
+  //     href: url,
+  //   });
+
+  //   const shareUrl = `https://www.facebook.com/dialog/share?${params.toString()}`;
+  //   window.open(shareUrl, "fbShareDialog", "width=600,height=400,scrollbars=yes,resizable=yes");
+  // };
+
   const handleFacebookShare = () => {
-    // window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, "_blank");
     const params = new URLSearchParams({
       app_id: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!,
       display: "popup",
@@ -71,7 +84,15 @@ export default function NxShare({ open, onClose, title, url, thumbnail }: ShareB
     });
 
     const shareUrl = `https://www.facebook.com/dialog/share?${params.toString()}`;
-    window.open(shareUrl, "fbShareDialog", "width=600,height=400,scrollbars=yes,resizable=yes");
+
+    // const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    if (isMobile) {
+      console.log("ge", isMobile);
+      window.open(shareUrl, "_blank", "noopener,noreferrer");
+    } else {
+      window.open(shareUrl, "fbShareDialog", "width=600,height=400,scrollbars=yes,resizable=yes");
+    }
   };
 
   const handleLinkedInShare = async () => {

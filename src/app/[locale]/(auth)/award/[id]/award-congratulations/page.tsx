@@ -532,7 +532,12 @@ export default function CongratulationsPage() {
                     isAward={true}
                   />
                 </div>
-                <Box sx={{ padding: "10px 14px", [theme.breakpoints.down("sm")]: { padding: "4px 14px" } }}>
+                <Box
+                  sx={{
+                    padding: "10px 14px",
+                    [theme.breakpoints.down("sm")]: { padding: "4px 14px" },
+                  }}
+                >
                   <UploadImages
                     values={images}
                     onChange={(values: (File | string)[]) => {

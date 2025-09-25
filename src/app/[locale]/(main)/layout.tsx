@@ -40,44 +40,48 @@ type LayoutContentProps = {
   isSetting: boolean;
   isHeader: boolean;
   isHiddenBottombar: boolean;
+  isSettingsPageOnMobile: boolean;
 };
 
-const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open, isSetting, isHeader, isHiddenBottombar }) => ({
-  // display: "flex",
-  // "& > div": {
-  //   width: "100%",
-  //   boxSizing: "border-box",
-  //   // ...(isHeader
-  //   //   ? {
-  //   //       height: "calc(100vh - 65px)",
-  //   //     }
-  //   //   : {
-  //   //       height: "100%",
-  //   //     }),
-  // },
-  // ...(isHiddenBottombar && {
-  //   height: "100%",
-  // }),
-  // paddingBottom: !isHiddenBottombar ? "100px" : 0,
-  // height: "100%",
-  // overflow: "auto",
-  marginTop: isHeader ? "65px" : 0,
-  ...(!open && {
-    width: "calc(100wh - 240)",
-    ...(isSetting
-      ? {
-          // height: "100%",
-          marginLeft: 0,
-        }
-      : {
-          marginLeft: 239,
-        }),
+const LayoutContent = styled("div")<LayoutContentProps>(
+  ({ theme, open, isSetting, isHeader, isHiddenBottombar, isSettingsPageOnMobile }) => ({
+    // display: "flex",
+    // "& > div": {
+    //   width: "100%",
+    //   boxSizing: "border-box",
+    //   // ...(isHeader
+    //   //   ? {
+    //   //       height: "calc(100vh - 65px)",
+    //   //     }
+    //   //   : {
+    //   //       height: "100%",
+    //   //     }),
+    // },
+    // ...(isHiddenBottombar && {
+    //   height: "100%",
+    // }),
+    // paddingBottom: !isHiddenBottombar ? "100px" : 0,
+    // height: "100%",
+    // overflow: "auto",
+    marginTop: isHeader ? "65px" : 0,
+    ...(!open && {
+      width: "calc(100wh - 240)",
+      ...(isSetting
+        ? {
+            // height: "100%",
+            marginLeft: 0,
+          }
+        : {
+            marginLeft: 239,
+          }),
+    }),
+    [theme.breakpoints.down("sm")]: {
+      marginLeft: 0,
+      marginTop: isHeader && !isSettingsPageOnMobile ? "65px" : 0,
+      boxSizing: "border-box",
+    },
   }),
-  [theme.breakpoints.down("sm")]: {
-    marginLeft: 0,
-    boxSizing: "border-box",
-  },
-}));
+);
 
 const PanelContainer = styled("div")(({ theme }) => ({
   display: "block",
@@ -233,7 +237,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
     });
   };
 
-  const hideHeaderPaths = ["/scan", "/corner/", "/c/", "/settings"];
+  const hideHeaderPaths = ["/scan", "/corner/", "/c/"];
   const shouldHideHeader = hideHeaderPaths.some((path) => pathname.includes(path));
 
   const isSettingsPageOnMobile =
@@ -335,6 +339,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
               isSetting={shouldHideSidebar}
               isHeader={!shouldHideHeader}
               isHiddenBottombar={pathHideBottomBar.includes(pathname)}
+              isSettingsPageOnMobile={isSettingsPageOnMobile}
             >
               {children}
             </LayoutContent>

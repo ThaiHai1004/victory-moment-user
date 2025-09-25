@@ -33,9 +33,9 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm, profile }:
     validationSchema: Yup.object({
       firstName: Yup.string().required("First name is required"),
       lastName: Yup.string().required("Last name is required"),
-      phone: Yup.string()
-        .required("Phone is required")
-        .matches(/^[0-9]+$/, "Phone must be numbers"),
+      // phone: Yup.string()
+      //   .required("Phone is required")
+      //   .matches(/^[0-9]+$/, "Phone must be numbers"),
     }),
     onSubmit: async (values, { setSubmitting }) => {
       try {

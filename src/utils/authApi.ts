@@ -40,6 +40,7 @@ mutation UpdateMe($form: UpdateMeInput!) {
 }`;
 
 export async function fetchMe(token?: string): Promise<GetMeQuery | null | number> {
+  console.log("token ====>", token);
   const res = await fetch(process.env.NEXT_PUBLIC_CONTROLLER_URL!, {
     method: "POST",
     headers: {
@@ -63,8 +64,6 @@ export async function fetchMe(token?: string): Promise<GetMeQuery | null | numbe
 
   return json.data;
 }
-
-
 
 export async function updateMe(
   token: string,
@@ -92,7 +91,6 @@ export async function updateMe(
     });
 
     if (!res.ok) {
-      console.error(`GraphQL request failed: ${res.status}`);
       return {
         success: false,
         error: `Request failed with status ${res.status}`,
@@ -102,7 +100,6 @@ export async function updateMe(
     const json = await res.json();
 
     if (json.errors) {
-      console.error("GraphQL errors:", json.errors);
       return {
         success: false,
         error: json.errors[0]?.message || "Unknown GraphQL error",
@@ -114,7 +111,6 @@ export async function updateMe(
       message: json.data?.updateMe?.message,
     };
   } catch (error) {
-    console.error("Update me error:", error);
     return {
       success: false,
       error: error instanceof Error ? error.message : "Unknown error occurred",
