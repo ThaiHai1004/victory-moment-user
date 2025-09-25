@@ -472,7 +472,7 @@ export default function CongratulationsPage() {
               },
               ...(!isFirstClaim
                 ? {
-                    marginTop: "-150px",
+                    marginTop: "-300px",
                   }
                 : {}),
             }}

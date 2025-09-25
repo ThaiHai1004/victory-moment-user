@@ -2,7 +2,6 @@ import { Box, Paper, Typography } from "@mui/material";
 import Quill from "quill";
 import "quill/dist/quill.snow.css";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Reference_Files_Stddev_Samp_Fields } from '../../data-access/generated/controller-types';
 import { useTranslations } from "next-intl";
 
 interface NxEditorProps {
@@ -95,20 +94,29 @@ const NxEditor: React.FC<NxEditorProps> = ({
         toolbar: {
           container: [
             // [{ header: [1, 2, 3, false] }],
-            ["image", "bold", "italic", "underline",
-              { list: "bullet" }, { list: "ordered" },
-            "link", "code-block","file","clean"],
+            [
+              "image",
+              "bold",
+              "italic",
+              "underline",
+              { list: "bullet" },
+              { list: "ordered" },
+              "link",
+              "code-block",
+              "file",
+              "clean",
+            ],
           ],
           handlers: {
             file: () => {
               fileInputRef.current?.click();
             },
             image: () => {
-            if (typeof onOpenUpload === "function") {
+              if (typeof onOpenUpload === "function") {
                 onOpenUpload();
                 return;
               }
-          },
+            },
           },
         },
       },
@@ -152,31 +160,32 @@ const NxEditor: React.FC<NxEditorProps> = ({
         maxWidth: 800,
         mx: "auto",
         ...(isCustomerBg && { backgroundColor: "transparent" }),
-        ...sx
+        ...sx,
       }}
     >
       <Paper
         elevation={3}
         sx={{
-          p: 2, ...(isCustomerBg && { backgroundColor: "transparent", boxShadow: "none", p: 0 }),
+          p: 2,
+          ...(isCustomerBg && { backgroundColor: "transparent", boxShadow: "none", p: 0 }),
           "& .quill > .ql-toolbar:first-child": {
-          display: "none !important",
+            display: "none !important",
           },
           ...(isAward && {
-            '& .ql-toolbar.ql-snow': {
-              borderTop: 'none !important',
-              borderLeft: 'none !important',
-              borderRight: 'none !important',
-              borderColor: "#F4F5F6 !important"
-            },
-            '& .ql-container.ql-snow': {
-              borderBottom: 'none !important',
-              borderLeft: 'none !important',
-              borderRight: 'none !important',
+            "& .ql-toolbar.ql-snow": {
+              borderTop: "none !important",
+              borderLeft: "none !important",
+              borderRight: "none !important",
               borderColor: "#F4F5F6 !important",
-              maxHeight: '184px', 
-              overflowY: 'auto',
-              overflowX: 'hidden',
+            },
+            "& .ql-container.ql-snow": {
+              borderBottom: "none !important",
+              borderLeft: "none !important",
+              borderRight: "none !important",
+              borderColor: "#F4F5F6 !important",
+              maxHeight: "184px",
+              overflowY: "auto",
+              overflowX: "hidden",
             },
             "& .ql-container": {
               fontSize: "14px !important",
@@ -188,8 +197,8 @@ const NxEditor: React.FC<NxEditorProps> = ({
               color: "#878FA3 !important",
               fontFamily: "Inter !important",
               fontStyle: "normal !important",
-            }
-          })
+            },
+          }),
         }}
       >
         <Box
@@ -206,7 +215,7 @@ const NxEditor: React.FC<NxEditorProps> = ({
           type="file"
           accept=".pdf,.doc,.docx"
           ref={fileInputRef}
-          style={{ display: "none", ...(isAward && { borderTop: '1px solid #E0E2E5' }) }}
+          style={{ display: "none", ...(isAward && { borderTop: "1px solid #E0E2E5" }) }}
           onChange={handleFileUpload}
         />
       </Paper>
