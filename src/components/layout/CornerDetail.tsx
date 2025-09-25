@@ -533,8 +533,8 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
                           alt="Trophy"
                           loading="eager"
                           priority={true}
-                          width={300}
-                          height={300}
+                          width={250}
+                          height={250}
                           style={{
                             objectFit: "contain",
                             display: imageLoaded ? "block" : "none",
