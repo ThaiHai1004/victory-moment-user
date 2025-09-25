@@ -12,7 +12,7 @@ import { useRouter } from "next/navigation";
 
 const PoliciesSettingContainer = styled("div")(({ theme }) => ({
   position: "relative",
-  width: "472px",
+  width: "60%",
   [theme.breakpoints.down("md")]: {
     width: "100%",
     padding: "8px 20px",
