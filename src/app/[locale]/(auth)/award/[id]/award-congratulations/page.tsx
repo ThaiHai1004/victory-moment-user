@@ -207,7 +207,6 @@ const ImageCup = styled(Image)(({ theme }: { theme: Theme }) => ({
   maxWidth: "50%",
   maxHeight: "50%",
   objectFit: "contain",
-  filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
   [theme.breakpoints.down("md")]: {
     height: "60%",
     maxWidth: "60%",
@@ -473,7 +472,7 @@ export default function CongratulationsPage() {
               },
               ...(!isFirstClaim
                 ? {
-                    marginTop: "-150px",
+                    marginTop: "-300px",
                   }
                 : {}),
             }}

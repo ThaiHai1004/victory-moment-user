@@ -1,8 +1,9 @@
-import { ChangeEvent, Fragment, useEffect, useState } from "react";
+import { ChangeEvent, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { Box, Button } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import CancelIcon from "@mui/icons-material/Cancel";
+import Image from "next/image";
 
 type UploadImagesProps = {
   max?: number;
@@ -75,70 +76,79 @@ const UploadImages = ({
   };
 
   return (
-    <Fragment>
-      <Box className="upload-images data--flex">
-        {imagesList.map((file, index: number) => (
-          <div key={index} className="upload-images__item-preview position-relative mr-5">
-            <img
-              src={typeof file === "string" ? file : URL.createObjectURL(file as any)}
-              alt={`image-${index}`}
-              className="image-preview"
-            />
-            {!isView && (
-              <CancelIcon
-                sx={{ top: "-10px", right: "-10px", zIndex: "99" }}
-                onClick={() => {
-                  handleRemoveImage(index);
-                }}
-                className="pointer position-absolute"
-              />
-            )}
-            {isSetDefault && (
-              <div
-                className={`${index === indexDefault ? "bg-success-subtle" : ""}
-            d-flex align-items-center justify-content-center nx-border--lg mt-2 cursor-pointer px-1`}
-              >
-                <p
-                  onClick={() => {
-                    handleSetDefault(index);
-                  }}
-                  className={`mb-0 ${index === indexDefault ? "text-success" : ""}`}
-                >
-                  Mặc định
-                </p>
-                {index === indexDefault && <i className="ml-1 ri-checkbox-circle-fill text-success"></i>}
-              </div>
-            )}
-          </div>
-        ))}
-
-        {max > imagesList.length && !isView && (
-          <Button
-            variant="outlined"
-            sx={{ position: "relative", width: "80px", height: "80px", minWidth: "80px", cursor: "pointer" }}
-          >
-            <AddIcon />
-            <input
-              multiple={multiple}
-              // style={{ width: "80px", height: "80px", position: "absolute", top: 0, left: 0, opacity: 0 }}
-              style={{
-                width: "80px",
-                height: "80px",
-                position: "absolute",
-                top: 0,
-                left: 0,
-                opacity: 0,
-                cursor: "pointer",
+    <Box
+      className="upload-images data--flex"
+      sx={{ overflowX: "auto", overflow: "auto", overflowY: "hidden", paddingTop: "10px" }}
+    >
+      {imagesList.map((file, index: number) => (
+        <div key={index} className="upload-images__item-preview position-relative mr-5">
+          <Image
+            src={typeof file === "string" ? file : URL.createObjectURL(file as any)}
+            alt={`image-${index}`}
+            width={80}
+            height={80}
+            style={{
+              height: "80px !important",
+              width: "80px !important",
+              borderRadius: "4px",
+              zIndex: 1,
+              objectFit: "cover",
+            }}
+          />
+          {!isView && (
+            <CancelIcon
+              sx={{ top: "-10px", right: "-10px", zIndex: "99" }}
+              onClick={() => {
+                handleRemoveImage(index);
               }}
-              id="lead-image-input"
-              type="file"
-              accept="image/png, image/gif, image/jpeg"
-              onChange={handleChangeFile}
+              className="pointer position-absolute"
             />
-          </Button>
-        )}
-      </Box>
-    </Fragment>
+          )}
+          {isSetDefault && (
+            <div
+              className={`${index === indexDefault ? "bg-success-subtle" : ""}
+            d-flex align-items-center justify-content-center nx-border--lg mt-2 cursor-pointer px-1`}
+            >
+              <p
+                onClick={() => {
+                  handleSetDefault(index);
+                }}
+                className={`mb-0 ${index === indexDefault ? "text-success" : ""}`}
+              >
+                Mặc định
+              </p>
+              {index === indexDefault && <i className="ml-1 ri-checkbox-circle-fill text-success"></i>}
+            </div>
+          )}
+        </div>
+      ))}
+
+      {max > imagesList.length && !isView && (
+        <Button
+          variant="outlined"
+          sx={{ position: "relative", width: "80px", height: "80px", minWidth: "80px", cursor: "pointer" }}
+        >
+          <AddIcon />
+          <input
+            multiple={multiple}
+            // style={{ width: "80px", height: "80px", position: "absolute", top: 0, left: 0, opacity: 0 }}
+            style={{
+              width: "80px",
+              height: "80px",
+              position: "absolute",
+              top: 0,
+              left: 0,
+              opacity: 0,
+              cursor: "pointer",
+            }}
+            id="lead-image-input"
+            type="file"
+            accept="image/png, image/gif, image/jpeg"
+            onChange={handleChangeFile}
+          />
+        </Button>
+      )}
+    </Box>
   );
 };
 
