@@ -175,10 +175,10 @@ export default function BottomBar() {
                         content: '""',
                         position: "absolute",
                         "@media (max-width:390px)": {
-                          top: "9px !important",
+                          top: "10px !important",
                         },
                         "@media (max-width:600px)": {
-                          top: "6px",
+                          top: "7px",
                         },
                         left: "45px",
                         right: "45px",
@@ -226,10 +226,10 @@ export default function BottomBar() {
                         content: '""',
                         position: "absolute",
                         "@media (max-width:390px)": {
-                          top: "13px !important",
+                          top: "14px !important",
                         },
                         "@media (max-width:600px)": {
-                          top: "9px",
+                          top: "10px",
                         },
                         left: "45px",
                         right: "45px",
