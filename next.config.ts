@@ -5,7 +5,13 @@ const nextConfig: NextConfig = {
   /* config options here */
   output: "standalone",
   images: {
-    domains: ["firebasestorage.googleapis.com"], // thêm domain của Firebase Storage
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "firebasestorage.googleapis.com",
+        pathname: "/v0/b/victory-moments-dev.firebasestorage.app/**",
+      },
+    ],
   },
   async headers() {
     return [
