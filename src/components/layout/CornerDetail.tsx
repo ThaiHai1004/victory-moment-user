@@ -187,7 +187,7 @@ const GoldenRing = styled(Paper)(({ theme }: { theme: Theme }) => ({
   borderRadius: "50%",
   backgroundSize: "cover",
   backgroundRepeat: "no-repeat",
-  backgroundImage: `url('/images/badge.png')`,
+  // backgroundImage: `url('/images/badge.png')`,
   backgroundColor: "transparent",
   // background: "linear-gradient(135deg, #ffd700 0%, #ffb700 30%, #ffa000 70%, #ff8f00 100%)",
   display: "flex",
@@ -219,15 +219,15 @@ const GoldenRing = styled(Paper)(({ theme }: { theme: Theme }) => ({
       inset: 8,
     },
   },
-  ".MuiPaper-root:hover &": {
-    backgroundImage: "none",
-  },
-  ".MuiPaper-root:hover & img": {
-    width: "250px !important",
-    height: "250px !important",
-    // transform: "scale(1.6)",
-    transition: "all 0.3s cubic-bezier(.4,0,.2,1)",
-  },
+  // ".MuiPaper-root:hover &": {
+  //   backgroundImage: "none",
+  // },
+  // ".MuiPaper-root:hover & img": {
+  //   width: "250px !important",
+  //   height: "250px !important",
+  //   // transform: "scale(1.6)",
+  //   transition: "all 0.3s cubic-bezier(.4,0,.2,1)",
+  // },
 }));
 
 const TrophyImageBox = styled("div")(({ theme }: { theme: Theme }) => ({
@@ -533,8 +533,8 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
                           alt="Trophy"
                           loading="eager"
                           priority={true}
-                          width={150}
-                          height={150}
+                          width={300}
+                          height={300}
                           style={{
                             objectFit: "contain",
                             display: imageLoaded ? "block" : "none",
