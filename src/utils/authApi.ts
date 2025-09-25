@@ -40,6 +40,7 @@ mutation UpdateMe($form: UpdateMeInput!) {
 }`;
 
 export async function fetchMe(token?: string): Promise<GetMeQuery | null | number> {
+  console.log("token ====>", token);
   const res = await fetch(process.env.NEXT_PUBLIC_CONTROLLER_URL!, {
     method: "POST",
     headers: {
@@ -63,8 +64,6 @@ export async function fetchMe(token?: string): Promise<GetMeQuery | null | numbe
 
   return json.data;
 }
-
-
 
 export async function updateMe(
   token: string,
