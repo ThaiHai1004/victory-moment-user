@@ -304,6 +304,8 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
                     alt={item.id}
                     fill
                     sizes="100vw"
+                    width={0}
+                    height={0}
                     style={{
                       objectFit: "cover",
                       borderRadius: "8px",
@@ -376,6 +378,8 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
                     alt={item.id}
                     fill
                     sizes="100vw"
+                    width={0}
+                    height={0}
                     style={{
                       objectFit: "cover",
                       borderRadius: "8px",
@@ -446,6 +450,8 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
                   alt={item.id}
                   fill
                   sizes="100vw"
+                  width={0}
+                  height={0}
                   style={{
                     objectFit: "cover",
                     borderRadius: "8px",
