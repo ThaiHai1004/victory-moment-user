@@ -26,7 +26,7 @@
       "logout": "Đăng xuất"
     },
     "filter": {
-      "all": "Cả ngày",
+      "all": "Tất cả",
       "today": "Hôm nay",
       "yesterday": "Hôm qua",
       "this_week": "Tuần này",

@@ -76,13 +76,23 @@ const UploadImages = ({
 
   return (
     <Fragment>
-      <Box className="upload-images data--flex">
+      <Box
+        className="upload-images data--flex"
+        sx={{ overflowX: "auto", overflow: "auto", overflowY: "hidden", paddingTop: "10px" }}
+      >
         {imagesList.map((file, index: number) => (
           <div key={index} className="upload-images__item-preview position-relative mr-5">
             <img
               src={typeof file === "string" ? file : URL.createObjectURL(file as any)}
               alt={`image-${index}`}
               className="image-preview"
+              style={{
+                height: "80px !important",
+                width: "80px !important",
+                borderRadius: "4px",
+                zIndex: 1,
+                objectFit: "cover",
+              }}
             />
             {!isView && (
               <CancelIcon
