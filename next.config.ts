@@ -5,13 +5,7 @@ const nextConfig: NextConfig = {
   /* config options here */
   output: "standalone",
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "firebasestorage.googleapis.com",
-        pathname: "/v0/b/victory-moments-dev.firebasestorage.app/**",
-      },
-    ],
+    unoptimized: true,
   },
   async headers() {
     return [
