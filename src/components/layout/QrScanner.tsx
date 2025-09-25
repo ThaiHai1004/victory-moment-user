@@ -3,7 +3,6 @@
 import { useGetAwardDetailForCheckLazyQuery } from "@/features/award/hooks/model";
 import { withLazyQuery } from "@/graphql/graphql-utils";
 import useError from "@/hooks/useError";
-import { ClaimStatus } from "@/types/models/claim";
 import { ROUTER_HOME } from "@/types/models/path";
 import { BProgress } from "@bprogress/core";
 import { ChevronLeft } from "@mui/icons-material";
@@ -157,12 +156,9 @@ export default function QrScanner() {
                 const qrText = result.getText();
                 setResult(qrText);
                 setParsedData(parseQRData(qrText));
-                console.log("qrText ====>", qrText);
                 const parts = qrText.split("/");
-                console.log("parts ====>", parts);
 
                 const id = parts[parts.length - 1];
-                console.log("id ====>", id);
 
                 void withLazyQuery(getQuery)({
                   variables: {
