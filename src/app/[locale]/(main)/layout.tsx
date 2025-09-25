@@ -59,8 +59,8 @@ const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open, isSettin
   //   height: "100%",
   // }),
   // paddingBottom: !isHiddenBottombar ? "100px" : 0,
-  height: "100%",
-  overflow: "auto",
+  // height: "100%",
+  // overflow: "auto",
   marginTop: isHeader ? "65px" : 0,
   ...(!open && {
     width: "calc(100wh - 240)",
@@ -75,6 +75,7 @@ const LayoutContent = styled("div")<LayoutContentProps>(({ theme, open, isSettin
   }),
   [theme.breakpoints.down("sm")]: {
     marginLeft: 0,
+    boxSizing: "border-box",
   },
 }));
 
@@ -119,10 +120,9 @@ type WrapperProps = {
 
 const Wrapper = styled("div")<WrapperProps>(({ theme, notAllowPadding, notAllowMargin }) => ({
   fontFamily: "Inter !important",
-  height: "100%",
+  // height: "100%",
   [theme.breakpoints.down("sm")]: {
-    ...(notAllowPadding ? {} : { paddingBottom: "80px" }),
-    ...(notAllowMargin ? {} : { marginBottom: "100px" }),
+    ...(notAllowPadding ? {} : { paddingBottom: "100px" }),
   },
 }));
 
@@ -164,8 +164,8 @@ export default function MainLayout({ children }: { children: ReactNode }) {
 
   const getCookieOnServer = async () => {
     const cookie = await getTokenCookieOnServer();
-    const localToken = localStorage.getItem(AppAccessToken);
-    if (cookie?.access_token && !localToken) {
+    const hasToken = !!localStorage.getItem(AppAccessToken);
+    if (cookie?.access_token && !hasToken) {
       setAccessToken(cookie);
     }
   };
@@ -329,15 +329,17 @@ export default function MainLayout({ children }: { children: ReactNode }) {
               <Header />
             </Box>
           )}
-          <LayoutContent
-            open={open}
-            isSetting={shouldHideSidebar}
-            isHeader={!shouldHideHeader}
-            isHiddenBottombar={pathHideBottomBar.includes(pathname)}
-          >
-            {children}
-          </LayoutContent>
-          {pathHideBottomBar.includes(pathname) ? <></> : <BottomBar />}
+          <Box sx={{ height: "100%" }}>
+            <LayoutContent
+              open={open}
+              isSetting={shouldHideSidebar}
+              isHeader={!shouldHideHeader}
+              isHiddenBottombar={pathHideBottomBar.includes(pathname)}
+            >
+              {children}
+            </LayoutContent>
+          </Box>
+          <Box>{pathHideBottomBar.includes(pathname) ? <></> : <BottomBar />}</Box>
         </MainContent>
       </LayoutContainer>
       <ButtonScan variant="contained" onClick={redirectScan}>
