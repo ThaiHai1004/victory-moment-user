@@ -48,6 +48,7 @@ import AwardPendingDialog from "@/features/corner/components/AwardPendingDialog"
 import { BProgress } from "@bprogress/core";
 import ClaimedIcon from "../icon/ClaimedIcon";
 import UnClaimedIcon from "../icon/UnClaimedIcon";
+import ClockIcon from "../icon/ClockIcon";
 
 // Define interface for rewardData prop
 interface RewardData {
@@ -757,7 +758,7 @@ export default function AwardDetail({
                   ))
                 ) : (
                   <StatusBox>
-                    <img src="/icons/clock.svg" width={24} height={24} className="avatar-img" alt="icon-clock" />
+                    <ClockIcon />
                     <StatusText>{t("unclaimed")}</StatusText>
                   </StatusBox>
                 )}
