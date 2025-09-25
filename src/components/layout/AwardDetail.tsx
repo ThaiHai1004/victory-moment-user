@@ -46,6 +46,8 @@ import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import AwardPendingDialog from "@/features/corner/components/AwardPendingDialog";
 import { BProgress } from "@bprogress/core";
+import ClaimedIcon from "../icon/ClaimedIcon";
+import UnClaimedIcon from "../icon/UnClaimedIcon";
 
 // Define interface for rewardData prop
 interface RewardData {
@@ -746,21 +748,9 @@ export default function AwardDetail({
                       <StatusMultipleText>{item?.receiver?.displayName}</StatusMultipleText>
                       <Tooltip title={getClaimStatus} placement="top">
                         {item?.claimStatusId === ClaimStatus.Verified ? (
-                          <img
-                            src="/icons/claimed.svg"
-                            width={22}
-                            height={22}
-                            className="avatar-img"
-                            alt="icon-verify"
-                          />
+                          <ClaimedIcon></ClaimedIcon>
                         ) : (
-                          <img
-                            src="/icons/unclaimed.svg"
-                            width={22}
-                            height={22}
-                            className="avatar-img"
-                            alt="icon-un-verify"
-                          />
+                          <UnClaimedIcon></UnClaimedIcon>
                         )}
                       </Tooltip>
                     </StatusMultipleBox>
