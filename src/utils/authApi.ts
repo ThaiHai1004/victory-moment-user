@@ -92,7 +92,6 @@ export async function updateMe(
     });
 
     if (!res.ok) {
-      console.error(`GraphQL request failed: ${res.status}`);
       return {
         success: false,
         error: `Request failed with status ${res.status}`,
@@ -102,7 +101,6 @@ export async function updateMe(
     const json = await res.json();
 
     if (json.errors) {
-      console.error("GraphQL errors:", json.errors);
       return {
         success: false,
         error: json.errors[0]?.message || "Unknown GraphQL error",
@@ -114,7 +112,6 @@ export async function updateMe(
       message: json.data?.updateMe?.message,
     };
   } catch (error) {
-    console.error("Update me error:", error);
     return {
       success: false,
       error: error instanceof Error ? error.message : "Unknown error occurred",

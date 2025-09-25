@@ -2,7 +2,6 @@
 
 import {
   deleteProfileCookie,
-  getProfileCookieOnServer,
   getTokenCookieOnServer,
   setCookieTokenOnServer,
   setProfileCookieOnServer,
@@ -59,7 +58,9 @@ const validationSchema = Yup.object({
   firstName: Yup.string().required("First name is required"),
   lastName: Yup.string().required("Last name is required"),
   email: Yup.string().email("Invalid email address").required("Email is required"),
-  phoneNumber: Yup.string(),
+  phoneNumber: Yup.string()
+    .matches(/^0\d{9}$/, "Invalid phone number (must be a Vietnamese number: 10 digits, starting with 0)")
+    .nullable(),
 });
 
 const StyledCreateAccountTitle = styled(Typography)(() => ({
@@ -104,7 +105,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
     };
   }, []);
 
-  const isSocialLogin = accessToken?.authMethod !== "local";
+  const isSocialLogin = profile?.phoneNumber ? false : true;
 
   const formik = useFormik<UpdateMeInput>({
     initialValues: {
@@ -120,6 +121,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
         ...restValues,
         displayName: `${values.firstName} ${values.lastName}`,
         firstLoginAt: new Date().toISOString(),
+        ...(isSocialLogin ? { phoneNumber: values.phoneNumber } : {}),
       };
       const tokenFromLocal = localStorage.getItem(DATA_TOKEN)
         ? JSON.parse(localStorage.getItem(DATA_TOKEN) || "{}")
@@ -128,6 +130,11 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
       try {
         const token = tokenFromLocal?.accessToken || tokenFromLocal?.access_token;
         const result = await updateMe(token, form);
+
+        if (!result.success) {
+          toast.error(result.error || "Update failed");
+          return;
+        }
 
         if (result?.message) {
           toast.success(result.message);
@@ -173,23 +180,19 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
   });
 
   useEffect(() => {
-    const fetchProfile = async () => {
-      if (!isSocialLogin) {
-        const profile = await getProfileCookieOnServer();
-
-        if (profile) {
-          formik.setValues({
-            firstName: profile.firstName || "",
-            lastName: profile.lastName || "",
-            email: profile.email || "",
-            phoneNumber: profile.phoneNumber || "",
-          });
-        }
+    if (profile?.phoneNumber) {
+      let phoneNumber = profile.phoneNumber || "";
+      if (phoneNumber.startsWith("+84")) {
+        phoneNumber = "0" + phoneNumber.slice(3);
       }
-    };
-
-    fetchProfile();
-  }, [isSocialLogin]);
+      formik.setValues({
+        firstName: profile.firstName || "",
+        lastName: profile.lastName || "",
+        email: profile.email || "",
+        phoneNumber: phoneNumber,
+      });
+    }
+  }, []);
 
   // useEffect(() => {
   //   if (accessToken) {
@@ -275,12 +278,11 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
                 variant="primary"
                 fullWidth
                 size="large"
-                // disabled={loading || !formik.isValid || !formik.dirty}
+                disabled={!(formik.isValid || !formik.dirty)}
                 nxColor="white"
                 nxBackgroundColor="#BB2649"
                 sx={{ padding: "12px 24px", lineHeight: "24px", fontSize: "16px", fontWeight: 600 }}
               >
-                {/* {loading ? <CircularProgress size={24} color="inherit" /> : "Create account"} */}
                 Create account
               </NxButton>
             </Stack>
