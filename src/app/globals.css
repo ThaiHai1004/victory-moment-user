@@ -146,6 +146,11 @@ a {
 }
 
 .upload-images {
+  overflow-x: auto;
+  overflow: auto;
+  overflow-y: hidden;
+  padding-top: 10px;
+
   &__btn {
     height: 80px;
     width: 80px;

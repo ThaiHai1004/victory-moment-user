@@ -553,7 +553,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
 
                 <TitleText variant="h3">{capitalizeWords(claimAwardData?.awards_by_pk?.name || "")}</TitleText>
 
-                <StatusBox>
+                <StatusBox sx={{ display: "flex !important" }}>
                   <Image
                     src={`${
                       Boolean(claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.avatarUrl)
