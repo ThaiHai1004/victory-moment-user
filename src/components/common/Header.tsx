@@ -245,7 +245,7 @@ const Header: FC = () => {
           >
             <SearchEditIcon sx={{ fontSize: "18px" }} />
           </MobileSearchIconButton>
-          <StyledNotificationBox onClick={(e) => requireLogin(() => handleAvatarClick(e))}>
+          <StyledNotificationBox onClick={(e) => requireLogin(() => handleNotificationClick(e))}>
             <NotificationIcon active={false} badgeContent={notifications.length} sx={{ fontSize: "18px" }} />
           </StyledNotificationBox>
 
