@@ -15,7 +15,7 @@ import SearchAppBar from "./SearchAppBar";
 
 import { useGuestDialog } from "@/hooks/useGuestDialog";
 import { useNotificationContext } from "@/shared/notification/useNotificationContext";
-import { SETTINGS_PATH } from "@/utils/constant";
+import { LANGUAGE_PATH, NOTIFICATION_PATH, POLICY_PATH, SETTINGS_PATH } from "@/utils/constant";
 import { handleLogout } from "@/utils/logout";
 import { BProgress } from "@bprogress/core";
 import { useTranslations } from "next-intl";
@@ -128,7 +128,11 @@ const Header: FC = () => {
 
   const [isLogoutDialogOpen, setLogoutDialogOpen] = useState(false);
   const pathname = usePathname();
-  const shouldHideSearch = pathname === SETTINGS_PATH;
+  const shouldHideSearch =
+    pathname === SETTINGS_PATH ||
+    pathname === LANGUAGE_PATH ||
+    pathname === NOTIFICATION_PATH ||
+    pathname === POLICY_PATH;
   const { notificationService } = useNotificationContext();
 
   // useEffect(() => {
