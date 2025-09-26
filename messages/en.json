@@ -55,6 +55,7 @@
     "ready_to_claim": "Ready to Claim?",
     "unclaimed": "Unclaimed",
     "cancel": "Cancel",
+    "verify_award": "Verify award",
     "notification": {
       "title": "Notifications",
       "no_notification": "No notification yet"

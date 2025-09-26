@@ -10,7 +10,7 @@ function ClockIcon({ active = false, ...props }: IconProps) {
   return (
     <SvgIcon {...props}>
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <g clip-path="url(#clip0_7111_43687)">
+        <g clipPath="url(#clip0_7111_43687)">
           <path
             d="M14.5074 2.23917H14.0063L8.9991 2.96352L3.99191 2.23917H3.41841C2.80008 2.23917 2.29883 1.73792 2.29883 1.11959C2.29879 0.501247 2.80008 0 3.41841 0H14.5074C15.1258 0 15.627 0.501247 15.627 1.11959C15.627 1.73792 15.1258 2.23917 14.5074 2.23917Z"
             fill="#B98080"
