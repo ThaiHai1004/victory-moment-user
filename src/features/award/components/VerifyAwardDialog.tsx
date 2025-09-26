@@ -3,7 +3,7 @@
 import NxInput from "@/components/common/NxInput";
 import CloseIcon from "@mui/icons-material/Close";
 import PhotoCamera from "@mui/icons-material/PhotoCamera";
-import { Box, Button, CircularProgress, DialogActions, IconButton, Typography } from "@mui/material";
+import { Box, Button, CircularProgress, DialogActions, IconButton, Typography, useTheme } from "@mui/material";
 import { useFormik } from "formik";
 import { ChangeEvent, useState } from "react";
 import * as Yup from "yup";
@@ -23,6 +23,7 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm, profile }:
   const t = useTranslations("PersonalSetting");
   const [photos, setPhotos] = useState<File[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const theme = useTheme();
 
   const formik = useFormik({
     initialValues: {
@@ -69,7 +70,10 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm, profile }:
       confirmText="Confirm"
       cancelText="Skip"
       titleSx={{ fontWeight: "600", fontSize: 20, lineHeight: "28px", textAlign: "center" }}
-      sx={{ "& .MuiPaper-root": { maxWidth: "400px !important" } }}
+      sx={{
+        "& .MuiPaper-root": { maxWidth: "400px !important" },
+        [theme.breakpoints.down("sm")]: { maxHeight: "700px" },
+      }}
       childrenAction={
         <DialogActions sx={{ px: 3, py: 2 }}>
           <Button
