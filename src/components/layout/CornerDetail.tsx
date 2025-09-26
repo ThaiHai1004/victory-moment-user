@@ -660,22 +660,24 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
                   </div>
                 </StatusBox>
 
-                <Button
-                  loading={loading}
-                  disabled={loading}
-                  variant="contained"
-                  sx={{
-                    borderRadius: "50px",
-                    textTransform: "none",
-                    px: 4,
-                    fontWeight: 600,
-                    backgroundColor: COLOR_PRIMARY,
-                    marginTop: "10px",
-                  }}
-                  onClick={handleVerifyReward}
-                >
-                  {t("verify_award")}
-                </Button>
+                {claimAwardData?.awards_by_pk?.receivers?.[0].claimStatusId === ClaimStatus.Unverified && (
+                  <Button
+                    loading={loading}
+                    disabled={loading}
+                    variant="contained"
+                    sx={{
+                      borderRadius: "50px",
+                      textTransform: "none",
+                      px: 4,
+                      fontWeight: 600,
+                      backgroundColor: COLOR_PRIMARY,
+                      marginTop: "10px",
+                    }}
+                    onClick={handleVerifyReward}
+                  >
+                    {t("verify_award")}
+                  </Button>
+                )}
               </ContentBox>
             </GlassCard>
 
