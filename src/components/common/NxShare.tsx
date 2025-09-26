@@ -38,10 +38,11 @@ const StyledInfoPostBox = styled(Box)(({ theme }) => ({
 const StyledShareName = styled(Typography)(({ theme }) => ({
   lineHeight: "24px",
   color: "#1B2A33",
+  textAlign: "center",
 }));
 
 const StyledShareBox = styled(Box)(({ theme }) => ({
-  width: "67px",
+  width: "120px",
   height: "80px",
   display: "flex",
   flexDirection: "column",
