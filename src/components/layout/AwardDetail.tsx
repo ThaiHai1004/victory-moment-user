@@ -640,7 +640,9 @@ export default function AwardDetail({
           const selectedImage = tempFileImages[index];
 
           return uploadFiles(download_url!, [selectedImage as File])
-            .then(() => download_url)
+            .then((result) => {
+              return result[0];
+            })
             .catch((err) => {
               setIsLoading(false);
               toast.error(catchError(err));
