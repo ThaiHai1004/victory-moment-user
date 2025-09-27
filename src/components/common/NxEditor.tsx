@@ -153,6 +153,15 @@ const NxEditor: React.FC<NxEditorProps> = ({
       }
     };
   }, []);
+  useEffect(() => {
+    if (quillRef.current && initialContent) {
+      const currentContent = quillRef.current.root.innerHTML;
+      if (currentContent !== initialContent) {
+        quillRef.current.clipboard.dangerouslyPasteHTML(initialContent);
+        setContent(initialContent);
+      }
+    }
+  }, [initialContent]);
 
   return (
     <Box

@@ -77,7 +77,8 @@
       "confirmText": "Log in",
       "closeText": "Later",
       "description": "You’re in guest mode right now. Log in to join the community and enjoy all the fun features!"
-    }
+    },
+    "apply": "Apply"
   },
   "HomePage": {
     "title": "Home",
@@ -142,7 +143,10 @@
     "empty_text": "Let’s unlock your first achievement!"
   },
   "AwardCongratulationsPage": {
-    "share_your_feelings": "Share your feelings...✍️"
+    "share_your_feelings": "Share your feelings...✍️",
+    "description": "Content description",
+    "placeholder_description": "Please enter a description for AI to assist you in writing!",
+    "AI_generation": "AI is generating your story..."
   },
   "ScanPage": {
     "title": "Scan QR",

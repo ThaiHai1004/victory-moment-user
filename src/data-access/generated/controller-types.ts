@@ -115,6 +115,13 @@ export type DurationFilter =
   | 'today'
   | 'yesterday';
 
+export type EditPostInput = {
+  caption?: InputMaybe<Scalars['String']['input']>;
+  media?: InputMaybe<Array<InputMaybe<ReferenceFile>>>;
+  postId: Scalars['uuid']['input'];
+  privacyId?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type FilterNewFeed = {
   duration?: InputMaybe<DurationFilter>;
   limit: Scalars['Int']['input'];
@@ -2348,6 +2355,7 @@ export type Mutation_Root = {
   delete_users?: Maybe<Users_Mutation_Response>;
   /** delete single row from the table: "users" */
   delete_users_by_pk?: Maybe<Users>;
+  editPost?: Maybe<MessageResponse>;
   generateAIStory?: Maybe<GenerateAiStoryOutput>;
   generateSignedUrl?: Maybe<SignedUrlOutput>;
   importAwardMany: MessageResponse;
@@ -2874,6 +2882,12 @@ export type Mutation_RootDelete_UsersArgs = {
 /** mutation root */
 export type Mutation_RootDelete_Users_By_PkArgs = {
   id: Scalars['uuid']['input'];
+};
+
+
+/** mutation root */
+export type Mutation_RootEditPostArgs = {
+  form: EditPostInput;
 };
 
 
@@ -8603,6 +8617,8 @@ export type User_Activities = {
   platform?: Maybe<Scalars['String']['output']>;
   type: User_Activity_Types_Enum;
   updatedAt?: Maybe<Scalars['timestamptz']['output']>;
+  /** An object relationship */
+  user: Users;
   userId: Scalars['uuid']['output'];
 };
 
@@ -8646,6 +8662,7 @@ export type User_Activities_Bool_Exp = {
   platform?: InputMaybe<String_Comparison_Exp>;
   type?: InputMaybe<User_Activity_Types_Enum_Comparison_Exp>;
   updatedAt?: InputMaybe<Timestamptz_Comparison_Exp>;
+  user?: InputMaybe<Users_Bool_Exp>;
   userId?: InputMaybe<Uuid_Comparison_Exp>;
 };
 
@@ -8663,6 +8680,7 @@ export type User_Activities_Insert_Input = {
   platform?: InputMaybe<Scalars['String']['input']>;
   type?: InputMaybe<User_Activity_Types_Enum>;
   updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
+  user?: InputMaybe<Users_Obj_Rel_Insert_Input>;
   userId?: InputMaybe<Scalars['uuid']['input']>;
 };
 
@@ -8711,6 +8729,7 @@ export type User_Activities_Order_By = {
   platform?: InputMaybe<Order_By>;
   type?: InputMaybe<Order_By>;
   updatedAt?: InputMaybe<Order_By>;
+  user?: InputMaybe<Users_Order_By>;
   userId?: InputMaybe<Order_By>;
 };
 
@@ -9987,6 +10006,19 @@ export type SearchAwardQuery = (
     & { __typename?: 'awards' }
   )> }
   & { __typename?: 'query_root' }
+);
+
+export type GenerateAiStoryMutationVariables = Exact<{
+  form: GenerateAiStoryInput;
+}>;
+
+
+export type GenerateAiStoryMutation = (
+  { generateAIStory?: (
+    { content: string }
+    & { __typename?: 'GenerateAIStoryOutput' }
+  ) | null | undefined }
+  & { __typename?: 'mutation_root' }
 );
 
 export type GetPersonalAwardQueryVariables = Exact<{
