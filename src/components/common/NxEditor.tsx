@@ -133,6 +133,13 @@ const NxEditor: React.FC<NxEditorProps> = ({
 
     const handleTextChange = (_delta: unknown, _oldDelta: unknown, source: string) => {
       if (source === "user") {
+        const editorEl = quill.root;
+        if (editorEl.innerText.trim().length > 0) {
+          editorEl.classList.remove("ql-blank");
+        } else {
+          editorEl.classList.add("ql-blank");
+        }
+
         const newContent = quill.root.innerHTML;
         setContent(newContent);
         onChange?.(newContent);

@@ -252,7 +252,10 @@ export default function CongratulationsPage() {
     awardId: id as string,
   });
 
-  const isFirstClaim = useMemo(() => true, [claimAwardData?.awards_by_pk]);
+  const isFirstClaim = useMemo(
+    () => claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim,
+    [claimAwardData?.awards_by_pk],
+  );
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
