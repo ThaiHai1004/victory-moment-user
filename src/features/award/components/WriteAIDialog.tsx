@@ -296,31 +296,6 @@ export default function WriteAIDialog({
             />
           </Box>
         )}
-        <Box sx={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          backgroundColor: "white",
-          zIndex: 1000,
-          flexDirection: "column",
-          gap: 2
-        }}>
-          <Loading size={60} />
-          <BounceText
-            text={tAward("AI_generation")}
-            sx={{
-              position: "absolute",
-              left: 0,
-              right: 0,
-              bottom: "80px",
-            }}
-          />
-        </Box>
         <TextareaAutosize
           aria-label="ai description"
           placeholder={tAward("placeholder_description")}
