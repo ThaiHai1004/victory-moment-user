@@ -36,5 +36,6 @@ export async function handleLogout({
   } else {
     await handleLocalLogout();
   }
+
   if (handleProfileMenuClose) handleProfileMenuClose();
 }
