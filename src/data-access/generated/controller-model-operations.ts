@@ -76,6 +76,8 @@ export const GetAwardDetailDocument = gql`
         displayName
         avatarUrl
       }
+      requestStatusId
+      requestReup
     }
     order {
       code
