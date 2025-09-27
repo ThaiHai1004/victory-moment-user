@@ -183,7 +183,6 @@ const Header: FC = () => {
   };
 
   const handleConfirmLogout = async () => {
-    notificationService.unsubscribe();
     setLogoutDialogOpen(false);
     await handleLogout({
       dispatch,

@@ -62,11 +62,3 @@ export interface NotificationResponse {
 export interface UserTags {
   [key: string]: string;
 }
-
-// Extend Window interface
-declare global {
-  interface Window {
-    OneSignal?: OneSignalSDK;
-    OneSignalDeferred?: Array<(OneSignal: OneSignalSDK) => void>;
-  }
-}
