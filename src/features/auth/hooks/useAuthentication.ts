@@ -8,12 +8,10 @@ import authSlice from "../authSlice";
 import { AuthUser } from "@/store/types";
 import { ACTIVE_STATUS } from "@/types/auth/auth";
 import { toast } from "react-toastify";
-import { useNotificationContext } from "@/shared/notification/useNotificationContext";
 
 export const useAuthenticate = () => {
   const client = useApolloClient();
   const dispatch = useDispatch();
-  const { notificationService } = useNotificationContext();
 
   const authenticate = async () => {
     try {
@@ -37,12 +35,10 @@ export const useAuthenticate = () => {
         return;
       }
       dispatch(authSlice.actions.setProfile(profile as AuthUser));
-      void notificationService.subscribe(profile.id as string);
 
       return profile;
     } catch (err) {
       dispatch(authSlice.actions.logout());
-      void notificationService.unsubscribe();
       throw err;
     }
   };
