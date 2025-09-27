@@ -100,7 +100,7 @@ const NotificationManager: React.FC = () => {
         cursor: pointer;
         width: 24px;
         height: 24px;
-        display: flex;
+display: flex;
         align-items: center;
         justify-content: center;
       ">×</button>
@@ -228,7 +228,7 @@ const NotificationManager: React.FC = () => {
           setIsInitialized(true);
           await OneSignal.init({
             appId: process.env.NEXT_PUBLIC_ONESIGNAL_APP_ID!,
-            autoResubscribe: true,
+            // autoResubscribe: true,
             autoRegister: true,
             serviceWorkerPath: "/OneSignalSDKWorker.js",
             allowLocalhostAsSecureOrigin: true,
@@ -373,7 +373,6 @@ const NotificationManager: React.FC = () => {
                     />
                   </div>
                 )}
-
                 <div style={{ flex: 1, minWidth: 0, paddingLeft: notification.icon ? "0" : "16px" }}>
                   <div
                     style={{
@@ -459,7 +458,6 @@ const NotificationManager: React.FC = () => {
                   ×
                 </button>
               </div>
-
               <div
                 style={{
                   position: "absolute",
