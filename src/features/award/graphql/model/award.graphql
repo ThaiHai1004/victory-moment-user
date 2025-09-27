@@ -28,6 +28,8 @@ query GetAwardDetail($id: uuid!, $receiverId: uuid!) {
         displayName # ten nguoi claim
         avatarUrl
       }
+      requestStatusId
+      requestReup
     }
     order {
       code
