@@ -5,7 +5,7 @@ export type UserTags = Record<string, string | number | boolean>;
 interface UseOneSignalReturn {
   handleSubscribe: (externalId: string) => void;
   handleUnsubscribe: () => void;
-  setUserTags: () => void;
+  setUserTags: (userId: string) => void;
   enable: boolean;
   setEnable: (val: boolean) => void;
 }
@@ -42,11 +42,11 @@ export const useOneSignal = (): UseOneSignalReturn => {
     }
   };
 
-  const setUserTags = async () => {
+  const setUserTags = async (userId: string) => {
     try {
       console.log("enable", enable);
-      await OneSignal.User.addTags({ userId: "ff9c8a86-4044-4394-a8c7-4ec1d144af58" });
-      alert("Tags đã được set!");
+      await OneSignal.User.addTags({ user_id: userId });
+      // alert("Tags đã được set!");
     } catch (error) {
       console.error("Lỗi khi set tags:", error);
     }

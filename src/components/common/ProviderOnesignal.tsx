@@ -3,6 +3,8 @@ import React, { useEffect, useState } from "react";
 import { useOneSignal } from "@/shared/notification/onesignal";
 import { NotificationPayload, NotificationResponse } from "@/shared/notification/types";
 import OneSignal from "react-onesignal";
+import { useSelector } from "react-redux";
+import { RootState } from "@/store/store";
 
 interface NotificationData {
   id: string;
@@ -17,7 +19,7 @@ const NotificationManager: React.FC = () => {
   const [isInitialized, setIsInitialized] = useState<boolean>(false);
   const [notifications, setNotifications] = useState<NotificationData[]>([]);
   const { enable, setEnable, handleSubscribe, setUserTags } = useOneSignal();
-
+  const profile = useSelector((state: RootState) => state.authUser.current);
   const showBrowserNotification = (title: string, body: string, icon?: string, url?: string) => {
     if (Notification.permission === "granted") {
       const notification = new Notification(title, {
@@ -100,7 +102,7 @@ const NotificationManager: React.FC = () => {
         cursor: pointer;
         width: 24px;
         height: 24px;
-display: flex;
+        display: flex;
         align-items: center;
         justify-content: center;
       ">×</button>
@@ -259,8 +261,10 @@ display: flex;
           }
         }
 
-        handleSubscribe("ff9c8a86-4044-4394-a8c7-4ec1d144af58");
-        setUserTags();
+        if (profile && profile.id) {
+          handleSubscribe(profile.id);
+          setUserTags(profile.id);
+        }
       } catch (error) {
         console.log("OneSignal initialization error:", error);
       }
