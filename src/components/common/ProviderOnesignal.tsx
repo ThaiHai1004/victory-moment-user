@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useOneSignal } from "@/shared/notification/onesignal";
 import OneSignal from "react-onesignal";
+import { toast } from "react-toastify";
 
 const NotificationManager: React.FC = () => {
   const [isInitialized, setIsInitialized] = useState<boolean>(false);
@@ -50,6 +51,31 @@ const NotificationManager: React.FC = () => {
     };
     init();
   }, [enable]);
+
+  useEffect(() => {
+    OneSignal.Notifications.addEventListener("foregroundWillDisplay", (event) => {
+      // event.preventDefault();
+
+      const data = event?.notification?.additionalData || {};
+      console.log("data", data);
+      // const type = data?.type;
+      const type = "";
+
+      toast(
+        <div className="custom-notification">
+          {/* <img src={event?.notification?.icon} alt="icon" width={32} height={32} /> */}
+          <div className="text">"TESDF"</div>
+        </div>,
+        {
+          autoClose: 5000,
+          onClick: () => {
+            console.log("Clicked notification:", event);
+            // TODO: navigate hoặc xử lý click
+          },
+        },
+      );
+    });
+  }, []);
 
   return <></>;
 };
