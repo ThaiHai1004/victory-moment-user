@@ -47,6 +47,7 @@ import ClaimedIcon from "../icon/ClaimedIcon";
 import UnClaimedIcon from "../icon/UnClaimedIcon";
 import VerifyAwardDialog from "@/features/award/components/VerifyAwardDialog";
 import { useRequestClaimAwardMutation } from "@/features/award/hooks/model";
+import { isHtmlContentValidRegex } from "@/utils/validate";
 
 const NxEditor = dynamic(() => import("../common/NxEditor"), {
   ssr: false,
@@ -520,6 +521,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
   };
 
   const handlePost = async () => {
+    if (!isHtmlContentValidRegex(editorContent) && images?.length === 0) return;
     setLoading(true);
     const tempFileImages = images.filter((item) => typeof item !== "string");
     let uploadedImageUrls: string[] = [];
