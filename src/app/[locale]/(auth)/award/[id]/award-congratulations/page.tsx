@@ -16,6 +16,7 @@ import useUploadMultipleFiles from "@/hooks/useUploadFiles";
 import { RootState } from "@/store/store";
 import { ROUTER_HOME } from "@/types/models/path";
 import theme, { COLOR_BLACK, COLOR_BORDER, COLOR_PRIMARY, COLOR_WHITE } from "@/utils/theme";
+import { isHtmlContentValidRegex } from "@/utils/validate";
 import { BProgress } from "@bprogress/core";
 import { alpha, Box, Button, Container, Paper, styled, Theme, Typography } from "@mui/material";
 import { useTranslations } from "next-intl";
@@ -279,6 +280,7 @@ export default function CongratulationsPage() {
   };
 
   const handlePost = async () => {
+    if (!isHtmlContentValidRegex(editorContent) && images?.length === 0) return;
     setLoading(true);
     const tempFileImages = images.filter((item) => typeof item !== "string");
     let uploadedImageUrls: string[] = [];
