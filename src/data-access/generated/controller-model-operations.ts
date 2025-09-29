@@ -243,6 +243,16 @@ export const SearchAwardDocument = gql`
 }
     `;
 export type SearchAwardQueryResult = Apollo.QueryResult<gqlTypes.SearchAwardQuery, gqlTypes.SearchAwardQueryVariables>;
+export const GenerateAiStoryDocument = gql`
+    mutation GenerateAIStory($form: GenerateAIStoryInput!) {
+  generateAIStory(form: $form) {
+    content
+  }
+}
+    `;
+export type GenerateAiStoryMutationFn = Apollo.MutationFunction<gqlTypes.GenerateAiStoryMutation, gqlTypes.GenerateAiStoryMutationVariables>;
+export type GenerateAiStoryMutationResult = Apollo.MutationResult<gqlTypes.GenerateAiStoryMutation>;
+export type GenerateAiStoryMutationOptions = Apollo.BaseMutationOptions<gqlTypes.GenerateAiStoryMutation, gqlTypes.GenerateAiStoryMutationVariables>;
 export const GetPersonalAwardDocument = gql`
     query GetPersonalAward($where: awards_bool_exp!, $orderBy: [awards_order_by!], $receiverId: uuid!, $limit: Int, $offset: Int) {
   awards(where: $where, order_by: $orderBy, limit: $limit, offset: $offset) {

@@ -1,12 +1,15 @@
 "use client";
 
-import Congratulation from "@/components/common/Congratulation";
+import Loading from "@/components/common/Loading";
 import NxButton from "@/components/common/NxButton";
+import NxDialog from "@/components/common/NxDialog";
 import NxEditor from "@/components/common/NxEditor";
 import UploadImages from "@/components/common/UploadImages";
+import WarningIcon from "@/components/icon/WarningIcon";
 import { ReferenceFile } from "@/data-access/generated/controller-types";
 import PreviewAwardDialog from "@/features/award/components/PreviewAwardDialog";
-import { useGetAwardByPkQuery } from "@/features/award/hooks/model";
+import WriteAIDialog from "@/features/award/components/WriteAIDialog";
+import { useGenerateAIStoryMutation, useGetAwardByPkQuery } from "@/features/award/hooks/model";
 import { useClaimAward } from "@/features/award/hooks/useClaimAward";
 import PostPreview, { PostPreviewActions } from "@/features/post/components/PostPreview";
 import { useCreatePostMutation } from "@/features/post/hooks/model";
@@ -18,7 +21,7 @@ import { RootState } from "@/store/store";
 import { ROUTER_HOME } from "@/types/models/path";
 import theme, { COLOR_BLACK, COLOR_BORDER, COLOR_PRIMARY, COLOR_WHITE } from "@/utils/theme";
 import { BProgress } from "@bprogress/core";
-import { alpha, Box, Button, Container, Paper, styled, Theme, Typography } from "@mui/material";
+import { alpha, Box, Button, CircularProgress, Container, Paper, styled, Theme, Typography } from "@mui/material";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
@@ -27,6 +30,7 @@ import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
+import Congratulation from "./Congratulation";
 
 const MainContainer = styled("div")(({ theme }: { theme: Theme }) => ({
   backgroundImage: `url(${"/images/Ribbon.svg"})`,
@@ -208,7 +212,6 @@ const ImageCup = styled(Image)(({ theme }: { theme: Theme }) => ({
   maxWidth: "50%",
   maxHeight: "50%",
   objectFit: "contain",
-  filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
   [theme.breakpoints.down("md")]: {
     height: "60%",
     maxWidth: "60%",
@@ -247,21 +250,25 @@ export default function AwardCongratulation() {
   const [openImage, setOpenImage] = useState(false);
 
   const [createPostMutation] = useCreatePostMutation();
+  const [generateAIStory] = useGenerateAIStoryMutation();
   const [generatedSignedUrl] = useGeneratedSignedUrlMutation();
   const { uploadFiles } = useUploadMultipleFiles();
   const { catchError, getGraphQLErrorMessage } = useError();
+  const [isNxDialogOpen, setIsNxDialogOpen] = useState(false);
+  const [aiLoading, setAiLoading] = useState<boolean>(false);
+  const [hasUsedAI, setHasUsedAI] = useState<boolean>(false);
 
   const handleContentChange = (content: string) => {
     setEditorContent(content);
   };
 
   const [showCongratulation, setShowCongratulation] = useState(true);
-
-  useEffect(() => {
+    useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
     const timer = setTimeout(() => setShowCongratulation(false), 2500);
     return () => clearTimeout(timer);
   }, []);
+
   // const { data: claimAwardData } = useGetAwardByPkQuery({
   //   variables: {
   //     id: id as string,
@@ -357,6 +364,26 @@ export default function AwardCongratulation() {
         setLoading(false);
       });
   };
+  const handleRewriteWithAI = async (prompt: string) => {
+    try {
+      const result = await withMutation(generateAIStory)({
+        variables: {
+          form: {
+            awardId: id as string,
+            request: prompt,
+          },
+        },
+      });
+      setEditorContent("");
+      setEditorContent(result.generateAIStory?.content || "");
+      setAiLoading(false);
+      setHasUsedAI(true);
+    } catch (err) {
+      toast.error(getGraphQLErrorMessage(err as any));
+      setAiLoading(false);
+    }
+  };
+  const isFirstWrite = !editorContent.trim() && !hasUsedAI;
 
   return (
     <>
@@ -460,6 +487,11 @@ export default function AwardCongratulation() {
         images={images.map((img) => (typeof img === "string" ? img : window.URL.createObjectURL(img)))}
         claimedAward={claimedAward}
       />
+      <WriteAIDialog
+        open={isNxDialogOpen}
+        onClose={() => setIsNxDialogOpen(false)}
+        onApply={handleRewriteWithAI}
+      />
       <MainContainer>
         <SkipButton
           variant="outlined"
@@ -493,7 +525,7 @@ export default function AwardCongratulation() {
               },
               ...(!isFirstClaim
                 ? {
-                    marginTop: "-150px",
+                    marginTop: "-300px",
                   }
                 : {}),
             }}
@@ -585,6 +617,7 @@ export default function AwardCongratulation() {
                   }}
                 >
                   <Button
+                    onClick={() => setIsNxDialogOpen(true)}
                     variant="outlined"
                     startIcon={<Image src="/images/AI_Chatbot.svg" alt="AI Chatbot" width={24} height={22} />}
                     sx={{
@@ -613,7 +646,7 @@ export default function AwardCongratulation() {
                       },
                     }}
                   >
-                    Rewrite with AI
+                    {isFirstWrite ? "Write with AI" : "Rewrite with AI"}
                   </Button>
                   <Button
                     variant="contained"
@@ -659,11 +692,12 @@ export default function AwardCongratulation() {
           />
         </StyledContainer>
       </MainContainer>
-      {showCongratulation && (
+       {showCongratulation && (
         <CongratulationOverlay>
           <Congratulation size={1000} />
         </CongratulationOverlay>
       )}
+
     </>
   );
 }

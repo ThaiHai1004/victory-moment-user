@@ -10008,6 +10008,19 @@ export type SearchAwardQuery = (
   & { __typename?: 'query_root' }
 );
 
+export type GenerateAiStoryMutationVariables = Exact<{
+  form: GenerateAiStoryInput;
+}>;
+
+
+export type GenerateAiStoryMutation = (
+  { generateAIStory?: (
+    { content: string }
+    & { __typename?: 'GenerateAIStoryOutput' }
+  ) | null | undefined }
+  & { __typename?: 'mutation_root' }
+);
+
 export type GetPersonalAwardQueryVariables = Exact<{
   where: Awards_Bool_Exp;
   orderBy?: InputMaybe<Array<Awards_Order_By> | Awards_Order_By>;
