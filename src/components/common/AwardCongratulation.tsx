@@ -135,7 +135,7 @@ const GoldenRing = styled(Paper)(({ theme }: { theme: Theme }) => ({
   borderRadius: "50%",
   backgroundSize: "cover",
   backgroundRepeat: "no-repeat",
-  backgroundImage: `url('/images/badge.png')`,
+  // backgroundImage: `url('/images/badge.png')`,
   backgroundColor: "transparent",
   // background: "linear-gradient(135deg, #ffd700 0%, #ffb700 30%, #ffa000 70%, #ff8f00 100%)",
   display: "flex",
@@ -208,20 +208,23 @@ const TrophyImageBox = styled("div")(({ theme }: { theme: Theme }) => ({
 }));
 const ImageCup = styled(Image)(({ theme }: { theme: Theme }) => ({
   width: "auto",
-  height: "50%",
-  maxWidth: "50%",
-  maxHeight: "50%",
+  // height: "50%",
+  // maxWidth: "50%",
+  // maxHeight: "50%",
+  height: "100%",
+  maxWidth: "100%",
+  maxHeight: "100%",
   objectFit: "contain",
-  [theme.breakpoints.down("md")]: {
-    height: "60%",
-    maxWidth: "60%",
-    maxHeight: "60%",
-  },
-  [theme.breakpoints.down("sm")]: {
-    height: "50%",
-    maxWidth: "50%",
-    maxHeight: "50%",
-  },
+  // [theme.breakpoints.down("md")]: {
+  //   height: "60%",
+  //   maxWidth: "60%",
+  //   maxHeight: "60%",
+  // },
+  // [theme.breakpoints.down("sm")]: {
+  //   height: "50%",
+  //   maxWidth: "50%",
+  //   maxHeight: "50%",
+  // },
 }));
 
 const CongratulationOverlay = styled(Box)({
@@ -276,7 +279,7 @@ export default function AwardCongratulation() {
   //   fetchPolicy: "cache-and-network",
   // });
 
-  const { data: claimAwardData } = useClaimAward({
+  const { data: claimAwardData, loading: loadingAward } = useClaimAward({
     awardId: id as string,
   });
 
@@ -508,6 +511,7 @@ export default function AwardCongratulation() {
           Skip
         </SkipButton>
         <StyledContainer>
+          
           <Container
             maxWidth="md"
             sx={{
@@ -532,9 +536,10 @@ export default function AwardCongratulation() {
           >
             {/* Trophy */}
             <TrophyContainer>
+              {loadingAward ? (<Loading></Loading>) : (
               <GoldenRing elevation={0}>
                 <TrophyImageBox>
-                  {claimAwardData?.awards_by_pk?.imageUrl ? (
+                  {claimAwardData?.awards_by_pk?.imageUrl && (
                     <ImageCup
                       src={claimAwardData?.awards_by_pk?.imageUrl ?? "/images/bg_removal.svg"}
                       alt="Trophy"
@@ -543,20 +548,10 @@ export default function AwardCongratulation() {
                       priority
                       onClick={handleOpenImage}
                     />
-                  ) : (
-                    <ImageCup
-                      src={claimAwardData?.awards_by_pk?.imageUrl ?? "/images/bg_removal.svg"}
-                      alt="Trophy"
-                      width={200}
-                      height={200}
-                      style={{
-                        objectFit: "contain",
-                      }}
-                      priority
-                    />
                   )}
                 </TrophyImageBox>
               </GoldenRing>
+              )}
             </TrophyContainer>
 
             {/* Title */}
@@ -574,6 +569,7 @@ export default function AwardCongratulation() {
             </Typography>
 
             {isFirstClaim && (
+              
               <GlassCard elevation={0}>
                 <div style={{ textAlign: "left" }}>
                   <NxEditor
