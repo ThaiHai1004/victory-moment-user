@@ -63,6 +63,7 @@ export default function Corner() {
       },
     },
     fetchPolicy: "cache-and-network",
+    skip: !Boolean(idForCorner),
   });
 
   const { data: dataUser } = useGetInfoUserByPkQuery({
