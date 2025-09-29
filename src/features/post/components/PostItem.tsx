@@ -112,7 +112,7 @@ const PostBody = styled("div")(({ theme }) => ({
 
 type PostImageProps = ImageProps & { isPreview?: boolean };
 
-const PostImage = styled(Image, {
+const PostImage = styled("img", {
   shouldForwardProp: (prop) => prop !== "isPreview",
 })<PostImageProps>(({ theme, isPreview }) => ({
   width: "100% !important",
@@ -218,8 +218,8 @@ export default function PostItem({
             src={data.thumbnail || postDefault.src}
             alt="post-img"
             isPreview={isPreview}
-            width={800}
-            height={600}
+            // width={800}
+            // height={600}
             onLoad={() => setLoaded(true)}
             onError={() => setLoaded(true)}
             style={{

@@ -53,6 +53,7 @@ import TranslateIcon from "../icon/TranslateIcon";
 import WarningIcon from "../icon/WarningIcon";
 import "./styles.css";
 import { BProgress } from "@bprogress/core";
+import { compressMainImage } from "@/hooks/useOptimizedUploadPage";
 
 interface ImageProps {
   src: string;
@@ -153,10 +154,22 @@ export default function PersonalSetting() {
 
   const generateUrlAndUpload = async (imgData: IAvatarData) => {
     let urlAvatar: string = "";
+    const allFilesToUpload: string[] = [];
     if (imgData.file) {
+      const fileArray = Array.from([imgData.file]) as File[];
+      const processedFiles = await Promise.all(
+        fileArray.map(async (file) => {
+          const [fullSize] = await Promise.all([compressMainImage(file)]);
+          return { fullSize, name: file.name };
+        }),
+      );
+      processedFiles.forEach(({ name }) => {
+        allFilesToUpload.push(`user/${name}`);
+      });
       const results = await withMutation(generatedSignedUrl)({
         variables: {
-          data: { objects: [`user/${imgData.file.name}`] },
+          // data: { objects: [`user/${imgData.file.name}`] },
+          data: { objects: allFilesToUpload },
         },
       });
 
