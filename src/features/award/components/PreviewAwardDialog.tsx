@@ -54,15 +54,21 @@ export default function PreviewAwardDialog({
     return (
       <Dialog
         open={open}
-        onClose={onClose}
+        onClose={(event, reason) => {
+          if (reason === "backdropClick") {
+            return;
+          }
+        }}
         fullScreen
         sx={{
           "& .MuiDialog-paper": {
             backgroundColor: "#fff",
             display: "flex",
             flexDirection: "column",
+            height: "80vh",
+            pb: 10,
           },
-          mt: hasImages ? "70px" : "350px",
+            // mt: hasImages ? "70px" : "350px",
         }}
       >
         {/* Header với nút close và title */}
