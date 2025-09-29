@@ -27,9 +27,11 @@ const apolloJwtConfig: ApolloAuthConfig = {
     getJwtIdToken().then(
       (token) =>
         (!token
-          ? {}
+          ? {
+              platform: "web",
+            }
           : {
-              platform: "portal",
+              platform: "web",
               authorization: token,
             }) as Record<string, string>,
     ),
@@ -62,6 +64,7 @@ const apolloJwtConfig: ApolloAuthConfig = {
                 method: "POST",
                 headers: {
                   "Content-Type": "application/json",
+                  platform: "web",
                 },
                 body: JSON.stringify({ refreshToken: tokenData!.refresh_token! }),
               })

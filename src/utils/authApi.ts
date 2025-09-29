@@ -45,6 +45,7 @@ export async function fetchMe(token?: string): Promise<GetMeQuery | null | numbe
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      platform: "web",
       ...(token ? { authorization: `Bearer ${token}` } : {}),
     },
     body: JSON.stringify({ query: GET_ME_QUERY }),
@@ -74,6 +75,7 @@ export async function updateMe(
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        platform: "web",
         authorization: `Bearer ${token}`,
       },
       body: JSON.stringify({
