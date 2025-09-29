@@ -29,6 +29,7 @@
     "@mui/material-nextjs": "^7.3.2",
     "@reduxjs/toolkit": "^2.8.2",
     "@zxing/browser": "^0.1.5",
+    "browser-image-compression": "^2.0.2",
     "cookies-next": "^6.1.0",
     "firebase": "^12.1.0",
     "firebase-admin": "^13.4.0",
