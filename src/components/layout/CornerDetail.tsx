@@ -409,7 +409,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
         !claimAwardData?.awards_by_pk?.receivers?.[0]?.requestStatusId) ||
       claimAwardData?.awards_by_pk?.receivers?.[0]?.requestReup
     );
-  }, []);
+  }, [claimAwardData?.awards_by_pk]);
 
   const dataPost = useMemo<IDataPost[]>(() => {
     return (claimAwardData?.awards_by_pk?.posts || []).map(
