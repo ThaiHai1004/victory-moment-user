@@ -48,6 +48,7 @@ import UnClaimedIcon from "../icon/UnClaimedIcon";
 import VerifyAwardDialog from "@/features/award/components/VerifyAwardDialog";
 import { useRequestClaimAwardMutation } from "@/features/award/hooks/model";
 import { compressMainImage } from "@/hooks/useOptimizedUploadPage";
+import { isHtmlContentValidRegex } from "@/utils/validate";
 
 const NxEditor = dynamic(() => import("../common/NxEditor"), {
   ssr: false,
@@ -409,7 +410,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
         !claimAwardData?.awards_by_pk?.receivers?.[0]?.requestStatusId) ||
       claimAwardData?.awards_by_pk?.receivers?.[0]?.requestReup
     );
-  }, []);
+  }, [claimAwardData?.awards_by_pk]);
 
   const dataPost = useMemo<IDataPost[]>(() => {
     return (claimAwardData?.awards_by_pk?.posts || []).map(
@@ -536,6 +537,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
   };
 
   const handlePost = async () => {
+    if (!isHtmlContentValidRegex(editorContent) && images?.length === 0) return;
     setLoading(true);
     const tempFileImages = images.filter((item) => typeof item !== "string");
     let uploadedImageUrls: string[] = [];

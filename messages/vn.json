@@ -77,7 +77,8 @@
       "confirmText": "Đăng nhập",
       "closeText": "Để sau",
       "description": "Bạn đang ở chế độ khách ngay bây giờ. Đăng nhập để tham gia cộng đồng và tận hưởng tất cả các tính năng thú vị!"
-    }
+    },
+    "apply": "Áp dụng"
   },
   "HomePage": {
     "title": "Trang chủ",
@@ -142,7 +143,10 @@
     "empty_text": "Hãy cùng mở khóa thành tựu đầu tiên của bạn!"
   },
   "AwardCongratulationsPage": {
-    "share_your_feelings": "Hãy chia sẻ cảm xúc của bạn...✍️"
+    "share_your_feelings": "Hãy chia sẻ cảm xúc của bạn...✍️",
+    "description": "Mô tả nội dung",
+    "placeholder_description": "Vui lòng nhập mô tả để AI hỗ trợ bạn viết nhé !",
+    "AI_generation": "AI đang tạo câu chuyện của bạn..."
   },
   "ScanPage": {
     "title": "Quét mã QR",

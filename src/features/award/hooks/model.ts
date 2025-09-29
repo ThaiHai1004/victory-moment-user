@@ -2,6 +2,7 @@
 
 import {
   ClaimAwardDocument,
+  GenerateAiStoryDocument,
   GetAwardByPkDocument,
   GetAwardDetailDocument,
   GetAwardDetailForCheckDocument,
@@ -11,6 +12,8 @@ import {
 import {
   ClaimAwardMutation,
   ClaimAwardMutationVariables,
+  GenerateAiStoryMutation,
+  GenerateAiStoryMutationVariables,
   GetAwardByPkQuery,
   GetAwardByPkQueryVariables,
   GetAwardDetailForCheckQuery,
@@ -64,4 +67,14 @@ export function useClaimAwardMutation(
 }
 export function useGetAwardByPkQuery(options: Apollo.QueryHookOptions<GetAwardByPkQuery, GetAwardByPkQueryVariables>) {
   return Apollo.useQuery<GetAwardByPkQuery, GetAwardByPkQueryVariables>(GetAwardByPkDocument, options);
+}
+
+export function useGenerateAIStoryMutation(
+  options: Apollo.MutationHookOptions<GenerateAiStoryMutation, GenerateAiStoryMutationVariables> & ApolloHookCustomOptions = {},
+) {
+  const { disableWriteCache, update, ...baseOptions } = options;
+
+  return Apollo.useMutation<GenerateAiStoryMutation, GenerateAiStoryMutationVariables>(GenerateAiStoryDocument, {
+    ...baseOptions,
+  });
 }
