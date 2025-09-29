@@ -419,7 +419,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
       setIsShowPendingDialog(true);
     }
   };
-  const { data: claimAwardData, loading: loadingClaimAward } = useClaimAward({
+  const { data: claimAwardData, loading: loadingClaimAward, refetch } = useClaimAward({
     awardId: id,
     userId: userId,
     onComplete,
@@ -569,6 +569,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
             },
           });
           toast.success(result.requestClaimAward.message);
+          refetch();
           setLoading(false);
           setIsShowVerifyDialog(false);
         } catch (err) {
