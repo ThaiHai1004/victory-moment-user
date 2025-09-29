@@ -47,6 +47,7 @@ import ClaimedIcon from "../icon/ClaimedIcon";
 import UnClaimedIcon from "../icon/UnClaimedIcon";
 import VerifyAwardDialog from "@/features/award/components/VerifyAwardDialog";
 import { useRequestClaimAwardMutation } from "@/features/award/hooks/model";
+import { compressMainImage } from "@/hooks/useOptimizedUploadPage";
 
 const NxEditor = dynamic(() => import("../common/NxEditor"), {
   ssr: false,
@@ -462,7 +463,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
       photos: data.photos,
       reUp: true,
     };
-
+    const allFilesToUpload: string[] = [];
     const tempFileImages = data.photos.filter((item) => typeof item !== "string");
     let uploadedImageUrls: string[] = [];
     let fileUploadImg: {
@@ -470,9 +471,21 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
       url: string;
     }[] = [];
     if (tempFileImages.length !== 0) {
+      const fileArray = Array.from(tempFileImages) as File[];
+      const processedFiles = await Promise.all(
+        fileArray.map(async (file) => {
+          const [fullSize] = await Promise.all([compressMainImage(file)]);
+          return { fullSize, name: file.name };
+        }),
+      );
+
+      processedFiles.forEach(({ name }) => {
+        allFilesToUpload.push(`award/${name}`);
+      });
       const results = await withMutation(generatedSignedUrl)({
         variables: {
-          data: { objects: tempFileImages.map((file) => `award/${file.name}`) },
+          // data: { objects: tempFileImages.map((file) => `award/${file.name}`) },
+          data: { objects: allFilesToUpload },
         },
       });
 
@@ -495,9 +508,12 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
         uploadedImageUrls = (await Promise.all(uploadPromises)).filter(Boolean) as string[];
         fileUploadImg = uploadedImageUrls.map((url, index) => ({
           url: url,
-          name: tempFileImages[index]?.name || `file_${index}`,
-          mimeType: tempFileImages[index]?.type || "image/png",
-          size: tempFileImages[index]?.size || 0,
+          // name: tempFileImages[index]?.name || `file_${index}`,
+          // mimeType: tempFileImages[index]?.type || "image/png",
+          // size: tempFileImages[index]?.size || 0,
+          name: processedFiles[index].fullSize.name || `file_${index}`,
+          mimeType: processedFiles[index].fullSize.type || "image/png",
+          size: processedFiles[index].fullSize.size || 0,
         }));
         try {
           const result = await withMutation(requestClaimAwardMutation)({
@@ -524,10 +540,23 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
     const tempFileImages = images.filter((item) => typeof item !== "string");
     let uploadedImageUrls: string[] = [];
     let uploadedImage: ReferenceFile[] = [];
+    const allFilesToUpload: string[] = [];
     if (tempFileImages.length !== 0) {
+      const fileArray = Array.from(tempFileImages) as File[];
+      const processedFiles = await Promise.all(
+        fileArray.map(async (file) => {
+          const [fullSize] = await Promise.all([compressMainImage(file)]);
+          return { fullSize, name: file.name };
+        }),
+      );
+
+      processedFiles.forEach(({ name }) => {
+        allFilesToUpload.push(`award/${name}`);
+      });
       const results = await withMutation(generatedSignedUrl)({
         variables: {
-          data: { objects: tempFileImages.map((file) => `award/${file.name}`) },
+          // data: { objects: tempFileImages.map((file) => `award/${file.name}`) },
+          data: { objects: allFilesToUpload },
         },
       });
 
@@ -549,9 +578,12 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
         uploadedImageUrls = (await Promise.all(uploadPromises)).filter(Boolean) as string[];
         uploadedImage = uploadedImageUrls.map((url, index) => ({
           url: url,
-          name: tempFileImages[index]?.name || `file_${index}`,
-          mimeType: tempFileImages[index]?.type || "image/png",
-          size: tempFileImages[index]?.size || 0,
+          // name: tempFileImages[index]?.name || `file_${index}`,
+          // mimeType: tempFileImages[index]?.type || "image/png",
+          // size: tempFileImages[index]?.size || 0,
+          name: processedFiles[index].fullSize.name || `file_${index}`,
+          mimeType: processedFiles[index].fullSize.type || "image/png",
+          size: processedFiles[index].fullSize.size || 0,
         }));
       }
     }
@@ -646,11 +678,10 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
 
                 <StatusBox>
                   <Image
-                    src={`${
-                      Boolean(claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.avatarUrl)
-                        ? claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.avatarUrl
-                        : "/images/avatar-default.svg"
-                    }`}
+                    src={`${Boolean(claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.avatarUrl)
+                      ? claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.avatarUrl
+                      : "/images/avatar-default.svg"
+                      }`}
                     loading="lazy"
                     width={24}
                     height={24}
@@ -692,11 +723,11 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
 
             {((claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim && !isPreview && !Boolean(dataPost?.length)) ||
               Boolean(dataPost?.length)) && (
-              <Box sx={{ position: "relative" }}>
-                <NutOne src="/images/nut.svg" alt="nut1" />
-                <NutTwo src="/images/nut.svg" alt="nut2" />
-              </Box>
-            )}
+                <Box sx={{ position: "relative" }}>
+                  <NutOne src="/images/nut.svg" alt="nut1" />
+                  <NutTwo src="/images/nut.svg" alt="nut2" />
+                </Box>
+              )}
 
             {claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim || Boolean(dataPost?.length) ? (
               <GlassCard

@@ -12,6 +12,7 @@ import { useCreatePostMutation } from "@/features/post/hooks/model";
 import { useGeneratedSignedUrlMutation } from "@/features/settings/hooks/model";
 import { withMutation } from "@/graphql/graphql-utils";
 import useError from "@/hooks/useError";
+import { compressMainImage } from "@/hooks/useOptimizedUploadPage";
 import useUploadMultipleFiles from "@/hooks/useUploadFiles";
 import { RootState } from "@/store/store";
 import { ROUTER_HOME } from "@/types/models/path";
@@ -283,13 +284,26 @@ export default function CongratulationsPage() {
     const tempFileImages = images.filter((item) => typeof item !== "string");
     let uploadedImageUrls: string[] = [];
     let uploadedImage: ReferenceFile[] = [];
+    const allFilesToUpload: string[] = [];
     if (tempFileImages.length !== 0) {
-      const results = await withMutation(generatedSignedUrl)({
-        variables: {
-          data: { objects: tempFileImages.map((file) => `award/${file.name}`) },
-        },
+      const fileArray = Array.from(tempFileImages) as File[];
+      const processedFiles = await Promise.all(
+        fileArray.map(async (file) => {
+          const [fullSize] = await Promise.all([ compressMainImage(file)]);
+          return { fullSize, name: file.name };
+        }),
+      );
+
+      processedFiles.forEach(({ name }) => {
+        // allFilesToUpload.push(`images/${name}`);
+        allFilesToUpload.push(`award/${name}`);
       });
 
+      const results = await withMutation(generatedSignedUrl)({
+        variables: {
+          data: { objects: allFilesToUpload },
+        },
+      });
       if (results.generateSignedUrl?.urls?.length) {
         const uploadPromises = results.generateSignedUrl.urls.map(async (urlObj, index) => {
           const download_url = urlObj?.download;
@@ -308,9 +322,12 @@ export default function CongratulationsPage() {
         uploadedImageUrls = (await Promise.all(uploadPromises)).filter(Boolean) as string[];
         uploadedImage = uploadedImageUrls.map((url, index) => ({
           url: url,
-          name: tempFileImages[index]?.name || `file_${index}`,
-          mimeType: tempFileImages[index]?.type || "image/png",
-          size: tempFileImages[index]?.size || 0,
+          // name: tempFileImages[index]?.name || `file_${index}`,
+          // mimeType: tempFileImages[index]?.type || "image/png",
+          // size: tempFileImages[index]?.size || 0,
+          name: processedFiles[index].fullSize.name || `file_${index}`,
+          mimeType: processedFiles[index].fullSize.type || "image/png",
+          size: processedFiles[index].fullSize.size || 0,
         }));
       }
     }

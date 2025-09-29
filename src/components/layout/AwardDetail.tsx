@@ -49,6 +49,7 @@ import { BProgress } from "@bprogress/core";
 import ClaimedIcon from "../icon/ClaimedIcon";
 import UnClaimedIcon from "../icon/UnClaimedIcon";
 import ClockIcon from "../icon/ClockIcon";
+import { compressMainImage } from "@/hooks/useOptimizedUploadPage";
 
 // Define interface for rewardData prop
 interface RewardData {
@@ -628,10 +629,22 @@ export default function AwardDetail({
       name: string;
       url: string;
     }[] = [];
+    const allFilesToUpload: string[] = [];
     if (tempFileImages.length !== 0) {
+      const fileArray = Array.from(tempFileImages) as File[];
+      const processedFiles = await Promise.all(
+        fileArray.map(async (file) => {
+          const [fullSize] = await Promise.all([ compressMainImage(file)]);
+          return { fullSize, name: file.name };
+        }),
+      );
+      processedFiles.forEach(({ name }) => {
+        allFilesToUpload.push(`award/${name}`);
+      });
       const results = await withMutation(generatedSignedUrl)({
         variables: {
-          data: { objects: tempFileImages.map((file) => `award/${file.name}`) },
+          // data: { objects: tempFileImages.map((file) => `award/${file.name}`) },
+          data: { objects: allFilesToUpload },
         },
       });
 
@@ -654,9 +667,12 @@ export default function AwardDetail({
         uploadedImageUrls = (await Promise.all(uploadPromises)).filter(Boolean) as string[];
         fileUploadImg = uploadedImageUrls.map((url, index) => ({
           url: url,
-          name: tempFileImages[index]?.name || `file_${index}`,
-          mimeType: tempFileImages[index]?.type || "image/png",
-          size: tempFileImages[index]?.size || 0,
+          // name: tempFileImages[index]?.name || `file_${index}`,
+          // mimeType: tempFileImages[index]?.type || "image/png",
+          // size: tempFileImages[index]?.size || 0,
+          name: processedFiles[index]?.name || `file_${index}`,
+          mimeType: processedFiles[index]?.fullSize.type || "image/png",
+          size: processedFiles[index]?.fullSize.size || 0,
         }));
         try {
           await withMutation(requestClaimAwardMutation)({
