@@ -113,7 +113,7 @@ export default function NxDialog({
     <DialogComponent
       open={open}
       onClose={onClose}
-      fullWidth={true} 
+      fullWidth={true}
       maxWidth="md"
       slotProps={{
         paper: {
@@ -134,7 +134,7 @@ export default function NxDialog({
           fullWidth
           onClick={onClose}
           sx={{
-            padding: "12px 24px",
+            padding: { xs: "8px 16px", sm: "12px 24px" },
             lineHeight: "24px",
             fontSize: "16px",
             fontWeight: 600,
@@ -153,7 +153,12 @@ export default function NxDialog({
           fullWidth
           onClick={onConfirm}
           disabled={loading}
-          sx={{ padding: "12px 24px", lineHeight: "24px", fontSize: "16px", fontWeight: 600 }}
+          sx={{
+            padding: { xs: "8px 16px", sm: "12px 24px", height: "48px", minHeight: "48px" },
+            lineHeight: "24px",
+            fontSize: "16px",
+            fontWeight: 600,
+          }}
         >
           {confirmText}
         </NxButton>
