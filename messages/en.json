@@ -54,6 +54,8 @@
     "success": "Success",
     "ready_to_claim": "Ready to Claim?",
     "unclaimed": "Unclaimed",
+    "claimed_by": "Claimed by",
+    "claim_reward": "Claim reward",
     "cancel": "Cancel",
     "verify_award": "Verify award",
     "notification": {
