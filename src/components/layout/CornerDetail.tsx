@@ -49,6 +49,7 @@ import VerifyAwardDialog from "@/features/award/components/VerifyAwardDialog";
 import { useRequestClaimAwardMutation } from "@/features/award/hooks/model";
 import { compressMainImage } from "@/hooks/useOptimizedUploadPage";
 import { isHtmlContentValidRegex } from "@/utils/validate";
+import PreviewAwardDialog from "@/features/award/components/PreviewAwardDialog";
 
 const NxEditor = dynamic(() => import("../common/NxEditor"), {
   ssr: false,
@@ -365,6 +366,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
   const [editorContent, setEditorContent] = useState<string>("<p></p>");
   const [images, setImages] = useState<(File | string)[]>([]);
   const [isPreview, setIsPreview] = useState<boolean>(false);
+  const [isPreviewModal, setIsPreviewModal] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [imageLoaded, setImageLoaded] = useState<boolean>(false);
   const [isShowPendingDialog, setIsShowPendingDialog] = useState<boolean>(false);
@@ -454,11 +456,13 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
   };
 
   const handlePreview = () => {
-    setIsPreview(true);
+    // setIsPreview(true);
+    setIsPreviewModal(true);
   };
 
   const handleEdit = () => {
-    setIsPreview(false);
+    // setIsPreview(false);
+    setIsPreviewModal(false);
   };
 
   const handleRequestClaimAward = async (data: {
@@ -926,6 +930,18 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
           open={isShowVerifyDialog}
           onClose={() => setIsShowVerifyDialog(false)}
           onConfirm={handleRequestClaimAward}
+        />
+
+        <PreviewAwardDialog
+          open={isPreviewModal}
+          onClose={() => setIsPreviewModal(false)}
+          onEdit={handleEdit}
+          onPost={handlePost}
+          loading={loading}
+          editorContent={editorContent}
+          images={images.map((img) => (typeof img === "string" ? img : window.URL.createObjectURL(img)))}
+          claimedAward={claimAwardData as GetAwardDetailQuery}
+          disabled={!isHtmlContentValidRegex(editorContent) && images?.length === 0}
         />
       </StyledContainer>
     </MainContainer>
