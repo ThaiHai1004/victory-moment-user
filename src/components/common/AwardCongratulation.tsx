@@ -31,6 +31,7 @@ import { toast } from "react-toastify";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import Congratulation from "./Congratulation";
+import { isHtmlContentValidRegex } from "@/utils/validate";
 import { compressMainImage } from "@/hooks/useOptimizedUploadPage";
 
 const MainContainer = styled("div")(({ theme }: { theme: Theme }) => ({
@@ -267,7 +268,7 @@ export default function AwardCongratulation() {
   };
 
   const [showCongratulation, setShowCongratulation] = useState(true);
-    useEffect(() => {
+  useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
     const timer = setTimeout(() => setShowCongratulation(false), 2500);
     return () => clearTimeout(timer);
@@ -311,6 +312,7 @@ export default function AwardCongratulation() {
   };
 
   const handlePost = async () => {
+    if (!isHtmlContentValidRegex(editorContent) && images?.length === 0) return;
     setLoading(true);
     const tempFileImages = images.filter((item) => typeof item !== "string");
     let uploadedImageUrls: string[] = [];
@@ -320,7 +322,7 @@ export default function AwardCongratulation() {
       const fileArray = Array.from(tempFileImages) as File[];
       const processedFiles = await Promise.all(
         fileArray.map(async (file) => {
-          const [fullSize] = await Promise.all([ compressMainImage(file)]);
+          const [fullSize] = await Promise.all([compressMainImage(file)]);
           return { fullSize, name: file.name };
         }),
       );
@@ -505,12 +507,9 @@ export default function AwardCongratulation() {
         editorContent={editorContent}
         images={images.map((img) => (typeof img === "string" ? img : window.URL.createObjectURL(img)))}
         claimedAward={claimedAward}
+        disabled={!isHtmlContentValidRegex(editorContent) && images?.length === 0}
       />
-      <WriteAIDialog
-        open={isNxDialogOpen}
-        onClose={() => setIsNxDialogOpen(false)}
-        onApply={handleRewriteWithAI}
-      />
+      <WriteAIDialog open={isNxDialogOpen} onClose={() => setIsNxDialogOpen(false)} onApply={handleRewriteWithAI} />
       <MainContainer>
         <SkipButton
           variant="outlined"
@@ -527,7 +526,6 @@ export default function AwardCongratulation() {
           Skip
         </SkipButton>
         <StyledContainer>
-          
           <Container
             maxWidth="md"
             sx={{
@@ -552,21 +550,23 @@ export default function AwardCongratulation() {
           >
             {/* Trophy */}
             <TrophyContainer>
-              {loadingAward ? (<Loading></Loading>) : (
-              <GoldenRing elevation={0}>
-                <TrophyImageBox>
-                  {claimAwardData?.awards_by_pk?.imageUrl && (
-                    <ImageCup
-                      src={claimAwardData?.awards_by_pk?.imageUrl ?? "/images/bg_removal.svg"}
-                      alt="Trophy"
-                      width={200}
-                      height={200}
-                      priority
-                      onClick={handleOpenImage}
-                    />
-                  )}
-                </TrophyImageBox>
-              </GoldenRing>
+              {loadingAward ? (
+                <Loading></Loading>
+              ) : (
+                <GoldenRing elevation={0}>
+                  <TrophyImageBox>
+                    {claimAwardData?.awards_by_pk?.imageUrl && (
+                      <ImageCup
+                        src={claimAwardData?.awards_by_pk?.imageUrl ?? "/images/bg_removal.svg"}
+                        alt="Trophy"
+                        width={200}
+                        height={200}
+                        priority
+                        onClick={handleOpenImage}
+                      />
+                    )}
+                  </TrophyImageBox>
+                </GoldenRing>
               )}
             </TrophyContainer>
 
@@ -585,7 +585,6 @@ export default function AwardCongratulation() {
             </Typography>
 
             {isFirstClaim && (
-              
               <GlassCard elevation={0}>
                 <div style={{ textAlign: "left" }}>
                   <NxEditor
@@ -704,12 +703,11 @@ export default function AwardCongratulation() {
           />
         </StyledContainer>
       </MainContainer>
-       {showCongratulation && (
+      {showCongratulation && (
         <CongratulationOverlay>
           <Congratulation size={1000} />
         </CongratulationOverlay>
       )}
-
     </>
   );
 }

@@ -2,7 +2,17 @@
 import NxInput from "@/components/common/NxInput";
 import CloseIcon from "@mui/icons-material/Close";
 import PhotoCamera from "@mui/icons-material/PhotoCamera";
-import { Box, Button, CircularProgress, Dialog, DialogActions, DialogContent, IconButton, Typography, useMediaQuery } from "@mui/material";
+import {
+  Box,
+  Button,
+  CircularProgress,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  IconButton,
+  Typography,
+  useMediaQuery,
+} from "@mui/material";
 import { useFormik } from "formik";
 import { ChangeEvent, useState } from "react";
 import * as Yup from "yup";
@@ -21,9 +31,10 @@ interface PreviewAwardDialogProps {
   editorContent: string;
   images: string[];
   claimedAward: GetAwardDetailQuery | null;
+  disabled?: boolean;
 }
 
-export default function PreviewAwardDialog({ 
+export default function PreviewAwardDialog({
   open,
   onClose,
   onEdit,
@@ -31,7 +42,8 @@ export default function PreviewAwardDialog({
   loading = false,
   editorContent,
   images,
-  claimedAward
+  claimedAward,
+  disabled,
 }: PreviewAwardDialogProps) {
   const t = useTranslations("common");
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -54,34 +66,41 @@ export default function PreviewAwardDialog({
         }}
       >
         {/* Header với nút close và title */}
-        <Box sx={{ 
-          display: "flex", 
-          alignItems: "center", 
-          justifyContent: "space-between",
-          p: 2,
-          borderBottom: "1px solid #F4F5F6"
-        }}>
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            p: 2,
+            borderBottom: "1px solid #F4F5F6",
+          }}
+        >
           <IconButton onClick={onClose} sx={{ p: 1 }}>
             <CloseIcon />
           </IconButton>
-          <Typography variant="h6" sx={{ 
-            fontWeight: 600, 
-            fontSize: 18, 
-            lineHeight: "24px",
-            color: COLOR_BLACK 
-          }}>
+          <Typography
+            variant="h6"
+            sx={{
+              fontWeight: 600,
+              fontSize: 18,
+              lineHeight: "24px",
+              color: COLOR_BLACK,
+            }}
+          >
             {t("preview")}
           </Typography>
           <Box sx={{ width: 40 }} />
         </Box>
 
         {/* Content */}
-        <DialogContent sx={{ 
-          flex: 1, 
-          p: 0, 
-          overflow: "auto",
-          backgroundColor: "#fff"
-        }}>
+        <DialogContent
+          sx={{
+            flex: 1,
+            p: 0,
+            overflow: "auto",
+            backgroundColor: "#fff",
+          }}
+        >
           <PostPreview
             isNotTitle={true}
             isPreview={true}
@@ -95,19 +114,19 @@ export default function PreviewAwardDialog({
             }
             imgAward={claimedAward?.awards_by_pk?.imageUrl || ""}
             awardName={claimedAward?.awards_by_pk?.name || ""}
-            images={images.map((it) =>
-              typeof it === "string" ? it : window.URL.createObjectURL(it)
-            )}
+            images={images.map((it) => (typeof it === "string" ? it : window.URL.createObjectURL(it)))}
           />
         </DialogContent>
 
         {/* Actions */}
-        <DialogActions sx={{ 
-          p: 2, 
-          gap: 1.5,
-          borderTop: "1px solid #F4F5F6",
-          backgroundColor: "#fff"
-        }}>
+        <DialogActions
+          sx={{
+            p: 2,
+            gap: 1.5,
+            borderTop: "1px solid #F4F5F6",
+            backgroundColor: "#fff",
+          }}
+        >
           <Button
             loading={loading}
             disabled={loading}
@@ -126,7 +145,7 @@ export default function PreviewAwardDialog({
                 borderColor: COLOR_BLACK,
               },
               transition: "all 0.3s ease",
-              flex: 1
+              flex: 1,
             }}
             onClick={onEdit}
           >
@@ -134,7 +153,7 @@ export default function PreviewAwardDialog({
           </Button>
           <Button
             loading={loading}
-            disabled={loading}
+            disabled={loading || disabled}
             variant="contained"
             sx={{
               borderRadius: "50px",
@@ -145,7 +164,7 @@ export default function PreviewAwardDialog({
               fontSize: "16px",
               lineHeight: "24px",
               backgroundColor: COLOR_PRIMARY,
-              flex: 1
+              flex: 1,
             }}
             onClick={onPost}
           >
@@ -156,7 +175,7 @@ export default function PreviewAwardDialog({
     );
   }
 
-  // Desktop version 
+  // Desktop version
   return (
     <NxModal
       open={open}
@@ -189,7 +208,7 @@ export default function PreviewAwardDialog({
                 borderColor: COLOR_BLACK,
               },
               transition: "all 0.3s ease",
-              flex: 1
+              flex: 1,
             }}
             onClick={onEdit}
           >
@@ -197,7 +216,7 @@ export default function PreviewAwardDialog({
           </Button>
           <Button
             loading={loading}
-            disabled={loading}
+            disabled={loading || disabled}
             variant="contained"
             sx={{
               borderRadius: "50px",
@@ -208,7 +227,7 @@ export default function PreviewAwardDialog({
               fontSize: "16px",
               lineHeight: "24px",
               backgroundColor: COLOR_PRIMARY,
-              flex: 1
+              flex: 1,
             }}
             onClick={onPost}
           >
@@ -238,9 +257,7 @@ export default function PreviewAwardDialog({
           }
           imgAward={claimedAward?.awards_by_pk?.imageUrl || ""}
           awardName={claimedAward?.awards_by_pk?.name || ""}
-          images={images.map((it) =>
-            typeof it === "string" ? it : window.URL.createObjectURL(it)
-          )}
+          images={images.map((it) => (typeof it === "string" ? it : window.URL.createObjectURL(it)))}
         />
       </Box>
     </NxModal>

@@ -406,7 +406,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
 
   const iseVerifyAward = useMemo(() => {
     return (
-      (claimAwardData?.awards_by_pk?.receivers?.[0].claimStatusId === ClaimStatus.Unverified &&
+      (claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatusId === ClaimStatus.Unverified &&
         claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim &&
         !claimAwardData?.awards_by_pk?.receivers?.[0]?.requestStatusId) ||
       claimAwardData?.awards_by_pk?.receivers?.[0]?.requestReup
@@ -692,10 +692,11 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
 
                 <StatusBox>
                   <Image
-                    src={`${Boolean(claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.avatarUrl)
-                      ? claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.avatarUrl
-                      : "/images/avatar-default.svg"
-                      }`}
+                    src={`${
+                      Boolean(claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.avatarUrl)
+                        ? claimAwardData?.awards_by_pk?.receivers?.[0]?.receiver?.avatarUrl
+                        : "/images/avatar-default.svg"
+                    }`}
                     loading="lazy"
                     width={24}
                     height={24}
@@ -737,11 +738,11 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
 
             {((claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim && !isPreview && !Boolean(dataPost?.length)) ||
               Boolean(dataPost?.length)) && (
-                <Box sx={{ position: "relative" }}>
-                  <NutOne src="/images/nut.svg" alt="nut1" />
-                  <NutTwo src="/images/nut.svg" alt="nut2" />
-                </Box>
-              )}
+              <Box sx={{ position: "relative" }}>
+                <NutOne src="/images/nut.svg" alt="nut1" />
+                <NutTwo src="/images/nut.svg" alt="nut2" />
+              </Box>
+            )}
 
             {claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim || Boolean(dataPost?.length) ? (
               <GlassCard
@@ -788,7 +789,8 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
                     <Box
                       sx={{
                         padding: "10px 14px",
-                        [theme.breakpoints.down("sm")]: { padding: "4px 14px", maxWidth: "310px" },
+                        maxWidth: "630px !important",
+                        [theme.breakpoints.down("sm")]: { padding: "4px 14px", maxWidth: "310px !important" },
                       }}
                     >
                       <UploadImages
@@ -825,7 +827,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
                     </Button>
                     <Button
                       loading={loading}
-                      disabled={loading}
+                      disabled={loading || (!isHtmlContentValidRegex(editorContent) && images?.length === 0)}
                       variant="contained"
                       sx={{
                         borderRadius: "50px",

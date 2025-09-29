@@ -69,13 +69,13 @@ const PostBody = styled("div")(({ theme }) => ({
   marginBottom: "24px",
   ".swiper-pagination": {
     height: "16px",
-    width: "fit-content",
-    bottom: "10px",
+    width: "fit-content !important",
+    bottom: "10px !important",
     position: "absolute",
-    left: "50%",
-    transform: "translateX(-50%)",
+    left: "50% !important",
+    transform: "translateX(-50%) !important",
     backgroundColor: "rgba(0, 0, 0, 0.4)",
-    borderRadius: "24px",
+    borderRadius: "24px !important",
   },
   ".swiper-pagination-bullet": {
     backgroundColor: "rgba(255, 255, 255, 0.5)",
@@ -140,8 +140,7 @@ const defaultData = {
   id: "default",
   name: "Victory moment",
   avatarUrl: "",
-  description:
-    "The VAO and VLAO 2025 golf tournaments are the Vietnam Amateur Open Men's and Women's Championships, organized by the Vietnam Golf Association (VGA) and VG Corp. The tournament takes place at Dalat Palace Golf Club from June 11 to 14, with the participation of the top amateur golfers in Vietnam. VAO stands for Vietnam Amateur Open (men's tournament), and VLAO stands for Vietnam Ladies Amateur Open (women's tournament).",
+  description: "",
   thumbnail: postDefault.src,
 };
 
