@@ -657,7 +657,7 @@ export default function AwardCongratulation() {
                       },
                     }}
                   >
-                    {isFirstWrite ? "Write with AI" : "Rewrite with AI"}
+                    {isFirstWrite ? t("write_with_AI") : t("rewrite_with_AI")}
                   </Button>
                   <Button
                     variant="contained"
