@@ -206,3 +206,13 @@ a {
   object-fit: cover;
 }
 /* swiper */
+
+.nx-toast {
+  height: 100px !important;
+}
+
+@media only screen and (min-width: 1600px) {
+  .nx-toast {
+    width: 600px;
+  }
+}

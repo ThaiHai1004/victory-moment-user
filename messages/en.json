@@ -155,5 +155,8 @@
     "process_camera": "Processing camera...",
     "QR_scanned": "QR Code scanned",
     "rescan": "Rescan"
+  },
+  "message": {
+    "need_to_be_verified": "Your prize needs to be verified, please provide proof"
   }
 }

@@ -35,7 +35,7 @@ import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import Lightbox from "yet-another-react-lightbox";
@@ -355,6 +355,7 @@ const NutTwo = styled("img")(({ theme }: { theme: Theme }) => ({
 
 export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps) {
   const t = useTranslations("common");
+  const tMess = useTranslations("message");
   const currentLocale = useLocale();
   const router = useRouter();
   const theme = useTheme();
@@ -410,6 +411,17 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
       claimAwardData?.awards_by_pk?.receivers?.[0]?.requestReup
     );
   }, [claimAwardData?.awards_by_pk]);
+
+  useEffect(() => {
+    if (iseVerifyAward) {
+      toast.info(tMess("need_to_be_verified"), {
+        toastId: "need-verify",
+        className: "nx-toast",
+        // bodyClassName: "nx-toast-body",
+        // progressClassName: "nx-toast-progress",
+      });
+    }
+  }, [iseVerifyAward]);
 
   const dataPost = useMemo<IDataPost[]>(() => {
     return (claimAwardData?.awards_by_pk?.posts || []).map(
