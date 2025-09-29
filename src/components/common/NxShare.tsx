@@ -1,13 +1,13 @@
+import { capitalizeWords, textSliceLimit } from "@/utils/formatter";
 import { Box, styled, Typography, useMediaQuery, useTheme } from "@mui/material";
 import { useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
+import { toast } from "react-toastify";
 import CopyLinkIcon from "../icon/CopyLinkIcon";
 import FacebookIcon from "../icon/FacebookIcon";
 import LinkedInIcon from "../icon/LinkedInIcon";
 import NxModal from "./NxModal";
-import { capitalizeWords, textSliceLimit } from "@/utils/formatter";
-import { toast } from "react-toastify";
 
 const StyledTitleText = styled(Typography)(({ theme }) => ({
   fontWeight: 500,
@@ -88,7 +88,6 @@ export default function NxShare({ open, onClose, title, url, thumbnail }: ShareB
     // const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
     if (isMobile) {
-      console.log("ge", isMobile);
       window.open(shareUrl, "_blank", "noopener,noreferrer");
     } else {
       window.open(shareUrl, "fbShareDialog", "width=600,height=400,scrollbars=yes,resizable=yes");
