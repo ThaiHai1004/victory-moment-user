@@ -49,6 +49,7 @@ import VerifyAwardDialog from "@/features/award/components/VerifyAwardDialog";
 import { useRequestClaimAwardMutation } from "@/features/award/hooks/model";
 import { compressMainImage } from "@/hooks/useOptimizedUploadPage";
 import { isHtmlContentValidRegex } from "@/utils/validate";
+import PreviewAwardDialog from "@/features/award/components/PreviewAwardDialog";
 import WriteAIDialog from "@/features/award/components/WriteAIDialog";
 import { useGenerateAIStoryMutation } from "@/features/award/hooks/model";
 
@@ -367,6 +368,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
   const [editorContent, setEditorContent] = useState<string>("<p></p>");
   const [images, setImages] = useState<(File | string)[]>([]);
   const [isPreview, setIsPreview] = useState<boolean>(false);
+  const [isPreviewModal, setIsPreviewModal] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [imageLoaded, setImageLoaded] = useState<boolean>(false);
   const [isShowPendingDialog, setIsShowPendingDialog] = useState<boolean>(false);
@@ -404,7 +406,6 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
     }
   };
   const isFirstWrite = !editorContent.trim() && !hasUsedAI;
-
 
   const onComplete = (result: GetAwardDetailQuery) => {
     const isVerify = result?.awards_by_pk?.receivers.some((it) => it.claimStatusId === ClaimStatus.Verified);
@@ -482,11 +483,13 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
   };
 
   const handlePreview = () => {
-    setIsPreview(true);
+    // setIsPreview(true);
+    setIsPreviewModal(true);
   };
 
   const handleEdit = () => {
-    setIsPreview(false);
+    // setIsPreview(false);
+    setIsPreviewModal(false);
   };
 
   const handleRequestClaimAward = async (data: {
@@ -880,8 +883,8 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
                   <></>
                 ) : (
                   <PostPreviewActions>
-                          <Button
-                            onClick={() => setIsNxDialogOpen(true)}
+                    <Button
+                      onClick={() => setIsNxDialogOpen(true)}
                       variant="outlined"
                       startIcon={<Image src="/images/AI_Chatbot.svg" alt="AI Chatbot" width={20} height={20} />}
                       sx={{
@@ -956,12 +959,20 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
           onClose={() => setIsShowVerifyDialog(false)}
           onConfirm={handleRequestClaimAward}
         />
-        
-        <WriteAIDialog
-        open={isNxDialogOpen}
-        onClose={() => setIsNxDialogOpen(false)}
-        onApply={handleRewriteWithAI}
+
+        <PreviewAwardDialog
+          open={isPreviewModal}
+          onClose={() => setIsPreviewModal(false)}
+          onEdit={handleEdit}
+          onPost={handlePost}
+          loading={loading}
+          editorContent={editorContent}
+          images={images.map((img) => (typeof img === "string" ? img : window.URL.createObjectURL(img)))}
+          claimedAward={claimAwardData as GetAwardDetailQuery}
+          disabled={!isHtmlContentValidRegex(editorContent) && images?.length === 0}
         />
+
+        <WriteAIDialog open={isNxDialogOpen} onClose={() => setIsNxDialogOpen(false)} onApply={handleRewriteWithAI} />
       </StyledContainer>
     </MainContainer>
   );
