@@ -175,7 +175,7 @@ export default function PersonalSetting() {
 
       if (results.generateSignedUrl?.urls?.[0]) {
         const download_url = results.generateSignedUrl.urls[0].download;
-        await uploadFile(download_url!, imgData.file!)
+        await uploadFile(download_url!, processedFiles[0].fullSize)
           .then((result) => {
             urlAvatar = result ?? "";
           })
