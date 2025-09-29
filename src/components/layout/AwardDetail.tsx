@@ -657,7 +657,7 @@ export default function AwardDetail({
       if (results.generateSignedUrl?.urls?.length) {
         const uploadPromises = results.generateSignedUrl.urls.map(async (urlObj, index) => {
           const download_url = urlObj?.download;
-          const selectedImage = tempFileImages[index];
+          const selectedImage = processedFiles[index]?.fullSize;
 
           return uploadFiles(download_url!, [selectedImage as File])
             .then((result) => {

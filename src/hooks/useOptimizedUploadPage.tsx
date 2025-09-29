@@ -13,11 +13,11 @@ const createThumbnail = (file: File, size: number = 300): Promise<File> => {
 
 const compressMainImage = (file: File): Promise<File> => {
   return imageCompression(file, {
-    maxSizeMB: 5,
+    maxSizeMB: 1,
     // maxWidthOrHeight: 2048,
     useWebWorker: true,
-    initialQuality: 0.9,
-    alwaysKeepResolution: true,
+    initialQuality: 0.7,
+    alwaysKeepResolution: false,
   });
 };
 
