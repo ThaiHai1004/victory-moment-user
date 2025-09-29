@@ -49,6 +49,9 @@ import { BProgress } from "@bprogress/core";
 import ClaimedIcon from "../icon/ClaimedIcon";
 import UnClaimedIcon from "../icon/UnClaimedIcon";
 import ClockIcon from "../icon/ClockIcon";
+import { useGuestDialog } from "@/hooks/useGuestDialog";
+import NxDialog from "../common/NxDialog";
+import NoteIcon from "../icon/NoteIcon";
 import { compressMainImage } from "@/hooks/useOptimizedUploadPage";
 
 // Define interface for rewardData prop
@@ -510,6 +513,7 @@ export default function AwardDetail({
   id = "",
 }: AwardDetailProps) {
   const t = useTranslations("common");
+  const tGuestLogin = useTranslations("common.popup_login_guest");
   const theme = useTheme();
   const profile = useSelector((state: RootState) => state.authUser.current);
   const currentLocale = useLocale();
@@ -524,6 +528,8 @@ export default function AwardDetail({
   const [isClaimed, setIsClaimed] = useState<boolean>(false);
   const [isShowPendingDialog, setIsShowPendingDialog] = useState<boolean>(false);
   const [openImage, setOpenImage] = useState(false);
+
+    const { requireLogin, GuestDialogProps} = useGuestDialog();
 
   // const { data: claimAwardData } = useClaimAward({
   //   awardId: id,
@@ -564,12 +570,12 @@ export default function AwardDetail({
   };
 
   const handleProcess = async () => {
-    if (!profile) {
-      BProgress.start();
-      router.push(ROUTER_LOGIN);
-
-      return;
-    }
+    // if (!profile) {
+    //   BProgress.start();
+    //   router.push(ROUTER_LOGIN);
+      
+    //   return;
+    // }
     if (claimAwardData?.awards_by_pk?.receivers?.length) {
       setIsShowReadyDialog(true);
 
@@ -749,7 +755,7 @@ export default function AwardDetail({
                       },
                     }}
                   >
-                    Claimed by
+                    {t("claimed_by")}
                   </Typography>
                 )}
 
@@ -786,13 +792,15 @@ export default function AwardDetail({
               <ClaimButton
                 variant="contained"
                 fullWidth
-                onClick={handleProcess}
+                // onClick={handleProcess}
+                onClick={() => requireLogin(handleProcess)}
+
                 disabled={isLoading || isClaimed || claimAwardMutationLoading}
               >
                 {isLoading || claimAwardMutationLoading ? (
                   <CircularProgress size={28} sx={{ color: "white" }} />
                 ) : (
-                  "Claim reward"
+                  t("claim_reward")
                 )}
               </ClaimButton>
             </ContentBox>
@@ -842,6 +850,15 @@ export default function AwardDetail({
             setIsShowPendingDialog(false);
           }}
         />
+        <NxDialog
+          {...GuestDialogProps}
+          icon={<NoteIcon active={false} width={50} height={50} />}
+          title={tGuestLogin("title")}
+          confirmText={tGuestLogin("confirmText")}
+          closeText={tGuestLogin("closeText")}
+        >
+        <Typography>{tGuestLogin("description")}</Typography>
+      </NxDialog>
       </StyledContainer>
     </MainContainer>
   );
