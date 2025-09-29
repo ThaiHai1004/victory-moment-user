@@ -50,6 +50,8 @@ import { useRequestClaimAwardMutation } from "@/features/award/hooks/model";
 import { compressMainImage } from "@/hooks/useOptimizedUploadPage";
 import { isHtmlContentValidRegex } from "@/utils/validate";
 import PreviewAwardDialog from "@/features/award/components/PreviewAwardDialog";
+import WriteAIDialog from "@/features/award/components/WriteAIDialog";
+import { useGenerateAIStoryMutation } from "@/features/award/hooks/model";
 
 const NxEditor = dynamic(() => import("../common/NxEditor"), {
   ssr: false,
@@ -373,12 +375,37 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [openImage, setOpenImage] = useState(false);
   const [isShowVerifyDialog, setIsShowVerifyDialog] = useState<boolean>(false);
+  const [generateAIStory] = useGenerateAIStoryMutation();
+  const [isNxDialogOpen, setIsNxDialogOpen] = useState(false);
+  const [aiLoading, setAiLoading] = useState<boolean>(false);
+  const [hasUsedAI, setHasUsedAI] = useState<boolean>(false);
 
   const [createPostMutation] = useCreatePostMutation();
   const [generatedSignedUrl] = useGeneratedSignedUrlMutation();
   const [requestClaimAwardMutation] = useRequestClaimAwardMutation();
   const { uploadFiles } = useUploadMultipleFiles();
   const { catchError, getGraphQLErrorMessage } = useError();
+
+  const handleRewriteWithAI = async (prompt: string) => {
+    try {
+      const result = await withMutation(generateAIStory)({
+        variables: {
+          form: {
+            awardId: id as string,
+            request: prompt,
+          },
+        },
+      });
+      setEditorContent("");
+      setEditorContent(result.generateAIStory?.content || "");
+      setAiLoading(false);
+      setHasUsedAI(true);
+    } catch (err) {
+      toast.error(getGraphQLErrorMessage(err as any));
+      setAiLoading(false);
+    }
+  };
+  const isFirstWrite = !editorContent.trim() && !hasUsedAI;
 
   const onComplete = (result: GetAwardDetailQuery) => {
     const isVerify = result?.awards_by_pk?.receivers.some((it) => it.claimStatusId === ClaimStatus.Verified);
@@ -857,6 +884,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
                 ) : (
                   <PostPreviewActions>
                     <Button
+                      onClick={() => setIsNxDialogOpen(true)}
                       variant="outlined"
                       startIcon={<Image src="/images/AI_Chatbot.svg" alt="AI Chatbot" width={20} height={20} />}
                       sx={{
@@ -873,7 +901,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
                         fontWeight: 500,
                       }}
                     >
-                      Rewrite with AI
+                      {isFirstWrite ? t("write_with_AI") : t("rewrite_with_AI")}
                     </Button>
                     <Button
                       variant="contained"
@@ -943,6 +971,8 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
           claimedAward={claimAwardData as GetAwardDetailQuery}
           disabled={!isHtmlContentValidRegex(editorContent) && images?.length === 0}
         />
+
+        <WriteAIDialog open={isNxDialogOpen} onClose={() => setIsNxDialogOpen(false)} onApply={handleRewriteWithAI} />
       </StyledContainer>
     </MainContainer>
   );
