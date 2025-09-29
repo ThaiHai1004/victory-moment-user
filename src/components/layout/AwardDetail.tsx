@@ -46,6 +46,9 @@ import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import AwardPendingDialog from "@/features/corner/components/AwardPendingDialog";
 import { BProgress } from "@bprogress/core";
+import ClaimedIcon from "../icon/ClaimedIcon";
+import UnClaimedIcon from "../icon/UnClaimedIcon";
+import ClockIcon from "../icon/ClockIcon";
 
 // Define interface for rewardData prop
 interface RewardData {
@@ -70,13 +73,14 @@ const MainContainer = styled("div")(({ theme }: { theme: Theme }) => ({
   backgroundRepeat: "no-repeat",
   backgroundPosition: "center",
   width: "100%",
-  height: "100vh",
+  // height: "100vh",
   minHeight: "100vh",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
   position: "relative",
   overflow: "hidden",
+  paddingBottom: "12px",
   [theme.breakpoints.down("sm")]: {
     minHeight: "100vh",
   },
@@ -637,7 +641,9 @@ export default function AwardDetail({
           const selectedImage = tempFileImages[index];
 
           return uploadFiles(download_url!, [selectedImage as File])
-            .then(() => download_url)
+            .then((result) => {
+              return result[0];
+            })
             .catch((err) => {
               setIsLoading(false);
               toast.error(catchError(err));
@@ -746,28 +752,16 @@ export default function AwardDetail({
                       <StatusMultipleText>{item?.receiver?.displayName}</StatusMultipleText>
                       <Tooltip title={getClaimStatus} placement="top">
                         {item?.claimStatusId === ClaimStatus.Verified ? (
-                          <img
-                            src="/icons/claimed.svg"
-                            width={22}
-                            height={22}
-                            className="avatar-img"
-                            alt="icon-verify"
-                          />
+                          <ClaimedIcon></ClaimedIcon>
                         ) : (
-                          <img
-                            src="/icons/unclaimed.svg"
-                            width={22}
-                            height={22}
-                            className="avatar-img"
-                            alt="icon-un-verify"
-                          />
+                          <UnClaimedIcon></UnClaimedIcon>
                         )}
                       </Tooltip>
                     </StatusMultipleBox>
                   ))
                 ) : (
                   <StatusBox>
-                    <img src="/icons/clock.svg" width={24} height={24} className="avatar-img" alt="icon-clock" />
+                    <ClockIcon />
                     <StatusText>{t("unclaimed")}</StatusText>
                   </StatusBox>
                 )}

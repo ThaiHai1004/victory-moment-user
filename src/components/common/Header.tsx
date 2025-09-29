@@ -14,7 +14,6 @@ import ProfileMenu from "./ProfileMenu";
 import SearchAppBar from "./SearchAppBar";
 
 import { useGuestDialog } from "@/hooks/useGuestDialog";
-import { useNotificationContext } from "@/shared/notification/useNotificationContext";
 import { LANGUAGE_PATH, NOTIFICATION_PATH, POLICY_PATH, SETTINGS_PATH } from "@/utils/constant";
 import { handleLogout } from "@/utils/logout";
 import { BProgress } from "@bprogress/core";
@@ -133,7 +132,6 @@ const Header: FC = () => {
     pathname === LANGUAGE_PATH ||
     pathname === NOTIFICATION_PATH ||
     pathname === POLICY_PATH;
-  const { notificationService } = useNotificationContext();
 
   // useEffect(() => {
   //   if (notificationData?.notification_users) {
@@ -185,7 +183,6 @@ const Header: FC = () => {
   };
 
   const handleConfirmLogout = async () => {
-    notificationService.unsubscribe();
     setLogoutDialogOpen(false);
     await handleLogout({
       dispatch,

@@ -1,6 +1,6 @@
 "use client";
 
-import { GetAwardDetailQuery, ReferenceFile } from "@/data-access/generated/controller-types";
+import { GetAwardDetailQuery, ReferenceFile, RequestClaimAwardInput } from "@/data-access/generated/controller-types";
 import { useClaimAward } from "@/features/award/hooks/useClaimAward";
 import AwardPendingDialog from "@/features/corner/components/AwardPendingDialog";
 import PostItem, { IDataPost } from "@/features/post/components/PostItem";
@@ -45,6 +45,9 @@ import SkeletonNxEditor from "../common/SkeletonNxEditor";
 import UploadImages from "../common/UploadImages";
 import ClaimedIcon from "../icon/ClaimedIcon";
 import UnClaimedIcon from "../icon/UnClaimedIcon";
+import VerifyAwardDialog from "@/features/award/components/VerifyAwardDialog";
+import { useRequestClaimAwardMutation } from "@/features/award/hooks/model";
+import { isHtmlContentValidRegex } from "@/utils/validate";
 
 const NxEditor = dynamic(() => import("../common/NxEditor"), {
   ssr: false,
@@ -365,9 +368,11 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
   const [isShowPendingDialog, setIsShowPendingDialog] = useState<boolean>(false);
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [openImage, setOpenImage] = useState(false);
+  const [isShowVerifyDialog, setIsShowVerifyDialog] = useState<boolean>(false);
 
   const [createPostMutation] = useCreatePostMutation();
   const [generatedSignedUrl] = useGeneratedSignedUrlMutation();
+  const [requestClaimAwardMutation] = useRequestClaimAwardMutation();
   const { uploadFiles } = useUploadMultipleFiles();
   const { catchError, getGraphQLErrorMessage } = useError();
 
@@ -397,6 +402,15 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
       : claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatus?.name.en;
   }, [claimAwardData?.awards_by_pk]);
 
+  const iseVerifyAward = useMemo(() => {
+    return (
+      (claimAwardData?.awards_by_pk?.receivers?.[0].claimStatusId === ClaimStatus.Unverified &&
+        claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim &&
+        !claimAwardData?.awards_by_pk?.receivers?.[0]?.requestStatusId) ||
+      claimAwardData?.awards_by_pk?.receivers?.[0]?.requestReup
+    );
+  }, []);
+
   const dataPost = useMemo<IDataPost[]>(() => {
     return (claimAwardData?.awards_by_pk?.posts || []).map(
       (it) =>
@@ -422,6 +436,10 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
     setEditorContent(content);
   };
 
+  const handleVerifyReward = async () => {
+    setIsShowVerifyDialog(true);
+  };
+
   const handlePreview = () => {
     setIsPreview(true);
   };
@@ -430,7 +448,80 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
     setIsPreview(false);
   };
 
+  const handleRequestClaimAward = async (data: {
+    firstName: string;
+    lastName: string;
+    phone: string;
+    photos: File[];
+  }) => {
+    setLoading(true);
+    const form: RequestClaimAwardInput = {
+      awardId: id,
+      firstName: data.firstName,
+      lastName: data.lastName,
+      phoneNumber: data.phone,
+      photos: data.photos,
+      reUp: true,
+    };
+
+    const tempFileImages = data.photos.filter((item) => typeof item !== "string");
+    let uploadedImageUrls: string[] = [];
+    let fileUploadImg: {
+      name: string;
+      url: string;
+    }[] = [];
+    if (tempFileImages.length !== 0) {
+      const results = await withMutation(generatedSignedUrl)({
+        variables: {
+          data: { objects: tempFileImages.map((file) => `award/${file.name}`) },
+        },
+      });
+
+      if (results.generateSignedUrl?.urls?.length) {
+        const uploadPromises = results.generateSignedUrl.urls.map(async (urlObj, index) => {
+          const download_url = urlObj?.download;
+          const selectedImage = tempFileImages[index];
+
+          return uploadFiles(download_url!, [selectedImage as File])
+            .then((result) => {
+              return result[0];
+            })
+            .catch((err) => {
+              setLoading(false);
+              toast.error(catchError(err));
+
+              return;
+            });
+        });
+        uploadedImageUrls = (await Promise.all(uploadPromises)).filter(Boolean) as string[];
+        fileUploadImg = uploadedImageUrls.map((url, index) => ({
+          url: url,
+          name: tempFileImages[index]?.name || `file_${index}`,
+          mimeType: tempFileImages[index]?.type || "image/png",
+          size: tempFileImages[index]?.size || 0,
+        }));
+        try {
+          const result = await withMutation(requestClaimAwardMutation)({
+            variables: {
+              form: {
+                ...form,
+                photos: fileUploadImg,
+              },
+            },
+          });
+          toast.success(result.requestClaimAward.message);
+          setLoading(false);
+          setIsShowVerifyDialog(false);
+        } catch (err) {
+          toast.error(getGraphQLErrorMessage(err as any));
+          setLoading(false);
+        }
+      }
+    }
+  };
+
   const handlePost = async () => {
+    if (!isHtmlContentValidRegex(editorContent) && images?.length === 0) return;
     setLoading(true);
     const tempFileImages = images.filter((item) => typeof item !== "string");
     let uploadedImageUrls: string[] = [];
@@ -579,6 +670,25 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
                     </Tooltip>
                   </div>
                 </StatusBox>
+
+                {iseVerifyAward && (
+                  <Button
+                    loading={loading}
+                    disabled={loading}
+                    variant="contained"
+                    sx={{
+                      borderRadius: "50px",
+                      textTransform: "none",
+                      px: 4,
+                      fontWeight: 600,
+                      backgroundColor: COLOR_PRIMARY,
+                      marginTop: "10px",
+                    }}
+                    onClick={handleVerifyReward}
+                  >
+                    {t("verify_award")}
+                  </Button>
+                )}
               </ContentBox>
             </GlassCard>
 
@@ -764,6 +874,13 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
             // router.push(ROUTER_MY_CORNER);
             setIsShowPendingDialog(false);
           }}
+        />
+
+        <VerifyAwardDialog
+          profile={profile}
+          open={isShowVerifyDialog}
+          onClose={() => setIsShowVerifyDialog(false)}
+          onConfirm={handleRequestClaimAward}
         />
       </StyledContainer>
     </MainContainer>

@@ -409,7 +409,6 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
 
   // ========== CASE 3: >=6 images
   const colCount = React.useMemo(() => {
-    if (length <= 8) return 2;
     return isMobile ? 2 : 3;
   }, [length]);
 
