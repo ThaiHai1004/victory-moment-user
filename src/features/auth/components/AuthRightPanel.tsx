@@ -135,11 +135,11 @@ export default function AuthRightPanel({
             </StyledTitle>
             <StyledSubTitle>Save and share your victory moments</StyledSubTitle>
           </Box>
-          <PhoneLoginForm handleSetOtp={handleSetOtp} setLoading={setLoading} setPhone={setPhone} />
+          {/* <PhoneLoginForm handleSetOtp={handleSetOtp} setLoading={setLoading} setPhone={setPhone} /> */}
 
-          <Box width="100%">
+          {/* <Box width="100%">
             <Divider sx={{ color: "#777E90" }}>or continue with</Divider>
-          </Box>
+          </Box> */}
 
           <SocialLoginButtons />
 
@@ -150,5 +150,5 @@ export default function AuthRightPanel({
         </ContentWrapper>
       )}
     </RightPanel>
-  );
+  );  
 }
