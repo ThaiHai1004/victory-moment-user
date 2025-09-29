@@ -254,6 +254,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
                 placeholder="Enter first name"
                 labelColor="#777E90"
                 bold
+                required
               />
               <NxInput
                 formik={formik}
@@ -262,8 +263,9 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
                 placeholder="Enter last name"
                 labelColor="#777E90"
                 bold
+                required
               />
-              <NxInput formik={formik} name="email" label="Email" placeholder="Enter email" labelColor="#777E90" bold />
+              <NxInput formik={formik} name="email" label="Email" placeholder="Enter email" labelColor="#777E90" bold required />
               <NxInput
                 formik={formik}
                 name="phoneNumber"
@@ -272,18 +274,19 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
                 disabled={profile?.phoneNumber ? true : false}
                 labelColor="#777E90"
                 bold
+                required
               />
               <NxButton
                 type="submit"
                 variant="primary"
                 fullWidth
                 size="large"
-                disabled={!(formik.isValid || !formik.dirty)}
+                disabled={!(formik.isValid && formik.dirty)}
                 nxColor="white"
                 nxBackgroundColor="#BB2649"
                 sx={{ padding: "12px 24px", lineHeight: "24px", fontSize: "16px", fontWeight: 600 }}
               >
-                Create account
+                Create account  
               </NxButton>
             </Stack>
           </form>
