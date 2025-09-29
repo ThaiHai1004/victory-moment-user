@@ -15,7 +15,7 @@ const BounceText = ({ text, sx = {} }: { text: string; sx?: any }) => {
     40% { transform: translateY(-12px); }
     60% { transform: translateY(-6px); }
   `;
-
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   return (
     <Box sx={{ display: 'flex', justifyContent: 'center', ...sx }}>
       {text.split('').map((char, index) => (
@@ -26,7 +26,7 @@ const BounceText = ({ text, sx = {} }: { text: string; sx?: any }) => {
             display: 'inline-block',
             animation: `${bounceLetterAnimation} 3s infinite`,
             animationDelay: `${index * 0.1}s`,
-            fontSize: 20,
+            fontSize: isMobile ? 14 : 18,
             fontWeight: 600,
             color: COLOR_PRIMARY,
             letterSpacing: char === ' ' ? '8px' : '1px',
@@ -139,23 +139,29 @@ export default function WriteAIDialog({
               justifyContent: "center",
               backgroundColor: "rgba(255, 255, 255, 0.98)",
               zIndex: 1000,
+              p: 2
             }}>
               <Box sx={{
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
-                gap: 2,
-                maxWidth: "280px",
+                gap: 1,
+                maxWidth: "90%",  
+                // maxWidth: "280px",
                 textAlign: "center",
+                wordWrap: "break-word",
+                overflowWrap: "break-word"
               }}>
                 <Loading size={45} />
                 <Box>
                   <BounceText
                     text={tAward("AI_generation")}
                     sx={{
+                      flexWrap: "wrap",
+                      jsyamlustifyContent: "center",
                       fontSize: 14,
                       fontWeight: 500,
-                      mb: 0.5,
+                      // mb: 0.5,
                     }}
                   />
                 </Box>
