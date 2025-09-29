@@ -159,5 +159,8 @@
     "process_camera": "Đang khởi tạo camera...",
     "QR_scanned": "QR Code đã quét",
     "rescan": "Quét lại"
+  },
+  "message": {
+    "need_to_be_verified": "Giải thưởng của bạn cần được xác minh, hãy cung cấp minh chứng"
   }
 }
