@@ -80,7 +80,9 @@
       "closeText": "Để sau",
       "description": "Bạn đang ở chế độ khách ngay bây giờ. Đăng nhập để tham gia cộng đồng và tận hưởng tất cả các tính năng thú vị!"
     },
-    "apply": "Áp dụng"
+    "apply": "Áp dụng",
+    "write_with_AI": "Viết với AI",
+    "rewrite_with_AI": "Viết lại với AI"
   },
   "HomePage": {
     "title": "Trang chủ",

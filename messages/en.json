@@ -80,7 +80,9 @@
       "closeText": "Later",
       "description": "You’re in guest mode right now. Log in to join the community and enjoy all the fun features!"
     },
-    "apply": "Apply"
+    "apply": "Apply",
+    "write_with_AI": "Write with AI",
+    "rewrite_with_AI": "Rewrite with AI"
   },
   "HomePage": {
     "title": "Home",
