@@ -82,7 +82,9 @@
     },
     "apply": "Áp dụng",
     "write_with_AI": "Viết với AI",
-    "rewrite_with_AI": "Viết lại với AI"
+    "rewrite_with_AI": "Viết lại với AI",
+    "not_found": "Không tìm thấy",
+    "award_not_found": "không tìm thấy giải thưởng, vui lòng quét mã qr khác"
   },
   "HomePage": {
     "title": "Trang chủ",

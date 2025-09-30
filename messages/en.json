@@ -82,7 +82,9 @@
     },
     "apply": "Apply",
     "write_with_AI": "Write with AI",
-    "rewrite_with_AI": "Rewrite with AI"
+    "rewrite_with_AI": "Rewrite with AI",
+    "not_found": "Not found",
+    "award_not_found": "Award not found, please scan another qr code"
   },
   "HomePage": {
     "title": "Home",
