@@ -9,16 +9,30 @@ import TextareaAutosize from '@mui/material/TextareaAutosize';
 import Loading from "@/components/common/Loading";
 
 
+
 const BounceText = ({ text, sx = {} }: { text: string; sx?: any }) => {
   const bounceLetterAnimation = keyframes`
     0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-    40% { transform: translateY(-12px); }
-    60% { transform: translateY(-6px); }
+    40% { transform: translateY(-6px); }
+    60% { transform: translateY(-3px); }
   `;
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const dots = "...";
+
   return (
-    <Box sx={{ display: 'flex', justifyContent: 'center', ...sx }}>
-      {text.split('').map((char, index) => (
+    <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', ...sx }}>
+      <Typography
+        component="span"
+        sx={{
+          fontSize: isMobile ? 16 : 18,
+          fontWeight: 600,
+          color: COLOR_PRIMARY,
+          letterSpacing: '1px',
+        }}
+      >
+        {text}
+      </Typography>
+      {dots.split('').map((char, index) => (
         <Typography
           key={index}
           component="span"
@@ -26,19 +40,20 @@ const BounceText = ({ text, sx = {} }: { text: string; sx?: any }) => {
             display: 'inline-block',
             animation: `${bounceLetterAnimation} 3s infinite`,
             animationDelay: `${index * 0.1}s`,
-            fontSize: isMobile ? 14 : 18,
+            fontSize: 20,
             fontWeight: 600,
             color: COLOR_PRIMARY,
-            letterSpacing: char === ' ' ? '8px' : '1px',
-            minWidth: char === ' ' ? '8px' : 'auto',
+            letterSpacing: '1px',
+            minWidth: '8px',
           }}
         >
-          {char === ' ' ? '\u00A0' : char}
+          {char}
         </Typography>
       ))}
     </Box>
   );
 };
+
 interface WriteAIDialogProps {
   open: boolean;
   onClose: () => void;
@@ -68,7 +83,7 @@ export default function WriteAIDialog({
       setTimeout(() => {
         setIsLoading(false);
         onClose();
-      }, 1000);
+      }, 5000);
       // setIsLoading(false);
     }
   };
