@@ -21,13 +21,15 @@ export default async function AwardPage({ params }: { params: Promise<{ id: stri
   const award = await getAwardToCheck(createVariables, accessToken?.access_token);
 
   if (award) {
-    const idsClaimed = (award.awards_by_pk?.receivers || []).map((it) => it.receiverId);
+    const idsClaimed = (award?.awards_by_pk?.receivers || []).map((it) => it?.receiverId);
     if (idsClaimed.includes(user?.id || "")) {
       redirect(`/corner/${id}/${user?.id}`);
     }
-    const isVerify = (award?.awards_by_pk?.receivers || []).some((it) => it.claimStatusId === ClaimStatus.Verified);
+    const isVerify = (award?.awards_by_pk?.receivers || []).some((it) => it?.claimStatusId === ClaimStatus.Verified);
     if (isVerify) {
-      const awardVerify = (award.awards_by_pk?.receivers || []).find((it) => it.claimStatusId === ClaimStatus.Verified);
+      const awardVerify = (award?.awards_by_pk?.receivers || []).find(
+        (it) => it?.claimStatusId === ClaimStatus.Verified,
+      );
       redirect(`/corner/${id}/${awardVerify?.receiverId}`);
     }
 

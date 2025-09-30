@@ -16,7 +16,7 @@ import useError from "@/hooks/useError";
 import useUploadMultipleFiles from "@/hooks/useUploadFiles";
 import { RootState } from "@/store/store";
 import { ClaimStatus } from "@/types/models/claim";
-import { ROUTER_HOME, ROUTER_LOGIN } from "@/types/models/path";
+import { ROUTER_HOME, ROUTER_LOGIN, ROUTER_SCAN } from "@/types/models/path";
 import { COLOR_BLACK, COLOR_WHITE } from "@/utils/theme";
 import { Close as CloseIcon } from "@mui/icons-material";
 import {
@@ -53,6 +53,7 @@ import { useGuestDialog } from "@/hooks/useGuestDialog";
 import NxDialog from "../common/NxDialog";
 import NoteIcon from "../icon/NoteIcon";
 import { compressMainImage } from "@/hooks/useOptimizedUploadPage";
+import AwardNotFoundDialog from "./AwardNotFoundDialog";
 
 // Define interface for rewardData prop
 interface RewardData {
@@ -527,9 +528,10 @@ export default function AwardDetail({
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [isClaimed, setIsClaimed] = useState<boolean>(false);
   const [isShowPendingDialog, setIsShowPendingDialog] = useState<boolean>(false);
+  const [isShowNotFoundDialog, setIsShowNotFoundDialog] = useState<boolean>(false);
   const [openImage, setOpenImage] = useState(false);
 
-    const { requireLogin, GuestDialogProps} = useGuestDialog();
+  const { requireLogin, GuestDialogProps } = useGuestDialog();
 
   // const { data: claimAwardData } = useClaimAward({
   //   awardId: id,
@@ -541,6 +543,12 @@ export default function AwardDetail({
     },
     fetchPolicy: "cache-and-network",
     onCompleted(result) {
+      if (!Boolean(result.awards_by_pk)) {
+        setIsShowNotFoundDialog(true);
+
+        return;
+      }
+
       const idsClaimed = (result.awards_by_pk?.receivers || []).map((it) => it.receiverId);
       if (idsClaimed.includes(profile?.id || "")) {
         setIsClaimed(true);
@@ -573,7 +581,7 @@ export default function AwardDetail({
     // if (!profile) {
     //   BProgress.start();
     //   router.push(ROUTER_LOGIN);
-      
+
     //   return;
     // }
     if (claimAwardData?.awards_by_pk?.receivers?.length) {
@@ -640,7 +648,7 @@ export default function AwardDetail({
       const fileArray = Array.from(tempFileImages) as File[];
       const processedFiles = await Promise.all(
         fileArray.map(async (file) => {
-          const [fullSize] = await Promise.all([ compressMainImage(file)]);
+          const [fullSize] = await Promise.all([compressMainImage(file)]);
           return { fullSize, name: file.name };
         }),
       );
@@ -794,7 +802,6 @@ export default function AwardDetail({
                 fullWidth
                 // onClick={handleProcess}
                 onClick={() => requireLogin(handleProcess)}
-
                 disabled={isLoading || isClaimed || claimAwardMutationLoading}
               >
                 {isLoading || claimAwardMutationLoading ? (
@@ -850,6 +857,13 @@ export default function AwardDetail({
             setIsShowPendingDialog(false);
           }}
         />
+        <AwardNotFoundDialog
+          open={isShowNotFoundDialog}
+          onClose={() => {
+            BProgress.start();
+            router.push(ROUTER_SCAN);
+          }}
+        />
         <NxDialog
           {...GuestDialogProps}
           icon={<NoteIcon active={false} width={50} height={50} />}
@@ -857,8 +871,8 @@ export default function AwardDetail({
           confirmText={tGuestLogin("confirmText")}
           closeText={tGuestLogin("closeText")}
         >
-        <Typography>{tGuestLogin("description")}</Typography>
-      </NxDialog>
+          <Typography>{tGuestLogin("description")}</Typography>
+        </NxDialog>
       </StyledContainer>
     </MainContainer>
   );
