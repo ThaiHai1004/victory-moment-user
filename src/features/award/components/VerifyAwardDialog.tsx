@@ -72,7 +72,7 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm, profile }:
       titleSx={{ fontWeight: "600", fontSize: 20, lineHeight: "28px", textAlign: "center" }}
       sx={{
         "& .MuiPaper-root": { maxWidth: "400px !important" },
-        [theme.breakpoints.down("sm")]: { maxHeight: "600px" },
+        [theme.breakpoints.down("sm")]: { maxHeight: "520px" },
       }}
       childrenAction={
         <DialogActions sx={{ px: 3, py: 2 }}>
