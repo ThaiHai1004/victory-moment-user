@@ -12,6 +12,7 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
+import AwardNotFoundDialog from "./AwardNotFoundDialog";
 
 export default function QrScanner() {
   const t = useTranslations("ScanPage");
@@ -25,6 +26,7 @@ export default function QrScanner() {
   const router = useRouter();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const [isShowNotFoundDialog, setIsShowNotFoundDialog] = useState<boolean>(false);
 
   const [getQuery] = useGetAwardDetailForCheckLazyQuery();
   const { getGraphQLErrorMessage } = useError();
@@ -166,6 +168,11 @@ export default function QrScanner() {
                   },
                 })
                   .then((result) => {
+                    if (!Boolean(result.awards_by_pk)) {
+                      setIsShowNotFoundDialog(true);
+
+                      return;
+                    }
                     BProgress.start();
                     router.push(`/award/${id}`);
                     // if (result.awards_by_pk?.claimStatusId === ClaimStatus.Unclaimed) {
@@ -353,6 +360,13 @@ export default function QrScanner() {
           )}
         </div>
       </div>
+
+      <AwardNotFoundDialog
+        open={isShowNotFoundDialog}
+        onClose={() => {
+          setIsShowNotFoundDialog(false);
+        }}
+      />
     </Box>
   );
 }
