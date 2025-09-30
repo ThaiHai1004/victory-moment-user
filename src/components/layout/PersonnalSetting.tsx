@@ -159,7 +159,7 @@ export default function PersonalSetting() {
       const fileArray = Array.from([imgData.file]) as File[];
       const processedFiles = await Promise.all(
         fileArray.map(async (file) => {
-          const [fullSize] = await Promise.all([compressMainImage(file)]);
+          const [fullSize] = await Promise.all([compressMainImage(file, 2, 0.9)]);
           return { fullSize, name: file.name };
         }),
       );
