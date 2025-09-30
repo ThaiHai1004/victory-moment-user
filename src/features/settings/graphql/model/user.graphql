@@ -13,3 +13,15 @@ mutation GeneratedSignedUrl($data: SignedURLInput!) {
     }
   }
 }
+
+mutation DeletePersonalUser($form: DeleteUserInput!) {
+  actionDeleteUser(form: $form) {
+    message
+  }
+}
+
+mutation DeleteMe {
+  deleteMe {
+    message
+  }
+}

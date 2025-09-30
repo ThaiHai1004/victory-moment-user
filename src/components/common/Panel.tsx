@@ -5,6 +5,13 @@ import { Box, List, ListItem, ListItemIcon, ListItemText, styled, Typography } f
 import { BProgress } from "@bprogress/core";
 import { usePathname, useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
+import DeleteAccountDialog from "./DeleteAccountDialog";
+import { useDeleteMeMutation, useDeletePersonalUserMutation } from "@/features/settings/hooks/model";
+import { toast } from "react-toastify";
+import useError from "@/hooks/useError";
+import { useDispatch, useSelector } from "react-redux";
+import { RootState } from "@/store/store";
+import { handleLogout } from "@/utils/logout";
 
 const StyledHeadline = styled(Typography)(({ theme }) => ({
   fontFamily: "Inter",
@@ -48,7 +55,7 @@ const StyledListItemText = styled(ListItemText, {
   paddingLeft: 5,
   "& .MuiTypography-root": {
     fontWeight: active ? 600 : 400,
-      lineHeight: "20px",
+    lineHeight: "20px",
   },
 }));
 
@@ -70,9 +77,36 @@ interface PanelProps {
 const Panel: React.FC<PanelProps> = ({ menuItems, onSelect, open }) => {
   const router = useRouter();
   const pathname = usePathname();
+  const profile = useSelector((state: RootState) => state.authUser.current);
+  const dispatch = useDispatch();
 
   const [selectedItem, setSelectedItem] = useState<string | null>(null);
   const [selectedSubItem, setSelectedSubItem] = useState<string | null>(null);
+  const [openDelete, setOpenDelete] = useState<boolean>(false);
+  const { catchError } = useError();
+  const [deleteMutation, { loading: deleteLoading }] = useDeleteMeMutation({
+    onError: (err) => {
+      toast.error(catchError(err));
+    },
+    onCompleted: async (result) => {
+      toast.success(result.deleteMe.message);
+      setOpenDelete(false);
+      await handleLogout({
+        dispatch,
+        router,
+        profile,
+      });
+    },
+  });
+
+  const handleDeleteAccount = () => {
+    if (!profile?.id) {
+      return;
+    }
+    void deleteMutation({
+      variables: {},
+    });
+  };
 
   // Match URL để active menu/submenu
   useEffect(() => {
@@ -104,7 +138,7 @@ const Panel: React.FC<PanelProps> = ({ menuItems, onSelect, open }) => {
       return (
         <Box sx={{ p: 4, marginLeft: 8, width: "236px" }}>
           <StyledHeadline variant="h6">{currentItem.label}</StyledHeadline>
-          <List sx={{ mt: 2, }}>
+          <List sx={{ mt: 2 }}>
             {currentItem.subItems.map((subItem) => (
               <StyledListItem key={subItem.id} disablePadding active={selectedSubItem === subItem.id}>
                 <ListItemIcon sx={{ minWidth: open ? 36 : 0, justifyContent: "center" }}>
@@ -116,7 +150,12 @@ const Panel: React.FC<PanelProps> = ({ menuItems, onSelect, open }) => {
                   primary={
                     <StyledSubItemText active={selectedSubItem === subItem.id}>{subItem.label}</StyledSubItemText>
                   }
+                  sx={{ ...(subItem.id === "delete_account" ? { color: "error.main" } : {}) }}
                   onClick={() => {
+                    if (subItem.id === "delete_account") {
+                      setOpenDelete(true);
+                      return;
+                    }
                     setSelectedItem(selectedItem);
                     setSelectedSubItem(subItem.id);
                     onSelect && onSelect(selectedItem, subItem.id);
@@ -127,6 +166,15 @@ const Panel: React.FC<PanelProps> = ({ menuItems, onSelect, open }) => {
               </StyledListItem>
             ))}
           </List>
+
+          <DeleteAccountDialog
+            open={openDelete}
+            loading={deleteLoading}
+            onConfirm={handleDeleteAccount}
+            onCancel={() => {
+              setOpenDelete(false);
+            }}
+          />
         </Box>
       );
     }

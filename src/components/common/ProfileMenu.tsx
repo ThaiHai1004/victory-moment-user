@@ -51,10 +51,10 @@ const ProfileMenu: FC<ProfileMenuProps> = ({ anchorEl, open, onClose, onProfileC
       transformOrigin={{ vertical: "top", horizontal: "right" }}
       slotProps={{
         paper: {
-          sx: StyledMenuPaper
+          sx: StyledMenuPaper,
         },
         list: {
-          sx: StyledMenuList
+          sx: StyledMenuList,
         },
       }}
     >
@@ -63,8 +63,8 @@ const ProfileMenu: FC<ProfileMenuProps> = ({ anchorEl, open, onClose, onProfileC
           <ProfileIcon />
         </ListItemIcon>
         <StyledListItemText>{t("personal")}</StyledListItemText>
-      </StyledMenuItem> 
-      <StyledMenuItem onClick={onLogoutClick} >
+      </StyledMenuItem>
+      <StyledMenuItem onClick={onLogoutClick}>
         <ListItemIcon>
           <LogoutIcon />
         </ListItemIcon>

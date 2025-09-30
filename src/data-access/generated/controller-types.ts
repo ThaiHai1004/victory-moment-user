@@ -10193,3 +10193,27 @@ export type GeneratedSignedUrlMutation = (
   ) | null | undefined }
   & { __typename?: 'mutation_root' }
 );
+
+export type DeletePersonalUserMutationVariables = Exact<{
+  form: DeleteUserInput;
+}>;
+
+
+export type DeletePersonalUserMutation = (
+  { actionDeleteUser: (
+    { message: string }
+    & { __typename?: 'MessageResponse' }
+  ) }
+  & { __typename?: 'mutation_root' }
+);
+
+export type DeleteMeMutationVariables = Exact<{ [key: string]: never; }>;
+
+
+export type DeleteMeMutation = (
+  { deleteMe: (
+    { message: string }
+    & { __typename?: 'MessageResponse' }
+  ) }
+  & { __typename?: 'mutation_root' }
+);

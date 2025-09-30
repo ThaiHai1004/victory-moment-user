@@ -441,3 +441,23 @@ export const GeneratedSignedUrlDocument = gql`
 export type GeneratedSignedUrlMutationFn = Apollo.MutationFunction<gqlTypes.GeneratedSignedUrlMutation, gqlTypes.GeneratedSignedUrlMutationVariables>;
 export type GeneratedSignedUrlMutationResult = Apollo.MutationResult<gqlTypes.GeneratedSignedUrlMutation>;
 export type GeneratedSignedUrlMutationOptions = Apollo.BaseMutationOptions<gqlTypes.GeneratedSignedUrlMutation, gqlTypes.GeneratedSignedUrlMutationVariables>;
+export const DeletePersonalUserDocument = gql`
+    mutation DeletePersonalUser($form: DeleteUserInput!) {
+  actionDeleteUser(form: $form) {
+    message
+  }
+}
+    `;
+export type DeletePersonalUserMutationFn = Apollo.MutationFunction<gqlTypes.DeletePersonalUserMutation, gqlTypes.DeletePersonalUserMutationVariables>;
+export type DeletePersonalUserMutationResult = Apollo.MutationResult<gqlTypes.DeletePersonalUserMutation>;
+export type DeletePersonalUserMutationOptions = Apollo.BaseMutationOptions<gqlTypes.DeletePersonalUserMutation, gqlTypes.DeletePersonalUserMutationVariables>;
+export const DeleteMeDocument = gql`
+    mutation DeleteMe {
+  deleteMe {
+    message
+  }
+}
+    `;
+export type DeleteMeMutationFn = Apollo.MutationFunction<gqlTypes.DeleteMeMutation, gqlTypes.DeleteMeMutationVariables>;
+export type DeleteMeMutationResult = Apollo.MutationResult<gqlTypes.DeleteMeMutation>;
+export type DeleteMeMutationOptions = Apollo.BaseMutationOptions<gqlTypes.DeleteMeMutation, gqlTypes.DeleteMeMutationVariables>;
