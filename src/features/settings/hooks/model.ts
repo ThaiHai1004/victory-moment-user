@@ -1,5 +1,15 @@
-import { GeneratedSignedUrlDocument, GetConfigurationDocument, UpdateMeDocument } from "@/data-access/generated/controller-model-operations";
 import {
+  DeleteMeDocument,
+  DeletePersonalUserDocument,
+  GeneratedSignedUrlDocument,
+  GetConfigurationDocument,
+  UpdateMeDocument,
+} from "@/data-access/generated/controller-model-operations";
+import {
+  DeleteMeMutation,
+  DeleteMeMutationVariables,
+  DeletePersonalUserMutation,
+  DeletePersonalUserMutationVariables,
   GeneratedSignedUrlMutation,
   GeneratedSignedUrlMutationVariables,
   GetConfigurationQuery,
@@ -37,4 +47,28 @@ export function useGetConfigurationQuery(
   options: Apollo.QueryHookOptions<GetConfigurationQuery, GetConfigurationQueryVariables>,
 ) {
   return Apollo.useQuery<GetConfigurationQuery, GetConfigurationQueryVariables>(GetConfigurationDocument, options);
+}
+
+export function useDeletePersonalUserMutation(
+  options: Apollo.MutationHookOptions<DeletePersonalUserMutation, DeletePersonalUserMutationVariables> &
+    ApolloHookCustomOptions = {},
+) {
+  const { disableWriteCache, update, ...baseOptions } = options;
+
+  return Apollo.useMutation<DeletePersonalUserMutation, DeletePersonalUserMutationVariables>(
+    DeletePersonalUserDocument,
+    {
+      ...baseOptions,
+    },
+  );
+}
+
+export function useDeleteMeMutation(
+  options: Apollo.MutationHookOptions<DeleteMeMutation, DeleteMeMutationVariables> & ApolloHookCustomOptions = {},
+) {
+  const { disableWriteCache, update, ...baseOptions } = options;
+
+  return Apollo.useMutation<DeleteMeMutation, DeleteMeMutationVariables>(DeleteMeDocument, {
+    ...baseOptions,
+  });
 }

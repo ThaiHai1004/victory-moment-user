@@ -9,7 +9,8 @@
       "language": "Language",
       "terms": "Term & Policies",
       "notification": "Notification",
-      "logout": "Log out"
+      "logout": "Log out",
+      "delete_account": "Delete Account"
     },
     "upload_avatar": "Upload avatar",
     "change_wallpaper": {
@@ -84,7 +85,10 @@
     "write_with_AI": "Write with AI",
     "rewrite_with_AI": "Rewrite with AI",
     "not_found": "Not found",
-    "award_not_found": "Award not found, please scan another qr code"
+    "award_not_found": "Award not found, please scan another qr code",
+    "delete_account": "Delete account",
+    "confirm_delete_account": "Are you sure you want to delete your account?",
+    "delete": "Delete"
   },
   "HomePage": {
     "title": "Home",

@@ -9,7 +9,8 @@
       "language": "Ngôn ngữ",
       "terms": "Điều khoản & Chính sách",
       "notification": "Thông báo",
-      "logout": "Đăng xuất"
+      "logout": "Đăng xuất",
+      "delete_account": "Xóa tài khoản"
     },
     "upload_avatar": "Tải ảnh đại diện",
     "change_wallpaper": {
@@ -84,7 +85,10 @@
     "write_with_AI": "Viết với AI",
     "rewrite_with_AI": "Viết lại với AI",
     "not_found": "Không tìm thấy",
-    "award_not_found": "không tìm thấy giải thưởng, vui lòng quét mã qr khác"
+    "award_not_found": "không tìm thấy giải thưởng, vui lòng quét mã qr khác",
+    "delete_account": "Xóa tài khoản",
+    "confirm_delete_account": "Bạn có chắc chắn muốn xóa tài khoản của mình không?",
+    "delete": "Xóa"
   },
   "HomePage": {
     "title": "Trang chủ",

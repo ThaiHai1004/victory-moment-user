@@ -5,7 +5,12 @@ import authSlice from "@/features/auth/authSlice";
 import ProfileCard from "@/features/settings/components/ProfileCard";
 import UserForm from "@/features/settings/components/UserForm";
 import WallpaperEditor from "@/features/settings/components/WallpaperEditor";
-import { useGeneratedSignedUrlMutation, useUpdateMeMutation } from "@/features/settings/hooks/model";
+import {
+  useDeleteMeMutation,
+  useDeletePersonalUserMutation,
+  useGeneratedSignedUrlMutation,
+  useUpdateMeMutation,
+} from "@/features/settings/hooks/model";
 import { setUserDataDefault } from "@/features/settings/utils";
 import { withMutation } from "@/graphql/graphql-utils";
 import useError from "@/hooks/useError";
@@ -54,6 +59,8 @@ import WarningIcon from "../icon/WarningIcon";
 import "./styles.css";
 import { BProgress } from "@bprogress/core";
 import { compressMainImage } from "@/hooks/useOptimizedUploadPage";
+import DeleteAccountIcon from "../icon/DeleteAccountIcon";
+import DeleteAccountDialog from "../common/DeleteAccountDialog";
 
 interface ImageProps {
   src: string;
@@ -145,6 +152,31 @@ export default function PersonalSetting() {
   const { uploadFile } = useUploadFile();
   const [openEditDialog, setOpenEditDialog] = useState(false);
   const [openEditDialogImg, setOpenEditDialogImg] = useState(false);
+  const [openDelete, setOpenDelete] = useState<boolean>(false);
+
+  const [deleteMutation, { loading: deleteLoading }] = useDeleteMeMutation({
+    onError: (err) => {
+      toast.error(catchError(err));
+    },
+    onCompleted: async (result) => {
+      toast.success(result.deleteMe.message);
+      setOpenDelete(false);
+      await handleLogout({
+        dispatch,
+        router,
+        profile,
+      });
+    },
+  });
+
+  const handleDeleteAccount = () => {
+    if (!profile?.id) {
+      return;
+    }
+    void deleteMutation({
+      variables: {},
+    });
+  };
 
   const defaultValues = useMemo<IUserFormSubmit | undefined>(() => {
     if (profile) {
@@ -408,6 +440,21 @@ export default function PersonalSetting() {
                 sx={{
                   alignItems: "center",
                   p: 1,
+                  pl: 3.8,
+                  mb: 1,
+                  borderRadius: 6,
+                  transition: "background-color 0.3s ease",
+                  cursor: "pointer",
+                }}
+                onClick={() => setOpenDelete(true)}
+              >
+                <DeleteAccountIcon sx={{ paddingRight: 2, marginLeft: 1 }} />
+                <ListItemText sx={{ color: "error.main", pl: 2.5 }}>{t("delete_account")}</ListItemText>
+              </ListItem>
+              <ListItem
+                sx={{
+                  alignItems: "center",
+                  p: 1,
                   pl: 3,
                   mb: 1,
                   borderRadius: 6,
@@ -499,6 +546,14 @@ export default function PersonalSetting() {
       >
         <Typography>{tConfirmLogout("description")}</Typography>
       </NxDialog>
+      <DeleteAccountDialog
+        open={openDelete}
+        loading={deleteLoading}
+        onConfirm={handleDeleteAccount}
+        onCancel={() => {
+          setOpenDelete(false);
+        }}
+      />
     </Box>
   );
 }
