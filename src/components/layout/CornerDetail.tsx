@@ -419,7 +419,11 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
       setIsShowPendingDialog(true);
     }
   };
-  const { data: claimAwardData, loading: loadingClaimAward, refetch } = useClaimAward({
+  const {
+    data: claimAwardData,
+    loading: loadingClaimAward,
+    refetch,
+  } = useClaimAward({
     awardId: id,
     userId: userId,
     onComplete,
@@ -429,8 +433,8 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
     const isVi = currentLocale === "vi" ? true : false;
 
     return isVi
-      ? claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatus?.name.vi
-      : claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatus?.name.en;
+      ? claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatus?.name?.vi
+      : claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatus?.name?.en;
   }, [claimAwardData?.awards_by_pk]);
 
   const iseVerifyAward = useMemo(() => {
@@ -457,13 +461,13 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
     return (claimAwardData?.awards_by_pk?.posts || []).map(
       (it) =>
         ({
-          id: it.id,
-          name: it.user?.displayName || `${it.user?.firstName ?? "-"} ${it.user?.lastName ?? "-"}`,
-          avatarUrl: it.user?.avatarUrl || "",
-          description: it.caption || "",
-          thumbnail: it.media && it.media.length && it.media[0] && it.media[0].url ? it.media[0].url : "",
-          images: it.media && it.media.length ? it.media.map((e) => e.url || "") : [],
-          updatedAt: it.updatedAt || "",
+          id: it?.id,
+          name: it?.user?.displayName || `${it?.user?.firstName ?? "-"} ${it?.user?.lastName ?? "-"}`,
+          avatarUrl: it?.user?.avatarUrl || "",
+          description: it?.caption || "",
+          thumbnail: it?.media && it?.media?.length && it?.media?.[0] && it?.media?.[0]?.url ? it?.media?.[0]?.url : "",
+          images: it?.media && it?.media?.length ? it?.media.map((e) => e?.url || "") : [],
+          updatedAt: it?.updatedAt || "",
           userId,
           award: {
             id,
