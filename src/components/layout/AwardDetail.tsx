@@ -569,8 +569,8 @@ export default function AwardDetail({
     const isVi = currentLocale === "vi" ? true : false;
 
     return isVi
-      ? claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatus?.name.vi
-      : claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatus?.name.en;
+      ? claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatus?.name?.vi
+      : claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatus?.name?.en;
   }, [claimAwardData?.awards_by_pk]);
 
   const handleClaimReward = async () => {
