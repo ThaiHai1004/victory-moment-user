@@ -29,11 +29,11 @@ export async function getTokenInfo() {
   const token = await getTokenCookieOnServer();
   const isExpired = Date.now() > token?.expiry;
   if (isExpired) {
-    const result = await refreshAccessToken(token.refresh_token);
+    const result = await refreshAccessToken(token?.refresh_token);
     return {
-      access_token: result.accessToken,
-      refresh_token: result.refreshToken,
-      expires_in: result.expiresIn,
+      access_token: result?.accessToken,
+      refresh_token: result?.refreshToken,
+      expires_in: result?.expiresIn,
     };
   }
   return token;
