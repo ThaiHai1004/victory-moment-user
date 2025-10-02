@@ -42,6 +42,7 @@ const WelcomeText = styled(Typography)(({ theme }) => ({
 }));
 
 export default function HomeLayout() {
+  console.log("homepage =====>");
   const t = useTranslations("HomePage");
   const profile = useSelector((state: RootState) => state.authUser.current);
   const { getGraphQLErrorMessage } = useError();
