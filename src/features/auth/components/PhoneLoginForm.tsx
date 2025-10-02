@@ -38,6 +38,7 @@ export default function PhoneLoginForm({ handleSetOtp, setLoading, setPhone }: I
           method: "POST",
           headers: {
             "Content-Type": "application/json",
+            platform: "web",
           },
           body: JSON.stringify({ phoneNumber }),
         });
