@@ -6,7 +6,7 @@ export const metadata = {
   openGraph: {
     title: "Victory Moment",
     description: "Victory moments - Chia sẻ khoảnh khắc chiến thắng",
-    url: "https://dev.victorymoments.com/",
+    url: `${process.env.NEXT_PUBLIC_BASE_URL}`,
     siteName: "Victory Moment",
     images: [
       {
