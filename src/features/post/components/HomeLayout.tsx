@@ -42,7 +42,7 @@ const WelcomeText = styled(Typography)(({ theme }) => ({
 }));
 
 export default function HomeLayout() {
-  const t = useTranslations("Run HomePage");
+  const t = useTranslations("HomePage");
   const profile = useSelector((state: RootState) => state.authUser.current);
   const { getGraphQLErrorMessage } = useError();
   const theme = useTheme();
