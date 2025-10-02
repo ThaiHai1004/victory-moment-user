@@ -23,7 +23,7 @@ const GoldenRing = styled("div")<{ isPreview?: boolean }>(({ theme, isPreview })
   transform: "translateY(-50%)",
   backgroundSize: "cover",
   backgroundRepeat: "no-repeat",
-  backgroundImage: `url(${cupBg.src})`,
+  // backgroundImage: `url(${cupBg.src})`,
   [theme.breakpoints.down("sm")]: {
     width: 28,
     height: 28,
@@ -95,8 +95,9 @@ const ImageBgPreview = styled("img")(({ theme }) => ({
 
 const ImageCup = styled(Image)(({ theme }) => ({
   [theme.breakpoints.down("sm")]: {
-    height: 18,
-    width: 18,
+    height: 40,
+    width: 40,
+    maxWidth: 40,
   },
 }));
 
@@ -160,11 +161,13 @@ export default function Banner({ imgAward, awardName, isPreview = false }: { img
               <ImageCup
                 src={imgAward ?? "/images/cup.png"}
                 alt="Trophy"
-                width={40}
-                height={20}
+                width={60}
+                height={40}
                 style={{
                   objectFit: "contain",
                   filter: "drop-shadow(0 15px 30px rgba(255, 215, 0, 0.4))",
+                  maxWidth: "100%",
+                  maxHeight: "100%",
                 }}
                 onError={() => setImageError(true)}
               />
