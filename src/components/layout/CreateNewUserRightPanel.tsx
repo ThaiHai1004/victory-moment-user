@@ -121,7 +121,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
         ...restValues,
         displayName: `${values.firstName} ${values.lastName}`,
         firstLoginAt: new Date().toISOString(),
-        ...(isSocialLogin ? { phoneNumber: values.phoneNumber } : {}),
+        ...(isSocialLogin && phoneNumber && phoneNumber.trim() != "" ? { phoneNumber: values.phoneNumber } : {}),
       };
       const tokenFromLocal = localStorage.getItem(DATA_TOKEN)
         ? JSON.parse(localStorage.getItem(DATA_TOKEN) || "{}")
