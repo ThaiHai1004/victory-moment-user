@@ -162,12 +162,10 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm
 
         <FormItem
           label={t("label.phoneNumber")}
-          required
           errorMessage={validation.touched.phoneNumber ? validation.errors.phoneNumber : ""}
         >
           <BorderInput>
             <StyledInputBase
-              disabled
               value={validation.values.phoneNumber}
               onChange={(e) => validation.setFieldValue("phoneNumber", e.target.value)}
               placeholder={t("placeholder.phoneNumber")}

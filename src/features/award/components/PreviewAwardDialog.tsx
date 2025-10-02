@@ -1,7 +1,9 @@
 "use client";
-import NxInput from "@/components/common/NxInput";
+import NxModal from "@/components/common/NxModal";
+import { GetAwardDetailQuery } from "@/data-access/generated/controller-types";
+import PostPreview from "@/features/post/components/PostPreview";
+import theme, { COLOR_BLACK, COLOR_BORDER, COLOR_PRIMARY } from "@/utils/theme";
 import CloseIcon from "@mui/icons-material/Close";
-import PhotoCamera from "@mui/icons-material/PhotoCamera";
 import {
   Box,
   Button,
@@ -13,14 +15,8 @@ import {
   Typography,
   useMediaQuery,
 } from "@mui/material";
-import { useFormik } from "formik";
-import { ChangeEvent, useState } from "react";
-import * as Yup from "yup";
-import NxModal from "@/components/common/NxModal";
 import { useTranslations } from "next-intl";
-import theme, { COLOR_BLACK, COLOR_BORDER, COLOR_PRIMARY } from "@/utils/theme";
-import PostPreview from "@/features/post/components/PostPreview";
-import { GetAwardDetailQuery } from "@/data-access/generated/controller-types";
+import { useState } from "react";
 
 interface PreviewAwardDialogProps {
   open: boolean;
@@ -60,15 +56,48 @@ export default function PreviewAwardDialog({
           }
         }}
         fullScreen
+        slotProps={{
+          transition: {
+            timeout: 500, // 2 giây
+          },
+        }}
         sx={{
+          "& .MuiDialog-container": {
+            alignItems: "flex-end !important",
+          },
+          // "& .MuiDialog-paper": {
+          //   backgroundColor: "#fff",
+          //   display: "flex",
+          //   flexDirection: "column",
+          //   height: "80vh",
+          //   pb: 10,
+          // },
           "& .MuiDialog-paper": {
             backgroundColor: "#fff",
             display: "flex",
             flexDirection: "column",
             height: "80vh",
-            pb: 10,
+            maxHeight: "80vh",
+            width: "100vw",
+            maxWidth: "100vw",
+            margin: "0",
+            borderBottomLeftRadius: "0px !important",
+            borderBottomRightRadius: "0px !important",
+            borderTopLeftRadius: "16px !important",
+            borderTopRightRadius: "16px !important",
+            position: "fixed",
+            bottom: "0",
+            left: "0",
+            right: "0",
+            // Thêm animation cho mobile slide từ dưới lên
+            transition: "transform 0.5s ease-out !important",
+            transform: open ? "translateY(0)" : "translateY(100%)",
           },
-            // mt: hasImages ? "70px" : "350px",
+          // Thêm animation cho backdrop
+          "& .MuiBackdrop-root": {
+            transition: "opacity 0.5s ease-out !important",
+          },
+          // mt: hasImages ? "70px" : "350px",
         }}
       >
         {/* Header với nút close và title */}

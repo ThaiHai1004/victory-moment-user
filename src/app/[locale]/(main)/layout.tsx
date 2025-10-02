@@ -16,6 +16,7 @@ import { useGetConfigurationQuery } from "@/features/settings/hooks/model";
 import { AppAccessToken, getAccessToken, setAccessToken } from "@/graphql/jwt/storage";
 import { useGuestDialog } from "@/hooks/useGuestDialog";
 import {
+  ROUTER_MY_CORNER,
   ROUTER_SCAN,
   ROUTER_SETTING_LANGUAGE,
   ROUTER_SETTING_NOTIFICATION,
@@ -262,10 +263,14 @@ export default function MainLayout({ children }: { children: ReactNode }) {
     ROUTER_SETTING_LANGUAGE,
     ROUTER_SETTING_POLICY,
     ROUTER_SETTING_NOTIFICATION,
+    ROUTER_MY_CORNER
   ];
 
+  const shouldHideBottomBar = pathHideBottomBar.includes(pathname) ||
+    pathname.startsWith(ROUTER_MY_CORNER + "/");
+
   return (
-    <Wrapper notAllowPadding={pathname.includes("/award/")} notAllowMargin={pathname.includes("/corner/")}>
+    <Wrapper notAllowPadding={pathname.includes("/award/") || pathname.startsWith(ROUTER_MY_CORNER + "/")} notAllowMargin={pathname.includes("/corner/")}>
       {/* <LayoutContainer>
         <Box sx={{ display: "flex" }}>
           <Sidebar open={open} onToggle={handleToggle} />
@@ -351,7 +356,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
               {children}
             </LayoutContent>
           </Box>
-          <Box>{pathHideBottomBar.includes(pathname) ? <></> : <BottomBar />}</Box>
+          <Box>{shouldHideBottomBar ? <></> : <BottomBar />}</Box>
         </MainContent>
       </LayoutContainer>
       <ButtonScan variant="contained" onClick={redirectScan}>
