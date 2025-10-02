@@ -30,6 +30,9 @@ export async function getTokenInfo() {
   const isExpired = Date.now() > token?.expiry;
   if (isExpired) {
     const result = await refreshAccessToken(token?.refresh_token);
+    if (!Boolean) {
+      return { access_token: "", refresh_token: "", expires_in: "" };
+    }
     return {
       access_token: result?.accessToken,
       refresh_token: result?.refreshToken,
