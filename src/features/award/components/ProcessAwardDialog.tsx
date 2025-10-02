@@ -20,7 +20,7 @@ export default function ProcessAwardDialog({ open, loading, onLater, onConfirm, 
     <NxDialog
       loading={loading}
       open={open}
-      onClose={onLater}
+      onClose={onClose}
       title={t("success")}
       closeText={t("later")}
       icon={<SuccessIcon height={60} width={60} />}
