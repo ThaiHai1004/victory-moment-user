@@ -154,9 +154,11 @@
   },
   "AwardCongratulationsPage": {
     "share_your_feelings": "Share your feelings...✍️",
-    "description": "Content description",
-    "placeholder_description": "Please enter a description for AI to assist you in writing!",
-    "AI_generation": "AI is generating your story"
+    "description": "Describe your award-winning moment or what made it special. Our AI will help turn it into a meaningful story.",
+    "placeholder_description": "Example: “Won first place after months of hard work",
+    "AI_generation": "AI is generating your story",
+    "button_generate": "Generate with AI",
+    "output_language": "Output language"
   },
   "ScanPage": {
     "title": "Scan QR",

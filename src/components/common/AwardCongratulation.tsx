@@ -40,7 +40,7 @@ const MainContainer = styled("div")(({ theme }: { theme: Theme }) => ({
   backgroundRepeat: "no-repeat",
   backgroundPosition: "center",
   width: "100%",
-  height: "100vh",
+  // height: "100vh",
   minHeight: "100vh",
   display: "flex",
   alignItems: "center",
@@ -525,7 +525,28 @@ export default function AwardCongratulation() {
         >
           Skip
         </SkipButton>
-        <StyledContainer>
+        <StyledContainer
+          sx={{
+            transform: !isFirstClaim ? "translateY(-15vh)" : "none",
+            transition: "transform 0.3s ease",
+
+            [theme.breakpoints.down("lg")]: {
+              transform: !isFirstClaim ? "translateY(-12vh)" : "none",
+            },
+
+            [theme.breakpoints.down("md")]: {
+              transform: !isFirstClaim ? "translateY(-10vh)" : "none",
+            },
+
+            [theme.breakpoints.down("sm")]: {
+              transform: !isFirstClaim ? "translateY(-8vh)" : "none",
+            },
+
+            "@media (max-width:390px)": {
+              transform: !isFirstClaim ? "translateY(-6vh)" : "none",
+            },
+          }}
+        >
           <Container
             maxWidth="md"
             sx={{
@@ -533,19 +554,20 @@ export default function AwardCongratulation() {
               px: 1,
               pt: 12,
               pb: 10,
+              [theme.breakpoints.down("md")]: {
+                pt: isFirstClaim ? 10 : 0,
+                pb: 8,
+              },
+
+              [theme.breakpoints.down("sm")]: {
+                pt: isFirstClaim ? 8 : 0,
+                pb: 4,
+              },
+
               "@media (max-width:390px)": {
-                pt: 8,
-                pb: 4,
+                pt: isFirstClaim ? 6 : 0,
+                pb: 3,
               },
-              "@media (max-width:600px)": {
-                pt: 8,
-                pb: 4,
-              },
-              ...(!isFirstClaim
-                ? {
-                    marginTop: "-300px",
-                  }
-                : {}),
             }}
           >
             {/* Trophy */}

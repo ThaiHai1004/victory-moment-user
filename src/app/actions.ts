@@ -129,7 +129,10 @@ export async function refreshAccessToken(refreshToken: string) {
     body: JSON.stringify({ refreshToken: refreshToken }),
   });
 
-  if (!data.ok) throw new Error("Failed to refresh token");
+  if (!data.ok) {
+    console.log("Failed to refresh token");
+    return null;
+  }
   const res = await data.json();
 
   return res;
