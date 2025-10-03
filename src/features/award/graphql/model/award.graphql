@@ -38,6 +38,7 @@ query GetAwardDetail($id: uuid!, $receiverId: uuid!) {
     }
     posts {
       id
+      requestModify
       award {
         name
         imageUrl

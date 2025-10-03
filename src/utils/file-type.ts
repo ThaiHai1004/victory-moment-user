@@ -132,10 +132,7 @@ export const FILE_TYPE_PHOTO = "photo";
 export const FILE_TYPE_VIDEO = "video";
 export const FILE_TYPE_FILE = "file";
 
-export type FileType =
-  | typeof FILE_TYPE_PHOTO
-  | typeof FILE_TYPE_VIDEO
-  | typeof FILE_TYPE_FILE;
+export type FileType = typeof FILE_TYPE_PHOTO | typeof FILE_TYPE_VIDEO | typeof FILE_TYPE_FILE;
 
 export const FILE_EXTENSION_PNG = "png";
 export const FILE_EXTENSION_JPG = "jpg";
@@ -255,14 +252,10 @@ export const isKnownExtension = (key: string): boolean => {
   return FILE_EXTENSIONS.includes(key);
 };
 
-export const getFileNameFromURL = (
-  url: string | null | undefined,
-): string | null =>
-  !url ? null : (new URL(url).pathname.split("/").pop() ?? null);
+export const getFileNameFromURL = (url: string | null | undefined): string | null =>
+  !url ? null : new URL(url).pathname.split("/").pop() ?? null;
 
-export const urlToUploadFile = (
-  url: string | null | undefined,
-): UploadFile | null =>
+export const urlToUploadFile = (url: string | null | undefined): UploadFile | null =>
   !url
     ? null
     : {
@@ -270,3 +263,15 @@ export const urlToUploadFile = (
         url: url,
         name: getFileNameFromURL(url) ?? "",
       };
+
+export function getFilename(url: string) {
+  if (url) {
+    const m = url.toString().match(/.*\/(.+?)\?/);
+
+    if (m && m.length > 1) {
+      return decodeURIComponent(m[1]);
+    }
+  }
+
+  return "";
+}
