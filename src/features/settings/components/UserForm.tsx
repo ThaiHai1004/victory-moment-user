@@ -81,7 +81,7 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm
         "Invalid phone number (must be a Vietnamese number: 10 digits starting with 0, 11 digits starting with 84)",
         (value) => {
           if (!value || value.trim() === "") return true;
-          // Chấp nhận format: 0xxxxxxxxx (10 số), 84xxxxxxxxx (11 số), hoặc +84xxxxxxxxx (12 ký tự)
+          // Accept formats: 0xxxxxxxxx (10 digits), 84xxxxxxxxx (11 digits), or +84xxxxxxxxx (12 characters)
           return /^(0\d{9}|84\d{9}|\+84\d{9})$/.test(value);
         },
       ),
