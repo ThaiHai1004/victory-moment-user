@@ -219,7 +219,6 @@ export default function MainLayout({ children }: { children: ReactNode }) {
           id: "delete_account",
           label: t("delete_account"),
           icon: <DeleteAccountIcon svgProps={{ iconWidth: 20, iconHeight: 20 }} iconColor="#777E90" />,
-          link: ROUTER_SETTING_NOTIFICATION,
         },
       ],
     },

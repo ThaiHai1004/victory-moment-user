@@ -1,11 +1,14 @@
 import {
   CreatePostDocument,
+  EditPostDocument,
   GetNewsFeedDocument,
   GetPostPaginationDocument,
 } from "@/data-access/generated/controller-model-operations";
 import {
   CreatePostMutation,
   CreatePostMutationVariables,
+  EditPostMutation,
+  EditPostMutationVariables,
   GetNewsFeedQuery,
   GetNewsFeedQueryVariables,
   GetPostPaginationQuery,
@@ -32,4 +35,14 @@ export function useGetPostPaginationQuery(
 
 export function useGetNewsFeedQuery(options: Apollo.QueryHookOptions<GetNewsFeedQuery, GetNewsFeedQueryVariables>) {
   return Apollo.useQuery<GetNewsFeedQuery, GetNewsFeedQueryVariables>(GetNewsFeedDocument, options);
+}
+
+export function useEditPostMutation(
+  options: Apollo.MutationHookOptions<EditPostMutation, EditPostMutationVariables> & ApolloHookCustomOptions = {},
+) {
+  const { disableWriteCache, update, ...baseOptions } = options;
+
+  return Apollo.useMutation<EditPostMutation, EditPostMutationVariables>(EditPostDocument, {
+    ...baseOptions,
+  });
 }
