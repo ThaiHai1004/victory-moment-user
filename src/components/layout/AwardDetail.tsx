@@ -54,6 +54,7 @@ import NxDialog from "../common/NxDialog";
 import NoteIcon from "../icon/NoteIcon";
 import { compressMainImage } from "@/hooks/useOptimizedUploadPage";
 import AwardNotFoundDialog from "./AwardNotFoundDialog";
+import NxButton from "../common/NxButton";
 
 // Define interface for rewardData prop
 interface RewardData {
@@ -711,7 +712,33 @@ export default function AwardDetail({
 
   return (
     <MainContainer>
-      <CloseButton onClick={handleClose}>{isMobile ? <CloseIcon /> : t("close")}</CloseButton>
+      <NxButton
+        variant="outlined"
+        sx={{
+          position: "absolute",
+          top: 16,
+          right: 16,
+          textTransform: "none",
+          color: "black",
+          padding: "6px 20px",
+          lineHeight: "20px",
+          height: "32px",
+          minHeight: "32px",
+          fontSize: "14px",
+          backgroundColor: COLOR_WHITE,
+          [theme.breakpoints.down("sm")]: {
+            width: "32px",
+            height: "32px",
+            minWidth: "32px",
+            minHeight: "32px",
+            borderRadius: "50%",
+            padding: "8px",
+          },
+        }}
+        onClick={handleClose}
+      >
+        {isMobile ? <CloseIcon /> : t("close")}
+      </NxButton>
       <StyledContainer>
         {loadingAward ? (
           <Loading></Loading>

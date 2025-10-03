@@ -55,6 +55,7 @@ import WriteAIDialog from "@/features/award/components/WriteAIDialog";
 import { useGenerateAIStoryMutation } from "@/features/award/hooks/model";
 import { getFilename } from "@/utils/file-type";
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
+import NxButton from "../common/NxButton";
 
 const NxEditor = dynamic(() => import("../common/NxEditor"), {
   ssr: false,
@@ -144,10 +145,12 @@ const CloseButton = styled(IconButton)(({ theme }: { theme: Theme }) => ({
   top: 24,
   right: 24,
   zIndex: 10,
-  width: 120,
-  height: 48,
+  // width: 120,
+  padding: "6px 20px",
+  height: 32,
   borderRadius: "24px",
   fontSize: "14px",
+  lineHeight: "20px",
   fontFamily: "Inter",
   backgroundColor: COLOR_WHITE,
   color: "#1B2A33",
@@ -720,7 +723,29 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
 
   return (
     <MainContainer>
-      <CloseButton
+      <NxButton
+        variant="outlined"
+        sx={{
+          position: "absolute",
+          top: 16,
+          right: 16,
+          textTransform: "none",
+          color: "black",
+          padding: "6px 20px",
+          lineHeight: "20px",
+          height: "32px",
+          minHeight: "32px",
+          fontSize: "14px",
+          backgroundColor: COLOR_WHITE,
+          [theme.breakpoints.down("sm")]: {
+            width: "32px",
+            height: "32px",
+            minWidth: "32px",
+            minHeight: "32px",
+            borderRadius: "50%",
+            padding: "8px",
+          },
+        }}
         onClick={() => {
           if (!profile) {
             BProgress.start();
@@ -737,7 +762,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
         }}
       >
         {isMobile ? <CloseIcon /> : t("close")}
-      </CloseButton>
+      </NxButton>
       <StyledContainer>
         {loadingClaimAward ? (
           <Loading></Loading>
