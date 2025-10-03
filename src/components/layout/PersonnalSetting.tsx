@@ -264,7 +264,7 @@ export default function PersonalSetting() {
     setLoading(true);
     try {
       const dataSend: DataSend = {
-        ...omit(values, ["avatarUrl", "phoneNumber"]),
+        ...omit(values, ["avatarUrl"]),
       };
 
       if (avatarData.file) {

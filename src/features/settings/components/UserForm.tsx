@@ -81,7 +81,8 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm
         "Invalid phone number (must be a Vietnamese number: 10 digits, starting with 0)",
         (value) => {
           if (!value || value.trim() === "") return true;
-          return /^0\d{9}$/.test(value);
+          // Chấp nhận format: 0xxxxxxxxx (10 số) hoặc +84xxxxxxxxx (12 ký tự)
+          return /^(0\d{9}|\+84\d{9})$/.test(value);
         },
       ),
     }),
@@ -176,6 +177,7 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm
             <StyledInputBase
               value={validation.values.phoneNumber}
               onChange={(e) => validation.setFieldValue("phoneNumber", e.target.value)}
+              onBlur={() => validation.setFieldTouched("phoneNumber", true)}
               placeholder={t("placeholder.phoneNumber")}
               inputProps={{ inputMode: "numeric" }}
               sx={{
