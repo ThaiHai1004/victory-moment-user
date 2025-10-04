@@ -128,6 +128,13 @@ const NotificationManager: React.FC = () => {
     }, 5000);
   };
 
+  const getNotificationUrl = (notification: any) => {
+    if (notification?.additionalData?.referenceId) {
+      return `${process.env.NEXT_PUBLIC_BASE_URL}/corner/${notification.additionalData.referenceId}`;
+    }
+    return notification.launchURL || notification.url || null;
+  };
+
   useEffect(() => {
     if (!document.getElementById("notification-styles")) {
       const style = document.createElement("style");
@@ -189,8 +196,9 @@ const NotificationManager: React.FC = () => {
 
     const handleNotificationClickEvent = (event: any) => {
       console.log("OneSignal notification clicked:", event);
-      if (event.result?.url) {
-        window.open(event.result.url, "_blank");
+      const url = getNotificationUrl(event.notification || event.result);
+      if (url) {
+        window.open(url, "_blank");
       }
     };
 
@@ -202,7 +210,11 @@ const NotificationManager: React.FC = () => {
       const title = notification.title || "New Notification";
       const body = notification.body || "";
       const icon = notification.icon;
-      const url = notification.launchURL || notification.url;
+      const url =
+        (notification?.additionalData?.referenceId &&
+          `${process.env.NEXT_PUBLIC_BASE_URL}/corner/${notification?.additionalData?.referenceId}`) ||
+        notification.launchURL ||
+        notification.url;
 
       // Add notification to UI state immediately
       addNotification(title, body, icon, url);
