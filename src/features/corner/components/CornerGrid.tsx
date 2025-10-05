@@ -333,9 +333,16 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
               </p>
               <Box sx={{ display: "flex", alignItems: "center", mt: 0.7 }}>
                 <Image src={CalenderIcon.src} width={15} height={15} alt="calender-icon" />
-                <p className="m-0 text-muted pl-6 fs-small" style={{ fontWeight: 400 }}>
+                <p className="m-0 text-muted pl-6 fs-small" style={{ fontWeight: 400, marginRight: "4px" }}>
                   {item.receivers?.[0]?.createdAt ? FormatDateTime(item.receivers[0].createdAt) : "--"}
                 </p>
+                <Tooltip title={getClaimStatus(item)} placement="top">
+                  {item?.receivers?.[0]?.claimStatusId === ClaimStatus.Verified ? (
+                    <Image src="/icons/claimed.svg" width={20} height={20} alt="claimed-icon" />
+                  ) : (
+                    <Image src="/icons/unclaimed.svg" width={20} height={20} alt="unclaimed-icon" />
+                  )}
+                </Tooltip>
               </Box>
             </div>
           ))}
@@ -488,9 +495,16 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
             </p>
             <Box sx={{ display: "flex", alignItems: "center", mt: 0.7 }}>
               <Image src={CalenderIcon.src} width={15} height={15} alt="calender-icon" />
-              <p className="m-0 text-muted pl-6 fs-small" style={{ fontWeight: 400 }}>
+              <p className="m-0 text-muted pl-6 fs-small" style={{ fontWeight: 400, marginRight: "4px" }}>
                 {item.receivers?.[0]?.createdAt ? FormatDateTime(item.receivers[0].createdAt) : "--"}
               </p>
+              <Tooltip title={getClaimStatus(item)} placement="top">
+                {item?.receivers?.[0]?.claimStatusId === ClaimStatus.Verified ? (
+                  <Image src="/icons/claimed.svg" width={20} height={20} alt="claimed-icon" />
+                ) : (
+                  <Image src="/icons/unclaimed.svg" width={20} height={20} alt="unclaimed-icon" />
+                )}
+              </Tooltip>
             </Box>
           </div>
         ))}
