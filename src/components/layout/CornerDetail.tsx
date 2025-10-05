@@ -394,13 +394,14 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
   const { uploadFiles } = useUploadMultipleFiles();
   const { catchError, getGraphQLErrorMessage } = useError();
 
-  const handleRewriteWithAI = async (prompt: string) => {
+  const handleRewriteWithAI = async (prompt: string, language: string= "en") => {
     try {
       const result = await withMutation(generateAIStory)({
         variables: {
           form: {
             awardId: id as string,
             request: prompt,
+            lang: language
           },
         },
       });
@@ -736,6 +737,9 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
           height: "32px",
           minHeight: "32px",
           fontSize: "14px",
+          zIndex: 10,
+          borderColor: "#E0E2E5",
+
           backgroundColor: COLOR_WHITE,
           [theme.breakpoints.down("sm")]: {
             width: "32px",
@@ -743,7 +747,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
             minWidth: "32px",
             minHeight: "32px",
             borderRadius: "50%",
-            padding: "8px",
+            padding: "6px",
           },
         }}
         onClick={() => {

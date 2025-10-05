@@ -203,9 +203,9 @@ const TrophyContainer = styled("div")(({ theme }: { theme: Theme }) => ({
   maxWidth: "388px",
   justifyContent: "center",
   marginTop: theme.spacing(4),
-  marginBottom: theme.spacing(8),
+  marginBottom: theme.spacing(4),
   [theme.breakpoints.down("sm")]: {
-    marginBottom: theme.spacing(4),
+    marginBottom: theme.spacing(0),
     maxWidth: "327px",
   },
 }));
@@ -723,6 +723,9 @@ export default function AwardDetail({
           padding: "6px 20px",
           lineHeight: "20px",
           height: "32px",
+          zIndex: 10,
+          borderColor: "#E0E2E5",
+
           minHeight: "32px",
           fontSize: "14px",
           backgroundColor: COLOR_WHITE,
@@ -732,12 +735,12 @@ export default function AwardDetail({
             minWidth: "32px",
             minHeight: "32px",
             borderRadius: "50%",
-            padding: "8px",
+            padding: "6px",
           },
         }}
         onClick={handleClose}
       >
-        {isMobile ? <CloseIcon /> : t("close")}
+        {isMobile ? <CloseIcon onClick={handleClose} /> : t("close")}
       </NxButton>
       <StyledContainer>
         {loadingAward ? (

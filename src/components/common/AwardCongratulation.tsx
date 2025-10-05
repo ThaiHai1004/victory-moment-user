@@ -549,6 +549,8 @@ export default function AwardCongratulation() {
             height: "32px",
             minHeight: "32px",
             fontSize: "14px",
+            zIndex: 10,
+            borderColor: "#E0E2E5",
             backgroundColor: COLOR_WHITE,
             [theme.breakpoints.down("sm")]: {
               width: "32px",
@@ -556,7 +558,7 @@ export default function AwardCongratulation() {
               minWidth: "32px",
               minHeight: "32px",
               borderRadius: "50%",
-              padding: "8px",
+              padding: "6px",
             },
           }}
           onClick={() => {
@@ -564,7 +566,7 @@ export default function AwardCongratulation() {
             router.push(ROUTER_HOME);
           }}
         >
-          {isMobile ? <CloseIcon /> : t("close")}
+          {isMobile ? <CloseIcon color="#777E90" /> : t("close")}
         </NxButton>
         <StyledContainer
           sx={{

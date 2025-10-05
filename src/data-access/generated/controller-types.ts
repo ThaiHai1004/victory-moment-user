@@ -139,6 +139,7 @@ export type FilterNewFeed = {
 
 export type GenerateAiStoryInput = {
   awardId: Scalars['uuid']['input'];
+  lang?: InputMaybe<Scalars['String']['input']>;
   request: Scalars['String']['input'];
 };
 
