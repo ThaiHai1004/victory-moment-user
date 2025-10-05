@@ -54,6 +54,7 @@ import NxDialog from "../common/NxDialog";
 import NoteIcon from "../icon/NoteIcon";
 import { compressMainImage } from "@/hooks/useOptimizedUploadPage";
 import AwardNotFoundDialog from "./AwardNotFoundDialog";
+import NxButton from "../common/NxButton";
 
 // Define interface for rewardData prop
 interface RewardData {
@@ -202,9 +203,9 @@ const TrophyContainer = styled("div")(({ theme }: { theme: Theme }) => ({
   maxWidth: "388px",
   justifyContent: "center",
   marginTop: theme.spacing(4),
-  marginBottom: theme.spacing(8),
+  marginBottom: theme.spacing(4),
   [theme.breakpoints.down("sm")]: {
-    marginBottom: theme.spacing(4),
+    marginBottom: theme.spacing(0),
     maxWidth: "327px",
   },
 }));
@@ -711,7 +712,36 @@ export default function AwardDetail({
 
   return (
     <MainContainer>
-      <CloseButton onClick={handleClose}>{isMobile ? <CloseIcon /> : t("close")}</CloseButton>
+      <NxButton
+        variant="outlined"
+        sx={{
+          position: "absolute",
+          top: 16,
+          right: 16,
+          textTransform: "none",
+          color: "black",
+          padding: "6px 20px",
+          lineHeight: "20px",
+          height: "32px",
+          zIndex: 10,
+          borderColor: "#E0E2E5",
+
+          minHeight: "32px",
+          fontSize: "14px",
+          backgroundColor: COLOR_WHITE,
+          [theme.breakpoints.down("sm")]: {
+            width: "32px",
+            height: "32px",
+            minWidth: "32px",
+            minHeight: "32px",
+            borderRadius: "50%",
+            padding: "6px",
+          },
+        }}
+        onClick={handleClose}
+      >
+        {isMobile ? <CloseIcon onClick={handleClose} /> : t("close")}
+      </NxButton>
       <StyledContainer>
         {loadingAward ? (
           <Loading></Loading>

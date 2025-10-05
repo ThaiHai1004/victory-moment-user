@@ -21,14 +21,25 @@ import { RootState } from "@/store/store";
 import { ROUTER_HOME } from "@/types/models/path";
 import theme, { COLOR_BLACK, COLOR_BORDER, COLOR_PRIMARY, COLOR_WHITE } from "@/utils/theme";
 import { BProgress } from "@bprogress/core";
-import { alpha, Box, Button, CircularProgress, Container, Paper, styled, Theme, Typography } from "@mui/material";
+import {
+  alpha,
+  Box,
+  Button,
+  CircularProgress,
+  Container,
+  Paper,
+  styled,
+  Theme,
+  Typography,
+  useMediaQuery,
+} from "@mui/material";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
-import Lightbox from "yet-another-react-lightbox";
+import Lightbox, { CloseIcon } from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import Congratulation from "./Congratulation";
 import { isHtmlContentValidRegex } from "@/utils/validate";
@@ -253,7 +264,7 @@ export default function AwardCongratulation() {
   const [editorContent, setEditorContent] = useState<string>("");
   const [images, setImages] = useState<(File | string)[]>([]);
   const [openImage, setOpenImage] = useState(false);
-
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [createPostMutation] = useCreatePostMutation();
   const [generateAIStory] = useGenerateAIStoryMutation();
   const [generatedSignedUrl] = useGeneratedSignedUrlMutation();
@@ -511,7 +522,7 @@ export default function AwardCongratulation() {
       />
       <WriteAIDialog open={isNxDialogOpen} onClose={() => setIsNxDialogOpen(false)} onApply={handleRewriteWithAI} />
       <MainContainer>
-        <SkipButton
+        {/* <SkipButton
           variant="outlined"
           sx={{
             position: "absolute",
@@ -524,7 +535,39 @@ export default function AwardCongratulation() {
           }}
         >
           Skip
-        </SkipButton>
+        </SkipButton> */}
+        <NxButton
+          variant="outlined"
+          sx={{
+            position: "absolute",
+            top: 16,
+            right: 16,
+            textTransform: "none",
+            color: "black",
+            padding: "6px 20px",
+            lineHeight: "20px",
+            height: "32px",
+            minHeight: "32px",
+            fontSize: "14px",
+            zIndex: 10,
+            borderColor: "#E0E2E5",
+            backgroundColor: COLOR_WHITE,
+            [theme.breakpoints.down("sm")]: {
+              width: "32px",
+              height: "32px",
+              minWidth: "32px",
+              minHeight: "32px",
+              borderRadius: "50%",
+              padding: "6px",
+            },
+          }}
+          onClick={() => {
+            BProgress.start();
+            router.push(ROUTER_HOME);
+          }}
+        >
+          {isMobile ? <CloseIcon color="#777E90" /> : t("close")}
+        </NxButton>
         <StyledContainer
           sx={{
             transform: !isFirstClaim ? "translateY(-15vh)" : "none",
