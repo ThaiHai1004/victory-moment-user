@@ -451,6 +451,10 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
     );
   }, [claimAwardData?.awards_by_pk]);
 
+  const allowEdit = useMemo(() => {
+    return !Boolean(userId) || (Boolean(userId) && userId === profile?.id);
+  }, []);
+
   useEffect(() => {
     if (iseVerifyAward) {
       toast.info(tMess("need_to_be_verified"), {
@@ -856,10 +860,12 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
                   </Box>
                 ) : Boolean(dataPost?.length) && !isEdit ? (
                   <Box sx={{ padding: "22px 14px 0px 14px", position: "relative" }}>
-                    <EditIcon
-                      onClick={handleOpenEdit}
-                      sx={{ cursor: "pointer", position: "absolute", fontSize: "18px", top: "45px", right: "46px" }}
-                    />
+                    {allowEdit && (
+                      <EditIcon
+                        onClick={handleOpenEdit}
+                        sx={{ cursor: "pointer", position: "absolute", fontSize: "18px", top: "45px", right: "46px" }}
+                      />
+                    )}
                     {dataPost.map((post) => (
                       <Box key={post.id}>
                         {/* <Banner imgAward={post?.award?.imageUrl || ""} awardName={post?.award?.name || ""} /> */}
