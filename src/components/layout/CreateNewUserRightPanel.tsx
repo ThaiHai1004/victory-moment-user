@@ -19,7 +19,7 @@ import { Box, Stack, styled, Typography } from "@mui/material";
 import { useFormik } from "formik";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import * as Yup from "yup";
@@ -80,6 +80,17 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
   const [isCancelDialogOpen, setCancelDialogOpen] = useState(false);
   const profile = useSelector((state: RootState) => state.authUser.current);
 
+  const DRAFT_KEY = "__create_user_draft__";
+  const initializedRef = useRef(false);
+  const [initialFormValues, setInitialFormValues] = useState<UpdateMeInput>({
+    firstName: profile?.firstName || "",
+    lastName: profile?.lastName || "",
+    email: profile?.email || "",
+    phoneNumber: profile?.phoneNumber || "",
+  });
+  const [isPhoneLocked, setIsPhoneLocked] = useState(false);
+  
+
   const getCookieOnServer = async () => {
     const cookie = await getTokenCookieOnServer();
     if (cookie?.access_token && cookie?.authMethod !== "local") {
@@ -105,15 +116,45 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
     };
   }, []);
 
-  const isSocialLogin = profile?.phoneNumber ? false : true;
+  useEffect(() => {
+    if (initializedRef.current) return;
+
+    try {
+      const saved = localStorage.getItem(DRAFT_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved) as UpdateMeInput;
+        setInitialFormValues(parsed);
+        setIsPhoneLocked(!!parsed.phoneNumber);
+        initializedRef.current = true;
+        return;
+      }
+    } catch {}
+
+    if (profile) {
+      let phoneNumber = profile.phoneNumber || "";
+      if (phoneNumber.startsWith("+84")) {
+        phoneNumber = "0" + phoneNumber.slice(3);
+      }
+      const snap: UpdateMeInput = {
+        firstName: profile.firstName || "",
+        lastName: profile.lastName || "",
+        email: profile.email || "",
+        phoneNumber,
+      };
+      setInitialFormValues(snap);
+      setIsPhoneLocked(!!profile.phoneNumber);
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(snap));
+      
+      initializedRef.current = true;
+    }
+  }, [profile]);
+
+  // const isSocialLogin = profile?.phoneNumber ? false : true;
+  const isSocialLogin = isPhoneLocked ? false : !profile?.phoneNumber;
 
   const formik = useFormik<UpdateMeInput>({
-    initialValues: {
-      firstName: "",
-      lastName: "",
-      email: "",
-      phoneNumber: profile?.phoneNumber || "",
-    },
+    initialValues: initialFormValues,
+    enableReinitialize: true,
     validationSchema: validationSchema,
     onSubmit: async (values) => {
       const { phoneNumber, ...restValues } = values;
@@ -167,6 +208,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
           }
 
           localStorage.removeItem(DATA_TOKEN);
+          localStorage.removeItem(DRAFT_KEY); 
 
           setTimeout(() => {
             BProgress.start();
@@ -180,19 +222,26 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
   });
 
   useEffect(() => {
-    if (profile?.phoneNumber) {
-      let phoneNumber = profile.phoneNumber || "";
-      if (phoneNumber.startsWith("+84")) {
-        phoneNumber = "0" + phoneNumber.slice(3);
-      }
-      formik.setValues({
-        firstName: profile.firstName || "",
-        lastName: profile.lastName || "",
-        email: profile.email || "",
-        phoneNumber: phoneNumber,
-      });
-    }
-  }, []);
+    if (!initializedRef.current) return;
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(formik.values));
+    } catch {}
+  }, [formik.values]);
+
+  // useEffect(() => {
+  //   if (profile?.phoneNumber) {
+  //     let phoneNumber = profile.phoneNumber || "";
+  //     if (phoneNumber.startsWith("+84")) {
+  //       phoneNumber = "0" + phoneNumber.slice(3);
+  //     }
+  //     formik.setValues({
+  //       firstName: profile.firstName || "",
+  //       lastName: profile.lastName || "",
+  //       email: profile.email || "",
+  //       phoneNumber: phoneNumber,
+  //     });
+  //   }
+  // }, []);
 
   // useEffect(() => {
   //   if (accessToken) {
@@ -201,10 +250,10 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
   // }, [accessToken]);
 
   const handleConfirmCancel = async () => {
-    console.log("isSocialLogin =====>", isSocialLogin);
     setCancelDialogOpen(false);
     dispatch(authSlice.actions.logout());
     await deleteProfileCookie();
+    localStorage.removeItem(DRAFT_KEY);
 
     // if (isSocialLogin) {
     //   await signOut({
@@ -265,13 +314,22 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
                 bold
                 required
               />
-              <NxInput formik={formik} name="email" label="Email" placeholder="Enter email" labelColor="#777E90" bold required />
+              <NxInput
+                formik={formik}
+                name="email"
+                label="Email"
+                placeholder="Enter email"
+                labelColor="#777E90"
+                bold
+                required
+              />
               <NxInput
                 formik={formik}
                 name="phoneNumber"
                 label="Phone number"
                 placeholder="Enter phone number"
-                disabled={profile?.phoneNumber ? true : false}
+                // disabled={profile?.phoneNumber ? true : false}
+                disabled={isPhoneLocked}
                 labelColor="#777E90"
                 bold
               />
@@ -285,7 +343,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
                 nxBackgroundColor="#BB2649"
                 sx={{ padding: "12px 24px", lineHeight: "24px", fontSize: "16px", fontWeight: 600 }}
               >
-                Create account  
+                Create account
               </NxButton>
             </Stack>
           </form>

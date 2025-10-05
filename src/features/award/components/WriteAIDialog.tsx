@@ -108,6 +108,22 @@ const BounceText = ({ text, sx = {} }: { text: string; sx?: any }) => {
   );
 };
 
+const TitleWithIcon = ({ t }: { t: any }) => (
+  <Box sx={{ display: "flex", alignItems: "center", gap: 1, justifyContent: "center" }}>
+    <Image src="/images/AI_Chatbot.svg" alt="AI Chatbot" width={24} height={22} />
+    <Typography
+      sx={{
+        fontWeight: 600,
+        fontSize: 20,
+        lineHeight: "28px",
+        color: COLOR_BLACK,
+      }}
+    >
+      {t("write_with_AI")}
+    </Typography>
+  </Box>
+);
+
 interface WriteAIDialogProps {
   open: boolean;
   onClose: () => void;
@@ -122,11 +138,11 @@ export default function WriteAIDialog({ open, onClose, onApply }: WriteAIDialogP
   const [aiText, setAiText] = useState<string>("");
   const [language, setLanguage] = useState<string>("en");
   console.log("language", language);
-  
+
   const handleLanguageChange = (value: boolean) => {
     setLanguage(value ? "vi" : "en");
   };
-  
+
   const handleApply = async () => {
     if (!aiText.trim()) return;
 
@@ -143,34 +159,15 @@ export default function WriteAIDialog({ open, onClose, onApply }: WriteAIDialogP
     }
   };
 
-  const TitleWithIcon = () => (
-    <Box sx={{ display: "flex", alignItems: "center", gap: 1, justifyContent: "center" }}>
-      <Image src="/images/AI_Chatbot.svg" alt="AI Chatbot" width={24} height={22} />
-      <Typography
-        sx={{
-          fontWeight: 600,
-          fontSize: 20,
-          lineHeight: "28px",
-          color: COLOR_BLACK,
-        }}
-      >
-        {t("write_with_AI")}
-      </Typography>
-    </Box>
-  );
-
-  
-
   return (
     <NxModal
-      titleComponent={<TitleWithIcon />}
+      titleComponent={<TitleWithIcon t={t} />}
       open={open}
       onClose={isLoading ? () => {} : onClose}
       loading={isLoading}
       confirmText="Confirm"
       cancelText="Skip"
       titleSx={{ fontWeight: "600", fontSize: 20, lineHeight: "28px", textAlign: "center" }}
-      
       sx={{
         "& .MuiDialog-root": {
           alignItems: isMobile ? "flex-end" : "center",
@@ -204,7 +201,6 @@ export default function WriteAIDialog({ open, onClose, onApply }: WriteAIDialogP
           },
         }),
       }}
-      
       childrenAction={
         <DialogActions sx={{ px: isMobile ? 2 : 3, py: isMobile ? 3 : 2 }}>
           <NxButton
