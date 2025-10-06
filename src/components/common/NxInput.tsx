@@ -13,6 +13,7 @@ interface NxInputProps<T> {
   disabled?: boolean;
   required?: boolean;
   bold?: boolean;
+  prefix?: string;
 }
 
 export default function NxInput<T>({
@@ -25,6 +26,7 @@ export default function NxInput<T>({
   disabled = false,
   required = false,
   bold = false,
+  prefix,
 }: NxInputProps<T>) {
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
@@ -40,6 +42,7 @@ export default function NxInput<T>({
         disabled={disabled}
         fullWidth
         placeholder={placeholder}
+        startAdornment={prefix && <Box sx={{ mr: 1, fontWeight: 500, color: "#888", fontSize: "14px", borderRight: "1px solid", paddingRight: "8px" }}>{prefix}</Box>}
         sx={{
           px: "20px",
           py: "12px",
@@ -49,9 +52,9 @@ export default function NxInput<T>({
           fontSize: 14,
           height: "48px",
           "& .MuiInputBase-input": {
-            height: "24px", // đúng line-height cho text
-            lineHeight: "24px", // đúng line-height cho text
-            padding: 0, // bỏ padding mặc định của input
+            height: "24px",
+            lineHeight: "24px",
+            padding: 0,
             boxSizing: "border-box",
           },
           boxSizing: "border-box",

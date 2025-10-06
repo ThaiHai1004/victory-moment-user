@@ -4,8 +4,7 @@ import { AccessToken } from "@/graphql/jwt/storage";
 import { styled } from "@mui/material";
 import CreateNewUserRightPanel from "./CreateNewUserRightPanel";
 
-export default function CreateNewUser({ accessToken }: { accessToken: AccessToken }) {
-  const WrapperLogin = styled("div")(({ theme }) => {
+const WrapperLogin = styled("div")(({ theme }) => {
     return {
       display: "flex",
       height: "100vh",
@@ -15,6 +14,8 @@ export default function CreateNewUser({ accessToken }: { accessToken: AccessToke
       },
     };
   });
+
+export default function CreateNewUser({ accessToken }: { accessToken: AccessToken }) {
 
   return (
     // Resolve Hydration failed because the initial UI does not match what was rendered on the server

@@ -76,15 +76,13 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm
       displayName: Yup.string().test("not-only-spaces", "Display name cannot contain only spaces", (value) => {
         return validateNotOnlySpaces(value);
       }),
-      phoneNumber: Yup.string().test(
-        "valid-phone",
-        "Invalid phone number (must be a Vietnamese number: 10 digits starting with 0, 11 digits starting with 84)",
-        (value) => {
-          if (!value || value.trim() === "") return true;
-          // Accept formats: 0xxxxxxxxx (10 digits), 84xxxxxxxxx (11 digits), or +84xxxxxxxxx (12 characters)
-          return /^(0\d{9}|84\d{9}|\+84\d{9})$/.test(value);
-        },
-      ),
+      phoneNumber: Yup.string()
+        .required("Phone number is required")
+        .test("valid-phone", "Phone number must be 9-10 digits", (value) => {
+          if (!value) return false;
+          // Allows 9 numbers starting from 1-9 or 10 numbers starting from 0
+          return /^([1-9]\d{8}|0\d{9})$/.test(value);
+        }),
     }),
     onSubmit,
   });
@@ -173,7 +171,10 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm
           label={t("label.phoneNumber")}
           errorMessage={validation.touched.phoneNumber ? validation.errors.phoneNumber : ""}
         >
-          <BorderInput>
+          <BorderInput sx={{ display: "flex", alignItems: "center" }}>
+            <Box sx={{ minWidth: 40, fontWeight: 500, color: "#888", borderRight: "2px solid #eee", fontSize: "14px" }}>
+              +84
+            </Box>
             <StyledInputBase
               value={validation.values.phoneNumber}
               onChange={(e) => {
@@ -184,6 +185,7 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm
               onBlur={() => validation.setFieldTouched("phoneNumber", true)}
               placeholder={t("placeholder.phoneNumber")}
               inputProps={{ inputMode: "numeric" }}
+              sx={{ paddingLeft: "8px" }}
             />
           </BorderInput>
         </FormItem>

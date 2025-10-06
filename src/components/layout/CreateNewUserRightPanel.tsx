@@ -19,7 +19,7 @@ import { Box, Stack, styled, Typography } from "@mui/material";
 import { useFormik } from "formik";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import * as Yup from "yup";
@@ -27,6 +27,8 @@ import NxButton from "../common/NxButton";
 import NxDialog from "../common/NxDialog";
 import NxInput from "../common/NxInput";
 import WarningIcon from "../icon/WarningIcon";
+import { userFormDefaultValues } from "@/features/settings/utils";
+import { IUserFormSubmit } from "@/types/models/user";
 
 const RightPanel = styled("div")(({ theme }) => ({
   display: "flex",
@@ -59,7 +61,10 @@ const validationSchema = Yup.object({
   lastName: Yup.string().required("Last name is required"),
   email: Yup.string().email("Invalid email address").required("Email is required"),
   phoneNumber: Yup.string()
-    .matches(/^0\d{9}$/, "Invalid phone number (must be a Vietnamese number: 10 digits, starting with 0)")
+    .matches(
+      /^([1-9]\d{8}|0\d{9})$/,
+      "Phone number must be 9 digits (not starting with 0) or 10 digits (starting with 0)",
+    )
     .optional(),
 });
 
@@ -79,6 +84,31 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
   const { getGraphQLErrorMessage } = useError();
   const [isCancelDialogOpen, setCancelDialogOpen] = useState(false);
   const profile = useSelector((state: RootState) => state.authUser.current);
+
+  const initialValuesRef = useRef<UpdateMeInput | null>(null);
+
+  const [formInitialValues, setFormInitialValues] = useState<UpdateMeInput>(() => {
+    if (profile) {
+      let phoneNumber = profile.phoneNumber || "";
+      if (phoneNumber.startsWith("+84")) {
+        phoneNumber = "0" + phoneNumber.slice(3);
+      }
+
+      const values: UpdateMeInput = {
+        firstName: profile.firstName || "",
+        lastName: profile.lastName || "",
+        email: profile.email || "",
+        phoneNumber: phoneNumber,
+      };
+
+      initialValuesRef.current = values;
+      return values;
+    }
+
+    const defaultValues = userFormDefaultValues(profile || undefined);
+    initialValuesRef.current = defaultValues;
+    return defaultValues;
+  });
 
   const getCookieOnServer = async () => {
     const cookie = await getTokenCookieOnServer();
@@ -108,12 +138,8 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
   const isSocialLogin = profile?.phoneNumber ? false : true;
 
   const formik = useFormik<UpdateMeInput>({
-    initialValues: {
-      firstName: "",
-      lastName: "",
-      email: "",
-      phoneNumber: profile?.phoneNumber || "",
-    },
+    initialValues: formInitialValues,
+    enableReinitialize: true,
     validationSchema: validationSchema,
     onSubmit: async (values) => {
       const { phoneNumber, ...restValues } = values;
@@ -123,6 +149,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
         firstLoginAt: new Date().toISOString(),
         ...(isSocialLogin && phoneNumber && phoneNumber.trim() != "" ? { phoneNumber: values.phoneNumber } : {}),
       };
+
       const tokenFromLocal = localStorage.getItem(DATA_TOKEN)
         ? JSON.parse(localStorage.getItem(DATA_TOKEN) || "{}")
         : null;
@@ -179,20 +206,20 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
     },
   });
 
-  useEffect(() => {
-    if (profile?.phoneNumber) {
-      let phoneNumber = profile.phoneNumber || "";
-      if (phoneNumber.startsWith("+84")) {
-        phoneNumber = "0" + phoneNumber.slice(3);
-      }
-      formik.setValues({
-        firstName: profile.firstName || "",
-        lastName: profile.lastName || "",
-        email: profile.email || "",
-        phoneNumber: phoneNumber,
-      });
-    }
-  }, []);
+  // useEffect(() => {
+  //   if (profile?.phoneNumber) {
+  //     let phoneNumber = profile.phoneNumber || "";
+  //     if (phoneNumber.startsWith("+84")) {
+  //       phoneNumber = "0" + phoneNumber.slice(3);
+  //     }
+  //     formik.setValues({
+  //       firstName: profile.firstName || "",
+  //       lastName: profile.lastName || "",
+  //       email: profile.email || "",
+  //       phoneNumber: phoneNumber,
+  //     });
+  //   }
+  // }, []);
 
   // useEffect(() => {
   //   if (accessToken) {
@@ -201,7 +228,6 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
   // }, [accessToken]);
 
   const handleConfirmCancel = async () => {
-    console.log("isSocialLogin =====>", isSocialLogin);
     setCancelDialogOpen(false);
     dispatch(authSlice.actions.logout());
     await deleteProfileCookie();
@@ -265,11 +291,20 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
                 bold
                 required
               />
-              <NxInput formik={formik} name="email" label="Email" placeholder="Enter email" labelColor="#777E90" bold required />
+              <NxInput
+                formik={formik}
+                name="email"
+                label="Email"
+                placeholder="Enter email"
+                labelColor="#777E90"
+                bold
+                required
+              />
               <NxInput
                 formik={formik}
                 name="phoneNumber"
                 label="Phone number"
+                prefix="+84"
                 placeholder="Enter phone number"
                 disabled={profile?.phoneNumber ? true : false}
                 labelColor="#777E90"
@@ -285,7 +320,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
                 nxBackgroundColor="#BB2649"
                 sx={{ padding: "12px 24px", lineHeight: "24px", fontSize: "16px", fontWeight: 600 }}
               >
-                Create account  
+                Create account
               </NxButton>
             </Stack>
           </form>
