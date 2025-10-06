@@ -61,7 +61,10 @@ const validationSchema = Yup.object({
   lastName: Yup.string().required("Last name is required"),
   email: Yup.string().email("Invalid email address").required("Email is required"),
   phoneNumber: Yup.string()
-    .matches(/^[1-9]\d{8}$/, "Phone number must be 9 digits and not start with 0")
+    .matches(
+      /^([1-9]\d{8}|0\d{9})$/,
+      "Phone number must be 9 digits (not starting with 0) or 10 digits (starting with 0)",
+    )
     .optional(),
 });
 
@@ -108,7 +111,6 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
   }, []);
 
   const isSocialLogin = profile?.phoneNumber ? false : true;
-  
 
   const formik = useFormik<UpdateMeInput>({
     initialValues: userFormDefaultValues(profile as IUserFormSubmit),
@@ -121,7 +123,6 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
         firstLoginAt: new Date().toISOString(),
         ...(isSocialLogin && phoneNumber && phoneNumber.trim() != "" ? { phoneNumber: values.phoneNumber } : {}),
       };
-      
 
       const tokenFromLocal = localStorage.getItem(DATA_TOKEN)
         ? JSON.parse(localStorage.getItem(DATA_TOKEN) || "{}")
@@ -217,7 +218,6 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
     BProgress.start();
     router.push(LOGIN_PATH);
   };
-
 
   return (
     <RightPanel>

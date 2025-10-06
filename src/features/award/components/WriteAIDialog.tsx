@@ -114,6 +114,22 @@ interface WriteAIDialogProps {
   onApply: (prompt: string, language: string) => Promise<void>;
 }
 
+const TitleWithIcon = ({ t }: { t: any }) => (
+  <Box sx={{ display: "flex", alignItems: "center", gap: 1, justifyContent: "center" }}>
+    <Image src="/images/AI_Chatbot.svg" alt="AI Chatbot" width={24} height={22} />
+    <Typography
+      sx={{
+        fontWeight: 600,
+        fontSize: 20,
+        lineHeight: "28px",
+        color: COLOR_BLACK,
+      }}
+    >
+      {t("write_with_AI")}
+    </Typography>
+  </Box>
+);
+
 export default function WriteAIDialog({ open, onClose, onApply }: WriteAIDialogProps) {
   const t = useTranslations("common");
   const tAward = useTranslations("AwardCongratulationsPage");
@@ -143,27 +159,11 @@ export default function WriteAIDialog({ open, onClose, onApply }: WriteAIDialogP
     }
   };
 
-  const TitleWithIcon = () => (
-    <Box sx={{ display: "flex", alignItems: "center", gap: 1, justifyContent: "center" }}>
-      <Image src="/images/AI_Chatbot.svg" alt="AI Chatbot" width={24} height={22} />
-      <Typography
-        sx={{
-          fontWeight: 600,
-          fontSize: 20,
-          lineHeight: "28px",
-          color: COLOR_BLACK,
-        }}
-      >
-        {t("write_with_AI")}
-      </Typography>
-    </Box>
-  );
-
   
 
   return (
     <NxModal
-      titleComponent={<TitleWithIcon />}
+      titleComponent={<TitleWithIcon t={t} />}
       open={open}
       onClose={isLoading ? () => {} : onClose}
       loading={isLoading}
