@@ -73,6 +73,7 @@ interface DataSend {
   displayName?: string;
   wallpaperUrl?: string;
   avatarUrl?: string;
+  phoneNumber?: string;
 }
 
 const PersonalSettingContainer = styled("div")(({ theme }) => ({
@@ -264,8 +265,28 @@ export default function PersonalSetting() {
     setLoading(true);
     try {
       const dataSend: DataSend = {
-        ...omit(values, ["avatarUrl", "phoneNumber"]),
+        ...omit(values, ["avatarUrl"]),
       };
+      const normalizePhoneNumber = (phone: string) => {
+        if (phone.startsWith('+84') && phone.length === 12) {
+          return '0' + phone.substring(3);
+        }
+        if (phone.startsWith('84') && phone.length === 11) {
+          return '0' + phone.substring(2);
+        }
+        return phone;
+      };
+
+      if (dataSend.phoneNumber) {
+        dataSend.phoneNumber = normalizePhoneNumber(dataSend.phoneNumber);
+      }
+
+      const normalizedCurrentPhone = values.phoneNumber ? normalizePhoneNumber(values.phoneNumber) : '';
+      const normalizedDefaultPhone = defaultValues?.phoneNumber ? normalizePhoneNumber(defaultValues.phoneNumber) : '';
+      
+      if (normalizedCurrentPhone === normalizedDefaultPhone) {
+        delete dataSend.phoneNumber;
+      }
 
       if (avatarData.file) {
         const urlAvatar = await generateUrlAndUpload(avatarData);

@@ -154,9 +154,11 @@
   },
   "AwardCongratulationsPage": {
     "share_your_feelings": "Hãy chia sẻ cảm xúc của bạn...✍️",
-    "description": "Mô tả nội dung",
+    "description": "Mô tả khoảnh khắc chiến thắng của bạn hoặc điều gì đã làm cho nó trở nên đặc biệt. AI của chúng tôi sẽ giúp biến nó thành một câu chuyện ý nghĩa.",
     "placeholder_description": "Vui lòng nhập mô tả để AI hỗ trợ bạn viết nhé !",
-    "AI_generation": "AI đang tạo câu chuyện của bạn"
+    "AI_generation": "AI đang tạo câu chuyện của bạn",
+    "button_generate": "Tạo với AI",
+    "output_language": "Ngôn ngữ đầu ra"
   },
   "ScanPage": {
     "title": "Quét mã QR",

@@ -86,6 +86,7 @@ export const GetAwardDetailDocument = gql`
     }
     posts {
       id
+      requestModify
       award {
         name
         imageUrl
@@ -407,6 +408,16 @@ export const ParseAwardSlugDocument = gql`
 }
     `;
 export type ParseAwardSlugQueryResult = Apollo.QueryResult<gqlTypes.ParseAwardSlugQuery, gqlTypes.ParseAwardSlugQueryVariables>;
+export const EditPostDocument = gql`
+    mutation EditPost($form: EditPostInput!) {
+  editPost(form: $form) {
+    message
+  }
+}
+    `;
+export type EditPostMutationFn = Apollo.MutationFunction<gqlTypes.EditPostMutation, gqlTypes.EditPostMutationVariables>;
+export type EditPostMutationResult = Apollo.MutationResult<gqlTypes.EditPostMutation>;
+export type EditPostMutationOptions = Apollo.BaseMutationOptions<gqlTypes.EditPostMutation, gqlTypes.EditPostMutationVariables>;
 export const GetConfigurationDocument = gql`
     query GetConfiguration {
   configurations {

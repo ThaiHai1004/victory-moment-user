@@ -29,6 +29,7 @@ const handleSocialLogin = async (provider: "linkedin" | "facebook" | "google", a
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        platform: "web",
       },
       body: JSON.stringify({ accessToken }),
     });

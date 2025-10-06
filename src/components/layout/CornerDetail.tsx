@@ -5,7 +5,7 @@ import { useClaimAward } from "@/features/award/hooks/useClaimAward";
 import AwardPendingDialog from "@/features/corner/components/AwardPendingDialog";
 import PostItem, { IDataPost } from "@/features/post/components/PostItem";
 import PostPreview from "@/features/post/components/PostPreview";
-import { useCreatePostMutation } from "@/features/post/hooks/model";
+import { useCreatePostMutation, useEditPostMutation } from "@/features/post/hooks/model";
 import { useGeneratedSignedUrlMutation } from "@/features/settings/hooks/model";
 import { withMutation } from "@/graphql/graphql-utils";
 import useError from "@/hooks/useError";
@@ -17,6 +17,7 @@ import { capitalizeWords } from "@/utils/formatter";
 import { COLOR_BLACK, COLOR_PRIMARY, COLOR_WHITE } from "@/utils/theme";
 import { BProgress } from "@bprogress/core";
 import { Close as CloseIcon } from "@mui/icons-material";
+import EditIcon from "@mui/icons-material/Edit";
 import {
   alpha,
   Box,
@@ -52,6 +53,9 @@ import { isHtmlContentValidRegex } from "@/utils/validate";
 import PreviewAwardDialog from "@/features/award/components/PreviewAwardDialog";
 import WriteAIDialog from "@/features/award/components/WriteAIDialog";
 import { useGenerateAIStoryMutation } from "@/features/award/hooks/model";
+import { getFilename } from "@/utils/file-type";
+import HighlightOffIcon from "@mui/icons-material/HighlightOff";
+import NxButton from "../common/NxButton";
 
 const NxEditor = dynamic(() => import("../common/NxEditor"), {
   ssr: false,
@@ -141,10 +145,12 @@ const CloseButton = styled(IconButton)(({ theme }: { theme: Theme }) => ({
   top: 24,
   right: 24,
   zIndex: 10,
-  width: 120,
-  height: 48,
+  // width: 120,
+  padding: "6px 20px",
+  height: 32,
   borderRadius: "24px",
   fontSize: "14px",
+  lineHeight: "20px",
   fontFamily: "Inter",
   backgroundColor: COLOR_WHITE,
   color: "#1B2A33",
@@ -379,20 +385,23 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
   const [isNxDialogOpen, setIsNxDialogOpen] = useState(false);
   const [aiLoading, setAiLoading] = useState<boolean>(false);
   const [hasUsedAI, setHasUsedAI] = useState<boolean>(false);
+  const [isEdit, setIsEdit] = useState<boolean>(false);
 
   const [createPostMutation] = useCreatePostMutation();
+  const [editPostMutation] = useEditPostMutation();
   const [generatedSignedUrl] = useGeneratedSignedUrlMutation();
   const [requestClaimAwardMutation] = useRequestClaimAwardMutation();
   const { uploadFiles } = useUploadMultipleFiles();
   const { catchError, getGraphQLErrorMessage } = useError();
 
-  const handleRewriteWithAI = async (prompt: string) => {
+  const handleRewriteWithAI = async (prompt: string, language: string= "en") => {
     try {
       const result = await withMutation(generateAIStory)({
         variables: {
           form: {
             awardId: id as string,
             request: prompt,
+            lang: language
           },
         },
       });
@@ -445,6 +454,10 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
       claimAwardData?.awards_by_pk?.receivers?.[0]?.requestReup
     );
   }, [claimAwardData?.awards_by_pk]);
+
+  const allowEdit = useMemo(() => {
+    return !Boolean(userId) || (Boolean(userId) && userId === profile?.id);
+  }, []);
 
   useEffect(() => {
     if (iseVerifyAward) {
@@ -588,6 +601,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
     if (!isHtmlContentValidRegex(editorContent) && images?.length === 0) return;
     setLoading(true);
     const tempFileImages = images.filter((item) => typeof item !== "string");
+    const tempStringImages = images.filter((item) => typeof item === "string");
     let uploadedImageUrls: string[] = [];
     let uploadedImage: ReferenceFile[] = [];
     const allFilesToUpload: string[] = [];
@@ -638,6 +652,43 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
       }
     }
 
+    if (isEdit) {
+      await withMutation(editPostMutation)({
+        variables: {
+          form: {
+            postId: dataPost?.[0]?.id,
+            caption: editorContent,
+            privacyId: "private",
+            media: [
+              ...(tempStringImages || []).map((it) => {
+                return {
+                  url: it,
+                  name: getFilename(it),
+                  mimeType: "image/png",
+                  size: 0,
+                };
+              }),
+              ...uploadedImage,
+            ],
+          },
+        },
+      })
+        .then(async (result) => {
+          toast.success(result.editPost?.message);
+          refetch();
+          setIsEdit(false);
+          setIsPreviewModal(false);
+          setEditorContent("");
+          setLoading(false);
+        })
+        .catch((err) => {
+          toast.error(getGraphQLErrorMessage(err));
+          setLoading(false);
+        });
+
+      return;
+    }
+
     await withMutation(createPostMutation)({
       variables: {
         form: {
@@ -669,9 +720,40 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
     setOpenImage(true);
   };
 
+  const handleOpenEdit = () => {
+    setIsEdit(true);
+    setEditorContent(dataPost?.[0]?.description);
+    setImages(dataPost?.[0]?.images || []);
+  };
+
   return (
     <MainContainer>
-      <CloseButton
+      <NxButton
+        variant="outlined"
+        sx={{
+          position: "absolute",
+          top: 16,
+          right: 16,
+          textTransform: "none",
+          color: "black",
+          padding: "6px 20px",
+          lineHeight: "20px",
+          height: "32px",
+          minHeight: "32px",
+          fontSize: "14px",
+          zIndex: 10,
+          borderColor: "#E0E2E5",
+
+          backgroundColor: COLOR_WHITE,
+          [theme.breakpoints.down("sm")]: {
+            width: "32px",
+            height: "32px",
+            minWidth: "32px",
+            minHeight: "32px",
+            borderRadius: "50%",
+            padding: "6px",
+          },
+        }}
         onClick={() => {
           if (!profile) {
             BProgress.start();
@@ -688,7 +770,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
         }}
       >
         {isMobile ? <CloseIcon /> : t("close")}
-      </CloseButton>
+      </NxButton>
       <StyledContainer>
         {loadingClaimAward ? (
           <Loading></Loading>
@@ -805,8 +887,14 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
                       awardName={claimAwardData?.awards_by_pk?.name || ""}
                     />
                   </Box>
-                ) : Boolean(dataPost?.length) ? (
-                  <Box sx={{ padding: "22px 14px 0px 14px" }}>
+                ) : Boolean(dataPost?.length) && !isEdit ? (
+                  <Box sx={{ padding: "22px 14px 0px 14px", position: "relative" }}>
+                    {allowEdit && (
+                      <EditIcon
+                        onClick={handleOpenEdit}
+                        sx={{ cursor: "pointer", position: "absolute", fontSize: "18px", top: "45px", right: "46px" }}
+                      />
+                    )}
                     {dataPost.map((post) => (
                       <Box key={post.id}>
                         {/* <Banner imgAward={post?.award?.imageUrl || ""} awardName={post?.award?.name || ""} /> */}
@@ -815,7 +903,17 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
                     ))}
                   </Box>
                 ) : (
-                  <Box>
+                  <Box sx={{ position: "relative" }}>
+                    {isEdit ? (
+                      <HighlightOffIcon
+                        onClick={() => {
+                          setIsEdit(false);
+                        }}
+                        sx={{ position: "absolute", right: "10px", top: "10px", cursor: "pointer" }}
+                      />
+                    ) : (
+                      <></>
+                    )}
                     <NxEditor
                       initialContent={editorContent}
                       onChange={handleContentChange}
@@ -884,7 +982,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
                       {t("post")}
                     </Button>
                   </PostPreviewActions>
-                ) : Boolean(dataPost?.length) ? (
+                ) : Boolean(dataPost?.length) && !isEdit ? (
                   <></>
                 ) : (
                   <PostPreviewActions>

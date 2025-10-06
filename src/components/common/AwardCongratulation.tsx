@@ -21,14 +21,25 @@ import { RootState } from "@/store/store";
 import { ROUTER_HOME } from "@/types/models/path";
 import theme, { COLOR_BLACK, COLOR_BORDER, COLOR_PRIMARY, COLOR_WHITE } from "@/utils/theme";
 import { BProgress } from "@bprogress/core";
-import { alpha, Box, Button, CircularProgress, Container, Paper, styled, Theme, Typography } from "@mui/material";
+import {
+  alpha,
+  Box,
+  Button,
+  CircularProgress,
+  Container,
+  Paper,
+  styled,
+  Theme,
+  Typography,
+  useMediaQuery,
+} from "@mui/material";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
-import Lightbox from "yet-another-react-lightbox";
+import Lightbox, { CloseIcon } from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import Congratulation from "./Congratulation";
 import { isHtmlContentValidRegex } from "@/utils/validate";
@@ -40,7 +51,7 @@ const MainContainer = styled("div")(({ theme }: { theme: Theme }) => ({
   backgroundRepeat: "no-repeat",
   backgroundPosition: "center",
   width: "100%",
-  height: "100vh",
+  // height: "100vh",
   minHeight: "100vh",
   display: "flex",
   alignItems: "center",
@@ -253,7 +264,7 @@ export default function AwardCongratulation() {
   const [editorContent, setEditorContent] = useState<string>("");
   const [images, setImages] = useState<(File | string)[]>([]);
   const [openImage, setOpenImage] = useState(false);
-
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [createPostMutation] = useCreatePostMutation();
   const [generateAIStory] = useGenerateAIStoryMutation();
   const [generatedSignedUrl] = useGeneratedSignedUrlMutation();
@@ -511,7 +522,7 @@ export default function AwardCongratulation() {
       />
       <WriteAIDialog open={isNxDialogOpen} onClose={() => setIsNxDialogOpen(false)} onApply={handleRewriteWithAI} />
       <MainContainer>
-        <SkipButton
+        {/* <SkipButton
           variant="outlined"
           sx={{
             position: "absolute",
@@ -524,8 +535,61 @@ export default function AwardCongratulation() {
           }}
         >
           Skip
-        </SkipButton>
-        <StyledContainer>
+        </SkipButton> */}
+        <NxButton
+          variant="outlined"
+          sx={{
+            position: "absolute",
+            top: 16,
+            right: 16,
+            textTransform: "none",
+            color: "black",
+            padding: "6px 20px",
+            lineHeight: "20px",
+            height: "32px",
+            minHeight: "32px",
+            fontSize: "14px",
+            zIndex: 10,
+            borderColor: "#E0E2E5",
+            backgroundColor: COLOR_WHITE,
+            [theme.breakpoints.down("sm")]: {
+              width: "32px",
+              height: "32px",
+              minWidth: "32px",
+              minHeight: "32px",
+              borderRadius: "50%",
+              padding: "6px",
+            },
+          }}
+          onClick={() => {
+            BProgress.start();
+            router.push(ROUTER_HOME);
+          }}
+        >
+          {isMobile ? <CloseIcon color="#777E90" /> : t("close")}
+        </NxButton>
+        <StyledContainer
+          sx={{
+            transform: !isFirstClaim ? "translateY(-15vh)" : "none",
+            transition: "transform 0.3s ease",
+
+            [theme.breakpoints.down("lg")]: {
+              transform: !isFirstClaim ? "translateY(-12vh)" : "none",
+            },
+
+            [theme.breakpoints.down("md")]: {
+              transform: !isFirstClaim ? "translateY(-10vh)" : "none",
+            },
+
+            [theme.breakpoints.down("sm")]: {
+              transform: !isFirstClaim ? "translateY(-8vh)" : "none",
+            },
+
+            "@media (max-width:390px)": {
+              transform: !isFirstClaim ? "translateY(-6vh)" : "none",
+            },
+          }}
+        >
           <Container
             maxWidth="md"
             sx={{
@@ -533,19 +597,20 @@ export default function AwardCongratulation() {
               px: 1,
               pt: 12,
               pb: 10,
+              [theme.breakpoints.down("md")]: {
+                pt: isFirstClaim ? 10 : 0,
+                pb: 8,
+              },
+
+              [theme.breakpoints.down("sm")]: {
+                pt: isFirstClaim ? 8 : 0,
+                pb: 4,
+              },
+
               "@media (max-width:390px)": {
-                pt: 8,
-                pb: 4,
+                pt: isFirstClaim ? 6 : 0,
+                pb: 3,
               },
-              "@media (max-width:600px)": {
-                pt: 8,
-                pb: 4,
-              },
-              ...(!isFirstClaim
-                ? {
-                    marginTop: "-300px",
-                  }
-                : {}),
             }}
           >
             {/* Trophy */}

@@ -68,3 +68,9 @@ query ParseAwardSlug($where: awards_bool_exp!) {
     }
   }
 }
+
+mutation EditPost($form: EditPostInput!) {
+  editPost(form: $form) {
+    message
+  }
+}

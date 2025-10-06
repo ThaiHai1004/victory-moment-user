@@ -17,6 +17,7 @@ import * as React from "react";
 export interface ModalBaseProps {
   open: boolean;
   title?: string;
+  titleComponent?: React.ReactNode;
   children?: React.ReactNode;
   childrenAction?: React.ReactNode;
   onClose: () => void;
@@ -39,6 +40,7 @@ export interface ModalBaseProps {
 export default function NxModal({
   open,
   title,
+  titleComponent,
   children,
   childrenAction,
   onClose,
@@ -69,7 +71,7 @@ export default function NxModal({
         ...sx,
       }}
     >
-      {title && (
+      {(title || titleComponent) && (
         <DialogTitle
           id="dialog-title"
           sx={{
@@ -80,7 +82,7 @@ export default function NxModal({
             ...titleSx,
           }}
         >
-          {title}
+          {titleComponent || title}
           <IconButton
             aria-label="close"
             onClick={onClose}

@@ -60,7 +60,7 @@ const validationSchema = Yup.object({
   email: Yup.string().email("Invalid email address").required("Email is required"),
   phoneNumber: Yup.string()
     .matches(/^0\d{9}$/, "Invalid phone number (must be a Vietnamese number: 10 digits, starting with 0)")
-    .nullable(),
+    .optional(),
 });
 
 const StyledCreateAccountTitle = styled(Typography)(() => ({
@@ -121,7 +121,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
         ...restValues,
         displayName: `${values.firstName} ${values.lastName}`,
         firstLoginAt: new Date().toISOString(),
-        ...(isSocialLogin ? { phoneNumber: values.phoneNumber } : {}),
+        ...(isSocialLogin && phoneNumber && phoneNumber.trim() != "" ? { phoneNumber: values.phoneNumber } : {}),
       };
       const tokenFromLocal = localStorage.getItem(DATA_TOKEN)
         ? JSON.parse(localStorage.getItem(DATA_TOKEN) || "{}")
@@ -274,7 +274,6 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
                 disabled={profile?.phoneNumber ? true : false}
                 labelColor="#777E90"
                 bold
-                required
               />
               <NxButton
                 type="submit"

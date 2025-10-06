@@ -78,7 +78,7 @@ import { Awards } from "@/data-access/generated/controller-types";
 import { capitalizeWords, FormatDateTime, textSliceLimit } from "@/utils/formatter";
 import { COLOR_BLACK } from "@/utils/theme";
 import Masonry from "@mui/lab/Masonry";
-import { useMediaQuery } from "@mui/material";
+import { Tooltip, useMediaQuery } from "@mui/material";
 import Box from "@mui/material/Box";
 import { styled, useTheme } from "@mui/material/styles";
 import Image from "next/image";
@@ -87,6 +87,10 @@ import * as React from "react";
 import { useEffect, useRef, useState } from "react";
 import CalenderIcon from "../../../../public/icons/calender_corner.svg";
 import { BProgress } from "@bprogress/core";
+import ClaimedIcon from "@/components/icon/ClaimedIcon";
+import UnClaimedIcon from "@/components/icon/UnClaimedIcon";
+import { useLocale } from "next-intl";
+import { ClaimStatus } from "@/types/models/claim";
 
 type IProps = {
   data: Awards[];
@@ -114,6 +118,7 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const length = data.length;
+  const currentLocale = useLocale();
 
   const handleDetail = (id: string) => {
     if (idUser) {
@@ -123,6 +128,12 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
       BProgress.start();
       router.push(`/corner/${id}`);
     }
+  };
+
+  const getClaimStatus = (item: Awards) => {
+    const isVi = currentLocale === "vi" ? true : false;
+
+    return isVi ? item?.receivers?.[0]?.claimStatus?.name?.vi : item?.receivers?.[0]?.claimStatus?.name?.en;
   };
 
   const renderCardWithBackground = (item: Awards, extraOverlay?: string | null, isContain?: boolean) => (
@@ -322,9 +333,16 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
               </p>
               <Box sx={{ display: "flex", alignItems: "center", mt: 0.7 }}>
                 <Image src={CalenderIcon.src} width={15} height={15} alt="calender-icon" />
-                <p className="m-0 text-muted pl-6 fs-small" style={{ fontWeight: 400 }}>
+                <p className="m-0 text-muted pl-6 fs-small" style={{ fontWeight: 400, marginRight: "4px" }}>
                   {item.receivers?.[0]?.createdAt ? FormatDateTime(item.receivers[0].createdAt) : "--"}
                 </p>
+                <Tooltip title={getClaimStatus(item)} placement="top">
+                  {item?.receivers?.[0]?.claimStatusId === ClaimStatus.Verified ? (
+                    <Image src="/icons/claimed.svg" width={20} height={20} alt="claimed-icon" />
+                  ) : (
+                    <Image src="/icons/unclaimed.svg" width={20} height={20} alt="unclaimed-icon" />
+                  )}
+                </Tooltip>
               </Box>
             </div>
           ))}
@@ -388,17 +406,27 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
                 </div>
               </Box>
 
-              <p
-                className="m-0 pt-10 pointer fs-medium"
-                style={{ fontWeight: 400, color: COLOR_BLACK, lineHeight: "24px" }}
-              >
-                {capitalizeWords(item.name)}
-              </p>
+              <Box sx={{ wordBreak: "break-word" }}>
+                <p
+                  className="m-0 pt-10 pointer fs-medium data--inline w-fit"
+                  style={{ fontWeight: 400, color: COLOR_BLACK, lineHeight: "24px" }}
+                >
+                  {capitalizeWords(item.name)}
+                </p>
+              </Box>
+
               <Box sx={{ display: "flex", alignItems: "center", mt: 0.7 }}>
                 <Image src={CalenderIcon.src} width={15} height={15} alt="calender-icon" />
-                <p className="m-0 text-muted pl-6 fs-small" style={{ fontWeight: 400 }}>
+                <p className="m-0 text-muted pl-6 fs-small" style={{ fontWeight: 400, marginRight: "4px" }}>
                   {item.receivers?.[0]?.createdAt ? FormatDateTime(item.receivers[0].createdAt) : "--"}
                 </p>
+                <Tooltip title={getClaimStatus(item)} placement="top">
+                  {item?.receivers?.[0]?.claimStatusId === ClaimStatus.Verified ? (
+                    <Image src="/icons/claimed.svg" width={20} height={20} alt="claimed-icon" />
+                  ) : (
+                    <Image src="/icons/unclaimed.svg" width={20} height={20} alt="unclaimed-icon" />
+                  )}
+                </Tooltip>
               </Box>
             </div>
           ))}
@@ -467,9 +495,16 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
             </p>
             <Box sx={{ display: "flex", alignItems: "center", mt: 0.7 }}>
               <Image src={CalenderIcon.src} width={15} height={15} alt="calender-icon" />
-              <p className="m-0 text-muted pl-6 fs-small" style={{ fontWeight: 400 }}>
+              <p className="m-0 text-muted pl-6 fs-small" style={{ fontWeight: 400, marginRight: "4px" }}>
                 {item.receivers?.[0]?.createdAt ? FormatDateTime(item.receivers[0].createdAt) : "--"}
               </p>
+              <Tooltip title={getClaimStatus(item)} placement="top">
+                {item?.receivers?.[0]?.claimStatusId === ClaimStatus.Verified ? (
+                  <Image src="/icons/claimed.svg" width={20} height={20} alt="claimed-icon" />
+                ) : (
+                  <Image src="/icons/unclaimed.svg" width={20} height={20} alt="unclaimed-icon" />
+                )}
+              </Tooltip>
             </Box>
           </div>
         ))}
