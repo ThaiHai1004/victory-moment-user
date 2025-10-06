@@ -19,7 +19,7 @@ import { Box, Stack, styled, Typography } from "@mui/material";
 import { useFormik } from "formik";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import * as Yup from "yup";
@@ -61,10 +61,7 @@ const validationSchema = Yup.object({
   lastName: Yup.string().required("Last name is required"),
   email: Yup.string().email("Invalid email address").required("Email is required"),
   phoneNumber: Yup.string()
-    .matches(
-      /^([1-9]\d{8}|0\d{9})$/,
-      "Phone number must be 9 digits (not starting with 0) or 10 digits (starting with 0)",
-    )
+    .matches(/^[1-9]\d{8}$/, "Phone number must be 9 digits and not start with 0")
     .optional(),
 });
 
@@ -84,31 +81,6 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
   const { getGraphQLErrorMessage } = useError();
   const [isCancelDialogOpen, setCancelDialogOpen] = useState(false);
   const profile = useSelector((state: RootState) => state.authUser.current);
-
-  const initialValuesRef = useRef<UpdateMeInput | null>(null);
-
-  const [formInitialValues, setFormInitialValues] = useState<UpdateMeInput>(() => {
-    if (profile) {
-      let phoneNumber = profile.phoneNumber || "";
-      if (phoneNumber.startsWith("+84")) {
-        phoneNumber = "0" + phoneNumber.slice(3);
-      }
-
-      const values: UpdateMeInput = {
-        firstName: profile.firstName || "",
-        lastName: profile.lastName || "",
-        email: profile.email || "",
-        phoneNumber: phoneNumber,
-      };
-
-      initialValuesRef.current = values;
-      return values;
-    }
-
-    const defaultValues = userFormDefaultValues(profile || undefined);
-    initialValuesRef.current = defaultValues;
-    return defaultValues;
-  });
 
   const getCookieOnServer = async () => {
     const cookie = await getTokenCookieOnServer();
@@ -136,10 +108,10 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
   }, []);
 
   const isSocialLogin = profile?.phoneNumber ? false : true;
+  
 
   const formik = useFormik<UpdateMeInput>({
-    initialValues: formInitialValues,
-    enableReinitialize: true,
+    initialValues: userFormDefaultValues(profile as IUserFormSubmit),
     validationSchema: validationSchema,
     onSubmit: async (values) => {
       const { phoneNumber, ...restValues } = values;
@@ -149,6 +121,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
         firstLoginAt: new Date().toISOString(),
         ...(isSocialLogin && phoneNumber && phoneNumber.trim() != "" ? { phoneNumber: values.phoneNumber } : {}),
       };
+      
 
       const tokenFromLocal = localStorage.getItem(DATA_TOKEN)
         ? JSON.parse(localStorage.getItem(DATA_TOKEN) || "{}")
@@ -206,20 +179,20 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
     },
   });
 
-  // useEffect(() => {
-  //   if (profile?.phoneNumber) {
-  //     let phoneNumber = profile.phoneNumber || "";
-  //     if (phoneNumber.startsWith("+84")) {
-  //       phoneNumber = "0" + phoneNumber.slice(3);
-  //     }
-  //     formik.setValues({
-  //       firstName: profile.firstName || "",
-  //       lastName: profile.lastName || "",
-  //       email: profile.email || "",
-  //       phoneNumber: phoneNumber,
-  //     });
-  //   }
-  // }, []);
+  useEffect(() => {
+    if (profile?.phoneNumber) {
+      let phoneNumber = profile.phoneNumber || "";
+      if (phoneNumber.startsWith("+84")) {
+        phoneNumber = "0" + phoneNumber.slice(3);
+      }
+      formik.setValues({
+        firstName: profile.firstName || "",
+        lastName: profile.lastName || "",
+        email: profile.email || "",
+        phoneNumber: phoneNumber,
+      });
+    }
+  }, []);
 
   // useEffect(() => {
   //   if (accessToken) {
@@ -244,6 +217,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
     BProgress.start();
     router.push(LOGIN_PATH);
   };
+
 
   return (
     <RightPanel>
