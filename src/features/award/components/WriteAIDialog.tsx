@@ -137,7 +137,6 @@ export default function WriteAIDialog({ open, onClose, onApply }: WriteAIDialogP
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [aiText, setAiText] = useState<string>("");
   const [language, setLanguage] = useState<string>("en");
-  console.log("language", language);
   
   const handleLanguageChange = (value: boolean) => {
     setLanguage(value ? "vi" : "en");
