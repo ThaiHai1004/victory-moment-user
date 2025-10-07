@@ -181,7 +181,14 @@ export default function PersonalSetting() {
 
   const defaultValues = useMemo<IUserFormSubmit | undefined>(() => {
     if (profile) {
-      return setUserDataDefault(profile) as IUserFormSubmit;
+      const userData = setUserDataDefault(profile) as IUserFormSubmit;
+      if (userData.phoneNumber && userData.phoneNumber.startsWith("+84")) {
+        userData.phoneNumber = userData.phoneNumber.slice(3);
+      }
+      if (userData.phoneNumber && userData.phoneNumber.length === 10 && userData.phoneNumber.startsWith("0")) {
+        userData.phoneNumber = userData.phoneNumber.slice(1);
+      }
+      return userData;
     }
   }, [profile]);
 
@@ -267,27 +274,12 @@ export default function PersonalSetting() {
       const dataSend: DataSend = {
         ...omit(values, ["avatarUrl"]),
       };
-      const normalizePhoneNumber = (phone: string) => {
-        if (phone.startsWith('+84') && phone.length === 12) {
-          return '0' + phone.substring(3);
-        }
-        if (phone.startsWith('84') && phone.length === 11) {
-          return '0' + phone.substring(2);
-        }
-        return phone;
-      };
-
-      if (dataSend.phoneNumber) {
-        dataSend.phoneNumber = normalizePhoneNumber(dataSend.phoneNumber);
-      }
-
-      const normalizedCurrentPhone = values.phoneNumber ? normalizePhoneNumber(values.phoneNumber) : '';
-      const normalizedDefaultPhone = defaultValues?.phoneNumber ? normalizePhoneNumber(defaultValues.phoneNumber) : '';
-      
-      if (normalizedCurrentPhone === normalizedDefaultPhone) {
+      if(dataSend.phoneNumber === defaultValues?.phoneNumber){
         delete dataSend.phoneNumber;
       }
-
+      if (dataSend.phoneNumber && dataSend.phoneNumber.length === 9 && !dataSend.phoneNumber.startsWith("0")) {
+        dataSend.phoneNumber = "0" + dataSend.phoneNumber;
+      }
       if (avatarData.file) {
         const urlAvatar = await generateUrlAndUpload(avatarData);
         if (urlAvatar) {

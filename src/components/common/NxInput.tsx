@@ -13,6 +13,8 @@ interface NxInputProps<T> {
   disabled?: boolean;
   required?: boolean;
   bold?: boolean;
+  prefix?: string;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
 export default function NxInput<T>({
@@ -25,7 +27,17 @@ export default function NxInput<T>({
   disabled = false,
   required = false,
   bold = false,
+  prefix,
+  onChange
 }: NxInputProps<T>) {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (onChange) {
+      onChange(e);
+    } else {
+      formik.handleChange(e);
+    }
+  };
+
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
       <Typography variant="subtitle2" sx={{ fontWeight: bold ? 600 : 500, color: labelColor, lineHeight: "16px" }}>
@@ -35,11 +47,27 @@ export default function NxInput<T>({
         name={name}
         type={type}
         value={(formik.values as any)[name]}
-        onChange={formik.handleChange}
+        onChange={handleChange}
         onBlur={formik.handleBlur}
         disabled={disabled}
         fullWidth
         placeholder={placeholder}
+        startAdornment={
+          prefix && (
+            <Box
+              sx={{
+                mr: 1,
+                fontWeight: 500,
+                color: "#888",
+                fontSize: "14px",
+                borderRight: "1px solid",
+                paddingRight: "8px",
+              }}
+            >
+              {prefix}
+            </Box>
+          )
+        }
         sx={{
           px: "20px",
           py: "12px",
@@ -49,9 +77,9 @@ export default function NxInput<T>({
           fontSize: 14,
           height: "48px",
           "& .MuiInputBase-input": {
-            height: "24px", // đúng line-height cho text
-            lineHeight: "24px", // đúng line-height cho text
-            padding: 0, // bỏ padding mặc định của input
+            height: "24px",
+            lineHeight: "24px",
+            padding: 0,
             boxSizing: "border-box",
           },
           boxSizing: "border-box",
