@@ -78,11 +78,14 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm
       }),
       phoneNumber: Yup.string()
         .required("Phone number is required")
-        .test("valid-phone", "Phone number must be 9-10 digits", (value) => {
-          if (!value) return false;
-          // Allows 9 numbers starting from 1-9 or 10 numbers starting from 0
-          return /^([1-9]\d{8}|0\d{9})$/.test(value);
-        }),
+        .test(
+          "valid-phone",
+          "Phone number must be 9 digits (not starting with 0) or 10 digits (starting with 0)",
+          (value) => {
+            if (!value) return false;
+            return /^([1-9]\d{8}|0\d{9})$/.test(value);
+          },
+        ),
     }),
     onSubmit,
   });

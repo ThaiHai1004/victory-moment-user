@@ -89,7 +89,6 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
     const cookie = await getTokenCookieOnServer();
     if (cookie?.access_token && cookie?.authMethod !== "local") {
       localStorage.setItem("dataToken", JSON.stringify(cookie));
-      deleteProfileCookie();
     }
   };
   useEffect(() => {
@@ -97,8 +96,9 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
   }, []);
 
   useEffect(() => {
-    const handleUnload = () => {
+    const handleUnload = async () => {
       localStorage.removeItem(AppAccessToken);
+      await deleteProfileCookie();
     };
 
     window.addEventListener("pagehide", handleUnload);
@@ -195,11 +195,10 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
     }
   }, []);
 
-  // useEffect(() => {
-  //   if (accessToken) {
-  //     setAccessToken(accessToken);
-  //   }
-  // }, [accessToken]);
+  const preventCharacterInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value.replace(/[^0-9]/g, ""); 
+    formik.setFieldValue(e.target.name, value);
+  };
 
   const handleConfirmCancel = async () => {
     setCancelDialogOpen(false);
@@ -283,6 +282,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
                 disabled={profile?.phoneNumber ? true : false}
                 labelColor="#777E90"
                 bold
+                onChange={preventCharacterInput}
               />
               <NxButton
                 type="submit"

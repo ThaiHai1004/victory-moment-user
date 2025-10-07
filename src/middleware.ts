@@ -7,28 +7,21 @@ import { CookiesKey } from "./types/models";
 const PUBLIC_ROUTES = ["/login", "/"];
 const PUBLIC_START_ROUTES = ["/corner/", "/c/", "/award/"];
 
-export default async function middleware(request: NextRequest) {
+export default async function middleware(request: NextRequest) {    
   const cookieStore = await cookies();
 
   const { pathname } = request.nextUrl;
 
-  const pathNameBefore = request.cookies.get(CookiesKey.PathName)?.value;
-  // cookieStore.set(CookiesKey.PathName, pathname, {
-  //   ...(process.env.NEXT_PUBLIC_ENV === ENV_PROD
-  //     ? {
-  //         httpOnly: true,
-  //         sameSite: "lax",
-  //       }
-  //     : {}),
-  //   expires: cookieExpires,
-  // });
 
   const accessToken = request.cookies.get(CookiesKey.AccessToken);
   let isNewUser = accessToken?.value ? JSON.parse(accessToken?.value ?? "").isNewUser : "";
-  let authMethod = accessToken?.value ? JSON.parse(accessToken?.value ?? "").authMethod : "";
 
   const user = JSON.parse(request.cookies.get(CookiesKey.AuthUser)?.value || "{}");
   const isAuthenticated = Boolean(user?.id);
+
+  if (!isAuthenticated && pathname === "/create-new-user") {
+    return NextResponse.redirect(new URL(`/login`, request.url));
+  }
 
   if (isNewUser && pathname === "/login") {
     return NextResponse.redirect(new URL(`/create-new-user`, request.url));
