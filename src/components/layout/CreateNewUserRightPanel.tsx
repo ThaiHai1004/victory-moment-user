@@ -27,6 +27,8 @@ import NxButton from "../common/NxButton";
 import NxDialog from "../common/NxDialog";
 import NxInput from "../common/NxInput";
 import WarningIcon from "../icon/WarningIcon";
+import { userFormDefaultValues } from "@/features/settings/utils";
+import { IUserFormSubmit } from "@/types/models/user";
 
 const RightPanel = styled("div")(({ theme }) => ({
   display: "flex",
@@ -59,7 +61,10 @@ const validationSchema = Yup.object({
   lastName: Yup.string().required("Last name is required"),
   email: Yup.string().email("Invalid email address").required("Email is required"),
   phoneNumber: Yup.string()
-    .matches(/^0\d{9}$/, "Invalid phone number (must be a Vietnamese number: 10 digits, starting with 0)")
+    .matches(
+      /^([1-9]\d{8}|0\d{9})$/,
+      "Phone number must be 9 digits (not starting with 0) or 10 digits (starting with 0)",
+    )
     .optional(),
 });
 
@@ -84,7 +89,6 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
     const cookie = await getTokenCookieOnServer();
     if (cookie?.access_token && cookie?.authMethod !== "local") {
       localStorage.setItem("dataToken", JSON.stringify(cookie));
-      deleteProfileCookie();
     }
   };
   useEffect(() => {
@@ -92,8 +96,9 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
   }, []);
 
   useEffect(() => {
-    const handleUnload = () => {
+    const handleUnload = async () => {
       localStorage.removeItem(AppAccessToken);
+      await deleteProfileCookie();
     };
 
     window.addEventListener("pagehide", handleUnload);
@@ -108,12 +113,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
   const isSocialLogin = profile?.phoneNumber ? false : true;
 
   const formik = useFormik<UpdateMeInput>({
-    initialValues: {
-      firstName: "",
-      lastName: "",
-      email: "",
-      phoneNumber: profile?.phoneNumber || "",
-    },
+    initialValues: userFormDefaultValues(profile as IUserFormSubmit),
     validationSchema: validationSchema,
     onSubmit: async (values) => {
       const { phoneNumber, ...restValues } = values;
@@ -123,6 +123,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
         firstLoginAt: new Date().toISOString(),
         ...(isSocialLogin && phoneNumber && phoneNumber.trim() != "" ? { phoneNumber: values.phoneNumber } : {}),
       };
+
       const tokenFromLocal = localStorage.getItem(DATA_TOKEN)
         ? JSON.parse(localStorage.getItem(DATA_TOKEN) || "{}")
         : null;
@@ -194,14 +195,12 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
     }
   }, []);
 
-  // useEffect(() => {
-  //   if (accessToken) {
-  //     setAccessToken(accessToken);
-  //   }
-  // }, [accessToken]);
+  const preventCharacterInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value.replace(/[^0-9]/g, ""); 
+    formik.setFieldValue(e.target.name, value);
+  };
 
   const handleConfirmCancel = async () => {
-    console.log("isSocialLogin =====>", isSocialLogin);
     setCancelDialogOpen(false);
     dispatch(authSlice.actions.logout());
     await deleteProfileCookie();
@@ -265,15 +264,25 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
                 bold
                 required
               />
-              <NxInput formik={formik} name="email" label="Email" placeholder="Enter email" labelColor="#777E90" bold required />
+              <NxInput
+                formik={formik}
+                name="email"
+                label="Email"
+                placeholder="Enter email"
+                labelColor="#777E90"
+                bold
+                required
+              />
               <NxInput
                 formik={formik}
                 name="phoneNumber"
                 label="Phone number"
+                prefix="+84"
                 placeholder="Enter phone number"
                 disabled={profile?.phoneNumber ? true : false}
                 labelColor="#777E90"
                 bold
+                onChange={preventCharacterInput}
               />
               <NxButton
                 type="submit"
@@ -285,7 +294,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
                 nxBackgroundColor="#BB2649"
                 sx={{ padding: "12px 24px", lineHeight: "24px", fontSize: "16px", fontWeight: 600 }}
               >
-                Create account  
+                Create account
               </NxButton>
             </Stack>
           </form>

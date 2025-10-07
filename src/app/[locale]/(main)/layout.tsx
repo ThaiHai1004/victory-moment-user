@@ -262,7 +262,6 @@ export default function MainLayout({ children }: { children: ReactNode }) {
     ROUTER_SETTING_LANGUAGE,
     ROUTER_SETTING_POLICY,
     ROUTER_SETTING_NOTIFICATION,
-    ROUTER_MY_CORNER
   ];
 
   const shouldHideBottomBar = pathHideBottomBar.includes(pathname) ||
