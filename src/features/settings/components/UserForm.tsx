@@ -77,12 +77,12 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm
         return validateNotOnlySpaces(value);
       }),
       phoneNumber: Yup.string()
-        .required("Phone number is required")
+        .nullable()
         .test(
           "valid-phone",
           "Phone number must be 9 digits (not starting with 0) or 10 digits (starting with 0)",
           (value) => {
-            if (!value) return false;
+            if (!value || value.trim() === "") return true;
             return /^([1-9]\d{8}|0\d{9})$/.test(value);
           },
         ),
@@ -207,7 +207,7 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm
 
         <NxButton
           loading={loading}
-          disabled={loading || !validation.isValid || (!validation.dirty && !defaultValues)}
+          disabled={loading || !validation.isValid || !validation.dirty}
           variant="primary"
           fullWidth
           type="submit"

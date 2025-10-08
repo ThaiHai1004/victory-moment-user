@@ -73,7 +73,7 @@ interface DataSend {
   displayName?: string;
   wallpaperUrl?: string;
   avatarUrl?: string;
-  phoneNumber?: string;
+  phoneNumber?: string | null;
 }
 
 const PersonalSettingContainer = styled("div")(({ theme }) => ({
@@ -273,6 +273,7 @@ export default function PersonalSetting() {
     try {
       const dataSend: DataSend = {
         ...omit(values, ["avatarUrl"]),
+        phoneNumber: values.phoneNumber?.trim() || null,
       };
       if(dataSend.phoneNumber === defaultValues?.phoneNumber){
         delete dataSend.phoneNumber;

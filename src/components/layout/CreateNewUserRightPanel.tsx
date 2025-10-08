@@ -61,11 +61,15 @@ const validationSchema = Yup.object({
   lastName: Yup.string().required("Last name is required"),
   email: Yup.string().email("Invalid email address").required("Email is required"),
   phoneNumber: Yup.string()
-    .matches(
-      /^([1-9]\d{8}|0\d{9})$/,
+    .nullable()
+    .test(
+      "valid-phone",
       "Phone number must be 9 digits (not starting with 0) or 10 digits (starting with 0)",
-    )
-    .optional(),
+      (value) => {
+        if (!value || value.trim() === "") return true; 
+        return /^([1-9]\d{8}|0\d{9})$/.test(value);
+      },
+    ),
 });
 
 const StyledCreateAccountTitle = styled(Typography)(() => ({
@@ -196,7 +200,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
   }, []);
 
   const preventCharacterInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value.replace(/[^0-9]/g, ""); 
+    const value = e.target.value.replace(/[^0-9]/g, "");
     formik.setFieldValue(e.target.name, value);
   };
 
@@ -289,7 +293,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
                 variant="primary"
                 fullWidth
                 size="large"
-                disabled={!(formik.isValid && formik.dirty)}
+                disabled={!(formik.isValid)}
                 nxColor="white"
                 nxBackgroundColor="#BB2649"
                 sx={{ padding: "12px 24px", lineHeight: "24px", fontSize: "16px", fontWeight: 600 }}
