@@ -12,6 +12,7 @@ interface AvatarCropDialogProps {
   image: string;
   onClose: () => void;
   onConfirm: (cropArea: Area) => void;
+  loading?: boolean;
 }
 
 const StyledSlider = styled(Slider)(({ theme }) => ({
@@ -63,7 +64,7 @@ const ZoomButton = styled(Box)(({ theme }) => ({
   },
 }));
 
-const AvatarCropDialog = ({ open, image, onClose, onConfirm }: AvatarCropDialogProps) => {
+const AvatarCropDialog = ({ open, image, onClose, onConfirm, loading }: AvatarCropDialogProps) => {
   const tChangAvatar = useTranslations("PersonalSetting.scaleAvatar");
   const [crop, setCrop] = useState<Point>({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
@@ -87,12 +88,7 @@ const AvatarCropDialog = ({ open, image, onClose, onConfirm }: AvatarCropDialogP
       onConfirm={handleConfirm}
       childrenAction={
         <StyledModalActionBox>
-          <NxButton
-            onClick={onClose}
-            variant="outlined"
-            fullWidth
-            nxColor="#141718"
-          >
+          <NxButton onClick={onClose} variant="outlined" fullWidth nxColor="#141718" disabled={loading}>
             {tChangAvatar("cancel")}
           </NxButton>
           <NxButton
@@ -101,6 +97,8 @@ const AvatarCropDialog = ({ open, image, onClose, onConfirm }: AvatarCropDialogP
             fullWidth
             nxColor="#FFFFFF"
             nxBackgroundColor="#BB2649"
+            loading={loading} 
+            disabled={loading}
           >
             {tChangAvatar("apply")}
           </NxButton>

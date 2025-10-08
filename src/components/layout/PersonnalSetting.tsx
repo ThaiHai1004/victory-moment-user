@@ -228,6 +228,43 @@ export default function PersonalSetting() {
     return urlAvatar;
   };
 
+  const handleUploadAvatar = async (file: File) => {
+    setLoading(true);
+    try {
+      const urlAvatar = await generateUrlAndUpload({ file, preview: "" });
+      
+      if (!urlAvatar) {
+        throw new Error("Failed to upload avatar");
+      }
+
+      const result = await withMutation(updateMeMutation)({
+        variables: {
+          form: {
+            avatarUrl: urlAvatar,
+          },
+        },
+      });
+
+      toast.success(result.updateMe.message);
+      
+      setAvatarData({ file: null, preview: urlAvatar });
+      await setProfileCookieOnServer({
+        ...profile,
+        avatarUrl: urlAvatar,
+      });
+      dispatch(
+        authSlice.actions.setProfile({
+          ...profile,
+          avatarUrl: urlAvatar,
+        } as AuthUser),
+      );
+    } catch (err) {
+      toast.error(getGraphQLErrorMessage(err as any));
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handleOnConfirmWallpaper = async (selectedWallpaperData: IAvatarData) => {
     setLoading(true);
     let wallpaperUrl = defaultValues?.wallpaperUrl;
@@ -272,7 +309,7 @@ export default function PersonalSetting() {
     setLoading(true);
     try {
       const dataSend: DataSend = {
-        ...omit(values, ["avatarUrl"]),
+        ...omit(values, ["avatarUrl", "wallpaperUrl"]),
         phoneNumber: values.phoneNumber?.trim() || null,
       };
       if(dataSend.phoneNumber === defaultValues?.phoneNumber){
@@ -335,12 +372,6 @@ export default function PersonalSetting() {
   };
 
   const subItems = [
-    // {
-    //   id: "personal",
-    //   label: t("personal"),
-    //   icon: <ProfileIcon></ProfileIcon>,
-    //   link: ROUTER_SETTING_PERSONAL,
-    // },
     {
       id: "language",
       label: t("language"),
@@ -385,6 +416,7 @@ export default function PersonalSetting() {
               setAvatarData={setAvatarData}
               onFinish={onSubmit}
               loading={loading}
+              onUploadAvatar={handleUploadAvatar}
             />
           </UserFormContainer>
         </Box>
@@ -533,6 +565,7 @@ export default function PersonalSetting() {
                       handleCloseDialog();
                     }}
                     loading={loading}
+                    onUploadAvatar={handleUploadAvatar}
                   />
                 </Box>
               </UserFormContainer>
