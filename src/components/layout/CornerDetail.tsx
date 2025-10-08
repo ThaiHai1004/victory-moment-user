@@ -415,10 +415,6 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
     }
   };
   const isFirstWrite = !editorContent.trim() && !hasUsedAI; 
-  useEffect(() => {
-    console.log("isFirstWrite", isFirstWrite);
-    
-  })
 
   const onComplete = (result: GetAwardDetailQuery) => {
     const isVerify = result?.awards_by_pk?.receivers.some((it) => it.claimStatusId === ClaimStatus.Verified);
