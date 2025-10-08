@@ -137,6 +137,8 @@ export default function WriteAIDialog({ open, onClose, onApply }: WriteAIDialogP
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [aiText, setAiText] = useState<string>("");
   const [language, setLanguage] = useState<string>("en");
+
+  
   
   const handleLanguageChange = (value: boolean) => {
     setLanguage(value ? "vi" : "en");
@@ -156,9 +158,7 @@ export default function WriteAIDialog({ open, onClose, onApply }: WriteAIDialogP
         onClose();
       }, 1000);
     }
-  };
-
-  
+  };  
 
   return (
     <NxModal

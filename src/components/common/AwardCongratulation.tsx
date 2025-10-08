@@ -396,13 +396,14 @@ export default function AwardCongratulation() {
         setLoading(false);
       });
   };
-  const handleRewriteWithAI = async (prompt: string) => {
+  const handleRewriteWithAI = async (prompt: string,  language: string= "en") => {
     try {
       const result = await withMutation(generateAIStory)({
         variables: {
           form: {
             awardId: id as string,
             request: prompt,
+            lang: language,
           },
         },
       });
