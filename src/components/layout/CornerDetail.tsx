@@ -414,7 +414,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
       setAiLoading(false);
     }
   };
-  const isFirstWrite = !editorContent.trim() && !hasUsedAI; 
+  const isFirstWrite = !isHtmlContentValidRegex(editorContent) && !hasUsedAI;
 
   const onComplete = (result: GetAwardDetailQuery) => {
     const isVerify = result?.awards_by_pk?.receivers.some((it) => it.claimStatusId === ClaimStatus.Verified);
