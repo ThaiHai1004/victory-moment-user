@@ -172,6 +172,18 @@
     "QR_scanned": "QR Code đã quét",
     "rescan": "Quét lại"
   },
+  "AwardPage": {
+    "dialog_verify": {
+      "title": "Xác minh giải thưởng",
+      "description": "Vui lòng nhập thông tin vào biểu mẫu bên dưới:",
+      "first_name": "Tên",
+      "last_name": "Họ",
+      "phone_number": "Số điện thoại",
+      "photos": "Ảnh",
+      "description_photo": "Ảnh có thể là giải thưởng, bạn cùng giải thưởng, hoặc ảnh chụp màn hình email xác nhận.",
+      "confirm": "Xác nhận"
+    }
+  },
   "message": {
     "need_to_be_verified": "Giải thưởng của bạn cần được xác minh, hãy cung cấp minh chứng"
   }
