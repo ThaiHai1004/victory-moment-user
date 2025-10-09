@@ -172,6 +172,18 @@
     "QR_scanned": "QR Code scanned",
     "rescan": "Rescan"
   },
+  "AwardPage": {
+    "dialog_verify": {
+      "title": "Verify the award",
+      "description": "Please enter information in the form below:",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "phone_number": "Phone number",
+      "photos": "Photos",
+      "description_photo": "The photo can be of the award itself, you with the award, or a screenshot of the confirmation email.",
+      "confirm": "Confirm"
+    }
+  },  
   "message": {
     "need_to_be_verified": "Your prize needs to be verified, please provide proof"
   }
