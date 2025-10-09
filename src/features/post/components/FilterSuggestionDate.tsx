@@ -31,8 +31,8 @@ const FilterContainer = styled(ScrollContainer as any)(({ theme }) => ({
   "&::-webkit-scrollbar": {
     display: "none",
   },
-  "-ms-overflow-style": "none",
-  "scrollbar-width": "none",
+  "msOverflowStyle": "none",
+  "scrollbarWidth": "none",
   [theme.breakpoints.down("sm")]: {
     gap: 8,
     width: "100px",
