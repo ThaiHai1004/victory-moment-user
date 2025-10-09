@@ -5,6 +5,7 @@ import { styled, useTheme } from "@mui/material/styles";
 import { ChevronLeft, ChevronRight } from "@mui/icons-material";
 import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import ScrollContainer from "react-indiana-drag-scroll";
 
 import "./styles.css";
 
@@ -17,12 +18,21 @@ const FilterWrapper = styled("div")(({ theme }) => ({
   },
 }));
 
-const FilterContainer = styled("div")(({ theme }) => ({
+const FilterContainer = styled(ScrollContainer as any)(({ theme }) => ({
   display: "flex",
   gap: 6,
-  overflowX: "hidden",
+  overflowX: "auto",
   scrollBehavior: "smooth",
   flex: 1,
+  cursor: "grab",
+  "&:active": {
+    cursor: "grabbing",
+  },
+  "&::-webkit-scrollbar": {
+    display: "none",
+  },
+  "-ms-overflow-style": "none",
+  "scrollbar-width": "none",
   [theme.breakpoints.down("sm")]: {
     gap: 8,
     width: "100px",
@@ -37,7 +47,7 @@ export default function FilterSuggestionDate({ onFilter }: IProps) {
   const t = useTranslations("common.filter");
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
-  const scrollRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<ScrollContainer>(null);
   const [active, setActive] = useState<string>("all");
   const [countScroll, setCountScroll] = useState<number>(0);
 
@@ -73,9 +83,10 @@ export default function FilterSuggestionDate({ onFilter }: IProps) {
   ];
 
   const handleScroll = (direction: "left" | "right") => {
-    if (scrollRef.current) {
-      const { clientWidth } = scrollRef.current;
-      scrollRef.current.scrollBy({
+    if (scrollRef.current && scrollRef.current.getElement) {
+      const container = scrollRef.current.getElement();
+      const { clientWidth } = container;
+      container.scrollBy({
         left: direction === "left" ? -clientWidth / 2 : clientWidth / 2,
         behavior: "smooth",
       });
@@ -84,7 +95,7 @@ export default function FilterSuggestionDate({ onFilter }: IProps) {
 
   return (
     <FilterWrapper>
-      {Boolean(countScroll) && (
+      {/* {Boolean(countScroll) && (
         <IconButton
           onClick={() => {
             handleScroll("left");
@@ -93,9 +104,9 @@ export default function FilterSuggestionDate({ onFilter }: IProps) {
         >
           <ChevronLeft />
         </IconButton>
-      )}
+      )} */}
 
-      <FilterContainer ref={scrollRef} className="filter-container">
+      <FilterContainer ref={scrollRef} className="filter-container" hideScrollbars={true}>
         {dataOptions.map((item) => (
           <Chip
             label={item.name}
@@ -112,6 +123,7 @@ export default function FilterSuggestionDate({ onFilter }: IProps) {
               fontSize: "14px",
               height: "34px",
               marginRight: "2px",
+              flexShrink: 0,
               span: {
                 padding: "1px 12px",
               },
@@ -132,7 +144,7 @@ export default function FilterSuggestionDate({ onFilter }: IProps) {
         ))}
       </FilterContainer>
 
-      {isMobile && (
+      {/* {isMobile && (
         <IconButton
           sx={{ height: "34px", width: "34px", boxShadow: "0px 0px 4px 0px rgba(224, 226, 229, 1)" }}
           onClick={() => {
@@ -148,7 +160,7 @@ export default function FilterSuggestionDate({ onFilter }: IProps) {
         >
           <ChevronRight />
         </IconButton>
-      )}
+      )} */}
     </FilterWrapper>
   );
 }
