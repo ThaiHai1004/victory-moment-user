@@ -61,6 +61,7 @@ import { BProgress } from "@bprogress/core";
 import { compressMainImage } from "@/hooks/useOptimizedUploadPage";
 import DeleteAccountIcon from "../icon/DeleteAccountIcon";
 import DeleteAccountDialog from "../common/DeleteAccountDialog";
+import Loading from "../common/Loading";
 
 interface ImageProps {
   src: string;
@@ -126,6 +127,18 @@ const ProfileAvatar = styled(Avatar)(({ theme }) => ({
   border: "3px solid white",
   margin: "0 auto",
 }));
+
+const LoadingOverlay = styled(Box)({
+  position: "fixed",
+  top: 0,
+  left: 0,
+  right: 0,
+  bottom: 0,
+  display: "flex",
+  justifyContent: "center",
+  alignItems: "center",
+  zIndex: 9999,
+});
 
 export default function PersonalSetting() {
   const tConfirmLogout = useTranslations("common.confirm_logout");
@@ -393,6 +406,11 @@ export default function PersonalSetting() {
   ];
   return (
     <Box sx={{ backgroundColor: "#fff", display: "flex", justifyContent: "center" }}>
+      {loading && (
+        <LoadingOverlay>
+          <Loading/>
+        </LoadingOverlay>
+      )}
       <PersonalSettingContainer>
         {/* Hiển thị cho màn hình desktop (md trở lên) */}
         <Box sx={{ display: { xs: "none", md: "block" }, marginTop: "2px" }}>
