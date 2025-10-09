@@ -20,7 +20,8 @@ interface VerifyAwardProps {
 }
 
 export default function VerifyAwardDialog({ open, onClose, onConfirm, profile }: VerifyAwardProps) {
-  const t = useTranslations("PersonalSetting");
+  const t = useTranslations("AwardPage.dialog_verify");
+  
   const [photos, setPhotos] = useState<File[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const theme = useTheme();
@@ -66,9 +67,8 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm, profile }:
       onClose={onClose}
       onConfirm={formik.submitForm}
       loading={formik.isSubmitting}
-      title="Verify the award"
-      confirmText="Confirm"
-      cancelText="Skip"
+      title={t("title")}
+      confirmText={t("confirm")}
       titleSx={{ fontWeight: "600", fontSize: 20, lineHeight: "28px", textAlign: "center" }}
       sx={{
         "& .MuiPaper-root": { maxWidth: "400px !important" },
@@ -100,18 +100,18 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm, profile }:
       }
     >
       <Typography variant="subtitle2" sx={{ pb: 2 }}>
-        Please enter information in the form below:
+        {t("description")}
       </Typography>
       <form onSubmit={formik.handleSubmit}>
         <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-          <NxInput formik={formik} required name="firstName" label="First name" />
-          <NxInput formik={formik} required name="lastName" label="Last name" />
-          <NxInput formik={formik} required name="phone" label="Phone number" />
+          <NxInput formik={formik} required name="firstName" label={t("first_name")} />
+          <NxInput formik={formik} required name="lastName" label={t("last_name")} />
+          <NxInput formik={formik} required name="phone" label={t("phone_number")} />
 
           {/* photos */}
           <Box>
             <Typography variant="subtitle2" fontWeight={500} gutterBottom>
-              Photos {<span className="text-danger">*</span>}
+              {t("photos")} {<span className="text-danger">*</span>}
             </Typography>
             <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
               {photos.map((photo, index) => (
@@ -166,7 +166,7 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm, profile }:
                 <input type="file" hidden multiple accept="image/*" onChange={handlePhotoUpload} />
               </Button>
               <Typography variant="subtitle2" className="text-muted" sx={{ pb: 2 }}>
-                The photo can be of the award itself, you with the award, or a screenshot of the confirmation email.
+                {t("description_photo")}
               </Typography>
             </Box>
           </Box>

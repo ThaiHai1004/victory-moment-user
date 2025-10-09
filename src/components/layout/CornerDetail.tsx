@@ -36,7 +36,7 @@ import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { use, useEffect, useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import Lightbox from "yet-another-react-lightbox";
@@ -394,14 +394,14 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
   const { uploadFiles } = useUploadMultipleFiles();
   const { catchError, getGraphQLErrorMessage } = useError();
 
-  const handleRewriteWithAI = async (prompt: string, language: string= "en") => {
+  const handleRewriteWithAI = async (prompt: string, language: string = "en") => {
     try {
       const result = await withMutation(generateAIStory)({
         variables: {
           form: {
             awardId: id as string,
             request: prompt,
-            lang: language
+            lang: language,
           },
         },
       });
@@ -414,7 +414,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
       setAiLoading(false);
     }
   };
-  const isFirstWrite = !editorContent.trim() && !hasUsedAI;
+  const isFirstWrite = !isHtmlContentValidRegex(editorContent) && !hasUsedAI;
 
   const onComplete = (result: GetAwardDetailQuery) => {
     const isVerify = result?.awards_by_pk?.receivers.some((it) => it.claimStatusId === ClaimStatus.Verified);

@@ -31,7 +31,7 @@ export function ClientProvider({ children }: AuthProviderProps) {
   };
 
   useEffect(() => {
-    if (!tokenData) {
+    if (!tokenData || !tokenData?.access_token) {
       return;
     }
     reGetMe();

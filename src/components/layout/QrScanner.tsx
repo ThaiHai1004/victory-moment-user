@@ -185,7 +185,8 @@ export default function QrScanner() {
                     // return;
                   })
                   .catch((err) => {
-                    toast.error(getGraphQLErrorMessage(err));
+                    // toast.error(getGraphQLErrorMessage(err));
+                    setIsShowNotFoundDialog(true);
                   });
               }
 

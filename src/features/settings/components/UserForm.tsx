@@ -26,6 +26,7 @@ type IUserForm = {
   setAvatarData?: (values: IAvatarData) => void;
   onFinish: (values: IUserFormSubmit) => void;
   loading: boolean;
+  onUploadAvatar?: (file: File) => Promise<void>;
 };
 
 const interestsList = [
@@ -36,7 +37,7 @@ const interestsList = [
   { icon: "🎵", name: "Music" },
 ];
 
-const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm) => {
+const UserForm = ({ defaultValues, onFinish, loading, setAvatarData, onUploadAvatar }: IUserForm) => {
   const t = useTranslations("PersonalSetting");
   const [openInterest, setOpenInterest] = useState(false);
 
@@ -50,6 +51,9 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm
   const onSubmit = (values: IUserFormSubmit) => {
     onFinish(values);
   };
+
+
+  
 
   const validation = useFormik({
     initialValues: userFormDefaultValues(defaultValues),
@@ -77,12 +81,12 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm
         return validateNotOnlySpaces(value);
       }),
       phoneNumber: Yup.string()
-        .required("Phone number is required")
+        .nullable()
         .test(
           "valid-phone",
           "Phone number must be 9 digits (not starting with 0) or 10 digits (starting with 0)",
           (value) => {
-            if (!value) return false;
+            if (!value || value.trim() === "") return true;
             return /^([1-9]\d{8}|0\d{9})$/.test(value);
           },
         ),
@@ -100,12 +104,11 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm
         onSubmit={(e) => {
           e.preventDefault();
           validation.handleSubmit();
-
           return false;
         }}
       >
         <StyledAvatarBox>
-          <UploadAvatar loading={loading} onChange={handleChangeAvatar} />
+          <UploadAvatar loading={loading} onChange={handleChangeAvatar} onUploadAvatar={onUploadAvatar} />
         </StyledAvatarBox>
         <FormItem
           label={t("label.firstName")}
@@ -207,7 +210,7 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData }: IUserForm
 
         <NxButton
           loading={loading}
-          disabled={loading || !validation.isValid || (!validation.dirty && !defaultValues)}
+          disabled={loading || !validation.isValid || !validation.dirty}
           variant="primary"
           fullWidth
           type="submit"

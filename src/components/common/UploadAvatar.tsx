@@ -9,6 +9,7 @@ type IProps = {
   onChange: (file: File, preview: string) => void;
   loading: boolean;
   onClick?: () => void;
+  onUploadAvatar?: (file: File) => Promise<void>;
 };
 
 const createImage = (url: string): Promise<HTMLImageElement> =>
@@ -52,11 +53,12 @@ async function getCroppedImg(imageSrc: string, pixelCrop: Area): Promise<Blob> {
   });
 }
 
-const UploadAvatar = ({ loading, onChange, onClick }: IProps) => {
+const UploadAvatar = ({ loading, onChange, onClick, onUploadAvatar}: IProps) => {
   const t = useTranslations("common");
   const [selectedImage, setSelectedImage] = useState<File>();
   const [previewUrl, setPreviewUrl] = useState<string>("");
   const [showCropDialog, setShowCropDialog] = useState(false);
+  const [uploading, setUploading] = useState(false);
 
   const handleImageChange = (event: ChangeEvent<HTMLInputElement>) => {
     if (!event.target.files) {
@@ -83,6 +85,9 @@ const UploadAvatar = ({ loading, onChange, onClick }: IProps) => {
       type: "image/jpeg",
       lastModified: Date.now(),
     });
+    if (onUploadAvatar) {
+      onUploadAvatar(croppedFile);
+    }
 
     onChange(croppedFile, URL.createObjectURL(croppedBlob));
     setShowCropDialog(false);
@@ -115,6 +120,7 @@ const UploadAvatar = ({ loading, onChange, onClick }: IProps) => {
         image={previewUrl}
         onClose={() => setShowCropDialog(false)}
         onConfirm={handleCropComplete}
+        loading={uploading}
       />
     </>
   );

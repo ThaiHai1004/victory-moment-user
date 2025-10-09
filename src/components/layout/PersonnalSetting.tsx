@@ -61,6 +61,7 @@ import { BProgress } from "@bprogress/core";
 import { compressMainImage } from "@/hooks/useOptimizedUploadPage";
 import DeleteAccountIcon from "../icon/DeleteAccountIcon";
 import DeleteAccountDialog from "../common/DeleteAccountDialog";
+import Loading from "../common/Loading";
 
 interface ImageProps {
   src: string;
@@ -73,7 +74,7 @@ interface DataSend {
   displayName?: string;
   wallpaperUrl?: string;
   avatarUrl?: string;
-  phoneNumber?: string;
+  phoneNumber?: string | null;
 }
 
 const PersonalSettingContainer = styled("div")(({ theme }) => ({
@@ -126,6 +127,18 @@ const ProfileAvatar = styled(Avatar)(({ theme }) => ({
   border: "3px solid white",
   margin: "0 auto",
 }));
+
+const LoadingOverlay = styled(Box)({
+  position: "fixed",
+  top: 0,
+  left: 0,
+  right: 0,
+  bottom: 0,
+  display: "flex",
+  justifyContent: "center",
+  alignItems: "center",
+  zIndex: 9999,
+});
 
 export default function PersonalSetting() {
   const tConfirmLogout = useTranslations("common.confirm_logout");
@@ -228,6 +241,43 @@ export default function PersonalSetting() {
     return urlAvatar;
   };
 
+  const handleUploadAvatar = async (file: File) => {
+    setLoading(true);
+    try {
+      const urlAvatar = await generateUrlAndUpload({ file, preview: "" });
+      
+      if (!urlAvatar) {
+        throw new Error("Failed to upload avatar");
+      }
+
+      const result = await withMutation(updateMeMutation)({
+        variables: {
+          form: {
+            avatarUrl: urlAvatar,
+          },
+        },
+      });
+
+      toast.success(result.updateMe.message);
+      
+      setAvatarData({ file: null, preview: urlAvatar });
+      await setProfileCookieOnServer({
+        ...profile,
+        avatarUrl: urlAvatar,
+      });
+      dispatch(
+        authSlice.actions.setProfile({
+          ...profile,
+          avatarUrl: urlAvatar,
+        } as AuthUser),
+      );
+    } catch (err) {
+      toast.error(getGraphQLErrorMessage(err as any));
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handleOnConfirmWallpaper = async (selectedWallpaperData: IAvatarData) => {
     setLoading(true);
     let wallpaperUrl = defaultValues?.wallpaperUrl;
@@ -272,7 +322,8 @@ export default function PersonalSetting() {
     setLoading(true);
     try {
       const dataSend: DataSend = {
-        ...omit(values, ["avatarUrl"]),
+        ...omit(values, ["avatarUrl", "wallpaperUrl"]),
+        phoneNumber: values.phoneNumber?.trim() || null,
       };
       if(dataSend.phoneNumber === defaultValues?.phoneNumber){
         delete dataSend.phoneNumber;
@@ -334,12 +385,6 @@ export default function PersonalSetting() {
   };
 
   const subItems = [
-    // {
-    //   id: "personal",
-    //   label: t("personal"),
-    //   icon: <ProfileIcon></ProfileIcon>,
-    //   link: ROUTER_SETTING_PERSONAL,
-    // },
     {
       id: "language",
       label: t("language"),
@@ -361,6 +406,11 @@ export default function PersonalSetting() {
   ];
   return (
     <Box sx={{ backgroundColor: "#fff", display: "flex", justifyContent: "center" }}>
+      {loading && (
+        <LoadingOverlay>
+          <Loading/>
+        </LoadingOverlay>
+      )}
       <PersonalSettingContainer>
         {/* Hiển thị cho màn hình desktop (md trở lên) */}
         <Box sx={{ display: { xs: "none", md: "block" }, marginTop: "2px" }}>
@@ -384,6 +434,7 @@ export default function PersonalSetting() {
               setAvatarData={setAvatarData}
               onFinish={onSubmit}
               loading={loading}
+              onUploadAvatar={handleUploadAvatar}
             />
           </UserFormContainer>
         </Box>
@@ -532,6 +583,7 @@ export default function PersonalSetting() {
                       handleCloseDialog();
                     }}
                     loading={loading}
+                    onUploadAvatar={handleUploadAvatar}
                   />
                 </Box>
               </UserFormContainer>

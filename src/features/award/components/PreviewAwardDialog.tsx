@@ -163,8 +163,6 @@ export default function PreviewAwardDialog({
           }}
         >
           <Button
-            loading={loading}
-            disabled={loading}
             variant="outlined"
             sx={{
               borderRadius: "50px",

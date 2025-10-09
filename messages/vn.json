@@ -155,7 +155,7 @@
   "AwardCongratulationsPage": {
     "share_your_feelings": "Hãy chia sẻ cảm xúc của bạn...✍️",
     "description": "Mô tả khoảnh khắc chiến thắng của bạn hoặc điều gì đã làm cho nó trở nên đặc biệt. AI của chúng tôi sẽ giúp biến nó thành một câu chuyện ý nghĩa.",
-    "placeholder_description": "Vui lòng nhập mô tả để AI hỗ trợ bạn viết nhé !",
+    "placeholder_description": "Ví dụ: “Đã giành giải nhất sau nhiều tháng làm việc chăm chỉ”",
     "AI_generation": "AI đang tạo câu chuyện của bạn",
     "button_generate": "Tạo với AI",
     "output_language": "Ngôn ngữ đầu ra"
@@ -171,6 +171,18 @@
     "process_camera": "Đang khởi tạo camera...",
     "QR_scanned": "QR Code đã quét",
     "rescan": "Quét lại"
+  },
+  "AwardPage": {
+    "dialog_verify": {
+      "title": "Xác minh giải thưởng",
+      "description": "Vui lòng nhập thông tin vào biểu mẫu bên dưới:",
+      "first_name": "Tên",
+      "last_name": "Họ",
+      "phone_number": "Số điện thoại",
+      "photos": "Ảnh",
+      "description_photo": "Ảnh có thể là giải thưởng, bạn cùng giải thưởng, hoặc ảnh chụp màn hình email xác nhận.",
+      "confirm": "Xác nhận"
+    }
   },
   "message": {
     "need_to_be_verified": "Giải thưởng của bạn cần được xác minh, hãy cung cấp minh chứng"

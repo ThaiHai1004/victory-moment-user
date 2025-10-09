@@ -122,7 +122,7 @@ const ProfileCard = ({ onEdit, defaultValues, onEditImage, src }: ProfileCardPro
         <InfoRow>
           <LocalPhoneOutlined />
           <Typography variant="body1" sx={{ opacity: 0.9 }}>
-            {defaultValues?.phoneNumber}
+            +84{defaultValues?.phoneNumber}
           </Typography>
         </InfoRow>
       </ContainerProfileCard>
