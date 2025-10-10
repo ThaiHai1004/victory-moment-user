@@ -77,30 +77,47 @@ export default function NxShare({ open, onClose, title, url, thumbnail }: ShareB
   // };
 
   const handleFacebookShare = () => {
-    // Detect thiết bị thật, không phải screen size
     const isIOSDevice = /iPhone|iPad|iPod/i.test(navigator.userAgent);
     const isAndroidDevice = /Android/i.test(navigator.userAgent);
     const isMobileDevice = isIOSDevice || isAndroidDevice;
 
-    const params = new URLSearchParams({
-      app_id: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!,
-      display: isMobileDevice ? "touch" : "popup", // touch cho mobile
-      href: url,
-      redirect_uri: window.location.href, // QUAN TRỌNG: thêm redirect_uri
-    });
-
-    const shareUrl = `https://www.facebook.com/dialog/share?${params.toString()}`;
+    // Đảm bảo URL là absolute URL
+    const absoluteUrl = url.startsWith("http") ? url : `${window.location.origin}${url}`;
 
     if (isMobileDevice) {
-      // Mobile: dùng window.location.href thay vì window.open
-      // Vì iOS Safari thường block window.open
-      window.location.href = shareUrl;
+      // Mobile: Thử mở Facebook app trước
+      const fbAppUrl = isIOSDevice
+        ? `fb://facewebmodal/f?href=${encodeURIComponent(
+            `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(absoluteUrl)}`,
+          )}`
+        : `fb://share?link=${encodeURIComponent(absoluteUrl)}`;
+
+      // Thử mở app
+      window.location.href = fbAppUrl;
+
+      // Fallback: nếu không có app, dùng web dialog
+      setTimeout(() => {
+        const params = new URLSearchParams({
+          app_id: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!,
+          display: "touch",
+          href: absoluteUrl,
+          redirect_uri: window.location.href,
+        });
+        window.location.href = `https://www.facebook.com/dialog/share?${params.toString()}`;
+      }, 500);
     } else {
-      // Desktop: dùng popup
-      window.open(shareUrl, "fbShareDialog", "width=600,height=400,scrollbars=yes,resizable=yes");
+      // Desktop
+      const params = new URLSearchParams({
+        app_id: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!,
+        display: "popup",
+        href: absoluteUrl,
+        redirect_uri: window.location.href,
+      });
+
+      const shareUrl = `https://www.facebook.com/dialog/share?${params.toString()}`;
+      window.open(shareUrl, "fbShareDialog", "width=600,height=400");
     }
   };
-
   const handleLinkedInShare = async () => {
     // window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, "_blank");
     // const res = await fetch("/api/linkedin/share", {
