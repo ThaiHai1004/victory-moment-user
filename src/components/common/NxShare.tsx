@@ -1,5 +1,5 @@
 import { capitalizeWords, textSliceLimit } from "@/utils/formatter";
-import { Box, styled, Typography, useTheme } from "@mui/material";
+import { Box, styled, Typography, useMediaQuery, useTheme } from "@mui/material";
 import { useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
@@ -61,7 +61,7 @@ export interface ShareBaseProps {
 export default function NxShare({ open, onClose, title, url, thumbnail }: ShareBaseProps) {
   const translate = useTranslations("common.share");
   const theme = useTheme();
-  // const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const { data: session } = useSession();
 
   // const handleFacebookShare = () => {
@@ -78,37 +78,29 @@ export default function NxShare({ open, onClose, title, url, thumbnail }: ShareB
 
   const handleFacebookShare = () => {
     const isIOSDevice = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-    const isAndroidDevice = /Android/i.test(navigator.userAgent);
-    const isMobileDevice = isIOSDevice || isAndroidDevice;
 
-    const absoluteUrl = url.startsWith("http") ? url : `${window.location.origin}${url}`;
+    const params = new URLSearchParams({
+      app_id: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!,
+      display: isMobile ? "touch" : "popup", // ← Đổi thành "touch" cho mobile
+      href: url,
+      redirect_uri: window.location.href, // ← THÊM dòng này
+    });
 
-    if (isMobileDevice) {
-      // QUAN TRỌNG: Mobile phải dùng display: "touch" và window.location.href
-      const params = new URLSearchParams({
-        app_id: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!,
-        display: "touch", // ← PHẢI là "touch" cho mobile
-        href: absoluteUrl,
-        redirect_uri: window.location.href, // ← BẮT BUỘC phải có
-      });
+    const shareUrl = `https://www.facebook.com/dialog/share?${params.toString()}`;
 
-      const shareUrl = `https://www.facebook.com/dialog/share?${params.toString()}`;
-
-      // Dùng window.location.href, KHÔNG dùng window.open
-      window.location.href = shareUrl;
+    if (isMobile) {
+      if (isIOSDevice) {
+        // iOS: BẮT BUỘC dùng window.location.href
+        window.location.href = shareUrl;
+      } else {
+        // Android: có thể dùng window.open
+        window.open(shareUrl, "_blank", "noopener,noreferrer");
+      }
     } else {
-      // Desktop
-      const params = new URLSearchParams({
-        app_id: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!,
-        display: "popup",
-        href: absoluteUrl,
-        redirect_uri: window.location.href,
-      });
-
-      const shareUrl = `https://www.facebook.com/dialog/share?${params.toString()}`;
       window.open(shareUrl, "fbShareDialog", "width=600,height=400,scrollbars=yes,resizable=yes");
     }
   };
+
   const handleLinkedInShare = async () => {
     // window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, "_blank");
     // const res = await fetch("/api/linkedin/share", {
