@@ -77,28 +77,26 @@ export default function NxShare({ open, onClose, title, url, thumbnail }: ShareB
   // };
 
   const handleFacebookShare = () => {
-    const appId = process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!;
-    const redirectUri = encodeURIComponent(window.location.origin);
-    const href = encodeURIComponent(url);
-
-    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-    const isAndroid = /Android/i.test(navigator.userAgent);
+    // Detect thiết bị thật, không phải screen size
+    const isIOSDevice = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const isAndroidDevice = /Android/i.test(navigator.userAgent);
+    const isMobileDevice = isIOSDevice || isAndroidDevice;
 
     const params = new URLSearchParams({
-      app_id: appId,
-      href: decodeURIComponent(href),
-      redirect_uri: decodeURIComponent(redirectUri),
-      display: isIOS ? "touch" : "popup",
+      app_id: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!,
+      display: isMobileDevice ? "touch" : "popup", // touch cho mobile
+      href: url,
+      redirect_uri: window.location.href, // QUAN TRỌNG: thêm redirect_uri
     });
 
     const shareUrl = `https://www.facebook.com/dialog/share?${params.toString()}`;
-    const shareUrliOSMobile = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
 
-    if (isIOS) {
-      window.location.href = shareUrliOSMobile;
-    } else if (isAndroid) {
+    if (isMobileDevice) {
+      // Mobile: dùng window.location.href thay vì window.open
+      // Vì iOS Safari thường block window.open
       window.location.href = shareUrl;
     } else {
+      // Desktop: dùng popup
       window.open(shareUrl, "fbShareDialog", "width=600,height=400,scrollbars=yes,resizable=yes");
     }
   };
