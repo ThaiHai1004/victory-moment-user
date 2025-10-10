@@ -1,5 +1,5 @@
 import { capitalizeWords, textSliceLimit } from "@/utils/formatter";
-import { Box, styled, Typography, useMediaQuery, useTheme } from "@mui/material";
+import { Box, styled, Typography, useTheme } from "@mui/material";
 import { useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
@@ -61,7 +61,7 @@ export interface ShareBaseProps {
 export default function NxShare({ open, onClose, title, url, thumbnail }: ShareBaseProps) {
   const translate = useTranslations("common.share");
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  // const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const { data: session } = useSession();
 
   // const handleFacebookShare = () => {
@@ -85,7 +85,7 @@ export default function NxShare({ open, onClose, title, url, thumbnail }: ShareB
 
     const shareUrl = `https://www.facebook.com/dialog/share?${params.toString()}`;
 
-    // const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
     if (isMobile) {
       // window.open(shareUrl, "_blank", "noopener,noreferrer");
