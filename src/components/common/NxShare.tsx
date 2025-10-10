@@ -88,7 +88,8 @@ export default function NxShare({ open, onClose, title, url, thumbnail }: ShareB
     // const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
     if (isMobile) {
-      window.open(shareUrl, "_blank", "noopener,noreferrer");
+      // window.open(shareUrl, "_blank", "noopener,noreferrer");
+      window.location.href = shareUrl;
     } else {
       window.open(shareUrl, "fbShareDialog", "width=600,height=400,scrollbars=yes,resizable=yes");
     }
