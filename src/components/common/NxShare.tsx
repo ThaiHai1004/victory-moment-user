@@ -83,18 +83,32 @@ export default function NxShare({ open, onClose, title, url, thumbnail }: ShareB
 
     const absoluteUrl = url.startsWith("http") ? url : `${window.location.origin}${url}`;
 
-    // Dùng sharer.php - đơn giản và hoạt động tốt trên mobile
-    const shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(absoluteUrl)}`;
-
     if (isMobileDevice) {
-      // Mobile: redirect trực tiếp
+      // QUAN TRỌNG: Mobile phải dùng display: "touch" và window.location.href
+      const params = new URLSearchParams({
+        app_id: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!,
+        display: "touch", // ← PHẢI là "touch" cho mobile
+        href: absoluteUrl,
+        redirect_uri: window.location.href, // ← BẮT BUỘC phải có
+      });
+
+      const shareUrl = `https://www.facebook.com/dialog/share?${params.toString()}`;
+
+      // Dùng window.location.href, KHÔNG dùng window.open
       window.location.href = shareUrl;
     } else {
-      // Desktop: mở popup
-      window.open(shareUrl, "fbShareDialog", "width=600,height=400");
+      // Desktop
+      const params = new URLSearchParams({
+        app_id: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!,
+        display: "popup",
+        href: absoluteUrl,
+        redirect_uri: window.location.href,
+      });
+
+      const shareUrl = `https://www.facebook.com/dialog/share?${params.toString()}`;
+      window.open(shareUrl, "fbShareDialog", "width=600,height=400,scrollbars=yes,resizable=yes");
     }
   };
-
   const handleLinkedInShare = async () => {
     // window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, "_blank");
     // const res = await fetch("/api/linkedin/share", {
