@@ -3,7 +3,7 @@
 import { Chip, IconButton, useMediaQuery } from "@mui/material";
 import { styled, useTheme } from "@mui/material/styles";
 import { ChevronLeft, ChevronRight } from "@mui/icons-material";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect, useCallback } from "react";
 import { useTranslations } from "next-intl";
 import ScrollContainer from "react-indiana-drag-scroll";
 
@@ -31,11 +31,38 @@ const FilterContainer = styled(ScrollContainer as any)(({ theme }) => ({
   "&::-webkit-scrollbar": {
     display: "none",
   },
-  "msOverflowStyle": "none",
-  "scrollbarWidth": "none",
+  msOverflowStyle: "none",
+  scrollbarWidth: "none",
   [theme.breakpoints.down("sm")]: {
     gap: 8,
     width: "100px",
+  },
+}));
+
+const IconButtonOverlay = styled(IconButton)(({ theme }) => ({
+  width: "35px",
+  height: "35px",
+  "& .MuiSvgIcon-root": {
+    width: "25px",
+    height: "25px",
+  },
+  position: "absolute",
+  top: "50%",
+  transform: "translateY(-50%)",
+  zIndex: 2,
+  background: "#fff",
+  boxShadow: "0px 0px 4px 0px rgba(224, 226, 229, 1)",
+  transition: "opacity 0.2s ease-in-out",
+  "&:hover": {
+    background: "#f5f5f5",
+  },
+  [theme.breakpoints.down("sm")]: {
+    width: "28px",
+    height: "28px",
+    "& .MuiSvgIcon-root": {
+      width: "20px",
+      height: "20px",
+    },
   },
 }));
 
@@ -49,7 +76,8 @@ export default function FilterSuggestionDate({ onFilter }: IProps) {
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const scrollRef = useRef<ScrollContainer>(null);
   const [active, setActive] = useState<string>("all");
-  const [countScroll, setCountScroll] = useState<number>(0);
+  const [isStart, setIsStart] = useState(true);
+  const [isEnd, setIsEnd] = useState(false);
 
   const dataOptions = [
     {
@@ -72,17 +100,22 @@ export default function FilterSuggestionDate({ onFilter }: IProps) {
       id: "last_week",
       name: t("last_week"),
     },
-    // {
-    //   id: "this_month",
-    //   name: t("this_month"),
-    // },
-    // {
-    //   id: "last_month",
-    //   name: t("last_month"),
-    // },
   ];
 
-  const handleScroll = (direction: "left" | "right") => {
+  const checkScrollPosition = useCallback(() => {
+    if (scrollRef.current && scrollRef.current.getElement) {
+      const container = scrollRef.current.getElement();
+      const { scrollLeft, scrollWidth, clientWidth } = container;
+
+      const atStart = scrollLeft <= 1;
+      const atEnd = Math.ceil(scrollLeft + clientWidth) >= scrollWidth - 1;
+
+      if (atStart !== isStart) setIsStart(atStart);
+      if (atEnd !== isEnd) setIsEnd(atEnd);
+    }
+  }, [isStart, isEnd]);
+
+  const handleScroll = useCallback((direction: "left" | "right") => {
     if (scrollRef.current && scrollRef.current.getElement) {
       const container = scrollRef.current.getElement();
       const { clientWidth } = container;
@@ -91,22 +124,35 @@ export default function FilterSuggestionDate({ onFilter }: IProps) {
         behavior: "smooth",
       });
     }
-  };
+  }, []);
+
+
+  useEffect(() => {
+    checkScrollPosition();
+    const handleResize = () => {
+      checkScrollPosition();
+    };
+    window.addEventListener("resize", handleResize);
+    const timer = setTimeout(checkScrollPosition, 100);
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      clearTimeout(timer);
+    };
+  }, [checkScrollPosition]);
 
   return (
     <FilterWrapper>
-      {/* {Boolean(countScroll) && (
-        <IconButton
-          onClick={() => {
-            handleScroll("left");
-            setCountScroll((prev) => prev - 1);
-          }}
-        >
+      {!isStart && (
+        <IconButtonOverlay sx={{ left: 0 }} onClick={() => handleScroll("left")}>
           <ChevronLeft />
-        </IconButton>
-      )} */}
-
-      <FilterContainer ref={scrollRef} className="filter-container" hideScrollbars={true}>
+        </IconButtonOverlay>
+      )}
+      <FilterContainer
+        ref={scrollRef}
+        className="filter-container"
+        hideScrollbars={true}
+        onScroll={checkScrollPosition}
+      >
         {dataOptions.map((item) => (
           <Chip
             label={item.name}
@@ -143,24 +189,11 @@ export default function FilterSuggestionDate({ onFilter }: IProps) {
           />
         ))}
       </FilterContainer>
-
-      {/* {isMobile && (
-        <IconButton
-          sx={{ height: "34px", width: "34px", boxShadow: "0px 0px 4px 0px rgba(224, 226, 229, 1)" }}
-          onClick={() => {
-            handleScroll("right");
-            if (countScroll <= 1 && !isMobile) {
-              setCountScroll((prev) => prev + 1);
-
-              return;
-            }
-
-            setCountScroll((prev) => prev + 1);
-          }}
-        >
+      {!isEnd && (
+        <IconButtonOverlay sx={{ right: 0 }} onClick={() => handleScroll("right")}>
           <ChevronRight />
-        </IconButton>
-      )} */}
+        </IconButtonOverlay>
+      )}
     </FilterWrapper>
   );
 }
