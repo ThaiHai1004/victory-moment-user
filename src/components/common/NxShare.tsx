@@ -92,9 +92,10 @@ export default function NxShare({ open, onClose, title, url, thumbnail }: ShareB
     });
 
     const shareUrl = `https://www.facebook.com/dialog/share?${params.toString()}`;
+    const shareUrliOSMobile = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
 
     if (isIOS) {
-      window.open(shareUrl, "_blank");
+      window.location.href = shareUrliOSMobile;
     } else if (isAndroid) {
       window.location.href = shareUrl;
     } else {
