@@ -77,18 +77,25 @@ export default function NxShare({ open, onClose, title, url, thumbnail }: ShareB
   // };
 
   const handleFacebookShare = () => {
+    const appId = process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!;
+    const redirectUri = encodeURIComponent(window.location.origin);
+    const href = encodeURIComponent(url);
+
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const isAndroid = /Android/i.test(navigator.userAgent);
+
     const params = new URLSearchParams({
-      app_id: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!,
-      display: "popup",
-      href: url,
+      app_id: appId,
+      href: decodeURIComponent(href),
+      redirect_uri: decodeURIComponent(redirectUri),
+      display: isIOS ? "touch" : "popup",
     });
 
     const shareUrl = `https://www.facebook.com/dialog/share?${params.toString()}`;
 
-    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-    if (isMobile) {
-      // window.open(shareUrl, "_blank", "noopener,noreferrer");
+    if (isIOS) {
+      window.open(shareUrl, "_blank");
+    } else if (isAndroid) {
       window.location.href = shareUrl;
     } else {
       window.open(shareUrl, "fbShareDialog", "width=600,height=400,scrollbars=yes,resizable=yes");
