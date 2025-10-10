@@ -81,43 +81,20 @@ export default function NxShare({ open, onClose, title, url, thumbnail }: ShareB
     const isAndroidDevice = /Android/i.test(navigator.userAgent);
     const isMobileDevice = isIOSDevice || isAndroidDevice;
 
-    // Đảm bảo URL là absolute URL
     const absoluteUrl = url.startsWith("http") ? url : `${window.location.origin}${url}`;
 
+    // Dùng sharer.php - đơn giản và hoạt động tốt trên mobile
+    const shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(absoluteUrl)}`;
+
     if (isMobileDevice) {
-      // Mobile: Thử mở Facebook app trước
-      const fbAppUrl = isIOSDevice
-        ? `fb://facewebmodal/f?href=${encodeURIComponent(
-            `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(absoluteUrl)}`,
-          )}`
-        : `fb://share?link=${encodeURIComponent(absoluteUrl)}`;
-
-      // Thử mở app
-      window.location.href = fbAppUrl;
-
-      // Fallback: nếu không có app, dùng web dialog
-      setTimeout(() => {
-        const params = new URLSearchParams({
-          app_id: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!,
-          display: "touch",
-          href: absoluteUrl,
-          redirect_uri: window.location.href,
-        });
-        window.location.href = `https://www.facebook.com/dialog/share?${params.toString()}`;
-      }, 500);
+      // Mobile: redirect trực tiếp
+      window.location.href = shareUrl;
     } else {
-      // Desktop
-      const params = new URLSearchParams({
-        app_id: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!,
-        display: "popup",
-        href: absoluteUrl,
-        redirect_uri: window.location.href,
-      });
-
-      const shareUrl = `https://www.facebook.com/dialog/share?${params.toString()}`;
+      // Desktop: mở popup
       window.open(shareUrl, "fbShareDialog", "width=600,height=400");
     }
   };
+
   const handleLinkedInShare = async () => {
     // window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, "_blank");
     // const res = await fetch("/api/linkedin/share", {
