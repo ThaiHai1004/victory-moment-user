@@ -77,25 +77,18 @@ export default function NxShare({ open, onClose, title, url, thumbnail }: ShareB
   // };
 
   const handleFacebookShare = () => {
-    const isIOSDevice = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-
     const params = new URLSearchParams({
       app_id: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!,
-      display: isMobile ? "touch" : "popup", // ← Đổi thành "touch" cho mobile
+      display: "popup",
       href: url,
-      redirect_uri: window.location.href, // ← THÊM dòng này
     });
 
     const shareUrl = `https://www.facebook.com/dialog/share?${params.toString()}`;
 
+    // const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
     if (isMobile) {
-      if (isIOSDevice) {
-        // iOS: BẮT BUỘC dùng window.location.href
-        window.location.href = shareUrl;
-      } else {
-        // Android: có thể dùng window.open
-        window.open(shareUrl, "_blank", "noopener,noreferrer");
-      }
+      window.open(shareUrl, "_blank", "noopener,noreferrer");
     } else {
       window.open(shareUrl, "fbShareDialog", "width=600,height=400,scrollbars=yes,resizable=yes");
     }
