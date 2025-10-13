@@ -77,23 +77,45 @@ export default function NxShare({ open, onClose, title, url, thumbnail }: ShareB
   // };
 
   const handleFacebookShare = () => {
+    const debugInfo = {
+      isMobile,
+      url,
+      appId: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID,
+      userAgent: navigator.userAgent,
+      origin: window.location.origin,
+    };
+
+    // Hiển thị debug info bằng alert
+    alert(JSON.stringify(debugInfo, null, 2));
+
     if (isMobile) {
-      // Universal Link - Facebook tự động detect và mở app nếu có
-      const encodedUrl = encodeURIComponent(url);
-      const appId = process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!;
+      const params = new URLSearchParams({
+        app_id: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!,
+        display: "touch",
+        href: url,
+        redirect_uri: window.location.origin,
+      });
 
-      // This URL works on both iOS and Android
-      const universalLink = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}&app_id=${appId}`;
+      const shareUrl = `https://www.facebook.com/dialog/share?${params.toString()}`;
 
-      window.location.href = universalLink;
+      // Show share URL
+      alert("Share URL: " + shareUrl);
+
+      try {
+        const popup = window.open(shareUrl, "_blank");
+
+        setTimeout(() => {
+          alert("Popup result: " + (popup ? "opened" : "blocked"));
+        }, 100);
+      } catch (error) {
+        alert("Error: " + (error as Error).message);
+      }
     } else {
-      // Desktop popup
       const params = new URLSearchParams({
         app_id: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!,
         display: "popup",
         href: url,
       });
-
       const shareUrl = `https://www.facebook.com/dialog/share?${params.toString()}`;
       window.open(shareUrl, "fbShareDialog", "width=600,height=400,scrollbars=yes,resizable=yes");
     }
