@@ -1,5 +1,5 @@
 import { capitalizeWords, textSliceLimit } from "@/utils/formatter";
-import { Box, styled, Typography, useTheme } from "@mui/material";
+import { Box, styled, Typography, useMediaQuery, useTheme } from "@mui/material";
 import { useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
@@ -61,7 +61,7 @@ export interface ShareBaseProps {
 export default function NxShare({ open, onClose, title, url, thumbnail }: ShareBaseProps) {
   const translate = useTranslations("common.share");
   const theme = useTheme();
-  // const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const { data: session } = useSession();
 
   // const handleFacebookShare = () => {
@@ -77,28 +77,46 @@ export default function NxShare({ open, onClose, title, url, thumbnail }: ShareB
   // };
 
   const handleFacebookShare = () => {
-    const appId = process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!;
-    const redirectUri = encodeURIComponent(window.location.origin);
-    const href = encodeURIComponent(url);
+    const debugInfo = {
+      isMobile,
+      url,
+      appId: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID,
+      userAgent: navigator.userAgent,
+      origin: window.location.origin,
+    };
 
-    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-    const isAndroid = /Android/i.test(navigator.userAgent);
+    // Hiển thị debug info bằng alert
+    alert(JSON.stringify(debugInfo, null, 2));
 
-    const params = new URLSearchParams({
-      app_id: appId,
-      href: decodeURIComponent(href),
-      redirect_uri: decodeURIComponent(redirectUri),
-      display: isIOS ? "touch" : "popup",
-    });
+    if (isMobile) {
+      const params = new URLSearchParams({
+        app_id: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!,
+        display: "touch",
+        href: url,
+        redirect_uri: window.location.origin,
+      });
 
-    const shareUrl = `https://www.facebook.com/dialog/share?${params.toString()}`;
-    const shareUrliOSMobile = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+      const shareUrl = `https://www.facebook.com/dialog/share?${params.toString()}`;
 
-    if (isIOS) {
-      window.location.href = shareUrliOSMobile;
-    } else if (isAndroid) {
-      window.location.href = shareUrl;
+      // Show share URL
+      alert("Share URL: " + shareUrl);
+
+      try {
+        const popup = window.open(shareUrl, "_blank");
+
+        setTimeout(() => {
+          alert("Popup result: " + (popup ? "opened" : "blocked"));
+        }, 100);
+      } catch (error) {
+        alert("Error: " + (error as Error).message);
+      }
     } else {
+      const params = new URLSearchParams({
+        app_id: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!,
+        display: "popup",
+        href: url,
+      });
+      const shareUrl = `https://www.facebook.com/dialog/share?${params.toString()}`;
       window.open(shareUrl, "fbShareDialog", "width=600,height=400,scrollbars=yes,resizable=yes");
     }
   };
