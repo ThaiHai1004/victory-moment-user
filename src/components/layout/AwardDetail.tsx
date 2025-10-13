@@ -854,6 +854,9 @@ export default function AwardDetail({
               height: 2560,
             },
           ]}
+          styles={{
+            container: { background: "#E0E2E5" }, 
+          }}
         />
         <VerifyAwardDialog
           profile={profile}
