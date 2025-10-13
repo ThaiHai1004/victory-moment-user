@@ -1,14 +1,17 @@
-import React from 'react';
-import { SvgIcon, SvgIconProps } from '@mui/material';
+import React from "react";
+import { SvgIcon, SvgIconProps } from "@mui/material";
 
 const SearchEditIcon = (props: SvgIconProps) => {
-    return (
-        <SvgIcon {...props} viewBox="0 0 32 32">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M21 21L16.65 16.65M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z" stroke="#141718" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-        </SvgIcon>
-    );
+  return (
+    <SvgIcon {...props} viewBox="0 0 32 32">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M11.2002 4C15.1766 4.00011 18.4004 7.22381 18.4004 11.2002C18.4003 12.9001 17.8105 14.4626 16.8252 15.6943L19.7656 18.6348C20.0778 18.9472 20.078 19.4533 19.7656 19.7656C19.4533 20.078 18.9472 20.0778 18.6348 19.7656L15.6943 16.8252C14.4626 17.8105 12.9001 18.4003 11.2002 18.4004C7.22381 18.4004 4.00011 15.1766 4 11.2002C4 7.22375 7.22375 4 11.2002 4ZM11.2002 5.59961C8.1074 5.59961 5.59961 8.1074 5.59961 11.2002C5.59971 14.2929 8.10747 16.7998 11.2002 16.7998C14.2928 16.7997 16.7997 14.2928 16.7998 11.2002C16.7998 8.10747 14.2929 5.59971 11.2002 5.59961Z"
+          fill="#777E90"
+        />
+      </svg>
+    </SvgIcon>
+  );
 };
 
 export default SearchEditIcon;

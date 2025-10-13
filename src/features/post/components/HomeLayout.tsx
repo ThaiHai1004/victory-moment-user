@@ -23,7 +23,6 @@ const HomeContainer = styled("div")(({ theme }) => ({
   marginLeft: "auto",
   marginRight: "auto",
   padding: "14px 0px",
-  backgroundColor: "#fff",
   [theme.breakpoints.down("sm")]: {
     width: "-webkit-fill-available",
     padding: "0px 24px",
