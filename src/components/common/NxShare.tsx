@@ -77,44 +77,20 @@ export default function NxShare({ open, onClose, title, url, thumbnail }: ShareB
   // };
 
   const handleFacebookShare = () => {
-    const url = window.location.href; // hoặc URL bạn muốn share
+    const params = new URLSearchParams({
+      app_id: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!,
+      display: "popup",
+      href: url,
+    });
 
-    // Kiểm tra mobile
-    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const shareUrl = `https://www.facebook.com/dialog/share?${params.toString()}`;
+
+    // const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
     if (isMobile) {
-      // Trên mobile: sử dụng fb:// protocol hoặc fallback về web
-      const fbAppUrl = `fb://faceweb/f?href=${encodeURIComponent(url)}`;
-      const webUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
-
-      // Thử mở app Facebook trước
-      window.location.href = fbAppUrl;
-
-      // Fallback về web sau 500ms nếu app không mở được
-      setTimeout(() => {
-        window.open(webUrl, "_blank", "noopener,noreferrer");
-      }, 500);
+      window.open(shareUrl, "_blank", "noopener,noreferrer");
     } else {
-      // Trên desktop: sử dụng dialog với app_id
-      const params = new URLSearchParams({
-        app_id: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID || "",
-        display: "popup",
-        href: url,
-      });
-
-      const shareUrl = `https://www.facebook.com/dialog/share?${params.toString()}`;
-
-      // Mở popup window
-      const width = 600;
-      const height = 400;
-      const left = (window.innerWidth - width) / 2;
-      const top = (window.innerHeight - height) / 2;
-
-      window.open(
-        shareUrl,
-        "fbShareDialog",
-        `width=${width},height=${height},left=${left},top=${top},scrollbars=yes,resizable=yes`,
-      );
+      window.open(shareUrl, "fbShareDialog", "width=600,height=400,scrollbars=yes,resizable=yes");
     }
   };
 
