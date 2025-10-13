@@ -26,6 +26,7 @@ import * as React from "react";
 import { useEffect, useState } from "react";
 import SearchEditIcon from "../icon/SearchEditIcon";
 import { BProgress } from "@bprogress/core";
+import { removeVietnameseDiacritics } from "@/utils/formatter";
 
 const SEARCH_WIDTH = "496px";
 const LOCAL_STORAGE_KEY = "searchHistory";
@@ -172,7 +173,8 @@ export default function SearchAppBar({
     }
 
     timeoutRef.current = setTimeout(() => {
-      setDebouncedSearchQuery(searchQuery);
+      const normalizedQuery = removeVietnameseDiacritics(searchQuery);
+      setDebouncedSearchQuery(normalizedQuery);
     }, 300);
 
     return () => {
