@@ -5,17 +5,19 @@ import { Awards } from "@/data-access/generated/controller-types";
 import { useGetInfoUserByPkQuery } from "@/features/auth/hooks/model";
 import useError from "@/hooks/useError";
 import { RootState } from "@/store/store";
-import { Box, Typography, useMediaQuery } from "@mui/material";
+import { Box, IconButton, Typography, useMediaQuery } from "@mui/material";
 import { styled, useTheme } from "@mui/material/styles";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useMemo } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import CupImage from "../../../../public/images/cup.png";
 import { useGetPersonalAwardQuery } from "../hooks/model";
 import CornerGrid from "./CornerGrid";
+import { BProgress } from "@bprogress/core";
+import ArrowBackIcon from "@/components/icon/ArrowBackIcon";
 
 const CornerContainer = styled("div")(({ theme }) => ({
   width: "55%",
@@ -47,6 +49,7 @@ export default function Corner() {
   const { getGraphQLErrorMessage } = useError();
   const profile = useSelector((state: RootState) => state.authUser.current);
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const router = useRouter();
 
   const idForCorner = useMemo<string>(() => (id ? (id as string) : profile?.id || ""), [id, profile]);
 
@@ -83,6 +86,11 @@ export default function Corner() {
     return isVi ? `${t("title_other")} ${name}` : `${name}${t("title_other")}`;
   };
 
+  const handleBack = () => {
+    BProgress.start();
+    router.back();
+  };
+
   if (error) {
     toast.error(getGraphQLErrorMessage(error));
   }
@@ -108,6 +116,11 @@ export default function Corner() {
               backgroundColor: "#fff",
             }}
           >
+            <Box sx={{ display: { xs: "block", sm: "none" }, mr: 1 }}>
+              <IconButton onClick={handleBack} sx={{ color: "#141718" }}>
+                <ArrowBackIcon sx={{ color: "#141718" }} width={24} height={24} />
+              </IconButton>
+            </Box>
             <Typography
               variant="h4"
               sx={{
@@ -122,7 +135,7 @@ export default function Corner() {
                   fontSize: "24px",
                   lineHeight: "44px",
                 },
-                mr: 3,
+                // mr: 3,
                 wordBreak: "break-word",
               }}
             >

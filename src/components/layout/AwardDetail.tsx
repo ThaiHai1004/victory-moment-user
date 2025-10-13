@@ -595,7 +595,8 @@ export default function AwardDetail({
 
   const handleClose = () => {
     BProgress.start();
-    router.push(ROUTER_HOME);
+    // router.push(ROUTER_HOME);
+    router.back();
   };
 
   const handleOpenImage = () => {

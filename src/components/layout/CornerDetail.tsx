@@ -757,12 +757,13 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
         onClick={() => {
           if (!profile) {
             BProgress.start();
-            router.push(ROUTER_HOME);
+            // router.push(ROUTER_HOME);
+            router.back();
           } else {
             BProgress.start();
             if (userId) {
-              router.push(ROUTER_HOME);
-
+              // router.push(ROUTER_HOME);
+              router.back();
               return;
             }
             router.push(ROUTER_MY_CORNER);
