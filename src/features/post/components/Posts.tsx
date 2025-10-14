@@ -9,6 +9,7 @@ import { useSelector } from "react-redux";
 import { RootState } from "@/store/store";
 import { useRouter } from "next/navigation";
 import { BProgress } from "@bprogress/core";
+import { ROUTER_MY_CORNER } from "@/types/models/path";
 
 type IProps = {
   data: INewFeed[];
@@ -21,7 +22,7 @@ export default function Posts({ data }: IProps) {
   const handleNavigateToAward = (awardId: string) => {
     if (awardId) {
       BProgress.start();
-      router.push(`/award/${awardId}`);
+      router.push(`${ROUTER_MY_CORNER}/${awardId}`);
     }
   };
 
