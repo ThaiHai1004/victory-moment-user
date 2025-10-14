@@ -1,6 +1,6 @@
 import { setCookieTokenOnServer, setProfileCookieOnServer } from "@/app/actions";
 import { END_POINT_LOGIN_FACEBOOK, END_POINT_LOGIN_GOOGLE, END_POINT_LOGIN_LINKEDIN } from "@/types/auth/api";
-import { fetchMe } from "@/utils/authApi";
+import { fetchMe, updateMe } from "@/utils/authApi";
 import NextAuth, { NextAuthOptions } from "next-auth";
 import FacebookProvider from "next-auth/providers/facebook";
 import GoogleProvider from "next-auth/providers/google";
@@ -48,7 +48,13 @@ const handleSocialLogin = async (provider: "linkedin" | "facebook" | "google", a
     if (typeof profile !== "number" && profile?.user_profile) {
       const userProfile = { ...profile.user_profile[0], settings: { ...profile.user_profile[0].settings, language: localeCookie || "en" } };
       await setProfileCookieOnServer(userProfile);
+      const result = await updateMe(data.accessToken, {
+        settings: { ...profile.user_profile[0].settings, language: localeCookie || "en" },
+      });
+      console.log("update me =====>", result);
+  
     }
+    
 
     await setCookieTokenOnServer(data);
 
