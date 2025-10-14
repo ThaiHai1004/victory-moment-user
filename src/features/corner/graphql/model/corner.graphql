@@ -43,3 +43,9 @@ query GetPersonalAward(
     }
   }
 }
+
+mutation RemoveAwardFromCorner($form: RemoveAwardFromCornerInput!) {
+  removeAwardFromCorner(form: $form) {
+    message
+  }
+}
