@@ -19,10 +19,15 @@ export default function Posts({ data }: IProps) {
   const profile = useSelector((state: RootState) => state.authUser.current);
   const router = useRouter();
 
-  const handleNavigateToAward = (awardId: string) => {
+  const handleNavigateToAward = (awardId: string, userId: string) => {
     if (awardId) {
-      BProgress.start();
-      router.push(`${ROUTER_MY_CORNER}/${awardId}`);
+      if (userId === profile?.id) {
+        BProgress.start();
+        router.push(`${ROUTER_MY_CORNER}/${awardId}`);
+      } else {
+        BProgress.start();
+        router.push(`/corner/${awardId}/${userId}`);
+      }
     }
   };
 
@@ -52,7 +57,7 @@ export default function Posts({ data }: IProps) {
             imgAward={post?.award.imageUrl || ""}
             awardName={post?.award?.name || ""}
             awardId={post?.award.id || ""}
-            onNavigate={() => handleNavigateToAward(post?.award.id || "")}
+            onNavigate={() => handleNavigateToAward(post?.award.id || "", post?.userId || "")}
           />
           <PostItem data={post} isHtml isRedirect idAuth={profile?.id || ""} />
         </Box>

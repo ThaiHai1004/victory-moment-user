@@ -189,10 +189,10 @@
     "title": "My Corner",
     "title_other": "'s Conner",
     "empty_text": "Let’s unlock your first achievement!",
-    "title_delete": "Delete corner",
-    "no_submit_verify": "Are you sure you want to delete this corner? Please submit verify to verify this is your corner",
-    "not_verify": "Are you sure you want to delete this corner? Your corner is in the process of being verified",
-    "verified": "Are you sure you want to delete this corner? Your corner has been confirmed. You will need to re-provide verify to verify this corner if you delete"
+    "title_delete": "Delete award",
+    "no_submit_verify": "Are you sure you want to delete this award? Please submit verify to verify this is your award",
+    "not_verify": "Are you sure you want to delete this award? Your award is in the process of being verified",
+    "verified": "Are you sure you want to delete this award? Your award has been confirmed. You will need to re-provide verify to verify this award if you delete"
   },
   "AwardCongratulationsPage": {
     "share_your_feelings": "Share your feelings...✍️",
