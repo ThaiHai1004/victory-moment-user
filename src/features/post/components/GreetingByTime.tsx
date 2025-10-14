@@ -38,20 +38,5 @@ export default function GreetingByTime() {
     />
   );
 
-  return (
-    <GreetingText
-      icon={
-        <img
-          src={iconSrc}
-          style={{
-            height: "36px",
-            width: "36px",
-            marginBottom: "5px",
-          }}
-        ></img>
-      }
-    >
-      {greeting}
-    </GreetingText>
-  );
+  return <GreetingText icon={icon}>{greeting}</GreetingText>;
 }
