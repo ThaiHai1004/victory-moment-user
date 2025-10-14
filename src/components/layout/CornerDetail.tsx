@@ -1045,7 +1045,9 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
               height: 2560,
             },
           ]}
-          styles={{ root: { backgroundColor: "transparent" } }}
+          styles={{
+            container: { background: "#E0E2E5" }, 
+          }}
         />
 
         <AwardPendingDialog
