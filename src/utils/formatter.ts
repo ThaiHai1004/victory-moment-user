@@ -6,10 +6,8 @@ export function textSliceLimit(item: string, limit: number, isNotDot?: boolean) 
     if (isNotDot) {
       return item.slice(0, limit);
     }
-
     return item.slice(0, limit) + "...";
   }
-
   return item;
 }
 
@@ -128,3 +126,18 @@ export const removeVietnameseDiacritics = (str: string) => {
     .replace(/đ/g, "d")
     .replace(/Đ/g, "D");
 };
+
+export function getGreetingByTime(displayName?: string): string {
+    const t = useTranslations("HomePage");
+  const now = new Date();
+  const hourVN = (now.getUTCHours() + 7) % 24;
+  let greeting = t("greeting_morning");
+
+  if (hourVN >= 12 && hourVN < 18) {
+    greeting = t("greeting_afternoon");
+  } else if (hourVN >= 18 || hourVN < 5) {
+    greeting = t("greeting_evening");
+  }
+
+  return displayName ? `${greeting}, ${displayName}` : greeting;
+}

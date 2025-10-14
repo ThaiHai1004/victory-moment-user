@@ -69,6 +69,7 @@ export type CreateOrderInput = {
   code: Scalars['String']['input'];
   customerName: Scalars['String']['input'];
   deliveryDate: Scalars['date']['input'];
+  designCode: Scalars['String']['input'];
   phoneNumber: Scalars['String']['input'];
   price: Scalars['Float']['input'];
   purchaserName: Scalars['String']['input'];
@@ -208,6 +209,10 @@ export type ReferenceFile = {
   url?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type RemoveAwardFromCornerInput = {
+  awardId: Scalars['uuid']['input'];
+};
+
 export type RequestClaimAwardInput = {
   awardId: Scalars['String']['input'];
   firstName: Scalars['String']['input'];
@@ -295,6 +300,7 @@ export type UpdateOrderInput = {
   brandName?: InputMaybe<Scalars['String']['input']>;
   customerName?: InputMaybe<Scalars['String']['input']>;
   deliveryDate?: InputMaybe<Scalars['date']['input']>;
+  designCode?: InputMaybe<Scalars['String']['input']>;
   id: Scalars['uuid']['input'];
   phoneNumber?: InputMaybe<Scalars['String']['input']>;
   price?: InputMaybe<Scalars['Float']['input']>;
@@ -2474,6 +2480,7 @@ export type Mutation_Root = {
   /** insert a single row into the table: "users" */
   insert_users_one?: Maybe<Users>;
   modifyPostRequest: MessageResponse;
+  removeAwardFromCorner: MessageResponse;
   requestClaimAward: MessageResponse;
   requestEmailNewPassword: MessageResponse;
   updateAward: MessageResponse;
@@ -3245,6 +3252,12 @@ export type Mutation_RootInsert_Users_OneArgs = {
 /** mutation root */
 export type Mutation_RootModifyPostRequestArgs = {
   form: ModifyPostRequestInput;
+};
+
+
+/** mutation root */
+export type Mutation_RootRemoveAwardFromCornerArgs = {
+  form: RemoveAwardFromCornerInput;
 };
 
 
@@ -4578,6 +4591,7 @@ export type Orders = {
   createdUser?: Maybe<System_Users>;
   customerName: Scalars['String']['output'];
   deliveryDate?: Maybe<Scalars['date']['output']>;
+  designCode?: Maybe<Scalars['String']['output']>;
   id: Scalars['uuid']['output'];
   keywords?: Maybe<Scalars['String']['output']>;
   phoneNumber?: Maybe<Scalars['String']['output']>;
@@ -4665,6 +4679,7 @@ export type Orders_Bool_Exp = {
   createdUser?: InputMaybe<System_Users_Bool_Exp>;
   customerName?: InputMaybe<String_Comparison_Exp>;
   deliveryDate?: InputMaybe<Date_Comparison_Exp>;
+  designCode?: InputMaybe<String_Comparison_Exp>;
   id?: InputMaybe<Uuid_Comparison_Exp>;
   keywords?: InputMaybe<String_Comparison_Exp>;
   phoneNumber?: InputMaybe<String_Comparison_Exp>;
@@ -4701,6 +4716,7 @@ export type Orders_Insert_Input = {
   createdUser?: InputMaybe<System_Users_Obj_Rel_Insert_Input>;
   customerName?: InputMaybe<Scalars['String']['input']>;
   deliveryDate?: InputMaybe<Scalars['date']['input']>;
+  designCode?: InputMaybe<Scalars['String']['input']>;
   id?: InputMaybe<Scalars['uuid']['input']>;
   keywords?: InputMaybe<Scalars['String']['input']>;
   phoneNumber?: InputMaybe<Scalars['String']['input']>;
@@ -4725,6 +4741,7 @@ export type Orders_Max_Fields = {
   createdBy?: Maybe<Scalars['uuid']['output']>;
   customerName?: Maybe<Scalars['String']['output']>;
   deliveryDate?: Maybe<Scalars['date']['output']>;
+  designCode?: Maybe<Scalars['String']['output']>;
   id?: Maybe<Scalars['uuid']['output']>;
   keywords?: Maybe<Scalars['String']['output']>;
   phoneNumber?: Maybe<Scalars['String']['output']>;
@@ -4748,6 +4765,7 @@ export type Orders_Min_Fields = {
   createdBy?: Maybe<Scalars['uuid']['output']>;
   customerName?: Maybe<Scalars['String']['output']>;
   deliveryDate?: Maybe<Scalars['date']['output']>;
+  designCode?: Maybe<Scalars['String']['output']>;
   id?: Maybe<Scalars['uuid']['output']>;
   keywords?: Maybe<Scalars['String']['output']>;
   phoneNumber?: Maybe<Scalars['String']['output']>;
@@ -4796,6 +4814,7 @@ export type Orders_Order_By = {
   createdUser?: InputMaybe<System_Users_Order_By>;
   customerName?: InputMaybe<Order_By>;
   deliveryDate?: InputMaybe<Order_By>;
+  designCode?: InputMaybe<Order_By>;
   id?: InputMaybe<Order_By>;
   keywords?: InputMaybe<Order_By>;
   phoneNumber?: InputMaybe<Order_By>;
@@ -4834,6 +4853,8 @@ export type Orders_Select_Column =
   /** column name */
   | 'deliveryDate'
   /** column name */
+  | 'designCode'
+  /** column name */
   | 'id'
   /** column name */
   | 'keywords'
@@ -4866,6 +4887,7 @@ export type Orders_Set_Input = {
   createdBy?: InputMaybe<Scalars['uuid']['input']>;
   customerName?: InputMaybe<Scalars['String']['input']>;
   deliveryDate?: InputMaybe<Scalars['date']['input']>;
+  designCode?: InputMaybe<Scalars['String']['input']>;
   id?: InputMaybe<Scalars['uuid']['input']>;
   keywords?: InputMaybe<Scalars['String']['input']>;
   phoneNumber?: InputMaybe<Scalars['String']['input']>;
@@ -4915,6 +4937,7 @@ export type Orders_Stream_Cursor_Value_Input = {
   createdBy?: InputMaybe<Scalars['uuid']['input']>;
   customerName?: InputMaybe<Scalars['String']['input']>;
   deliveryDate?: InputMaybe<Scalars['date']['input']>;
+  designCode?: InputMaybe<Scalars['String']['input']>;
   id?: InputMaybe<Scalars['uuid']['input']>;
   keywords?: InputMaybe<Scalars['String']['input']>;
   phoneNumber?: InputMaybe<Scalars['String']['input']>;
@@ -4952,6 +4975,8 @@ export type Orders_Update_Column =
   | 'customerName'
   /** column name */
   | 'deliveryDate'
+  /** column name */
+  | 'designCode'
   /** column name */
   | 'id'
   /** column name */
@@ -9510,8 +9535,6 @@ export type Users_Bool_Exp = {
 
 /** unique or primary key constraints on table "users" */
 export type Users_Constraint =
-  /** unique or primary key constraint on columns "phoneNumber" */
-  | 'users_phoneNumber_key'
   /** unique or primary key constraint on columns "id" */
   | 'users_pkey';
 
@@ -10181,6 +10204,19 @@ export type GetPersonalAwardQuery = (
     & { __typename?: 'awards' }
   )> }
   & { __typename?: 'query_root' }
+);
+
+export type RemoveAwardFromCornerMutationVariables = Exact<{
+  form: RemoveAwardFromCornerInput;
+}>;
+
+
+export type RemoveAwardFromCornerMutation = (
+  { removeAwardFromCorner: (
+    { message: string }
+    & { __typename?: 'MessageResponse' }
+  ) }
+  & { __typename?: 'mutation_root' }
 );
 
 export type GetNotificationUserPaginationQueryVariables = Exact<{

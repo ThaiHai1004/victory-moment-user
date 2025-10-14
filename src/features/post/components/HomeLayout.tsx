@@ -4,7 +4,7 @@ import { DurationFilter, InputMaybe } from "@/data-access/generated/controller-t
 import useError from "@/hooks/useError";
 import { RootState } from "@/store/store";
 import { INewFeed } from "@/types/models/post";
-import { textSliceLimit } from "@/utils/formatter";
+import { getGreetingByTime, textSliceLimit } from "@/utils/formatter";
 import { Box, Skeleton, Typography, useMediaQuery } from "@mui/material";
 import { styled, useTheme } from "@mui/material/styles";
 import { motion } from "framer-motion";
@@ -16,6 +16,8 @@ import { toast } from "react-toastify";
 import { useGetNewsFeedQuery } from "../hooks/model";
 import FilterSuggestionDate from "./FilterSuggestionDate";
 import Posts from "./Posts";
+import GreetingText from "./GreetingText";
+import GreetingByTime from "./GreetingByTime";
 
 const HomeContainer = styled("div")(({ theme }) => ({
   width: "40%",
@@ -33,6 +35,8 @@ const HomeContainer = styled("div")(({ theme }) => ({
 const WelcomeText = styled(Typography)(({ theme }) => ({
   fontWeight: 700,
   fontSize: "40px",
+  lineHeight: "44px",
+  letterSpacing: "0%",
   // wordBreak: "break-word",
   whiteSpace: "nowrap",
   marginRight: "16px",
@@ -79,7 +83,9 @@ export default function HomeLayout() {
         <Box
           sx={{
             display: "flex",
-            alignItems: "center",
+            alignItems: "flex-start",
+            flexDirection: "column",
+
             mb: 4,
             mt: {
               sm: 2,
@@ -87,30 +93,11 @@ export default function HomeLayout() {
             },
           }}
         >
+          <GreetingByTime />
           <WelcomeText variant="h4">
-            {textSliceLimit(
-              `${t("welcome")}${Boolean(profile?.displayName) ? `, ${profile?.displayName}` : ""}`,
-              isMobile ? 17 : 30,
-              false,
-            )}
+            {textSliceLimit(profile?.displayName || "", isMobile ? 20 : 30, false)}
           </WelcomeText>
-          <motion.img
-            src="/icons/hand_welcome.jpg"
-            alt="hand"
-            style={{
-              height: "36px",
-              width: "36px",
-              marginBottom: "5px",
-            }}
-            animate={{
-              rotate: [0, 25, -15, 25, -10, 15, 0],
-            }}
-            transition={{
-              duration: 1,
-              repeat: Infinity,
-              repeatDelay: 0.5,
-            }}
-          />
+
         </Box>
         <FilterSuggestionDate onFilter={handleFilter} />
         <Box
