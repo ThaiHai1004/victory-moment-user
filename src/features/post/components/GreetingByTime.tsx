@@ -15,7 +15,7 @@ export default function GreetingByTime() {
     iconSrc = "/icons/afternoonIcon.png";
   } else if (hourVN >= 18 || hourVN < 5) {
     greeting = t("greeting_evening");
-    iconSrc = "/icons/eveningIcon.png";
+    iconSrc = "/icons/hand_welcome.jpg";
   }
 
   const icon = (
