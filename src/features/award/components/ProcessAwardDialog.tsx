@@ -68,7 +68,7 @@ export default function ProcessAwardDialog({ open, loading, onLater, onConfirm, 
               py: 2,
               color: COLOR_BLACK,
               "@media (max-width:390px)": {
-                px: 8,
+                // px: 8,
               },
               "@media (max-width:600px)": {
                 // px: 8.7,
@@ -100,7 +100,7 @@ export default function ProcessAwardDialog({ open, loading, onLater, onConfirm, 
               borderRadius: "99px",
 
               "@media (max-width:390px)": {
-                padding: "10px 0px",
+                padding: "10px 12px",
               },
               "&:hover": {
                 filter: "brightness(0.95)",
@@ -131,7 +131,14 @@ export default function ProcessAwardDialog({ open, loading, onLater, onConfirm, 
         </Typography>
         <Typography
           variant="subtitle2"
-          sx={{ textAlign: "center", color: COLOR_BLACK, lineHeight: "16px", fontSize: "13px", mt: 0.5, fontStyle: "italic" }}
+          sx={{
+            textAlign: "center",
+            color: COLOR_BLACK,
+            lineHeight: "16px",
+            fontSize: "13px",
+            mt: 0.5,
+            fontStyle: "italic",
+          }}
         >
           {t("progress_verify_description")}
         </Typography>
