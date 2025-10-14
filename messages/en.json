@@ -158,7 +158,9 @@
     "placeholder_description": "Example: “Won first place after months of hard work”",
     "AI_generation": "AI is generating your story",
     "button_generate": "Generate with AI",
-    "output_language": "Output language"
+    "output_language": "Output language",
+    "title": "Congratulations",
+    "desc_congratulation": "Let’s share this amazing moment!"
   },
   "ScanPage": {
     "title": "Scan QR",
@@ -183,7 +185,7 @@
       "description_photo": "The photo can be of the award itself, you with the award, or a screenshot of the confirmation email.",
       "confirm": "Confirm"
     }
-  },  
+  },
   "message": {
     "need_to_be_verified": "Your prize needs to be verified, please provide proof"
   }
