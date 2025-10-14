@@ -90,6 +90,37 @@
     "confirm_delete_account": "Are you sure you want to delete your account?",
     "delete": "Delete"
   },
+  "LoginPage": {
+    "title_above": "Welcome to",
+    "title_below": "Victory Moments",
+    "skip": "Skip",
+    "term_conditions": "Term & Conditions",
+    "privacy_policy": "Privacy Policy",
+    "signup_note": "If you sign up, {term} and {privacy} apply."
+  },
+  "CreateNewUserPage": {
+    "title": "Create your account",
+    "label": {
+      "first_name": "First name",
+      "last_name": "Last name",
+      "email": "Email",
+      "phone_number": "Phone number"
+    },
+    "placeholder": {
+      "first_name": "Enter first name",
+      "last_name": "Enter last name",
+      "email": "Enter email",
+      "phone_number": "Enter phone number"
+    },
+    "button": "Create account",
+    "popup_close": {
+      "title": "Cancel Account Creation?",
+      "description": "You’re just a step away from sharing your victory moments. Are you sure you want to stop now?",
+      "close": "Close",
+      "confirm": "Confirm"
+    },
+    "skip": "Skip"
+  },
   "HomePage": {
     "title": "Home",
     "about": "Go to the about page",
@@ -183,7 +214,7 @@
       "description_photo": "The photo can be of the award itself, you with the award, or a screenshot of the confirmation email.",
       "confirm": "Confirm"
     }
-  },  
+  },
   "message": {
     "need_to_be_verified": "Your prize needs to be verified, please provide proof"
   }
