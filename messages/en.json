@@ -50,10 +50,12 @@
     "close": "Close",
     "verify_now": "Verify now",
     "later": "Later",
-    "progress_verify_label": "Your award has been successfully claimed. To ensure your benefits and activate this award, please complete the verification process.",
-    "ready_verify_label": "This award is waiting for you! Please verify your details to make it officially yours",
+    "progress_verify_label": "Your award has been successfully claimed. Now, you’re ready to start your journey of sharing victories with everyone.",
+    "progress_verify_description": "Just a quick heads-up: To ensure this award is exclusively yours and your benefits, remember to complete the verification process.",
+    "ready_verify_label": "If you're certain this is your prize, we're here to help. Just send us your proof of claim and we'll look into it.",
     "success": "Success",
-    "ready_to_claim": "Ready to Claim?",
+    "awesome": "Awesome!",
+    "ready_to_claim": "Looks like someone else got here first!",
     "unclaimed": "Unclaimed",
     "claimed_by": "Claimed by",
     "claim_reward": "Claim reward",
@@ -94,6 +96,7 @@
   "LoginPage": {
     "title_above": "Welcome to",
     "title_below": "Victory Moments",
+    "subTitle": "Preserve glory and share achievements",
     "skip": "Skip",
     "term_conditions": "Term & Conditions",
     "privacy_policy": "Privacy Policy",
@@ -116,7 +119,7 @@
     "button": "Create account",
     "popup_close": {
       "title": "Cancel Account Creation?",
-      "description": "You’re just a step away from sharing your victory moments. Are you sure you want to stop now?",
+      "description": "You're just a step closer to claim and sharing your achievements. Are you sure you want to cancel?",
       "close": "Close",
       "confirm": "Confirm"
     },
@@ -125,7 +128,10 @@
   "HomePage": {
     "title": "Home",
     "about": "Go to the about page",
-    "welcome": "Hello"
+    "welcome": "Hello",
+    "greeting_morning": "Good morning",
+    "greeting_afternoon": "Good afternoon",
+    "greeting_evening": "Good evening"
   },
   "AboutPage": {
     "title": "About Page!",
