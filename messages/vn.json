@@ -118,8 +118,8 @@
     },
     "button": "Tạo tài khoản",
     "popup_close": {
-      "title": "Bạn có chắc chắn muốn đóng không?",
-      "description": "Mọi thông tin bạn đã nhập sẽ bị mất.",
+      "title": "Hủy tạo tài khoản?",
+      "description": "Bạn chỉ còn một bước nữa để nhận và chia sẻ thành tích của mình. Bạn có chắc muốn hủy không?",
       "close": "Đóng",
       "confirm": "Xác nhận"
     },
