@@ -68,7 +68,7 @@ const validationSchema = Yup.object({
       "valid-phone",
       "Phone number must be 9 digits (not starting with 0) or 10 digits (starting with 0)",
       (value) => {
-        if (!value || value.trim() === "") return true; 
+        if (!value || value.trim() === "") return true;
         return /^([1-9]\d{8}|0\d{9})$/.test(value);
       },
     ),
@@ -90,9 +90,14 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
   const { getGraphQLErrorMessage } = useError();
   const [isCancelDialogOpen, setCancelDialogOpen] = useState(false);
   const profile = useSelector((state: RootState) => state.authUser.current);
-  const language = localStorage.getItem(LANGUAGE) || "en";
-  const messages = language === "vi" ? messagesVi : messagesEn;
+  const [language, setLanguage] = useState("en");
 
+  useEffect(() => {
+    const lang = localStorage.getItem(LANGUAGE) || "en";
+    setLanguage(lang);
+  }, []);
+  
+  const messages = language === "vi" ? messagesVi : messagesEn;
 
   const getCookieOnServer = async () => {
     const cookie = await getTokenCookieOnServer();
@@ -299,7 +304,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
                 variant="primary"
                 fullWidth
                 size="large"
-                disabled={!(formik.isValid)}
+                disabled={!formik.isValid}
                 nxColor="white"
                 nxBackgroundColor="#BB2649"
                 sx={{ padding: "12px 24px", lineHeight: "24px", fontSize: "16px", fontWeight: 600 }}
