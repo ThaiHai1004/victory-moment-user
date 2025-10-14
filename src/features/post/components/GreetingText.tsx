@@ -23,6 +23,7 @@ interface GreetingTextProps {
 }
 
 export default function GreetingText({ children, icon }: GreetingTextProps) {
+  console.log("icon", icon);
   return (
     <StyledGreeting variant="h4">
       {children}

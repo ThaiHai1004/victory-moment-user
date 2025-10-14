@@ -1,5 +1,5 @@
-import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import GreetingText from "./GreetingText";
 
 export default function GreetingByTime() {
@@ -38,5 +38,20 @@ export default function GreetingByTime() {
     />
   );
 
-  return <GreetingText icon={icon}>{greeting}</GreetingText>;
+  return (
+    <GreetingText
+      icon={
+        <img
+          src={iconSrc}
+          style={{
+            height: "36px",
+            width: "36px",
+            marginBottom: "5px",
+          }}
+        ></img>
+      }
+    >
+      {greeting}
+    </GreetingText>
+  );
 }
