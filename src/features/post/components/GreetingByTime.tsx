@@ -20,7 +20,7 @@ export default function GreetingByTime() {
 
   const icon = (
     <motion.img
-      src={iconSrc}
+      src={"/icons/afternoonIcon.png"}
       alt="greeting-icon"
       style={{
         height: "36px",
