@@ -447,11 +447,21 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
   }, [claimAwardData?.awards_by_pk]);
 
   const iseVerifyAward = useMemo(() => {
+    if (!userId) {
+      return (
+        (claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatusId === ClaimStatus.Unverified &&
+          claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim &&
+          !claimAwardData?.awards_by_pk?.receivers?.[0]?.requestStatusId) ||
+        claimAwardData?.awards_by_pk?.receivers?.[0]?.requestReup
+      );
+    }
+
     return (
-      (claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatusId === ClaimStatus.Unverified &&
+      ((claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatusId === ClaimStatus.Unverified &&
         claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim &&
         !claimAwardData?.awards_by_pk?.receivers?.[0]?.requestStatusId) ||
-      claimAwardData?.awards_by_pk?.receivers?.[0]?.requestReup
+        claimAwardData?.awards_by_pk?.receivers?.[0]?.requestReup) &&
+      userId === profile?.id
     );
   }, [claimAwardData?.awards_by_pk]);
 

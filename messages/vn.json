@@ -158,7 +158,9 @@
     "placeholder_description": "Ví dụ: “Đã giành giải nhất sau nhiều tháng làm việc chăm chỉ”",
     "AI_generation": "AI đang tạo câu chuyện của bạn",
     "button_generate": "Tạo với AI",
-    "output_language": "Ngôn ngữ đầu ra"
+    "output_language": "Ngôn ngữ đầu ra",
+    "title": "Chúc mừng",
+    "desc_congratulation": "Hãy chia sẻ khoảng khắc tuyệt vời này nhé."
   },
   "ScanPage": {
     "title": "Quét mã QR",
