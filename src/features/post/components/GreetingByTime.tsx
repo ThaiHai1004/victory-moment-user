@@ -15,12 +15,12 @@ export default function GreetingByTime() {
     iconSrc = "/icons/afternoonIcon.png";
   } else if (hourVN >= 18 || hourVN < 5) {
     greeting = t("greeting_evening");
-    iconSrc = "/icons/hand_welcome.jpg";
+    iconSrc = "/icons/EveningIcon.png";
   }
 
   const icon = (
     <motion.img
-      src={"/icons/afternoonIcon.png"}
+      src={iconSrc}
       alt="greeting-icon"
       style={{
         height: "36px",
