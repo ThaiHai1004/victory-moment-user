@@ -123,7 +123,7 @@ export default function ProcessAwardDialog({ open, loading, onLater, onConfirm, 
             variant="h5"
             sx={{ mt: 1, fontWeight: 600, fontSize: "20px", lineHeight: "28px", color: COLOR_BLACK }}
           >
-            {t("awesome")}!
+            {t("awesome")}
           </Typography>
         </Box>
         <Typography variant="subtitle2" sx={{ textAlign: "center", color: COLOR_BLACK, lineHeight: "24px" }}>
