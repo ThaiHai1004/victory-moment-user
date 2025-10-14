@@ -57,7 +57,6 @@ export default function DeleteCornerDialog({ open, loading, onCancel, onConfirm,
       childrenAction={
         <DialogActions sx={{ justifyContent: "center", gap: 2, pt: 2 }}>
           <Button
-            loading={loading}
             variant="outlined"
             sx={{
               height: 48,
@@ -68,12 +67,8 @@ export default function DeleteCornerDialog({ open, loading, onCancel, onConfirm,
               py: 2,
               color: COLOR_BLACK,
               "@media (max-width:390px)": {
-                px: 8,
+                px: 1.2,
               },
-              "@media (max-width:600px)": {
-                // px: 8.7,
-              },
-              // px: 10.5,
               width: "100%",
               fontWeight: 600,
               borderColor: COLOR_BORDER,
@@ -92,15 +87,15 @@ export default function DeleteCornerDialog({ open, loading, onCancel, onConfirm,
             sx={{
               height: 48,
               width: "100%",
+              marginLeft: "0px !important",
               // background: "linear-gradient(135deg, #dc004e 0%, #b8003d 100%)",
               background: "#BB2649",
               color: "white",
               fontWeight: "bold",
               textTransform: "none",
               borderRadius: "99px",
-
               "@media (max-width:390px)": {
-                padding: "10px 0px",
+                padding: "14px 0px !important",
               },
               "&:hover": {
                 filter: "brightness(0.95)",
