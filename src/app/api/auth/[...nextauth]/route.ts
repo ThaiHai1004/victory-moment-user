@@ -48,11 +48,9 @@ const handleSocialLogin = async (provider: "linkedin" | "facebook" | "google", a
     if (typeof profile !== "number" && profile?.user_profile) {
       const userProfile = { ...profile.user_profile[0], settings: { ...profile.user_profile[0].settings, language: localeCookie || "en" } };
       await setProfileCookieOnServer(userProfile);
-      const result = await updateMe(data.accessToken, {
+      await updateMe(data.accessToken, {
         settings: { ...profile.user_profile[0].settings, language: localeCookie || "en" },
       });
-      console.log("update me =====>", result);
-  
     }
     
 
