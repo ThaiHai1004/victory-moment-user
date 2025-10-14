@@ -741,7 +741,7 @@ export default function AwardDetail({
         }}
         onClick={handleClose}
       >
-        {isMobile ? <CloseIcon onClick={handleClose} /> : t("close")}
+        {isMobile ? <CloseIcon/> : t("close")}
       </NxButton>
       <StyledContainer>
         {loadingAward ? (

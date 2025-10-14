@@ -18,6 +18,7 @@ import { useGetPersonalAwardQuery } from "../hooks/model";
 import CornerGrid from "./CornerGrid";
 import { BProgress } from "@bprogress/core";
 import ArrowBackIcon from "@/components/icon/ArrowBackIcon";
+import { HOME_PATH } from "@/utils/constant";
 
 const CornerContainer = styled("div")(({ theme }) => ({
   width: "55%",
@@ -88,7 +89,7 @@ export default function Corner() {
 
   const handleBack = () => {
     BProgress.start();
-    router.back();
+    router.push(HOME_PATH)
   };
 
   if (error) {
