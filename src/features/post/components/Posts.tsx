@@ -7,6 +7,9 @@ import Banner from "./Banner";
 import { INewFeed } from "@/types/models/post";
 import { useSelector } from "react-redux";
 import { RootState } from "@/store/store";
+import { useRouter } from "next/navigation";
+import { BProgress } from "@bprogress/core";
+import { ROUTER_MY_CORNER } from "@/types/models/path";
 
 type IProps = {
   data: INewFeed[];
@@ -14,6 +17,14 @@ type IProps = {
 
 export default function Posts({ data }: IProps) {
   const profile = useSelector((state: RootState) => state.authUser.current);
+  const router = useRouter();
+
+  const handleNavigateToAward = (awardId: string) => {
+    if (awardId) {
+      BProgress.start();
+      router.push(`${ROUTER_MY_CORNER}/${awardId}`);
+    }
+  };
 
   const dataPost = useMemo<IDataPost[]>(() => {
     return (data || []).map((it) => ({
@@ -37,7 +48,12 @@ export default function Posts({ data }: IProps) {
     <Box>
       {dataPost.map((post) => (
         <Box key={post.id}>
-          <Banner imgAward={post?.award.imageUrl || ""} awardName={post?.award?.name || ""} />
+          <Banner
+            imgAward={post?.award.imageUrl || ""}
+            awardName={post?.award?.name || ""}
+            awardId={post?.award.id || ""}
+            onNavigate={() => handleNavigateToAward(post?.award.id || "")}
+          />
           <PostItem data={post} isHtml isRedirect idAuth={profile?.id || ""} />
         </Box>
       ))}

@@ -447,11 +447,21 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
   }, [claimAwardData?.awards_by_pk]);
 
   const iseVerifyAward = useMemo(() => {
+    if (!userId) {
+      return (
+        (claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatusId === ClaimStatus.Unverified &&
+          claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim &&
+          !claimAwardData?.awards_by_pk?.receivers?.[0]?.requestStatusId) ||
+        claimAwardData?.awards_by_pk?.receivers?.[0]?.requestReup
+      );
+    }
+
     return (
-      (claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatusId === ClaimStatus.Unverified &&
+      ((claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatusId === ClaimStatus.Unverified &&
         claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim &&
         !claimAwardData?.awards_by_pk?.receivers?.[0]?.requestStatusId) ||
-      claimAwardData?.awards_by_pk?.receivers?.[0]?.requestReup
+        claimAwardData?.awards_by_pk?.receivers?.[0]?.requestReup) &&
+      userId === profile?.id
     );
   }, [claimAwardData?.awards_by_pk]);
 
@@ -757,12 +767,13 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
         onClick={() => {
           if (!profile) {
             BProgress.start();
-            router.push(ROUTER_HOME);
+            // router.push(ROUTER_HOME);
+            router.back();
           } else {
             BProgress.start();
             if (userId) {
-              router.push(ROUTER_HOME);
-
+              // router.push(ROUTER_HOME);
+              router.back();
               return;
             }
             router.push(ROUTER_MY_CORNER);
@@ -1045,7 +1056,9 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
               height: 2560,
             },
           ]}
-          styles={{ root: { backgroundColor: "transparent" } }}
+          styles={{
+            container: { background: "#E0E2E5" }, 
+          }}
         />
 
         <AwardPendingDialog

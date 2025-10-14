@@ -13,7 +13,7 @@ import useError from "@/hooks/useError";
 import { RootState } from "@/store/store";
 import { AuthUser } from "@/store/types";
 import { updateMe } from "@/utils/authApi";
-import { DATA_TOKEN, HOME_PATH, LOGIN_PATH } from "@/utils/constant";
+import { DATA_TOKEN, HOME_PATH, LANGUAGE, LOGIN_PATH } from "@/utils/constant";
 import { BProgress } from "@bprogress/core";
 import { Box, Stack, styled, Typography } from "@mui/material";
 import { useFormik } from "formik";
@@ -29,6 +29,8 @@ import NxInput from "../common/NxInput";
 import WarningIcon from "../icon/WarningIcon";
 import { userFormDefaultValues } from "@/features/settings/utils";
 import { IUserFormSubmit } from "@/types/models/user";
+import messagesEn from "../../../messages/en.json";
+import messagesVi from "../../../messages/vn.json";
 
 const RightPanel = styled("div")(({ theme }) => ({
   display: "flex",
@@ -88,6 +90,9 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
   const { getGraphQLErrorMessage } = useError();
   const [isCancelDialogOpen, setCancelDialogOpen] = useState(false);
   const profile = useSelector((state: RootState) => state.authUser.current);
+  const language = localStorage.getItem(LANGUAGE) || "en";
+  const messages = language === "vi" ? messagesVi : messagesEn;
+
 
   const getCookieOnServer = async () => {
     const cookie = await getTokenCookieOnServer();
@@ -172,6 +177,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
           }
 
           localStorage.removeItem(DATA_TOKEN);
+          localStorage.removeItem(LANGUAGE);
 
           setTimeout(() => {
             BProgress.start();
@@ -241,20 +247,20 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
           }}
           onClick={() => setCancelDialogOpen(true)}
         >
-          Close
+          {messages.CreateNewUserPage.skip}
         </NxButton>
         <Box sx={{ py: 4 }}>
           <Box sx={{ display: "flex", justifyContent: "center" }}>
             <Image src="/images/create-your-account.svg" alt="Logo" width={250} height={250} />
           </Box>
-          <StyledCreateAccountTitle>Create your account</StyledCreateAccountTitle>
+          <StyledCreateAccountTitle>{messages.CreateNewUserPage.title}</StyledCreateAccountTitle>
           <form onSubmit={formik.handleSubmit}>
             <Stack spacing={3}>
               <NxInput
                 formik={formik}
                 name="firstName"
-                label="First name"
-                placeholder="Enter first name"
+                label={messages.CreateNewUserPage.label.first_name}
+                placeholder={messages.CreateNewUserPage.placeholder.first_name}
                 labelColor="#777E90"
                 bold
                 required
@@ -262,8 +268,8 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
               <NxInput
                 formik={formik}
                 name="lastName"
-                label="Last name"
-                placeholder="Enter last name"
+                label={messages.CreateNewUserPage.label.last_name}
+                placeholder={messages.CreateNewUserPage.placeholder.last_name}
                 labelColor="#777E90"
                 bold
                 required
@@ -271,8 +277,8 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
               <NxInput
                 formik={formik}
                 name="email"
-                label="Email"
-                placeholder="Enter email"
+                label={messages.CreateNewUserPage.label.email}
+                placeholder={messages.CreateNewUserPage.placeholder.email}
                 labelColor="#777E90"
                 bold
                 required
@@ -280,9 +286,9 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
               <NxInput
                 formik={formik}
                 name="phoneNumber"
-                label="Phone number"
+                label={messages.CreateNewUserPage.label.phone_number}
                 prefix="+84"
-                placeholder="Enter phone number"
+                placeholder={messages.CreateNewUserPage.placeholder.phone_number}
                 disabled={profile?.phoneNumber ? true : false}
                 labelColor="#777E90"
                 bold
@@ -298,7 +304,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
                 nxBackgroundColor="#BB2649"
                 sx={{ padding: "12px 24px", lineHeight: "24px", fontSize: "16px", fontWeight: 600 }}
               >
-                Create account
+                {messages.CreateNewUserPage.button}
               </NxButton>
             </Stack>
           </form>
@@ -309,12 +315,12 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
         onClose={() => setCancelDialogOpen(false)}
         onConfirm={handleConfirmCancel}
         icon={<WarningIcon active={false} width={52} height={52} />}
-        title="Cancel Account Creation?"
-        confirmText="Confirm"
-        closeText="Close"
+        title={messages.CreateNewUserPage.popup_close.title}
+        confirmText={messages.CreateNewUserPage.popup_close.close}
+        closeText={messages.CreateNewUserPage.popup_close.confirm}
       >
         <Typography sx={{ color: "#141718", fontSize: "14px", fontWeight: 400, lineHeight: "24px" }}>
-          You're just a step away from sharing your victory moments. Are you sure you want to stop now?
+          {messages.CreateNewUserPage.popup_close.description}
         </Typography>
       </NxDialog>
     </RightPanel>

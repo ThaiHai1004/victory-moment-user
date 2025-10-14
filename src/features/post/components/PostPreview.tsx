@@ -105,7 +105,7 @@ export default function PostPreview({
           </>
         )}
         {/* <Divider sx={{ mt: 1, mb: 1 }} /> */}
-        <Banner imgAward={imgAward} awardName={awardName} isPreview={isPreview} />
+        <Banner imgAward={imgAward} awardName={awardName} isPreview={isPreview} onNavigate={() => {}} awardId={""} />
         <PostItem
           isHtml
           isPreview={isPreview}

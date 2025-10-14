@@ -254,6 +254,7 @@ const CongratulationOverlay = styled(Box)({
 
 export default function AwardCongratulation() {
   const t = useTranslations("common");
+  const tAward = useTranslations("AwardCongratulationsPage");
   const { id } = useParams();
   const editorRef = useRef<any>(null);
   const [content, setContent] = useState("");
@@ -396,7 +397,7 @@ export default function AwardCongratulation() {
         setLoading(false);
       });
   };
-  const handleRewriteWithAI = async (prompt: string,  language: string= "en") => {
+  const handleRewriteWithAI = async (prompt: string, language: string = "en") => {
     try {
       const result = await withMutation(generateAIStory)({
         variables: {
@@ -641,13 +642,13 @@ export default function AwardCongratulation() {
               sx={{ fontSize: "32px", fontWeight: "600", lineHeight: "40px", marginBottom: "4px" }}
               gutterBottom
             >
-              Congratulations
+              {tAward("title")}
             </Typography>
             <Typography
               sx={{ fontSize: "14px", fontWeight: "400", lineHeight: "24px", color: COLOR_BLACK }}
               gutterBottom
             >
-              Let’s share this amazing moment!
+              {tAward("desc_congratulation")}
             </Typography>
 
             {isFirstClaim && (

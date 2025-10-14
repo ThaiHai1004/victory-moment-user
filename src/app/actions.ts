@@ -137,3 +137,21 @@ export async function refreshAccessToken(refreshToken: string) {
 
   return res;
 }
+
+
+export async function setLocaleCookieOnServer(locale: string) {
+  try {
+    const cookie = await cookies();
+    cookie.set({
+      name: "locale",
+      value: locale,
+      httpOnly: true,
+      secure: true,
+      expires: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
+    });
+    return { success: true };
+  } catch (err) {
+    console.log("err setLocaleCookieOnServer ========>", err);
+    return { success: false, error: err };
+  }
+}
