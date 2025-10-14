@@ -4,7 +4,7 @@ import { DurationFilter, InputMaybe } from "@/data-access/generated/controller-t
 import useError from "@/hooks/useError";
 import { RootState } from "@/store/store";
 import { INewFeed } from "@/types/models/post";
-import { textSliceLimit } from "@/utils/formatter";
+import { getGreetingByTime, textSliceLimit } from "@/utils/formatter";
 import { Box, Skeleton, Typography, useMediaQuery } from "@mui/material";
 import { styled, useTheme } from "@mui/material/styles";
 import { motion } from "framer-motion";
@@ -88,11 +88,7 @@ export default function HomeLayout() {
           }}
         >
           <WelcomeText variant="h4">
-            {textSliceLimit(
-              `${t("welcome")}${Boolean(profile?.displayName) ? `, ${profile?.displayName}` : ""}`,
-              isMobile ? 17 : 30,
-              false,
-            )}
+            {textSliceLimit(getGreetingByTime(profile?.displayName || ""), isMobile ? 17 : 20, false)}
           </WelcomeText>
           <motion.img
             src="/icons/hand_welcome.jpg"

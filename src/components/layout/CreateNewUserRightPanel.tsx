@@ -316,8 +316,8 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
         onConfirm={handleConfirmCancel}
         icon={<WarningIcon active={false} width={52} height={52} />}
         title={messages.CreateNewUserPage.popup_close.title}
-        confirmText={messages.CreateNewUserPage.popup_close.close}
-        closeText={messages.CreateNewUserPage.popup_close.confirm}
+        confirmText={messages.CreateNewUserPage.popup_close.confirm}
+        closeText={messages.CreateNewUserPage.popup_close.close}
       >
         <Typography sx={{ color: "#141718", fontSize: "14px", fontWeight: 400, lineHeight: "24px" }}>
           {messages.CreateNewUserPage.popup_close.description}
