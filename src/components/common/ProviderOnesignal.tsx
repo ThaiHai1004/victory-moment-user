@@ -195,7 +195,6 @@ const NotificationManager: React.FC = () => {
     }
 
     const handleNotificationClickEvent = (event: any) => {
-      console.log("OneSignal notification clicked:", event);
       const url = getNotificationUrl(event.notification || event.result);
       if (url) {
         window.open(url, "_blank");
