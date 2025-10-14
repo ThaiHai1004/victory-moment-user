@@ -4,10 +4,9 @@ import { DurationFilter, InputMaybe } from "@/data-access/generated/controller-t
 import useError from "@/hooks/useError";
 import { RootState } from "@/store/store";
 import { INewFeed } from "@/types/models/post";
-import { getGreetingByTime, textSliceLimit } from "@/utils/formatter";
+import { textSliceLimit } from "@/utils/formatter";
 import { Box, Skeleton, Typography, useMediaQuery } from "@mui/material";
 import { styled, useTheme } from "@mui/material/styles";
-import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useEffect } from "react";
@@ -15,9 +14,8 @@ import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import { useGetNewsFeedQuery } from "../hooks/model";
 import FilterSuggestionDate from "./FilterSuggestionDate";
-import Posts from "./Posts";
-import GreetingText from "./GreetingText";
 import GreetingByTime from "./GreetingByTime";
+import Posts from "./Posts";
 
 const HomeContainer = styled("div")(({ theme }) => ({
   width: "40%",
@@ -97,7 +95,6 @@ export default function HomeLayout() {
           <WelcomeText variant="h4">
             {textSliceLimit(profile?.displayName || "", isMobile ? 20 : 30, false)}
           </WelcomeText>
-
         </Box>
         <FilterSuggestionDate onFilter={handleFilter} />
         <Box

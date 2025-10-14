@@ -1,5 +1,5 @@
-import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import GreetingText from "./GreetingText";
 
 export default function GreetingByTime() {
@@ -15,7 +15,7 @@ export default function GreetingByTime() {
     iconSrc = "/icons/afternoonIcon.png";
   } else if (hourVN >= 18 || hourVN < 5) {
     greeting = t("greeting_evening");
-    iconSrc = "/icons/eveningIcon.png";
+    iconSrc = "/icons/EveningIcon.png";
   }
 
   const icon = (
