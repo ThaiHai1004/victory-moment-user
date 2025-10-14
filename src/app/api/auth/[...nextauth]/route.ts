@@ -5,6 +5,7 @@ import NextAuth, { NextAuthOptions } from "next-auth";
 import FacebookProvider from "next-auth/providers/facebook";
 import GoogleProvider from "next-auth/providers/google";
 import LinkedInProvider from "next-auth/providers/linkedin";
+import { cookies } from "next/headers";
 
 console.log("Check NextAuth Environment Status:", {
   NEXTAUTH_URL: process.env.NEXTAUTH_URL || "Not set",
@@ -40,8 +41,13 @@ const handleSocialLogin = async (provider: "linkedin" | "facebook" | "google", a
 
     const profile = await fetchMe(data.accessToken);
 
+    const cookieStore = cookies();
+    const localeCookie = (await cookieStore).get("locale")?.value;
+    
+
     if (typeof profile !== "number" && profile?.user_profile) {
-      await setProfileCookieOnServer(profile.user_profile[0]);
+      const userProfile = { ...profile.user_profile[0], settings: { ...profile.user_profile[0].settings, language: localeCookie || "en" } };
+      await setProfileCookieOnServer(userProfile);
     }
 
     await setCookieTokenOnServer(data);

@@ -1,7 +1,7 @@
 "use client";
 
 import AuthRightPanel from "@/features/auth/components/AuthRightPanel";
-import { styled } from "@mui/material";
+import { Box, styled } from "@mui/material";
 
 import { setCookieTokenOnServer, setProfileCookieOnServer } from "@/app/actions";
 import { useAuthenticate } from "@/features/auth/hooks/useAuthentication";
@@ -16,10 +16,17 @@ import { useState } from "react";
 import { toast } from "react-toastify";
 import AuthLeftPanel from "../../features/auth/components/AuthLeftPanel";
 import { BProgress } from "@bprogress/core";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { AuthUser } from "@/store/types";
 import authSlice from "@/features/auth/authSlice";
 import NxButton from "../common/NxButton";
+import messagesEn from "../../../messages/en.json";
+import messagesVi from "../../../messages/vn.json";
+import LanguageSwitcher from "../common/LanguageSwitcher";
+import { RootState } from "@/store/store";
+import { useUpdateMeMutation } from "@/features/settings/hooks/model";
+import useError from "@/hooks/useError";
+import { LANGUAGE } from "@/utils/constant";
 
 const WrapperLogin = styled("div")(({ theme }) => {
   return {
@@ -34,12 +41,16 @@ const WrapperLogin = styled("div")(({ theme }) => {
 
 export default function Login() {
   const router = useRouter();
-  const locale = useLocale();
+  // const locale = useLocale();
   const { authenticate } = useAuthenticate();
   const dispatch = useDispatch();
   const [isOtp, setIsOtp] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [phone, setPhone] = useState<string>("");
+  const [locale, setLocale] = useState("en");
+  const [language, setLanguage] = useState(locale === "vi");
+  const [langLoading, setLangLoading] = useState(false);
+
 
   const handleSetOtp = () => {
     setIsOtp((prev) => !prev);
@@ -128,9 +139,13 @@ export default function Login() {
         localStorage.setItem("dataToken", JSON.stringify(data));
         setLoading(false);
         setTimeout(() => {
-          // router.push(`/`);
           BProgress.start();
-          data.isNewUser ? router.push(`/create-new-user`) : router.push(`/`);
+          if(data.isNewUser) {
+            router.push(`/create-new-user`);
+          }else{
+            localStorage.removeItem("language");
+            router.push(`/`);
+          }
         }, 300);
 
         return;
@@ -144,9 +159,24 @@ export default function Login() {
     }
   };
 
+
+  const messages = locale === "vi" ? messagesVi : messagesEn;
+
+  const handleLanguageChange = (value: boolean) => {
+    setLanguage(value);
+    setLangLoading(true);
+    const newLocale = value ? "vi" : "en";
+    localStorage.setItem(LANGUAGE, newLocale);
+    setLocale(newLocale); 
+    setLangLoading(false);
+  };
+
   return (
     <div>
       <WrapperLogin>
+        <Box sx={{ position: "absolute", top: 16, left: 16, zIndex: 10 }}>
+          <LanguageSwitcher value={language} setValue={handleLanguageChange} isChange={false} loading={langLoading} />
+        </Box>
         <NxButton
           variant="outlined"
           sx={{
@@ -166,7 +196,7 @@ export default function Login() {
             router.push("/");
           }}
         >
-          Skip
+          {messages.LoginPage.skip}
         </NxButton>
         {!isOtp && <AuthLeftPanel />}
         <AuthRightPanel
@@ -177,6 +207,8 @@ export default function Login() {
           setLoading={setLoading}
           setPhone={handleSetPhone}
           verifyOTP={verifyOTP}
+          messages={messages}
+          locale={locale}
         />
       </WrapperLogin>
     </div>

@@ -90,6 +90,37 @@
     "confirm_delete_account": "Bạn có chắc chắn muốn xóa tài khoản của mình không?",
     "delete": "Xóa"
   },
+  "LoginPage": {
+    "title_above": "Chào mừng đến với",
+    "title_below": "Victory Moments",
+    "skip": "Bỏ qua",
+    "term_conditions": "Điều khoản & Điều kiện",
+    "privacy_policy": "Chính sách bảo mật",
+    "signup_note": "Nếu bạn đăng ký, {term} và {privacy} sẽ được áp dụng."
+  },
+  "CreateNewUserPage": {
+    "title": "Tạo tài khoản của bạn",
+    "label": {
+      "first_name": "Tên",
+      "last_name": "Họ",
+      "email": "Email",
+      "phone_number": "Số điện thoại"
+    },
+    "placeholder": {
+      "first_name": "Nhập tên",
+      "last_name": "Nhập họ",
+      "email": "Nhập email",
+      "phone_number": "Nhập số điện thoại"
+    },
+    "button": "Tạo tài khoản",
+    "popup_close": {
+      "title": "Bạn có chắc chắn muốn đóng không?",
+      "description": "Mọi thông tin bạn đã nhập sẽ bị mất.",
+      "close": "Đóng",
+      "confirm": "Xác nhận"
+    },
+    "skip": "Bỏ qua"
+  },
   "HomePage": {
     "title": "Trang chủ",
     "about": "Đi đến trang About",

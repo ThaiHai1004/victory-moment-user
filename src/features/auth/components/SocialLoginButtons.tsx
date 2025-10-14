@@ -3,13 +3,23 @@
 import { Stack } from "@mui/material";
 import { signIn, useSession } from "next-auth/react";
 import NxButton from "../../../components/common/NxButton";
+import { setLocaleCookieOnServer } from "@/app/actions";
 
-export default function SocialLoginButtons() {
+interface SocialLoginButtonsProps {
+  locale?: string;
+}
+
+export default function SocialLoginButtons({ locale = "en" }: SocialLoginButtonsProps) {
   const { data: session } = useSession();
+
+  const handleSocialLogin = async (provider: string) => {
+    await setLocaleCookieOnServer(locale);
+    signIn(provider);
+  };
 
   return (
     <Stack direction="row" spacing={2} justifyContent="center">
-      <NxButton variant="social" socialProvider="facebook" onClick={() => signIn("facebook")} size="large">
+      <NxButton variant="social" socialProvider="facebook" onClick={() => handleSocialLogin("facebook")} size="large">
         Facebook
       </NxButton>
 
@@ -17,7 +27,7 @@ export default function SocialLoginButtons() {
         variant="social"
         socialProvider="linkedin"
         // fullWidth
-        onClick={() => signIn("linkedin",)}
+        onClick={() => handleSocialLogin("linkedin")}
         size="large"
         sx={{ py: 1.5 }}
       >
@@ -33,7 +43,7 @@ export default function SocialLoginButtons() {
         //     callbackUrl: "/",
         //   })
         // }
-        onClick={() => signIn("google")}
+        onClick={() => handleSocialLogin("google")}
         size="large"
         sx={{ py: 1.5 }}
       >
