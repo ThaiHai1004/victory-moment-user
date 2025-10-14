@@ -8,10 +8,12 @@ import {
 } from "@/app/actions";
 import { UpdateMeInput } from "@/data-access/generated/controller-types";
 import authSlice from "@/features/auth/authSlice";
+import { userFormDefaultValues } from "@/features/settings/utils";
 import { AccessToken, AppAccessToken, setAccessToken } from "@/graphql/jwt/storage";
 import useError from "@/hooks/useError";
 import { RootState } from "@/store/store";
 import { AuthUser } from "@/store/types";
+import { IUserFormSubmit } from "@/types/models/user";
 import { updateMe } from "@/utils/authApi";
 import { DATA_TOKEN, HOME_PATH, LANGUAGE, LOGIN_PATH } from "@/utils/constant";
 import { BProgress } from "@bprogress/core";
@@ -23,14 +25,12 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import * as Yup from "yup";
+import messagesEn from "../../../messages/en.json";
+import messagesVi from "../../../messages/vn.json";
 import NxButton from "../common/NxButton";
 import NxDialog from "../common/NxDialog";
 import NxInput from "../common/NxInput";
 import WarningIcon from "../icon/WarningIcon";
-import { userFormDefaultValues } from "@/features/settings/utils";
-import { IUserFormSubmit } from "@/types/models/user";
-import messagesEn from "../../../messages/en.json";
-import messagesVi from "../../../messages/vn.json";
 
 const RightPanel = styled("div")(({ theme }) => ({
   display: "flex",
@@ -96,7 +96,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
     const lang = localStorage.getItem(LANGUAGE) || "en";
     setLanguage(lang);
   }, []);
-  
+
   const messages = language === "vi" ? messagesVi : messagesEn;
 
   const getCookieOnServer = async () => {
