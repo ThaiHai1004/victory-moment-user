@@ -25,7 +25,6 @@ export type GraphQLClientOptions = ApolloAuthConfig & {
   url: string;
   headers?: Record<string, string>;
   cacheConfig?: InMemoryCacheConfig;
-  locate?: string;
 };
 
 export const getAdminSecretHeaders = (adminSecret: string) => () =>
