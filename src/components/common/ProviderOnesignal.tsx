@@ -481,7 +481,8 @@ const NotificationManager: React.FC = () => {
                   bottom: 0,
                   left: 0,
                   height: "3px",
-                  background: "rgba(255,255,255,0.3)",
+                  background: "black",
+                  // background: "rgba(255,255,255,0.3)",
                   width: "100%",
                   borderRadius: "0 0 12px 12px",
                 }}
