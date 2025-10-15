@@ -410,7 +410,15 @@ const PostImagesGrid = ({ images, isPreview }: { images: string[]; isPreview: bo
           </Column>
         </Wrapper>
 
-        <Lightbox open={open} close={() => setOpen(false)} index={index} slides={images.map((src) => ({ src }))} />
+        <Lightbox
+          open={open}
+          close={() => setOpen(false)}
+          index={index}
+          slides={images.map((src) => ({ src }))}
+          styles={{
+            container: { background: "#E0E2E5" },
+          }}
+        />
       </>
     );
   }
