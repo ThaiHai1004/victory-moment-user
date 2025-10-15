@@ -77,8 +77,8 @@ const NotificationManager: React.FC = () => {
       position: fixed;
       top: 20px;
       right: 20px;
-      background: #333;
-      color: white;
+      background: #FFFFFF;
+      color: #333;
       padding: 16px 20px;
       border-radius: 8px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.3);
@@ -316,8 +316,9 @@ const NotificationManager: React.FC = () => {
             <div
               key={notification.id}
               style={{
-                background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-                color: "white",
+                backgroundColor: "white",
+                // background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                color: "black",
                 padding: "16px 20px",
                 borderRadius: "12px",
                 boxShadow: "0 8px 32px rgba(0,0,0,0.3)",
