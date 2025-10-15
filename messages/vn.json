@@ -50,10 +50,12 @@
     "close": "Đóng",
     "verify_now": "Xác minh",
     "later": "Để sau",
-    "progress_verify_label": "Phần thưởng của bạn đã được nhận thành công. Để đảm bảo quyền lợi của bạn và kích hoạt phần thưởng này, vui lòng hoàn tất quy trình xác minh.",
-    "ready_verify_label": "Giải thưởng này đang chờ bạn! Vui lòng xác minh thông tin của bạn để chính thức nhận giải thưởng",
+    "progress_verify_label": "Giải thưởng của bạn đã được yêu cầu thành công. Bây giờ, bạn đã sẵn sàng để bắt đầu hành trình chia sẻ những chiến thắng với mọi người.",
+    "ready_verify_label": "Nếu bạn chắc chắn đây là giải thưởng của mình, chúng tôi sẵn sàng hỗ trợ. Chỉ cần gửi cho chúng tôi bằng chứng yêu cầu và chúng tôi sẽ xem xét.",
+    "progress_verify_description": "Lưu ý nhanh: Để đảm bảo giải thưởng này là của riêng bạn và bạn được hưởng quyền lợi, hãy nhớ hoàn tất quy trình xác minh.",
     "success": "Thành công",
-    "ready_to_claim": "Sẵn sàng yêu cầu bồi thường?",
+    "awesome": "Tuyệt vời!",
+    "ready_to_claim": "Có vẻ như người khác đã đến đây trước bạn!",
     "unclaimed": "Không có người nhận",
     "claimed_by": "Được yêu cầu bởi",
     "claim_reward": "Yêu cầu phần thưởng",
@@ -88,12 +90,48 @@
     "award_not_found": "không tìm thấy giải thưởng, vui lòng quét mã qr khác",
     "delete_account": "Xóa tài khoản",
     "confirm_delete_account": "Bạn có chắc chắn muốn xóa tài khoản của mình không?",
-    "delete": "Xóa"
+    "delete": "Xóa",
+    "confirm": "Xác nhận"
+  },
+  "LoginPage": {
+    "title_above": "Chào mừng đến với",
+    "title_below": "Victory Moments",
+    "subTitle": "Giữ gìn vinh quang và chia sẻ thành tựu",
+    "skip": "Bỏ qua",
+    "term_conditions": "Điều khoản & Điều kiện",
+    "privacy_policy": "Chính sách bảo mật",
+    "signup_note": "Nếu bạn đăng ký, {term} và {privacy} sẽ được áp dụng."
+  },
+  "CreateNewUserPage": {
+    "title": "Tạo tài khoản của bạn",
+    "label": {
+      "first_name": "Tên",
+      "last_name": "Họ",
+      "email": "Email",
+      "phone_number": "Số điện thoại"
+    },
+    "placeholder": {
+      "first_name": "Nhập tên",
+      "last_name": "Nhập họ",
+      "email": "Nhập email",
+      "phone_number": "Nhập số điện thoại"
+    },
+    "button": "Tạo tài khoản",
+    "popup_close": {
+      "title": "Hủy tạo tài khoản?",
+      "description": "Bạn chỉ còn một bước nữa để nhận và chia sẻ thành tích của mình. Bạn có chắc muốn hủy không?",
+      "close": "Đóng",
+      "confirm": "Xác nhận"
+    },
+    "skip": "Bỏ qua"
   },
   "HomePage": {
     "title": "Trang chủ",
     "about": "Đi đến trang About",
-    "welcome": "Xin chào"
+    "welcome": "Xin chào",
+    "greeting_morning": "Chào buổi sáng",
+    "greeting_afternoon": "Chào buổi chiều",
+    "greeting_evening": "Chào buổi tối"
   },
   "AboutPage": {
     "title": "Trang About!",
@@ -150,7 +188,11 @@
   "CornerPage": {
     "title": "Giải thưởng của tôi",
     "title_other": "Giải thưởng của ",
-    "empty_text": "Hãy cùng mở khóa thành tựu đầu tiên của bạn!"
+    "empty_text": "Hãy cùng mở khóa thành tựu đầu tiên của bạn!",
+    "no_submit_verify": "Bạn có chắc muốn xóa giải thưởng này? Hãy gửi minh chứng để xác thực đây là giải thưởng của bạn",
+    "title_delete": "Xóa giải thưởng",
+    "not_verify": "Bạn có chắc muốn xóa giải thưởng này? Giải thưởng của bạn đang trong quá trình xác thực",
+    "verified": "Bạn có chắc muốn xóa giải thưởng này? Giải thưởng của bạn đã được xác nhận. Bạn sẽ phải cung cấp lại minh chứng để xác thực giải thưởng này nếu xóa"
   },
   "AwardCongratulationsPage": {
     "share_your_feelings": "Hãy chia sẻ cảm xúc của bạn...✍️",
@@ -158,7 +200,9 @@
     "placeholder_description": "Ví dụ: “Đã giành giải nhất sau nhiều tháng làm việc chăm chỉ”",
     "AI_generation": "AI đang tạo câu chuyện của bạn",
     "button_generate": "Tạo với AI",
-    "output_language": "Ngôn ngữ đầu ra"
+    "output_language": "Ngôn ngữ đầu ra",
+    "title": "Chúc mừng",
+    "desc_congratulation": "Hãy chia sẻ khoảng khắc tuyệt vời này nhé."
   },
   "ScanPage": {
     "title": "Quét mã QR",

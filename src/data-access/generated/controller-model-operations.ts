@@ -296,6 +296,16 @@ export const GetPersonalAwardDocument = gql`
 }
     `;
 export type GetPersonalAwardQueryResult = Apollo.QueryResult<gqlTypes.GetPersonalAwardQuery, gqlTypes.GetPersonalAwardQueryVariables>;
+export const RemoveAwardFromCornerDocument = gql`
+    mutation RemoveAwardFromCorner($form: RemoveAwardFromCornerInput!) {
+  removeAwardFromCorner(form: $form) {
+    message
+  }
+}
+    `;
+export type RemoveAwardFromCornerMutationFn = Apollo.MutationFunction<gqlTypes.RemoveAwardFromCornerMutation, gqlTypes.RemoveAwardFromCornerMutationVariables>;
+export type RemoveAwardFromCornerMutationResult = Apollo.MutationResult<gqlTypes.RemoveAwardFromCornerMutation>;
+export type RemoveAwardFromCornerMutationOptions = Apollo.BaseMutationOptions<gqlTypes.RemoveAwardFromCornerMutation, gqlTypes.RemoveAwardFromCornerMutationVariables>;
 export const GetNotificationUserPaginationDocument = gql`
     query GetNotificationUserPagination($where: notification_users_bool_exp!, $order_by: [notification_users_order_by!], $offset: Int, $limit: Int) {
   notification_users(

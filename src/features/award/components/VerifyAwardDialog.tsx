@@ -21,7 +21,7 @@ interface VerifyAwardProps {
 
 export default function VerifyAwardDialog({ open, onClose, onConfirm, profile }: VerifyAwardProps) {
   const t = useTranslations("AwardPage.dialog_verify");
-  
+
   const [photos, setPhotos] = useState<File[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const theme = useTheme();
@@ -94,7 +94,7 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm, profile }:
             disabled={isLoading}
             onClick={formik.submitForm}
           >
-            {isLoading ? <CircularProgress size={28} sx={{ color: "white" }} /> : "Confirm"}
+            {isLoading ? <CircularProgress size={28} sx={{ color: "white" }} /> : t("confirm")}
           </Button>
         </DialogActions>
       }

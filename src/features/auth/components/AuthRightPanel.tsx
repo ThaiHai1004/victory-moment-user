@@ -99,6 +99,8 @@ interface AuthRightPanelProps {
   setLoading: (value: boolean) => void;
   setPhone: (value: string) => void;
   verifyOTP: (otpCode: string) => Promise<void>;
+  messages: any;
+  locale?: string;
 }
 
 export default function AuthRightPanel({
@@ -109,6 +111,8 @@ export default function AuthRightPanel({
   setLoading,
   setPhone,
   verifyOTP,
+  messages,
+  locale,
 }: AuthRightPanelProps) {
   return (
     <RightPanel isOtp={isOtp}>
@@ -130,10 +134,10 @@ export default function AuthRightPanel({
           </StyledImageMobile>
           <Box textAlign="center" sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "12px" }}>
             <StyledTitle gutterBottom>
-              Welcome to <br />
-              Victory Moments
+              {messages.LoginPage.title_above} <br />
+              {messages.LoginPage.title_below}
             </StyledTitle>
-            <StyledSubTitle>Save and share your victory moments</StyledSubTitle>
+            <StyledSubTitle>{messages.LoginPage.subTitle}</StyledSubTitle>
           </Box>
           {/* <PhoneLoginForm handleSetOtp={handleSetOtp} setLoading={setLoading} setPhone={setPhone} /> */}
 
@@ -141,14 +145,17 @@ export default function AuthRightPanel({
             <Divider sx={{ color: "#777E90" }}>or continue with</Divider>
           </Box> */}
 
-          <SocialLoginButtons />
+          <SocialLoginButtons locale={locale || "en"} />
 
           <Typography variant="body2" color="text.secondary" textAlign="center" sx={{ fontSize: "12px" }}>
-            If you sign up, <StyledLink href="#">Term & Conditions</StyledLink> and{" "}
-            <StyledLink href="#">Privacy Policy</StyledLink> apply.
+            {messages.LoginPage.signup_note.split("{term}")[0]}
+            <StyledLink href="#">{messages.LoginPage.term_conditions}</StyledLink>
+            {messages.LoginPage.signup_note.split("{term}")[1].split("{privacy}")[0]}
+            <StyledLink href="#">{messages.LoginPage.privacy_policy}</StyledLink>
+            {messages.LoginPage.signup_note.split("{privacy}")[1]}
           </Typography>
         </ContentWrapper>
       )}
     </RightPanel>
-  );  
+  );
 }

@@ -77,46 +77,19 @@ export default function NxShare({ open, onClose, title, url, thumbnail }: ShareB
   // };
 
   const handleFacebookShare = () => {
-    const debugInfo = {
-      isMobile,
-      url,
-      appId: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID,
-      userAgent: navigator.userAgent,
-      origin: window.location.origin,
-    };
+    const params = new URLSearchParams({
+      app_id: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!,
+      display: "popup",
+      href: url,
+    });
 
-    // Hiển thị debug info bằng alert
-    alert(JSON.stringify(debugInfo, null, 2));
+    const shareUrl = `https://www.facebook.com/dialog/share?${params.toString()}`;
+
+    // const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
     if (isMobile) {
-      const params = new URLSearchParams({
-        app_id: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!,
-        display: "touch",
-        href: url,
-        redirect_uri: window.location.origin,
-      });
-
-      const shareUrl = `https://www.facebook.com/dialog/share?${params.toString()}`;
-
-      // Show share URL
-      alert("Share URL: " + shareUrl);
-
-      try {
-        const popup = window.open(shareUrl, "_blank");
-
-        setTimeout(() => {
-          alert("Popup result: " + (popup ? "opened" : "blocked"));
-        }, 100);
-      } catch (error) {
-        alert("Error: " + (error as Error).message);
-      }
+      window.open(shareUrl, "_blank", "noopener,noreferrer");
     } else {
-      const params = new URLSearchParams({
-        app_id: process.env.NEXT_PUBLIC_FACEBOOK_CLIENT_ID!,
-        display: "popup",
-        href: url,
-      });
-      const shareUrl = `https://www.facebook.com/dialog/share?${params.toString()}`;
       window.open(shareUrl, "fbShareDialog", "width=600,height=400,scrollbars=yes,resizable=yes");
     }
   };

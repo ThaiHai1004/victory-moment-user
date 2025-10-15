@@ -18,6 +18,7 @@ import { COLOR_BLACK, COLOR_PRIMARY, COLOR_WHITE } from "@/utils/theme";
 import { BProgress } from "@bprogress/core";
 import { Close as CloseIcon } from "@mui/icons-material";
 import EditIcon from "@mui/icons-material/Edit";
+import DeleteForeverIcon from "@mui/icons-material/DeleteForever";
 import {
   alpha,
   Box,
@@ -56,6 +57,8 @@ import { useGenerateAIStoryMutation } from "@/features/award/hooks/model";
 import { getFilename } from "@/utils/file-type";
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import NxButton from "../common/NxButton";
+import DeleteCornerDialog from "@/features/corner/components/DeleteCornerDialog";
+import { useRemoveAwardFromCornerMutation } from "@/features/corner/hooks/model";
 
 const NxEditor = dynamic(() => import("../common/NxEditor"), {
   ssr: false,
@@ -194,6 +197,13 @@ const TrophyContainer = styled("div")(({ theme }: { theme: Theme }) => ({
   [theme.breakpoints.down("sm")]: {
     marginBottom: theme.spacing(4),
   },
+}));
+
+const DeleteIcon = styled(Box)(({ theme }: { theme: Theme }) => ({
+  position: "absolute",
+  right: "10px",
+  cursor: "pointer",
+  [theme.breakpoints.down("sm")]: {},
 }));
 
 const GoldenRing = styled(Paper)(({ theme }: { theme: Theme }) => ({
@@ -386,9 +396,12 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
   const [aiLoading, setAiLoading] = useState<boolean>(false);
   const [hasUsedAI, setHasUsedAI] = useState<boolean>(false);
   const [isEdit, setIsEdit] = useState<boolean>(false);
+  const [openDelete, setOpenDelete] = useState<boolean>(false);
+  const [caseDelete, setCaseDelete] = useState<number>(0);
 
   const [createPostMutation] = useCreatePostMutation();
   const [editPostMutation] = useEditPostMutation();
+  const [deleteCornerMutation, { loading: loadingDelete }] = useRemoveAwardFromCornerMutation();
   const [generatedSignedUrl] = useGeneratedSignedUrlMutation();
   const [requestClaimAwardMutation] = useRequestClaimAwardMutation();
   const { uploadFiles } = useUploadMultipleFiles();
@@ -446,12 +459,22 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
       : claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatus?.name?.en;
   }, [claimAwardData?.awards_by_pk]);
 
-  const iseVerifyAward = useMemo(() => {
+  const isVerifyAward = useMemo(() => {
+    if (!userId) {
+      return (
+        (claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatusId === ClaimStatus.Unverified &&
+          claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim &&
+          !claimAwardData?.awards_by_pk?.receivers?.[0]?.requestStatusId) ||
+        claimAwardData?.awards_by_pk?.receivers?.[0]?.requestReup
+      );
+    }
+
     return (
-      (claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatusId === ClaimStatus.Unverified &&
+      ((claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatusId === ClaimStatus.Unverified &&
         claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim &&
         !claimAwardData?.awards_by_pk?.receivers?.[0]?.requestStatusId) ||
-      claimAwardData?.awards_by_pk?.receivers?.[0]?.requestReup
+        claimAwardData?.awards_by_pk?.receivers?.[0]?.requestReup) &&
+      userId === profile?.id
     );
   }, [claimAwardData?.awards_by_pk]);
 
@@ -459,8 +482,12 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
     return !Boolean(userId) || (Boolean(userId) && userId === profile?.id);
   }, []);
 
+  const allowDelete = useMemo(() => {
+    return !Boolean(userId) || (Boolean(userId) && userId === profile?.id);
+  }, []);
+
   useEffect(() => {
-    if (iseVerifyAward) {
+    if (isVerifyAward) {
       toast.info(tMess("need_to_be_verified"), {
         toastId: "need-verify",
         className: "nx-toast",
@@ -468,7 +495,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
         // progressClassName: "nx-toast-progress",
       });
     }
-  }, [iseVerifyAward]);
+  }, [isVerifyAward]);
 
   const dataPost = useMemo<IDataPost[]>(() => {
     return (claimAwardData?.awards_by_pk?.posts || []).map(
@@ -726,6 +753,38 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
     setImages(dataPost?.[0]?.images || []);
   };
 
+  const handleOpenDelete = () => {
+    if (!claimAwardData?.awards_by_pk?.receivers?.[0]?.requestStatusId) {
+      setCaseDelete(1);
+    } else if (
+      claimAwardData?.awards_by_pk?.receivers?.[0]?.requestStatusId &&
+      claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatusId === ClaimStatus.Unverified
+    ) {
+      setCaseDelete(2);
+    } else if (claimAwardData?.awards_by_pk?.receivers?.[0]?.claimStatusId === ClaimStatus.Verified) {
+      setCaseDelete(3);
+    }
+    setOpenDelete(true);
+  };
+
+  const handleDeleteCorner = async () => {
+    await withMutation(deleteCornerMutation)({
+      variables: {
+        form: {
+          awardId: id as string,
+        },
+      },
+    })
+      .then(async (result) => {
+        toast.success(result.removeAwardFromCorner.message);
+        BProgress.start();
+        router.push(ROUTER_HOME);
+      })
+      .catch((err) => {
+        toast.error(getGraphQLErrorMessage(err));
+      });
+  };
+
   return (
     <MainContainer>
       <NxButton
@@ -757,12 +816,13 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
         onClick={() => {
           if (!profile) {
             BProgress.start();
-            router.push(ROUTER_HOME);
+            // router.push(ROUTER_HOME);
+            router.back();
           } else {
             BProgress.start();
             if (userId) {
-              router.push(ROUTER_HOME);
-
+              // router.push(ROUTER_HOME);
+              router.back();
               return;
             }
             router.push(ROUTER_MY_CORNER);
@@ -778,6 +838,13 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
           <>
             <GlassCard elevation={0}>
               <ContentBox>
+                {allowDelete ? (
+                  <DeleteIcon>
+                    <DeleteForeverIcon onClick={handleOpenDelete} sx={{ color: "red" }} />
+                  </DeleteIcon>
+                ) : (
+                  <></>
+                )}
                 <TrophyContainer>
                   <GoldenRing elevation={0}>
                     <TrophyImageBox>
@@ -833,7 +900,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
                   </div>
                 </StatusBox>
 
-                {iseVerifyAward && (
+                {isVerifyAward && (
                   <Button
                     loading={loading}
                     disabled={loading}
@@ -1045,7 +1112,9 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
               height: 2560,
             },
           ]}
-          styles={{ root: { backgroundColor: "transparent" } }}
+          styles={{
+            container: { background: "#E0E2E5" }, 
+          }}
         />
 
         <AwardPendingDialog
@@ -1076,6 +1145,16 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
         />
 
         <WriteAIDialog open={isNxDialogOpen} onClose={() => setIsNxDialogOpen(false)} onApply={handleRewriteWithAI} />
+
+        <DeleteCornerDialog
+          open={openDelete}
+          loading={false}
+          caseDelete={caseDelete}
+          onCancel={() => {
+            setOpenDelete(false);
+          }}
+          onConfirm={handleDeleteCorner}
+        />
       </StyledContainer>
     </MainContainer>
   );

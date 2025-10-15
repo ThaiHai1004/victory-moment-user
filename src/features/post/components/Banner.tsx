@@ -139,23 +139,41 @@ const TextAwardName = styled(Typography)(({ theme }) => ({
   // },
 }));
 
-export default function Banner({ imgAward, awardName, isPreview = false }: { imgAward: string; awardName: string; isPreview?: boolean }) {
+export default function Banner({
+  imgAward,
+  awardName,
+  isPreview = false,
+  awardId,
+  onNavigate,
+}: {
+  imgAward: string;
+  awardName: string;
+  isPreview?: boolean;
+  awardId: string;
+  onNavigate: () => void;
+}) {
   const [loaded, setLoaded] = useState(false);
   const [imageError, setImageError] = useState<boolean>(false);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   useEffect(() => {
-    const img = new (window.Image as { new(): HTMLImageElement })();
+    const img = new (window.Image as { new (): HTMLImageElement })();
     img.src = bannerBg.src;
     img.onload = () => setLoaded(true);
   }, []);
 
+  const handleClick = () => {
+    if (onNavigate) {
+      onNavigate();
+    }
+  };
+
   return (
     <>
       {loaded ? (
-        <Box sx={{ position: "relative", height: "48px", width: "100%" }}>
-          {isPreview ? <ImageBgPreview src={bannerBg.src} alt="banner" /> :   <ImageBg src={bannerBg.src} alt="banner" />}
+        <Box sx={{ position: "relative", height: "48px", width: "100%", cursor: "pointer" }} onClick={handleClick}>
+          {isPreview ? <ImageBgPreview src={bannerBg.src} alt="banner" /> : <ImageBg src={bannerBg.src} alt="banner" />}
           <GoldenRing isPreview={isPreview}>
             {imgAward && !imageError ? (
               <ImageCup

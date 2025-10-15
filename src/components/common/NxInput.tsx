@@ -28,16 +28,8 @@ export default function NxInput<T>({
   required = false,
   bold = false,
   prefix,
-  onChange
+  onChange,
 }: NxInputProps<T>) {
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (onChange) {
-      onChange(e);
-    } else {
-      formik.handleChange(e);
-    }
-  };
-
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
       <Typography variant="subtitle2" sx={{ fontWeight: bold ? 600 : 500, color: labelColor, lineHeight: "16px" }}>
@@ -47,8 +39,15 @@ export default function NxInput<T>({
         name={name}
         type={type}
         value={(formik.values as any)[name]}
-        onChange={handleChange}
-        onBlur={formik.handleBlur}
+        onChange={(e: any) => {
+          const { name, value } = e.target;
+          if (onChange) {
+            onChange(e);
+          } else {
+            formik.setFieldValue(name, value);
+          }
+        }}
+        onBlur={() => formik.setFieldTouched(name, true)}
         disabled={disabled}
         fullWidth
         placeholder={placeholder}

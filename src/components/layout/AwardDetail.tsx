@@ -595,7 +595,8 @@ export default function AwardDetail({
 
   const handleClose = () => {
     BProgress.start();
-    router.push(ROUTER_HOME);
+    // router.push(ROUTER_HOME);
+    router.back();
   };
 
   const handleOpenImage = () => {
@@ -740,7 +741,7 @@ export default function AwardDetail({
         }}
         onClick={handleClose}
       >
-        {isMobile ? <CloseIcon onClick={handleClose} /> : t("close")}
+        {isMobile ? <CloseIcon/> : t("close")}
       </NxButton>
       <StyledContainer>
         {loadingAward ? (
@@ -854,6 +855,9 @@ export default function AwardDetail({
               height: 2560,
             },
           ]}
+          styles={{
+            container: { background: "#E0E2E5" }, 
+          }}
         />
         <VerifyAwardDialog
           profile={profile}

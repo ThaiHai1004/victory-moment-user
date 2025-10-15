@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "@/i18n/navigation";
+import { BProgress } from "@bprogress/core";
 import { Box, FormControlLabel, FormGroup, Switch } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useLocale } from "next-intl";
@@ -83,7 +84,8 @@ export default function LanguageSwitcher({ value, setValue, isChange = true, loa
 
   const handleToggle = () => {
     const newLocale = currentLocale === "vi" ? "en" : "vi";
-    router.replace(pathname, { locale: newLocale });
+    BProgress.start();
+    router.push(pathname, { locale: newLocale });
   };
 
   const handleChange = (event: React.SyntheticEvent) => {

@@ -17,8 +17,10 @@ import { useEffect, useRef, useState } from "react";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-import { Navigation, Pagination } from "swiper/modules";
-import { Swiper, SwiperSlide } from "swiper/react";
+// import { Navigation, Pagination } from "swiper/modules";
+// import { Swiper, SwiperSlide } from "swiper/react";
+import Lightbox from "yet-another-react-lightbox";
+import "yet-another-react-lightbox/styles.css";
 import avatarDefault from "../../../../public/images/avatar-default.svg";
 import postDefault from "../../../../public/images/post-default.png";
 
@@ -136,12 +138,309 @@ const SwiperImage = styled("img")<{ isPreview?: boolean }>(({ theme, isPreview }
   },
 }));
 
+const GridWrapper = styled("div")<{
+  count: number;
+  isPreview?: boolean;
+}>(({ count, isPreview }) => {
+  const height = isPreview ? "327px" : "468px";
+  const gap = "6px";
+
+  const baseGrid = {
+    display: "grid",
+    gap,
+    height,
+    overflow: "hidden",
+    borderRadius: "16px",
+  } as const;
+
+  if (count === 1) {
+    return {
+      ...baseGrid,
+      gridTemplateColumns: "1fr",
+      gridTemplateRows: "1fr",
+    };
+  }
+
+  if (count === 2) {
+    return {
+      ...baseGrid,
+      gridTemplateColumns: "1fr 1fr",
+      gridTemplateRows: "1fr",
+    };
+  }
+
+  if (count === 3) {
+    return {
+      ...baseGrid,
+      gridTemplateColumns: "2fr 1fr",
+      gridTemplateRows: "1fr 1fr",
+      "& > :first-of-type": { gridRow: "1 / span 2" },
+    };
+  }
+
+  if (count === 4) {
+    return {
+      ...baseGrid,
+      gridTemplateColumns: "1fr 1fr",
+      gridTemplateRows: "1fr 1fr",
+    };
+  }
+
+  return {
+    ...baseGrid,
+    gridTemplateColumns: "1fr 1fr", // 2 cột
+    gridTemplateRows: "repeat(3, 1fr)", // 3 hàng
+    "& > :nth-of-type(1)": { gridColumn: "1", gridRow: "1 / 2" },
+    "& > :nth-of-type(2)": { gridColumn: "1", gridRow: "2 / 3" },
+    "& > :nth-of-type(3)": { gridColumn: "2", gridRow: "1 / 2" },
+    "& > :nth-of-type(4)": { gridColumn: "2", gridRow: "2 / 3" },
+    "& > :nth-of-type(5)": { gridColumn: "2", gridRow: "3 / 4" },
+  };
+});
+
+const ImageWrapper = styled(Box)({
+  position: "relative",
+  width: "100%",
+  height: "100%",
+  overflow: "hidden",
+  borderRadius: "12px",
+});
+
+const StyledImage = styled("img")({
+  width: "100%",
+  height: "100%",
+  objectFit: "cover",
+  objectPosition: "center",
+  display: "block",
+});
+
+const Overlay = styled(Box)({
+  position: "absolute",
+  inset: 0,
+  background: "rgba(0, 0, 0, 0.5)",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+});
+
+const OverlayText = styled("span")({
+  color: "#fff",
+  fontSize: "28px",
+  fontWeight: 600,
+});
+
+// For >= 5 images
+const Wrapper = styled(Box)<{ height: string }>(({ height }) => ({
+  display: "flex",
+  width: "100%",
+  height,
+  gap: "4px",
+}));
+
+const Column = styled(Box)({
+  flex: 1,
+  display: "flex",
+  flexDirection: "column",
+  gap: "6px",
+});
+
+const ImageMultiple = styled(Box)({
+  position: "relative",
+  width: "100%",
+  height: `calc((100% - 8px) / 3)`,
+});
+
+const OverlayMultiple = styled(Box)({
+  position: "absolute",
+  inset: 0,
+  backgroundColor: "rgba(0, 0, 0, 0.4)",
+  color: "#fff",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  borderRadius: "8px",
+});
+
 const defaultData = {
   id: "default",
   name: "Victory moment",
   avatarUrl: "",
   description: "",
   thumbnail: postDefault.src,
+};
+
+// const PostImagesGrid = ({ images, isPreview }: { images: string[]; isPreview: boolean }) => {
+//   if (!images || images.length === 0) return null;
+
+//   if (images.length >= 5) {
+//     const maxImages = 5;
+//     const visibleImages = images.slice(0, maxImages);
+//     const height = isPreview ? "327px" : "468px";
+
+//     const leftImages = visibleImages.slice(0, 2);
+//     const rightImages = visibleImages.slice(2, 5);
+//     const extraCount = images.length - maxImages;
+
+//     return (
+//       <Wrapper height={height}>
+//         <Column>
+//           {leftImages.map((img, i) => (
+//             <img
+//               key={i}
+//               src={img}
+//               alt=""
+//               style={{
+//                 width: "100%",
+//                 height: `calc((100% - 4px) / 2)`,
+//                 objectFit: "cover",
+//                 borderRadius: "8px",
+//               }}
+//             />
+//           ))}
+//         </Column>
+
+//         <Column>
+//           {rightImages.map((img, i) => {
+//             const isLast = i === rightImages.length - 1;
+//             return (
+//               <ImageMultiple key={i}>
+//                 <img
+//                   src={img}
+//                   alt=""
+//                   style={{
+//                     width: "100%",
+//                     height: "100%",
+//                     objectFit: "cover",
+//                     borderRadius: "8px",
+//                   }}
+//                 />
+//                 {isLast && extraCount > 0 && <OverlayMultiple>+{extraCount}</OverlayMultiple>}
+//               </ImageMultiple>
+//             );
+//           })}
+//         </Column>
+//       </Wrapper>
+//     );
+//   }
+
+//   const displayCount = Math.min(images.length, 6);
+//   const displayImages = images.slice(0, displayCount);
+//   const extraCount = images.length - displayCount;
+
+//   return (
+//     <GridWrapper count={displayCount} isPreview={isPreview}>
+//       {displayImages.map((src, idx) => {
+//         const isLastDisplayed = idx === displayCount - 1 && extraCount > 0;
+//         return (
+//           <ImageWrapper key={idx}>
+//             <StyledImage src={src} alt={`post-img_${idx}`} />
+//             {isLastDisplayed && (
+//               <Overlay>
+//                 <OverlayText>+{extraCount}</OverlayText>
+//               </Overlay>
+//             )}
+//           </ImageWrapper>
+//         );
+//       })}
+//     </GridWrapper>
+//   );
+// };
+
+const PostImagesGrid = ({ images, isPreview }: { images: string[]; isPreview: boolean }) => {
+  const [open, setOpen] = useState(false);
+  const [index, setIndex] = useState(0);
+
+  if (!images || images.length === 0) return null;
+
+  const handleOpen = (i: number) => {
+    setIndex(i);
+    setOpen(true);
+  };
+
+  if (images.length >= 5) {
+    const maxImages = 5;
+    const visibleImages = images.slice(0, maxImages);
+    const height = isPreview ? "327px" : "468px";
+
+    const leftImages = visibleImages.slice(0, 2);
+    const rightImages = visibleImages.slice(2, 5);
+    const extraCount = images.length - maxImages;
+
+    return (
+      <>
+        <Wrapper height={height}>
+          <Column>
+            {leftImages.map((img, i) => (
+              <img
+                key={i}
+                src={img}
+                alt=""
+                onClick={() => handleOpen(i)}
+                style={{
+                  cursor: "pointer",
+                  width: "100%",
+                  height: `calc((100% - 4px) / 2)`,
+                  objectFit: "cover",
+                  borderRadius: "8px",
+                }}
+              />
+            ))}
+          </Column>
+
+          <Column>
+            {rightImages.map((img, i) => {
+              const globalIndex = i + 2;
+              const isLast = i === rightImages.length - 1;
+              return (
+                <ImageMultiple key={i} onClick={() => handleOpen(globalIndex)} sx={{ cursor: "pointer" }}>
+                  <img
+                    src={img}
+                    alt=""
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      borderRadius: "8px",
+                    }}
+                  />
+                  {isLast && extraCount > 0 && <OverlayMultiple>+{extraCount}</OverlayMultiple>}
+                </ImageMultiple>
+              );
+            })}
+          </Column>
+        </Wrapper>
+
+        <Lightbox open={open} close={() => setOpen(false)} index={index} slides={images.map((src) => ({ src }))} />
+      </>
+    );
+  }
+
+  // < 5 image
+  const displayCount = Math.min(images.length, 6);
+  const displayImages = images.slice(0, displayCount);
+  const extraCount = images.length - displayCount;
+
+  return (
+    <>
+      <GridWrapper count={displayCount} isPreview={isPreview}>
+        {displayImages.map((src, idx) => {
+          const isLastDisplayed = idx === displayCount - 1 && extraCount > 0;
+          return (
+            <ImageWrapper key={idx} onClick={() => handleOpen(idx)} style={{ cursor: "pointer" }}>
+              <StyledImage src={src} alt={`post-img_${idx}`} />
+              {isLastDisplayed && (
+                <Overlay>
+                  <OverlayText>+{extraCount}</OverlayText>
+                </Overlay>
+              )}
+            </ImageWrapper>
+          );
+        })}
+      </GridWrapper>
+
+      <Lightbox open={open} close={() => setOpen(false)} index={index} slides={images.map((src) => ({ src }))} />
+    </>
+  );
 };
 
 export default function PostItem({
@@ -227,20 +526,21 @@ export default function PostItem({
           />
         )}
         {data.images && data.images.length !== 1 && data.images.length !== 0 && (
-          <Swiper
-            spaceBetween={10}
-            slidesPerView={1}
-            loop={true}
-            navigation={true}
-            pagination={true ? { clickable: true } : false}
-            modules={[Pagination, Navigation]}
-          >
-            {data.images.map((item, index) => (
-              <SwiperSlide key={`slider_${index}`}>
-                <SwiperImage src={item} alt={`post-img_${index}`} className="br-16" isPreview={isPreview} />
-              </SwiperSlide>
-            ))}
-          </Swiper>
+          // <Swiper
+          //   spaceBetween={10}
+          //   slidesPerView={1}
+          //   loop={true}
+          //   navigation={true}
+          //   pagination={true ? { clickable: true } : false}
+          //   modules={[Pagination, Navigation]}
+          // >
+          //   {data.images.map((item, index) => (
+          //     <SwiperSlide key={`slider_${index}`}>
+          //       <SwiperImage src={item} alt={`post-img_${index}`} className="br-16" isPreview={isPreview} />
+          //     </SwiperSlide>
+          //   ))}
+          // </Swiper>
+          <PostImagesGrid images={data.images} isPreview={isPreview} />
         )}
         {show ? (
           <Box

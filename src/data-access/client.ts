@@ -1,4 +1,4 @@
-import { omitNullFields } from '@/utils/data';
+import { omitNullFields } from "@/utils/data";
 import {
   ApolloClient,
   ApolloError,
@@ -9,12 +9,12 @@ import {
   NormalizedCacheObject,
   from,
   split,
-} from '@apollo/client';
-import { RetryLink } from '@apollo/client/link/retry';
-import { GraphQLWsLink } from '@apollo/client/link/subscriptions';
-import { getMainDefinition } from '@apollo/client/utilities';
-import { Kind, OperationTypeNode } from 'graphql';
-import { createClient } from 'graphql-ws';
+} from "@apollo/client";
+import { RetryLink } from "@apollo/client/link/retry";
+import { GraphQLWsLink } from "@apollo/client/link/subscriptions";
+import { getMainDefinition } from "@apollo/client/utilities";
+import { Kind, OperationTypeNode } from "graphql";
+import { createClient } from "graphql-ws";
 
 export type ApolloAuthConfig = {
   getAuthHeaders: () => Promise<Record<string, string>>;
@@ -29,11 +29,11 @@ export type GraphQLClientOptions = ApolloAuthConfig & {
 
 export const getAdminSecretHeaders = (adminSecret: string) => () =>
   Promise.resolve({
-    'x-hasura-admin-secret': adminSecret,
+    "x-hasura-admin-secret": adminSecret,
   });
 
 export const createGraphQLClient = (clientOptions: GraphQLClientOptions) => {
-  const subscriptionURL = clientOptions.url.replace(/^http/, 'ws');
+  const subscriptionURL = clientOptions.url.replace(/^http/, "ws");
   const wsLink = new GraphQLWsLink(
     createClient({
       url: subscriptionURL,
