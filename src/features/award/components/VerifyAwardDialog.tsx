@@ -137,6 +137,7 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm, profile }:
             required
             name="phone"
             label={t("phone_number")}
+            prefix="+84"
             onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
               const value = e.target.value.replace(/[^\d]/g, "");
               formik.setFieldValue("phone", value);
