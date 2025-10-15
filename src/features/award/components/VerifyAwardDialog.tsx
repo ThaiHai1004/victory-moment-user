@@ -1,16 +1,16 @@
 "use client";
 
 import NxInput from "@/components/common/NxInput";
+import NxModal from "@/components/common/NxModal";
+import { AuthUser } from "@/store/types";
+import { COLOR_PRIMARY } from "@/utils/theme";
 import CloseIcon from "@mui/icons-material/Close";
 import PhotoCamera from "@mui/icons-material/PhotoCamera";
 import { Box, Button, CircularProgress, DialogActions, IconButton, Typography, useTheme } from "@mui/material";
 import { useFormik } from "formik";
+import { useTranslations } from "next-intl";
 import { ChangeEvent, useState } from "react";
 import * as Yup from "yup";
-import NxModal from "@/components/common/NxModal";
-import { useTranslations } from "next-intl";
-import { COLOR_PRIMARY } from "@/utils/theme";
-import { AuthUser } from "@/store/types";
 
 interface VerifyAwardProps {
   profile: AuthUser | null;
@@ -72,7 +72,7 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm, profile }:
       titleSx={{ fontWeight: "600", fontSize: 20, lineHeight: "28px", textAlign: "center" }}
       sx={{
         "& .MuiPaper-root": { maxWidth: "400px !important" },
-        [theme.breakpoints.down("sm")]: { maxHeight: "520px" },
+        // [theme.breakpoints.down("sm")]: { maxHeight: "520px" },
       }}
       childrenAction={
         <DialogActions sx={{ px: 3, py: 2 }}>
