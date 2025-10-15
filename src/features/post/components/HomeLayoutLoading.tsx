@@ -6,6 +6,7 @@ import { Box, Chip, Skeleton, Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import { useSelector } from "react-redux";
+import GreetingByTime from "./GreetingByTime";
 
 const HomeLayoutContainer = styled("div")(({ theme }) => ({
   width: "40%",
@@ -58,20 +59,7 @@ export default function HomeLayoutLoading() {
   return (
     <Box sx={{ backgroundColor: "#FFFFFF" }}>
       <HomeLayoutContainer>
-        <Typography
-          variant="h4"
-          sx={{
-            fontWeight: 550,
-            mb: 4,
-            mt: {
-              sm: 2,
-              xs: 2,
-            },
-            wordBreak: "break-word",
-          }}
-        >
-          {`${t("welcome")}${Boolean(profile?.displayName) ? `, ${profile?.displayName}` : ""}`}
-        </Typography>
+        <GreetingByTime />
         <Box className="filter-container" sx={{ display: "flex", gap: 1, overflowX: "auto", overflow: "auto" }}>
           {dataOptions.map((item) => (
             <Chip
