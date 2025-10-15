@@ -486,6 +486,10 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
     return !Boolean(userId) || (Boolean(userId) && userId === profile?.id);
   }, []);
 
+  const isMe = useMemo(() => {
+    return !Boolean(userId) || (Boolean(userId) && userId === profile?.id);
+  }, []);
+
   useEffect(() => {
     if (isVerifyAward) {
       toast.info(tMess("need_to_be_verified"), {
@@ -921,7 +925,10 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
               </ContentBox>
             </GlassCard>
 
-            {((claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim && !isPreview && !Boolean(dataPost?.length)) ||
+            {((claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim &&
+              !isPreview &&
+              !Boolean(dataPost?.length) &&
+              isMe) ||
               Boolean(dataPost?.length)) && (
               <Box sx={{ position: "relative" }}>
                 <NutOne src="/images/nut.svg" alt="nut1" />
@@ -929,7 +936,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
               </Box>
             )}
 
-            {claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim || Boolean(dataPost?.length) ? (
+            {(claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim && isMe) || Boolean(dataPost?.length) ? (
               <GlassCard
                 elevation={0}
                 sx={{ mt: 4, paddingBottom: "6px", backgroundColor: "rgba(255, 255, 255, 0.8)" }}
