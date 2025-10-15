@@ -4,11 +4,20 @@ import { SvgIcon, SvgIconProps } from "@mui/material";
 
 interface MyConnerIconProps extends SvgIconProps {
   active?: boolean;
+  width?: number | string;
+  height?: number | string;
 }
 
-function MyConnerIcon({ active = false, ...props }: MyConnerIconProps) {
+function MyConnerIcon({ active = false, width = 20, height = 20, sx, ...props }: MyConnerIconProps) {
   return (
-    <SvgIcon {...props}>
+    <SvgIcon
+      sx={{
+        width: width,
+        height: height,
+        ...sx
+      }}
+      {...props}
+    >
       {active ? (
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
           <circle cx="9.99935" cy="5" r="3.33333" fill="#BB2649" />

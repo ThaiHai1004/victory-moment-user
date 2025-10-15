@@ -1,3 +1,4 @@
+"use client";
 import { Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import React from "react";
@@ -23,7 +24,6 @@ interface GreetingTextProps {
 }
 
 export default function GreetingText({ children, icon }: GreetingTextProps) {
-  console.log("icon", icon);
   return (
     <StyledGreeting variant="h4">
       {children}

@@ -41,11 +41,17 @@ const AppBarHeader = styled(AppBar)(({ theme }) => ({
 const StyledToolbar = styled(Toolbar)(({ theme }) => ({
   display: "flex",
   justifyContent: "flex-end",
-  width: "100wh !important",
+  // width: "100wh !important",
+  width: "calc(100vw - 240px) !important",
+  marginLeft: "240px",
+  padding: "0 16px",
+  boxSizing: "border-box",
   [theme.breakpoints.down("md")]: {
     justifyContent: "space-between",
-    padding: "0 16px",
-  },
+    padding: "0 24px",
+    marginLeft: 0,
+    width: "100vw !important",
+  }
 }));
 
 const MobileBox = styled(Box)(({ theme }) => ({
@@ -67,11 +73,12 @@ const DesktopBox = styled(Box)(({ theme }) => ({
 const RightIconsContainer = styled(Box)(({ theme }) => ({
   display: "flex",
   alignItems: "center",
-  gap: theme.spacing(1),
+  gap: theme.spacing(2),
   [theme.breakpoints.down("sm")]: {
-    gap: theme.spacing(0.5),
+    gap: theme.spacing(1.5),
   },
 }));
+
 const SearchContainer = styled(Box)(({ theme }) => ({
   flexGrow: 1,
   display: "flex",
@@ -202,7 +209,7 @@ const Header: FC = () => {
 
   return (
     <AppBarHeader position="static" elevation={0}>
-      <StyledToolbar>
+      <StyledToolbar disableGutters>
         <MobileBox>
           <IconButton color="inherit" onClick={() => requireLogin(() => handleMobileAvatarClick())}>
             <Avatar
@@ -218,40 +225,30 @@ const Header: FC = () => {
         {!shouldHideSearch && (
           <Box
             sx={{
-              flexGrow: 1,
-              width: "100%",
+              width: "40%",
               display: { xs: "none", sm: "none", md: "flex" },
               justifyContent: "center",
-              marginLeft: "calc(215px + 96px + 24px)",
+              position: "absolute", 
+              left: "50%", 
+              transform: "translateX(calc(-50% - 7px))", 
             }}
           >
             <SearchAppBar isMobileView={false} />
           </Box>
         )}
 
-        <RightIconsContainer
-        // sx={{
-        //   pr: { xs: 2, sm: 7, md: 0 },
-        // }}
-        >
+        <RightIconsContainer>
           <MobileSearchIconButton
             onClick={handleMobileSearchClick}
-            // sx={{
-            //   border: "1px solid #E0E2E5",
-            //   borderRadius: "50%",
-            //   width: "32px",
-            //   height: "32px",
-            //   padding: 0,
-            // }}
           >
-            <SearchEditIcon sx={{ fontSize: "18px" }} />
+            <SearchEditIcon sx={{ fontSize: "24px" }} />
           </MobileSearchIconButton>
           <StyledNotificationBox onClick={(e) => requireLogin(() => handleNotificationClick(e))}>
             <NotificationIcon active={false} badgeContent={notifications.length} sx={{ fontSize: "18px" }} />
           </StyledNotificationBox>
 
           <DesktopBox>
-            <IconButton color="inherit" sx={{ ml: 1 }} onClick={(e) => requireLogin(() => handleAvatarClick(e))}>
+            <IconButton color="inherit" sx={{ p:0}} onClick={(e) => requireLogin(() => handleAvatarClick(e))}>
               {profile ? (
                 <Avatar src={profile.avatarUrl ?? "images/avatar-default.svg"} />
               ) : (

@@ -54,7 +54,7 @@ const ImageBg = styled("img")(({ theme }) => ({
   height: "48px ",
   maxHeight: "48px ",
   objectFit: "cover",
-  margin: "12px 0px",
+  margin: "24px 0px",
   borderRadius: "14px",
   // /* 13 inch laptop */
   // "@media screen and (max-width: 1366px)": {
