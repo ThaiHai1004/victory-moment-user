@@ -438,7 +438,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
         Boolean((result?.awards_by_pk?.receivers?.length || 0) > 1) &&
         !isVerify)
     ) {
-      setIsShowPendingDialog(true);
+      // setIsShowPendingDialog(true);
     }
   };
   const {
@@ -1113,7 +1113,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
             },
           ]}
           styles={{
-            container: { background: "#E0E2E5" }, 
+            container: { background: "#E0E2E5" },
           }}
         />
 
