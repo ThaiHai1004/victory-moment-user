@@ -96,7 +96,7 @@ const Sidebar: React.FC<SidebarProps> = ({ onSelect, onToggle }) => {
       [
         {
           id: "home",
-          icon: <HomeIcon active={pathname === ROUTER_HOME} />,
+          icon: <HomeIcon active={pathname === ROUTER_HOME}/>,
           label: t("home"),
           link: ROUTER_HOME,
         },
@@ -151,7 +151,7 @@ const Sidebar: React.FC<SidebarProps> = ({ onSelect, onToggle }) => {
         >
           <Logo src="/images/victory_logo.svg" alt="logo" open={open} />
         </Box>
-        <List sx={{ flexGrow: 1 }}>
+        <List sx={{ flexGrow: 1, paddingTop: '12px' }}>
           {menuItems.map((item: any) => {
             const active = isActive(item, pathname);
 
@@ -172,7 +172,6 @@ const Sidebar: React.FC<SidebarProps> = ({ onSelect, onToggle }) => {
                           }
                         });
                       } else {
-                        // Menu không cần đăng nhập
                         BProgress.start();
                         router.push(item.link);
                       }
@@ -188,16 +187,16 @@ const Sidebar: React.FC<SidebarProps> = ({ onSelect, onToggle }) => {
                       justifyContent: open ? "flex-start" : "center",
                       padding: open ? "8px 16px" : "8px 24px",
                       "&:hover": {
-                        backgroundColor: COLOR_PRIMARY_BG,
+                        background: "linear-gradient(90deg,rgba(230, 29, 87, 0) 0%, rgba(230, 29, 87, 0.05) 100%);",
                         color: COLOR_PRIMARY,
                         borderRight: "4px solid #BB2649",
-                        span: {
+                        span: {     
                           fontWeight: "600",
                         },
                       },
                       ...(active
                         ? {
-                            backgroundColor: COLOR_PRIMARY_BG,
+                            background: "linear-gradient(90deg,rgba(230, 29, 87, 0) 0%, rgba(230, 29, 87, 0.05) 100%);",
                             color: COLOR_PRIMARY,
                             borderRight: "4px solid #BB2649",
                             span: {
@@ -215,6 +214,9 @@ const Sidebar: React.FC<SidebarProps> = ({ onSelect, onToggle }) => {
                     <ListItemText
                       sx={{
                         pl: 2,
+                        '& .MuiListItemText-primary': {
+                          fontSize: '14px'
+                        }
                       }}
                     >
                       {item.label}

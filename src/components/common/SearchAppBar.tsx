@@ -49,7 +49,7 @@ const Search = styled("div")(({ theme }) => ({
   "&:hover": {
     backgroundColor: alpha(theme.palette.common.white, 0.25),
   },
-  width: SEARCH_WIDTH,
+  width: "100%",
   [theme.breakpoints.down("sm")]: {
     width: "none",
   },
@@ -72,6 +72,7 @@ const SearchIconWrapper = styled("div")(({ theme }) => ({
 const StyledInputBase = styled(InputBase)(({ theme }) => ({
   color: "inherit",
   width: "100%",
+  fontSize: "14px",
   "& .MuiInputBase-input": {
     padding: theme.spacing(1, 1, 1, 0),
     paddingLeft: `calc(1em + ${theme.spacing(4)})`,
@@ -109,7 +110,7 @@ const SearchResults = styled(Paper)(({ theme }) => ({
   overflow: "auto",
   marginTop: "4px",
   boxShadow: "0px 2px 8px rgba(0, 0, 0, 0.15)",
-  width: SEARCH_WIDTH,
+  width: "100%",
   [theme.breakpoints.down("sm")]: {
     width: "100%",
   },
@@ -460,7 +461,7 @@ export default function SearchAppBar({
 
   return (
     <ClickAwayListener onClickAway={handleClickAway}>
-      <Box position="relative" sx={{ display: "flex", justifyContent: "center" }}>
+      <Box position="relative" sx={{ display: "flex", justifyContent: "center", width: "100%" }}>
         <Search>
           <SearchIconWrapper>
             <SearchEditIcon />

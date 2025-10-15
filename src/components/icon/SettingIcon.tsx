@@ -4,11 +4,19 @@ import { SvgIcon, SvgIconProps } from "@mui/material";
 
 interface SettingIconProps extends SvgIconProps {
   active?: boolean;
+  width?: number | string;
+  height?: number | string;
 }
 
-function SettingIcon({ active = false, ...props }: SettingIconProps) {
+function SettingIcon({ active = false, width = 20, height = 20, sx, ...props }: SettingIconProps) {
   return (
-    <SvgIcon {...props}>
+    <SvgIcon
+      sx={{
+        width: width,
+        height: height,
+        ...sx
+      }} 
+      {...props}>
       {active ? (
         <svg xmlns="http://www.w3.org/2000/svg" width="17" height="18" viewBox="0 0 17 18" fill="none">
           <path

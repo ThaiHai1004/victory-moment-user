@@ -22,8 +22,7 @@ const HomeContainer = styled("div")(({ theme }) => ({
   display: "block",
   marginLeft: "auto",
   marginRight: "auto",
-  padding: "14px 0px",
-  backgroundColor: "#fff",
+  padding: "32px 0px",
   [theme.breakpoints.down("sm")]: {
     width: "-webkit-fill-available",
     padding: "0px 24px",
@@ -37,7 +36,6 @@ const WelcomeText = styled(Typography)(({ theme }) => ({
   letterSpacing: "0%",
   // wordBreak: "break-word",
   whiteSpace: "nowrap",
-  marginRight: "16px",
   [theme.breakpoints.down("sm")]: {
     fontSize: "28px",
   },
@@ -83,12 +81,8 @@ export default function HomeLayout() {
             display: "flex",
             alignItems: "flex-start",
             flexDirection: "column",
-
-            mb: 4,
-            mt: {
-              sm: 2,
-              xs: 2,
-            },
+            gap: { xs: "0px", sm: "8px" },
+            mb: 3,
           }}
         >
           <GreetingByTime />
