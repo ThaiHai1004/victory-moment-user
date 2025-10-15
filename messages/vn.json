@@ -225,7 +225,8 @@
       "phone_number": "Số điện thoại",
       "photos": "Ảnh",
       "description_photo": "Ảnh có thể là giải thưởng, bạn cùng giải thưởng, hoặc ảnh chụp màn hình email xác nhận.",
-      "confirm": "Xác nhận"
+      "confirm": "Xác nhận",
+      "require_photo": "Yêu cầu ít nhất một ảnh"
     }
   },
   "message": {
