@@ -225,7 +225,8 @@
       "phone_number": "Phone number",
       "photos": "Photos",
       "description_photo": "The photo can be of the award itself, you with the award, or a screenshot of the confirmation email.",
-      "confirm": "Confirm"
+      "confirm": "Confirm",
+      "require_photo": "At least one photo is required"
     }
   },
   "message": {

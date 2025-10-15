@@ -149,9 +149,9 @@ export default function AuthRightPanel({
 
           <Typography variant="body2" color="text.secondary" textAlign="center" sx={{ fontSize: "12px" }}>
             {messages.LoginPage.signup_note.split("{term}")[0]}
-            <StyledLink href="#">{messages.LoginPage.term_conditions}</StyledLink>
+            <StyledLink href="https://victorymoments.com/policies">{messages.LoginPage.term_conditions}</StyledLink>
             {messages.LoginPage.signup_note.split("{term}")[1].split("{privacy}")[0]}
-            <StyledLink href="#">{messages.LoginPage.privacy_policy}</StyledLink>
+            <StyledLink href="https://victorymoments.com/policies">{messages.LoginPage.privacy_policy}</StyledLink>
             {messages.LoginPage.signup_note.split("{privacy}")[1]}
           </Typography>
         </ContentWrapper>

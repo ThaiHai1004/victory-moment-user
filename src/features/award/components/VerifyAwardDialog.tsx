@@ -11,6 +11,7 @@ import { useFormik } from "formik";
 import { useTranslations } from "next-intl";
 import { ChangeEvent, useState } from "react";
 import * as Yup from "yup";
+import NxButton from "@/components/common/NxButton";
 
 interface VerifyAwardProps {
   profile: AuthUser | null;
@@ -24,6 +25,7 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm, profile }:
 
   const [photos, setPhotos] = useState<File[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [photoTouched, setPhotoTouched] = useState<boolean>(false);
   const theme = useTheme();
 
   const formik = useFormik({
@@ -35,11 +37,19 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm, profile }:
     validationSchema: Yup.object({
       firstName: Yup.string().required("First name is required"),
       lastName: Yup.string().required("Last name is required"),
-      // phone: Yup.string()
-      //   .required("Phone is required")
-      //   .matches(/^[0-9]+$/, "Phone must be numbers"),
+      phone: Yup.string()
+        .required("Phone is required")
+        .test(
+          "valid-phone",
+          "Phone number must be 9 digits (not starting with 0) or 10 digits (starting with 0)",
+          (value) => {
+            if (!value || value.trim() === "") return false;
+            return /^([1-9]\d{8}|0\d{9})$/.test(value);
+          },
+        ),
     }),
     onSubmit: async (values, { setSubmitting }) => {
+      setPhotoTouched(true);
       try {
         setIsLoading(true);
         await onConfirm?.({ ...values, photos });
@@ -51,11 +61,13 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm, profile }:
   });
 
   const handlePhotoUpload = (e: ChangeEvent<HTMLInputElement>) => {
+    setPhotoTouched(true);
     if (!e.target.files) return;
     setPhotos([...photos, ...Array.from(e.target.files)]);
   };
 
   const handleRemovePhoto = (index: number) => {
+    setPhotoTouched(true);
     const newPhotos = [...photos];
     newPhotos.splice(index, 1);
     setPhotos(newPhotos);
@@ -76,7 +88,7 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm, profile }:
       }}
       childrenAction={
         <DialogActions sx={{ px: 3, py: 2 }}>
-          <Button
+          {/* <Button
             sx={{
               background: "linear-gradient(135deg, #dc004e 0%, #b8003d 100%)",
               color: "white",
@@ -91,11 +103,25 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm, profile }:
             variant="contained"
             size="large"
             fullWidth
-            disabled={isLoading}
+            disabled={isLoading || !formik.isValid || !formik.dirty}
             onClick={formik.submitForm}
           >
             {isLoading ? <CircularProgress size={28} sx={{ color: "white" }} /> : t("confirm")}
-          </Button>
+          </Button> */}
+          <NxButton
+            loading={isLoading}
+            disabled={isLoading || !formik.isValid || !formik.dirty || photos.length === 0}
+            variant="primary"
+            fullWidth
+            type="submit"
+            size="large"
+            nxColor="#FFFFFF"
+            nxBackgroundColor="#BB2649"
+            sx={{ padding: "12px 24px", lineHeight: "24px" }}
+            onClick={formik.submitForm}
+          >
+            {isLoading ? <CircularProgress size={28} sx={{ color: "white" }} /> : t("confirm")}
+          </NxButton>
         </DialogActions>
       }
     >
@@ -106,7 +132,16 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm, profile }:
         <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
           <NxInput formik={formik} required name="firstName" label={t("first_name")} />
           <NxInput formik={formik} required name="lastName" label={t("last_name")} />
-          <NxInput formik={formik} required name="phone" label={t("phone_number")} />
+          <NxInput
+            formik={formik}
+            required
+            name="phone"
+            label={t("phone_number")}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+              const value = e.target.value.replace(/[^\d]/g, "");
+              formik.setFieldValue("phone", value);
+            }}
+          />
 
           {/* photos */}
           <Box>
@@ -165,6 +200,11 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm, profile }:
                 <PhotoCamera fontSize="large" />
                 <input type="file" hidden multiple accept="image/*" onChange={handlePhotoUpload} />
               </Button>
+              {photos.length === 0 && photoTouched && (
+                <Typography color="error" variant="caption" sx={{ mt: 1 }}>
+                  {t("require_photo")}
+                </Typography>
+              )}
               <Typography variant="subtitle2" className="text-muted" sx={{ pb: 2 }}>
                 {t("description_photo")}
               </Typography>
