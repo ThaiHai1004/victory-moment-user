@@ -81,7 +81,7 @@ export default function HomeLayout() {
             display: "flex",
             alignItems: "flex-start",
             flexDirection: "column",
-            gap: "8px",
+            gap: { xs: "0px", sm: "8px" },
             mb: 3,
           }}
         >
