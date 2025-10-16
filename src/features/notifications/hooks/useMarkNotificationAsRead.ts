@@ -6,15 +6,15 @@ export const useMarkNotificationAsRead = () => {
   const profile = useSelector((state: RootState) => state.authUser.current);
   const [markAsRead] = useMarkNotificationAsReadMutation({});
 
-  const markNotificationAsRead = async (notificationId: string) => {
+  const markNotificationAsRead = async (notificationId?: string) => {
     if (!profile?.id) return;
 
     try {
       await markAsRead({
         variables: {
           where: {
-            notificationId: { _eq: notificationId },
-            userId: { _eq: profile.id }
+            userId: { _eq: profile.id },
+            ...(notificationId ? { notificationId: { _eq: notificationId } } : {})
           },
           set: {
             readAt: new Date().toISOString()

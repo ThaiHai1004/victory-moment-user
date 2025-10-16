@@ -47,7 +47,6 @@ const NotificationMenu: FC<NotificationMenuProps> = ({
 }) => {
   const dispatch = useDispatch();
   const t = useTranslations("common.notification");
-
   const { markNotificationAsRead } = useMarkNotificationAsRead();
 
   const [readNotifications, setReadNotifications] = useState<Set<string>>(new Set());
@@ -59,6 +58,15 @@ const NotificationMenu: FC<NotificationMenuProps> = ({
       dispatch(markAsRead(notification.id));
     }
     onClose();
+  };
+
+  const handleMarkAllAsRead = async () => {
+    await markNotificationAsRead(); 
+    notifications.forEach((n) => {
+      if (!n.userReads[0].readAt) {
+        dispatch(markAsRead(n.id));
+      }
+    });
   };
 
   const listRef = React.useRef<HTMLUListElement | null>(null);
@@ -110,7 +118,7 @@ const NotificationMenu: FC<NotificationMenuProps> = ({
         >
           {t("title")}
         </Typography>
-        <TickNotification />
+        <TickNotification onClick={handleMarkAllAsRead} />
       </Box>
       <Divider />
       <List sx={{ p: 0, maxHeight: 400, overflow: "auto" }} onScroll={handleScroll} ref={listRef}>
@@ -131,7 +139,7 @@ const NotificationMenu: FC<NotificationMenuProps> = ({
               <ListItemText
                 secondary={
                   <Box display="flex" flexDirection="column" gap={"2px"}>
-                    <Typography  color={COLOR_BLACK} sx={{fontWeight:400, fontSize:14, lineHeight:"24px"}}>
+                    <Typography color={COLOR_BLACK} sx={{ fontWeight: 400, fontSize: 14, lineHeight: "24px" }}>
                       {notification.title}
                     </Typography>
                     <Typography
