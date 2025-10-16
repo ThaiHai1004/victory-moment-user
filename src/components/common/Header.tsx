@@ -24,7 +24,12 @@ import SearchEditIcon from "../icon/SearchEditIcon";
 import WarningIcon from "../icon/WarningIcon";
 import NxDialog from "./NxDialog";
 import { useUnreadNotification } from "@/features/notifications/hooks/useUnreadNotification";
-import { appendNotifications, setNotifications, setShouldReloadNotifications, setUnreadCount } from "@/features/notifications/notificationSlice";
+import {
+  appendNotifications,
+  setNotifications,
+  setShouldReloadNotifications,
+  setUnreadCount,
+} from "@/features/notifications/notificationSlice";
 import LogoVM from "../icon/LogoVM";
 
 const AppBarHeader = styled(AppBar)(({ theme }) => ({
@@ -129,7 +134,7 @@ const Header: FC = () => {
   const { unreadCount } = useSelector((state: RootState) => state.notification);
   const shouldReload = useSelector((state: RootState) => state.notification.shouldReload);
   const [hasMore, setHasMore] = useState(true);
-  const { data: notificationData } = useNotification({ offset, limit: PAGE_SIZE });
+  const { data: notificationData, refetch: refetchNotifications } = useNotification({ offset, limit: PAGE_SIZE });
   const { unreadCount: unreadCountData } = useUnreadNotification();
 
   const [isLogoutDialogOpen, setLogoutDialogOpen] = useState(false);
@@ -160,10 +165,13 @@ const Header: FC = () => {
 
   useEffect(() => {
     if (shouldReload) {
-      setOffset(OFFSET); 
+      setOffset(OFFSET);
+      if (refetchNotifications) {
+        refetchNotifications();
+      }
       dispatch(setShouldReloadNotifications(false));
     }
-  }, [shouldReload, dispatch]);
+  }, [shouldReload, dispatch, refetchNotifications]);
 
   const handleLoadMore = (newOffset: number) => {
     if (hasMore) {
