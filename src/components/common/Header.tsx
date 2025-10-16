@@ -6,7 +6,7 @@ import { Notification } from "@/types/notifications/notification";
 import { AppBar, Avatar, Box, IconButton, Toolbar, Typography, useMediaQuery } from "@mui/material";
 import { styled, useTheme } from "@mui/material/styles";
 import { usePathname, useRouter } from "next/navigation";
-import { FC, MouseEvent, useState } from "react";
+import { FC, MouseEvent, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import NotificationIcon from "../icon/NotificationIcon";
 import NotificationMenu from "./NotificationMenu";
@@ -14,7 +14,7 @@ import ProfileMenu from "./ProfileMenu";
 import SearchAppBar from "./SearchAppBar";
 
 import { useGuestDialog } from "@/hooks/useGuestDialog";
-import { LANGUAGE_PATH, NOTIFICATION_PATH, POLICY_PATH, SETTINGS_PATH } from "@/utils/constant";
+import { LANGUAGE_PATH, NOTIFICATION_PATH, OFFSET, PAGE_SIZE, POLICY_PATH, SETTINGS_PATH } from "@/utils/constant";
 import { handleLogout } from "@/utils/logout";
 import { BProgress } from "@bprogress/core";
 import { useTranslations } from "next-intl";
@@ -23,6 +23,8 @@ import NoteIcon from "../icon/NoteIcon";
 import SearchEditIcon from "../icon/SearchEditIcon";
 import WarningIcon from "../icon/WarningIcon";
 import NxDialog from "./NxDialog";
+import { useUnreadNotification } from "@/features/notifications/hooks/useUnreadNotification";
+import { appendNotifications, setNotifications, setUnreadCount } from "@/features/notifications/notificationSlice";
 import LogoVM from "../icon/LogoVM";
 
 const AppBarHeader = styled(AppBar)(({ theme }) => ({
@@ -115,7 +117,7 @@ const StyledNotificationBox = styled(Box)(({ theme }) => ({
   borderRadius: "50%",
 }));
 
-const PAGE_SIZE = 6;
+
 
 const Header: FC = () => {
   const tConfirmLogout = useTranslations("common.confirm_logout");
@@ -123,15 +125,17 @@ const Header: FC = () => {
   const dispatch = useDispatch();
   const router = useRouter();
   const profile = useSelector((state: RootState) => state.authUser.current);
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [showMobileSearch, setShowMobileSearch] = useState(false);
-
-  const [offset, setOffset] = useState(0);
-  const [notifications, setNotifications] = useState<Notification[]>([]);
+  const [offset, setOffset] = useState(OFFSET);
+  const { notifications } = useSelector((state: RootState) => state.notification);
+  const { unreadCount } = useSelector((state: RootState) => state.notification);
+  
   const [hasMore, setHasMore] = useState(true);
+  const { data: notificationData } = useNotification({offset, limit: PAGE_SIZE});
+  const { unreadCount :unreadCountData } = useUnreadNotification();
 
-  const { data: notificationData } = useNotification({});
+
+
 
   const [isLogoutDialogOpen, setLogoutDialogOpen] = useState(false);
   const pathname = usePathname();
@@ -141,19 +145,28 @@ const Header: FC = () => {
     pathname === NOTIFICATION_PATH ||
     pathname === POLICY_PATH;
 
-  // useEffect(() => {
-  //   if (notificationData?.notification_users) {
-  //     if (offset === 0) {
-  //       setNotifications(notificationData.notification_users);
-  //     } else {
-  //       setNotifications((prev) => [...prev, ...notificationData.notification_users]);
-  //     }
-  //     setHasMore(notificationData.notification_users.length === PAGE_SIZE);
-  //   }
-  // }, [notificationData, offset]);
+  useEffect(() => {
+    if (notificationData?.notification_users) {
+      const newNotifications = notificationData.notification_users;
+      if (offset === 0) {
+        dispatch(setNotifications(newNotifications));
+      } else {
+        dispatch(appendNotifications(newNotifications));
+      }
+      setHasMore(newNotifications.length === PAGE_SIZE);
+    }
+  }, [notificationData, offset, dispatch]);
+
+  useEffect(() => {
+    if (unreadCountData !== undefined) {
+      dispatch(setUnreadCount(unreadCountData));
+    }
+  }, [unreadCountData, dispatch]);
 
   const handleLoadMore = (newOffset: number) => {
-    setOffset(newOffset);
+    if(hasMore){
+      setOffset(newOffset);
+    }
   };
 
   const [profileAnchorEl, setprofileAnchorEl] = useState<null | HTMLElement>(null);
@@ -235,7 +248,7 @@ const Header: FC = () => {
             <SearchEditIcon sx={{ fontSize: "24px" }} />
           </MobileSearchIconButton>
           <StyledNotificationBox onClick={(e) => requireLogin(() => handleNotificationClick(e))}>
-            <NotificationIcon active={false} badgeContent={notifications.length} sx={{ fontSize: "18px" }} />
+            <NotificationIcon active={false} badgeContent={unreadCount} sx={{ fontSize: "18px" }} />
           </StyledNotificationBox>
 
           <MobileBox>

@@ -10219,17 +10219,20 @@ export type RemoveAwardFromCornerMutation = (
   & { __typename?: 'mutation_root' }
 );
 
-export type GetNotificationUserPaginationQueryVariables = Exact<{
+export type GetNotificationUserQueryVariables = Exact<{
   where: Notification_Users_Bool_Exp;
-  order_by?: InputMaybe<Array<Notification_Users_Order_By> | Notification_Users_Order_By>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<Notification_Users_Order_By> | Notification_Users_Order_By>;
   limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
 }>;
 
 
-export type GetNotificationUserPaginationQuery = (
+export type GetNotificationUserQuery = (
   { notification_users: Array<(
-    { id: string, status: string, title: string, subtitle: string, image?: string | null | undefined, content: string, target: string, notificationType: string, senderId?: string | null | undefined, referenceId: string, referenceTo?: string | null | undefined, sendTime: string, icon?: string | null | undefined, metadata?: any | null | undefined }
+    { id: string, createdAt: string, updatedAt: string, createdBy: string, updatedBy?: string | null | undefined, status: string, title: string, subtitle: string, content: string, referenceId: string, referenceTo?: string | null | undefined, metadata?: any | null | undefined, userReads: Array<(
+      { userId?: string | null | undefined, readAt?: string | null | undefined }
+      & { __typename?: 'notification_user_reads' }
+    )> }
     & { __typename?: 'notification_users' }
   )>, notification_users_aggregate: (
     { aggregate?: (
@@ -10239,6 +10242,36 @@ export type GetNotificationUserPaginationQuery = (
     & { __typename?: 'notification_users_aggregate' }
   ) }
   & { __typename?: 'query_root' }
+);
+
+export type CountUnreadNotificationQueryVariables = Exact<{
+  where: Notification_User_Reads_Bool_Exp;
+}>;
+
+
+export type CountUnreadNotificationQuery = (
+  { notification_user_reads_aggregate: (
+    { aggregate?: (
+      { count: number }
+      & { __typename?: 'notification_user_reads_aggregate_fields' }
+    ) | null | undefined }
+    & { __typename?: 'notification_user_reads_aggregate' }
+  ) }
+  & { __typename?: 'query_root' }
+);
+
+export type MarkNotificationAsReadMutationVariables = Exact<{
+  where: Notification_User_Reads_Bool_Exp;
+  set?: InputMaybe<Notification_User_Reads_Set_Input>;
+}>;
+
+
+export type MarkNotificationAsReadMutation = (
+  { update_notification_user_reads?: (
+    { affected_rows: number }
+    & { __typename?: 'notification_user_reads_mutation_response' }
+  ) | null | undefined }
+  & { __typename?: 'mutation_root' }
 );
 
 export type CreatePostMutationVariables = Exact<{

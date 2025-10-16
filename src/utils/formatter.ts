@@ -37,8 +37,7 @@ export function getYearCurrent() {
   return moment().format("YYYY");
 }
 
-export function timeAgo(dateString: string): string {
-  const t = useTranslations("common");
+export function timeAgo(dateString: string,  t: (key: string) => string): string {
   const now = new Date();
   const updatedAt = new Date(dateString);
   const diff = Math.floor((now.getTime() - updatedAt.getTime()) / 1000); // tính bằng giây

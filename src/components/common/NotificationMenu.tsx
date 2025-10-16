@@ -2,10 +2,9 @@ import { Notification } from "@/types/notifications/notification";
 import { CheckCircleOutline, Notifications as NotificationsIcon } from "@mui/icons-material";
 import {
   Avatar,
-  Badge,
   Box,
+  CircularProgress,
   Divider,
-  IconButton,
   List,
   ListItemAvatar,
   ListItemText,
@@ -17,6 +16,13 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import React, { FC, useEffect, useState } from "react";
 import TickNotification from "../icon/TickNotification";
+import { useMarkNotificationAsRead } from "@/features/notifications/hooks/useMarkNotificationAsRead";
+import { markAsRead } from "@/features/notifications/notificationSlice";
+import { useDispatch } from "react-redux";
+import ReadNotificationIcon from "../icon/ReadNotificationIcon";
+import UnreadNotificationIcon from "../icon/UnreadNotificationIcon";
+import { timeAgo } from "@/utils/formatter";
+import { COLOR_BLACK, COLOR_ICON_LAYOUT } from "@/utils/theme";
 
 interface NotificationMenuProps {
   anchorEl: null | HTMLElement;
@@ -39,17 +45,53 @@ const NotificationMenu: FC<NotificationMenuProps> = ({
   limit,
   offset,
 }) => {
+  const dispatch = useDispatch();
   const t = useTranslations("common.notification");
+  const { markNotificationAsRead } = useMarkNotificationAsRead();
+
+  const [readNotifications, setReadNotifications] = useState<Set<string>>(new Set());
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
+
+  const handleNotificationClick = async (notification: Notification) => {
+    if (!notification.userReads[0].readAt) {
+      await markNotificationAsRead(notification.id);
+      dispatch(markAsRead(notification.id));
+    }
+    onClose();
+  };
+
+  const handleMarkAllAsRead = async () => {
+    await markNotificationAsRead(); 
+    notifications.forEach((n) => {
+      if (!n.userReads[0].readAt) {
+        dispatch(markAsRead(n.id));
+      }
+    });
+  };
 
   const listRef = React.useRef<HTMLUListElement | null>(null);
   const handleScroll = () => {
     const list = listRef.current;
-    if (!list || !hasMore) return;
-    if (list.scrollTop + list.clientHeight >= list.scrollHeight - 20) {
+    if (!list || !hasMore || isLoadingMore) return;
+    const { scrollTop, clientHeight, scrollHeight } = list;
+    const scrolledToBottom = scrollHeight - scrollTop - clientHeight < 20;
+    if (scrolledToBottom) {
+      setIsLoadingMore(true);
       onLoadMore(offset + limit);
     }
   };
 
+  useEffect(() => {
+    const list = listRef.current;
+    if (list) {
+      list.addEventListener("scroll", handleScroll);
+      return () => list.removeEventListener("scroll", handleScroll);
+    }
+  }, [hasMore, offset]);
+
+  useEffect(() => {
+    setIsLoadingMore(false);
+  }, [notifications]);
 
   return (
     <Menu
@@ -70,39 +112,57 @@ const NotificationMenu: FC<NotificationMenuProps> = ({
     >
       <Box sx={{ display: "flex", alignItems: "center", p: 2, position: "relative" }}>
         <Box sx={{ width: 24, height: 24 }} />
-        <Typography variant="h6" component="div" sx={{ flexGrow: 1, textAlign: "center" }}>
+        <Typography
+          variant="h6"
+          sx={{ flexGrow: 1, textAlign: "center", fontWeight: "600", fontSize: 20, lineHeight: "28px" }}
+        >
           {t("title")}
         </Typography>
-        {/* <IconButton size="small" sx={{ position: "absolute", right: 16 }}>
-          <CheckCircleOutline />
-        </IconButton> */}
-        <TickNotification active={false} /> 
+        <TickNotification onClick={handleMarkAllAsRead} />
       </Box>
       <Divider />
       <List sx={{ p: 0, maxHeight: 400, overflow: "auto" }} onScroll={handleScroll} ref={listRef}>
         {notifications.length > 0 ? (
           notifications.map((notification) => (
-            <MenuItem key={notification.id} onClick={onClose}>
+            <MenuItem
+              key={notification.id}
+              onClick={() => handleNotificationClick(notification)}
+              sx={{ gap: 1.5, display: "flex", alignItems: "flex-start" }}
+            >
               <ListItemAvatar>
-                <Avatar sx={{ bgcolor: "warning.light" }}>
-                  <NotificationsIcon sx={{ color: "white" }} />
-                </Avatar>
+                {notification.userReads[0].readAt || readNotifications.has(notification.id) ? (
+                  <ReadNotificationIcon width={48} height={48} />
+                ) : (
+                  <UnreadNotificationIcon width={48} height={48} />
+                )}
               </ListItemAvatar>
               <ListItemText
-                primary={notification.title}
                 secondary={
-                  <>
-                    <Typography variant="body2" color="text.secondary">
-                      {notification.subtitle}
+                  <Box display="flex" flexDirection="column" gap={"2px"}>
+                    <Typography color={COLOR_BLACK} sx={{ fontWeight: 400, fontSize: 14, lineHeight: "24px" }}>
+                      {notification.title}
                     </Typography>
-                    <Typography variant="caption" color="text.disabled">
-                      {new Date(notification.sendTime).toLocaleString()}
+                    <Typography
+                      variant="caption"
+                      sx={{
+                        fontWeight: 400,
+                        fontSize: "12px",
+                        lineHeight: "16px",
+                        WebkitLineClamp: 2,
+                        WebkitBoxOrient: "vertical",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                      }}
+                      color={COLOR_ICON_LAYOUT}
+                    >
+                      {timeAgo(notification.createdAt ?? "", t)}
                     </Typography>
-                  </>
+                  </Box>
                 }
                 slotProps={{
-                  primary: {
-                    style: { whiteSpace: "normal" },
+                  secondary: {
+                    style: { whiteSpace: "normal", wordBreak: "break-word" },
+                    component: "div",
                   },
                 }}
               />
@@ -124,6 +184,20 @@ const NotificationMenu: FC<NotificationMenuProps> = ({
             <Typography variant="body1" color="text.secondary">
               {t("no_notification")}
             </Typography>
+          </Box>
+        )}
+        {isLoadingMore && (
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "center",
+              p: 1,
+              position: "sticky",
+              bottom: 0,
+              bgcolor: "background.paper",
+            }}
+          >
+            <CircularProgress size={20} />
           </Box>
         )}
       </List>
