@@ -1,16 +1,18 @@
 export type Notification = {
   id: string;
+  createdAt: string;
+  updatedAt: string;
+  createdBy: string;
+  updatedBy?: string | null;
   status: string;
   title: string;
   subtitle: string;
-  image?: string | null | undefined;
   content: string;
-  target: string;
-  notificationType: string;
-  senderId?: string | null | undefined;
   referenceId: string;
-  referenceTo: string;
-  sendTime: string;
-  icon?: string | null | undefined;
-  metadata?: any | null | undefined;
+  referenceTo?: string | null;
+  metadata?: any | null;
+  userReads: Array<{
+    userId?: string | null;
+    readAt?: string | null;
+  }>;
 };

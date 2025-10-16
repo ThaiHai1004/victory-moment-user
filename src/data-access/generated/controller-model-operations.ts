@@ -306,28 +306,30 @@ export const RemoveAwardFromCornerDocument = gql`
 export type RemoveAwardFromCornerMutationFn = Apollo.MutationFunction<gqlTypes.RemoveAwardFromCornerMutation, gqlTypes.RemoveAwardFromCornerMutationVariables>;
 export type RemoveAwardFromCornerMutationResult = Apollo.MutationResult<gqlTypes.RemoveAwardFromCornerMutation>;
 export type RemoveAwardFromCornerMutationOptions = Apollo.BaseMutationOptions<gqlTypes.RemoveAwardFromCornerMutation, gqlTypes.RemoveAwardFromCornerMutationVariables>;
-export const GetNotificationUserPaginationDocument = gql`
-    query GetNotificationUserPagination($where: notification_users_bool_exp!, $order_by: [notification_users_order_by!], $offset: Int, $limit: Int) {
+export const GetNotificationUserDocument = gql`
+    query GetNotificationUser($where: notification_users_bool_exp!, $orderBy: [notification_users_order_by!], $limit: Int, $offset: Int) {
   notification_users(
     where: $where
-    order_by: $order_by
-    offset: $offset
+    order_by: $orderBy
     limit: $limit
+    offset: $offset
   ) {
     id
+    createdAt
+    updatedAt
+    createdBy
+    updatedBy
     status
     title
     subtitle
-    image
     content
-    target
-    notificationType
-    senderId
     referenceId
     referenceTo
-    sendTime
-    icon
     metadata
+    userReads {
+      userId
+      readAt
+    }
   }
   notification_users_aggregate(where: $where) {
     aggregate {
@@ -336,7 +338,27 @@ export const GetNotificationUserPaginationDocument = gql`
   }
 }
     `;
-export type GetNotificationUserPaginationQueryResult = Apollo.QueryResult<gqlTypes.GetNotificationUserPaginationQuery, gqlTypes.GetNotificationUserPaginationQueryVariables>;
+export type GetNotificationUserQueryResult = Apollo.QueryResult<gqlTypes.GetNotificationUserQuery, gqlTypes.GetNotificationUserQueryVariables>;
+export const CountUnreadNotificationDocument = gql`
+    query CountUnreadNotification($where: notification_user_reads_bool_exp!) {
+  notification_user_reads_aggregate(where: $where) {
+    aggregate {
+      count
+    }
+  }
+}
+    `;
+export type CountUnreadNotificationQueryResult = Apollo.QueryResult<gqlTypes.CountUnreadNotificationQuery, gqlTypes.CountUnreadNotificationQueryVariables>;
+export const MarkNotificationAsReadDocument = gql`
+    mutation MarkNotificationAsRead($where: notification_user_reads_bool_exp!, $set: notification_user_reads_set_input) {
+  update_notification_user_reads(where: $where, _set: $set) {
+    affected_rows
+  }
+}
+    `;
+export type MarkNotificationAsReadMutationFn = Apollo.MutationFunction<gqlTypes.MarkNotificationAsReadMutation, gqlTypes.MarkNotificationAsReadMutationVariables>;
+export type MarkNotificationAsReadMutationResult = Apollo.MutationResult<gqlTypes.MarkNotificationAsReadMutation>;
+export type MarkNotificationAsReadMutationOptions = Apollo.BaseMutationOptions<gqlTypes.MarkNotificationAsReadMutation, gqlTypes.MarkNotificationAsReadMutationVariables>;
 export const CreatePostDocument = gql`
     mutation CreatePost($form: CreatePostInput!) {
   createPost(form: $form) {

@@ -63,7 +63,13 @@
     "verify_award": "Verify award",
     "notification": {
       "title": "Notifications",
-      "no_notification": "No notification yet"
+      "no_notification": "No notification yet",
+      "default_ago": "Seconds ago",
+      "minutes_ago": "minutes ago",
+      "hours_ago": "hours ago",
+      "days_ago": "days ago",
+      "months_ago": "months ago",
+      "years_ago": "years ago"
     },
     "award_pending": "Award pending verification",
     "award_pending_label": "We're currently reviewing your verification request. Once it's approved, this award will appear in your corner and can be shared with others.",

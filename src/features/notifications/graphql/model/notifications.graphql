@@ -1,28 +1,39 @@
-query GetNotificationUserPagination(
-  $where: notification_users_bool_exp!
-  $order_by: [notification_users_order_by!]
-  $offset: Int
-  $limit: Int
-) {
-  notification_users(where: $where, order_by: $order_by, offset: $offset, limit: $limit) {
+query GetNotificationUser($where: notification_users_bool_exp!, $orderBy: [notification_users_order_by!], $limit: Int, $offset: Int) {
+  notification_users(where: $where, order_by: $orderBy, limit: $limit, offset: $offset) {
     id
+    createdAt
+    updatedAt
+    createdBy
+    updatedBy
     status
     title
     subtitle
-    image
     content
-    target
-    notificationType
-    senderId
     referenceId
     referenceTo
-    sendTime
-    icon
     metadata
+    userReads {
+      userId
+      readAt
+    }
   }
   notification_users_aggregate(where: $where) {
     aggregate {
       count
     }
+  }
+}
+
+query CountUnreadNotification($where: notification_user_reads_bool_exp!) {
+  notification_user_reads_aggregate(where: $where) {
+    aggregate {
+      count
+    }
+  }
+}
+
+mutation MarkNotificationAsRead($where: notification_user_reads_bool_exp!, $set: notification_user_reads_set_input) {
+  update_notification_user_reads(where: $where, _set: $set) {
+    affected_rows
   }
 }

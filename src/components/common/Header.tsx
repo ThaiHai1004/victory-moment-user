@@ -6,7 +6,7 @@ import { Notification } from "@/types/notifications/notification";
 import { AppBar, Avatar, Box, IconButton, Toolbar, Typography, useMediaQuery } from "@mui/material";
 import { styled, useTheme } from "@mui/material/styles";
 import { usePathname, useRouter } from "next/navigation";
-import { FC, MouseEvent, useState } from "react";
+import { FC, MouseEvent, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import NotificationIcon from "../icon/NotificationIcon";
 import NotificationMenu from "./NotificationMenu";
@@ -23,6 +23,8 @@ import NoteIcon from "../icon/NoteIcon";
 import SearchEditIcon from "../icon/SearchEditIcon";
 import WarningIcon from "../icon/WarningIcon";
 import NxDialog from "./NxDialog";
+import { useUnreadNotification } from "@/features/notifications/hooks/useUnreadNotification";
+import { appendNotifications, setNotifications, setUnreadCount } from "@/features/notifications/notificationSlice";
 
 const AppBarHeader = styled(AppBar)(({ theme }) => ({
   background: "#ffff",
@@ -51,7 +53,7 @@ const StyledToolbar = styled(Toolbar)(({ theme }) => ({
     padding: "0 24px",
     marginLeft: 0,
     width: "100vw !important",
-  }
+  },
 }));
 
 const MobileBox = styled(Box)(({ theme }) => ({
@@ -114,7 +116,7 @@ const StyledNotificationBox = styled(Box)(({ theme }) => ({
   borderRadius: "50%",
 }));
 
-const PAGE_SIZE = 6;
+const PAGE_SIZE = 5;
 
 const Header: FC = () => {
   const tConfirmLogout = useTranslations("common.confirm_logout");
@@ -123,14 +125,20 @@ const Header: FC = () => {
   const router = useRouter();
   const profile = useSelector((state: RootState) => state.authUser.current);
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [showMobileSearch, setShowMobileSearch] = useState(false);
-
   const [offset, setOffset] = useState(0);
-  const [notifications, setNotifications] = useState<Notification[]>([]);
+  const { notifications } = useSelector((state: RootState) => state.notification);
+  const { unreadCount } = useSelector((state: RootState) => state.notification);
+  
   const [hasMore, setHasMore] = useState(true);
+  const { data: notificationData } = useNotification({offset, limit: PAGE_SIZE});
+  const { unreadCount :unreadCountData } = useUnreadNotification();
 
-  const { data: notificationData } = useNotification({});
+  console.log("======>notifications:", notifications);
+  console.log("======>unreadCountData:", unreadCountData);
+  console.log("======>hasMore:",  hasMore);
+  console.log("======>offset:",  offset);
+
 
   const [isLogoutDialogOpen, setLogoutDialogOpen] = useState(false);
   const pathname = usePathname();
@@ -140,19 +148,28 @@ const Header: FC = () => {
     pathname === NOTIFICATION_PATH ||
     pathname === POLICY_PATH;
 
-  // useEffect(() => {
-  //   if (notificationData?.notification_users) {
-  //     if (offset === 0) {
-  //       setNotifications(notificationData.notification_users);
-  //     } else {
-  //       setNotifications((prev) => [...prev, ...notificationData.notification_users]);
-  //     }
-  //     setHasMore(notificationData.notification_users.length === PAGE_SIZE);
-  //   }
-  // }, [notificationData, offset]);
+  useEffect(() => {
+    if (notificationData?.notification_users) {
+      const newNotifications = notificationData.notification_users;
+      if (offset === 0) {
+        dispatch(setNotifications(newNotifications));
+      } else {
+        dispatch(appendNotifications(newNotifications));
+      }
+      setHasMore(newNotifications.length === PAGE_SIZE);
+    }
+  }, [notificationData, offset, dispatch]);
+
+  useEffect(() => {
+    if (unreadCountData !== undefined) {
+      dispatch(setUnreadCount(unreadCountData));
+    }
+  }, [unreadCountData, dispatch]);
 
   const handleLoadMore = (newOffset: number) => {
-    setOffset(newOffset);
+    if(hasMore){
+      setOffset(newOffset);
+    }
   };
 
   const [profileAnchorEl, setprofileAnchorEl] = useState<null | HTMLElement>(null);
@@ -228,9 +245,9 @@ const Header: FC = () => {
               width: "40%",
               display: { xs: "none", sm: "none", md: "flex" },
               justifyContent: "center",
-              position: "absolute", 
-              left: "50%", 
-              transform: "translateX(calc(-50% - 7px))", 
+              position: "absolute",
+              left: "50%",
+              transform: "translateX(calc(-50% - 7px))",
             }}
           >
             <SearchAppBar isMobileView={false} />
@@ -238,17 +255,15 @@ const Header: FC = () => {
         )}
 
         <RightIconsContainer>
-          <MobileSearchIconButton
-            onClick={handleMobileSearchClick}
-          >
+          <MobileSearchIconButton onClick={handleMobileSearchClick}>
             <SearchEditIcon sx={{ fontSize: "24px" }} />
           </MobileSearchIconButton>
           <StyledNotificationBox onClick={(e) => requireLogin(() => handleNotificationClick(e))}>
-            <NotificationIcon active={false} badgeContent={notifications.length} sx={{ fontSize: "18px" }} />
+            <NotificationIcon active={false} badgeContent={unreadCount} sx={{ fontSize: "18px" }} />
           </StyledNotificationBox>
 
           <DesktopBox>
-            <IconButton color="inherit" sx={{ p:0}} onClick={(e) => requireLogin(() => handleAvatarClick(e))}>
+            <IconButton color="inherit" sx={{ p: 0 }} onClick={(e) => requireLogin(() => handleAvatarClick(e))}>
               {profile ? (
                 <Avatar src={profile.avatarUrl ?? "images/avatar-default.svg"} />
               ) : (
