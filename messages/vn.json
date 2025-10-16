@@ -189,10 +189,10 @@
     "title": "Giải thưởng của tôi",
     "title_other": "Giải thưởng của ",
     "empty_text": "Hãy cùng mở khóa thành tựu đầu tiên của bạn!",
-    "no_submit_verify": "Bạn có chắc muốn xóa giải thưởng này? Hãy gửi minh chứng để xác thực đây là giải thưởng của bạn",
+    "no_submit_verify": "Bạn có chắc muốn xóa giải thưởng này?",
     "title_delete": "Xóa giải thưởng",
-    "not_verify": "Bạn có chắc muốn xóa giải thưởng này? Giải thưởng của bạn đang trong quá trình xác thực",
-    "verified": "Bạn có chắc muốn xóa giải thưởng này? Giải thưởng của bạn đã được xác nhận. Bạn sẽ phải cung cấp lại minh chứng để xác thực giải thưởng này nếu xóa"
+    "not_verify": "Giải thưởng của bạn đang được xác thực. Bạn vẫn muốn xoá giải thưởng này chứ?",
+    "verified": "Bạn muốn xoá giải thưởng đã được này không? Nếu xoá sẽ bạn phải xác thực lại."
   },
   "AwardCongratulationsPage": {
     "share_your_feelings": "Hãy chia sẻ cảm xúc của bạn...✍️",
