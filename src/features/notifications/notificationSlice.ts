@@ -22,7 +22,7 @@ export const notificationSlice = createSlice({
     },
     appendNotifications: (state, action: PayloadAction<Notification[]>) => {
       const newNotifications = action.payload.filter(
-        newNoti => !state.notifications.find(existing => existing.id === newNoti.id)
+        (newNoti) => !state.notifications.find((existing) => existing.id === newNoti.id),
       );
       state.notifications = [...state.notifications, ...newNotifications];
     },
@@ -39,9 +39,9 @@ export const notificationSlice = createSlice({
     setShouldReloadNotifications: (state, action) => {
       state.shouldReload = action.payload;
     },
-    
   },
 });
 
-export const { setNotifications, appendNotifications, setUnreadCount, markAsRead, setShouldReloadNotifications } = notificationSlice.actions;
+export const { setNotifications, appendNotifications, setUnreadCount, markAsRead, setShouldReloadNotifications } =
+  notificationSlice.actions;
 export default notificationSlice.reducer;
