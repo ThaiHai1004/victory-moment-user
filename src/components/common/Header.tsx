@@ -24,7 +24,7 @@ import SearchEditIcon from "../icon/SearchEditIcon";
 import WarningIcon from "../icon/WarningIcon";
 import NxDialog from "./NxDialog";
 import { useUnreadNotification } from "@/features/notifications/hooks/useUnreadNotification";
-import { appendNotifications, setNotifications, setUnreadCount } from "@/features/notifications/notificationSlice";
+import { appendNotifications, setNotifications, setShouldReloadNotifications, setUnreadCount } from "@/features/notifications/notificationSlice";
 import LogoVM from "../icon/LogoVM";
 
 const AppBarHeader = styled(AppBar)(({ theme }) => ({
@@ -117,8 +117,6 @@ const StyledNotificationBox = styled(Box)(({ theme }) => ({
   borderRadius: "50%",
 }));
 
-
-
 const Header: FC = () => {
   const tConfirmLogout = useTranslations("common.confirm_logout");
   const tGuestLogin = useTranslations("common.popup_login_guest");
@@ -129,13 +127,10 @@ const Header: FC = () => {
   const [offset, setOffset] = useState(OFFSET);
   const { notifications } = useSelector((state: RootState) => state.notification);
   const { unreadCount } = useSelector((state: RootState) => state.notification);
-  
+  const shouldReload = useSelector((state: RootState) => state.notification.shouldReload);
   const [hasMore, setHasMore] = useState(true);
-  const { data: notificationData } = useNotification({offset, limit: PAGE_SIZE});
-  const { unreadCount :unreadCountData } = useUnreadNotification();
-
-
-
+  const { data: notificationData } = useNotification({ offset, limit: PAGE_SIZE });
+  const { unreadCount: unreadCountData } = useUnreadNotification();
 
   const [isLogoutDialogOpen, setLogoutDialogOpen] = useState(false);
   const pathname = usePathname();
@@ -163,8 +158,15 @@ const Header: FC = () => {
     }
   }, [unreadCountData, dispatch]);
 
+  useEffect(() => {
+    if (shouldReload) {
+      setOffset(OFFSET); 
+      dispatch(setShouldReloadNotifications(false));
+    }
+  }, [shouldReload, dispatch]);
+
   const handleLoadMore = (newOffset: number) => {
-    if(hasMore){
+    if (hasMore) {
       setOffset(newOffset);
     }
   };
@@ -225,7 +227,7 @@ const Header: FC = () => {
     <AppBarHeader position="static" elevation={0}>
       <StyledToolbar disableGutters>
         <MobileBox>
-          <LogoVM width={40} height={40}/>
+          <LogoVM width={40} height={40} />
         </MobileBox>
 
         {!shouldHideSearch && (
@@ -252,7 +254,7 @@ const Header: FC = () => {
           </StyledNotificationBox>
 
           <MobileBox>
-            <IconButton color="inherit" onClick={() => requireLogin(() => handleMobileAvatarClick())} sx={{p:0}}>
+            <IconButton color="inherit" onClick={() => requireLogin(() => handleMobileAvatarClick())} sx={{ p: 0 }}>
               <Avatar
                 src={profile?.avatarUrl ?? "images/avatar-default.svg"}
                 sx={{
