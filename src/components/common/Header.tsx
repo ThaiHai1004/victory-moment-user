@@ -23,6 +23,7 @@ import NoteIcon from "../icon/NoteIcon";
 import SearchEditIcon from "../icon/SearchEditIcon";
 import WarningIcon from "../icon/WarningIcon";
 import NxDialog from "./NxDialog";
+import LogoVM from "../icon/LogoVM";
 
 const AppBarHeader = styled(AppBar)(({ theme }) => ({
   background: "#ffff",
@@ -51,7 +52,7 @@ const StyledToolbar = styled(Toolbar)(({ theme }) => ({
     padding: "0 24px",
     marginLeft: 0,
     width: "100vw !important",
-  }
+  },
 }));
 
 const MobileBox = styled(Box)(({ theme }) => ({
@@ -211,15 +212,7 @@ const Header: FC = () => {
     <AppBarHeader position="static" elevation={0}>
       <StyledToolbar disableGutters>
         <MobileBox>
-          <IconButton color="inherit" onClick={() => requireLogin(() => handleMobileAvatarClick())}>
-            <Avatar
-              src={profile?.avatarUrl ?? "images/avatar-default.svg"}
-              sx={{
-                width: { xs: 48, sm: 48, md: 32 },
-                height: { xs: 48, sm: 48, md: 32 },
-              }}
-            />
-          </IconButton>
+          <LogoVM width={40} height={40}/>
         </MobileBox>
 
         {!shouldHideSearch && (
@@ -228,9 +221,9 @@ const Header: FC = () => {
               width: "40%",
               display: { xs: "none", sm: "none", md: "flex" },
               justifyContent: "center",
-              position: "absolute", 
-              left: "50%", 
-              transform: "translateX(calc(-50% - 7px))", 
+              position: "absolute",
+              left: "50%",
+              transform: "translateX(calc(-50% - 7px))",
             }}
           >
             <SearchAppBar isMobileView={false} />
@@ -238,17 +231,27 @@ const Header: FC = () => {
         )}
 
         <RightIconsContainer>
-          <MobileSearchIconButton
-            onClick={handleMobileSearchClick}
-          >
+          <MobileSearchIconButton onClick={handleMobileSearchClick}>
             <SearchEditIcon sx={{ fontSize: "24px" }} />
           </MobileSearchIconButton>
           <StyledNotificationBox onClick={(e) => requireLogin(() => handleNotificationClick(e))}>
             <NotificationIcon active={false} badgeContent={notifications.length} sx={{ fontSize: "18px" }} />
           </StyledNotificationBox>
 
+          <MobileBox>
+            <IconButton color="inherit" onClick={() => requireLogin(() => handleMobileAvatarClick())} sx={{p:0}}>
+              <Avatar
+                src={profile?.avatarUrl ?? "images/avatar-default.svg"}
+                sx={{
+                  width: 40,
+                  height: 40,
+                }}
+              />
+            </IconButton>
+          </MobileBox>
+
           <DesktopBox>
-            <IconButton color="inherit" sx={{ p:0}} onClick={(e) => requireLogin(() => handleAvatarClick(e))}>
+            <IconButton color="inherit" sx={{ p: 0 }} onClick={(e) => requireLogin(() => handleAvatarClick(e))}>
               {profile ? (
                 <Avatar src={profile.avatarUrl ?? "images/avatar-default.svg"} />
               ) : (
