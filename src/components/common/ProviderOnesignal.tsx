@@ -3,8 +3,9 @@ import React, { useEffect, useState } from "react";
 import { useOneSignal } from "@/shared/notification/onesignal";
 import { NotificationPayload, NotificationResponse } from "@/shared/notification/types";
 import OneSignal from "react-onesignal";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/store/store";
+import { fetchAndUpdateNotifications } from "@/features/notifications/notificationActions";
 
 interface NotificationData {
   id: string;
@@ -16,6 +17,7 @@ interface NotificationData {
 }
 
 const NotificationManager: React.FC = () => {
+  const dispatch = useDispatch();
   const [isInitialized, setIsInitialized] = useState<boolean>(false);
   const [notifications, setNotifications] = useState<NotificationData[]>([]);
   const { enable, setEnable, handleSubscribe, setUserTags } = useOneSignal();
@@ -201,7 +203,7 @@ const NotificationManager: React.FC = () => {
       }
     };
 
-    const handleForegroundNotification = (event: any) => {
+    const handleForegroundNotification = async (event: any) => {
       console.log("OneSignal notification received in foreground:", event);
 
       // Get notification data
@@ -217,6 +219,8 @@ const NotificationManager: React.FC = () => {
 
       // Add notification to UI state immediately
       addNotification(title, body, icon, url);
+
+      await fetchAndUpdateNotifications(dispatch)
 
       // Show browser notification if permission granted
       if (Notification.permission === "granted") {

@@ -499,7 +499,7 @@ export default function PostItem({
           />
           <Box sx={{ ml: 1.5, py: "3px" }}>
             <p className="fw-600 m-0 pb-2 fs-base">{data.name || defaultData.name}</p>
-            <p className="text-muted fs-small m-0">{isPreview ? t("default_ago") : timeAgo(data.updatedAt ?? "")}</p>
+            <p className="text-muted fs-small m-0">{isPreview ? t("default_ago") : timeAgo(data.updatedAt ?? "", t)}</p>
           </Box>
         </Box>
         {!hideShare && (

@@ -89,6 +89,7 @@ export default function LanguageSwitcher({ value, setValue, isChange = true, loa
   };
 
   const handleChange = (event: React.SyntheticEvent) => {
+    BProgress.start();
     const target = event.target as HTMLInputElement;
     setValue(target.checked);
   };
