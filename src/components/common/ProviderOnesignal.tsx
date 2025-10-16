@@ -297,7 +297,7 @@ const NotificationManager: React.FC = () => {
         console.log("Error removing event listeners:", error);
       }
     };
-  }, [enable, dispatch]);
+  }, [enable]);
 
   return (
     <>
