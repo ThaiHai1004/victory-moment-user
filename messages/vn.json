@@ -224,7 +224,7 @@
       "last_name": "Họ",
       "phone_number": "Số điện thoại",
       "photos": "Ảnh",
-      "description_photo": "Ảnh có thể là giải thưởng, bạn cùng giải thưởng, hoặc ảnh chụp màn hình email xác nhận.",
+      "description_photo": "Cung cấp hình ảnh giải thưởng mà bạn đã nhận được hoặc hình ảnh cùng giải thưởng, hoặc ảnh chụp các quyết định khen thưởng, email khen thưởng để xác thực giải thưởng.",
       "confirm": "Xác nhận",
       "require_photo": "Yêu cầu ít nhất một ảnh"
     }

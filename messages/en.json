@@ -224,7 +224,7 @@
       "last_name": "Last name",
       "phone_number": "Phone number",
       "photos": "Photos",
-      "description_photo": "The photo can be of the award itself, you with the award, or a screenshot of the confirmation email.",
+      "description_photo": "Provide photos of the awards you have received, photos of you with the awards, or pictures of certificates, commendation decisions, or congratulatory emails to verify the award.",
       "confirm": "Confirm",
       "require_photo": "At least one photo is required"
     }
