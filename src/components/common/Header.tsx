@@ -14,7 +14,7 @@ import ProfileMenu from "./ProfileMenu";
 import SearchAppBar from "./SearchAppBar";
 
 import { useGuestDialog } from "@/hooks/useGuestDialog";
-import { LANGUAGE_PATH, NOTIFICATION_PATH, POLICY_PATH, SETTINGS_PATH } from "@/utils/constant";
+import { LANGUAGE_PATH, NOTIFICATION_PATH, OFFSET, PAGE_SIZE, POLICY_PATH, SETTINGS_PATH } from "@/utils/constant";
 import { handleLogout } from "@/utils/logout";
 import { BProgress } from "@bprogress/core";
 import { useTranslations } from "next-intl";
@@ -116,7 +116,7 @@ const StyledNotificationBox = styled(Box)(({ theme }) => ({
   borderRadius: "50%",
 }));
 
-const PAGE_SIZE = 5;
+
 
 const Header: FC = () => {
   const tConfirmLogout = useTranslations("common.confirm_logout");
@@ -124,9 +124,8 @@ const Header: FC = () => {
   const dispatch = useDispatch();
   const router = useRouter();
   const profile = useSelector((state: RootState) => state.authUser.current);
-  const theme = useTheme();
   const [showMobileSearch, setShowMobileSearch] = useState(false);
-  const [offset, setOffset] = useState(0);
+  const [offset, setOffset] = useState(OFFSET);
   const { notifications } = useSelector((state: RootState) => state.notification);
   const { unreadCount } = useSelector((state: RootState) => state.notification);
   
@@ -134,10 +133,7 @@ const Header: FC = () => {
   const { data: notificationData } = useNotification({offset, limit: PAGE_SIZE});
   const { unreadCount :unreadCountData } = useUnreadNotification();
 
-  console.log("======>notifications:", notifications);
-  console.log("======>unreadCountData:", unreadCountData);
-  console.log("======>hasMore:",  hasMore);
-  console.log("======>offset:",  offset);
+
 
 
   const [isLogoutDialogOpen, setLogoutDialogOpen] = useState(false);

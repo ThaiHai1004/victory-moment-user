@@ -7,3 +7,5 @@ export const LANGUAGE_PATH = "/settings/language";
 export const NOTIFICATION_PATH = "/settings/notification";
 export const POLICY_PATH = "/settings/policies";
 export const LANGUAGE = "language";
+export const PAGE_SIZE = 5;
+export const OFFSET = 0;
