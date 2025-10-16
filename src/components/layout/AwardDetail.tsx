@@ -555,7 +555,7 @@ export default function AwardDetail({
         setIsClaimed(true);
       }
       if ((result.awards_by_pk?.receivers || []).length > 0) {
-        setIsShowPendingDialog(true);
+        // setIsShowPendingDialog(true);
       }
     },
   });
@@ -741,7 +741,7 @@ export default function AwardDetail({
         }}
         onClick={handleClose}
       >
-        {isMobile ? <CloseIcon/> : t("close")}
+        {isMobile ? <CloseIcon /> : t("close")}
       </NxButton>
       <StyledContainer>
         {loadingAward ? (
@@ -856,7 +856,7 @@ export default function AwardDetail({
             },
           ]}
           styles={{
-            container: { background: "#E0E2E5" }, 
+            container: { background: "#E0E2E5" },
           }}
         />
         <VerifyAwardDialog

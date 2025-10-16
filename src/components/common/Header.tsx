@@ -25,6 +25,7 @@ import WarningIcon from "../icon/WarningIcon";
 import NxDialog from "./NxDialog";
 import { useUnreadNotification } from "@/features/notifications/hooks/useUnreadNotification";
 import { appendNotifications, setNotifications, setUnreadCount } from "@/features/notifications/notificationSlice";
+import LogoVM from "../icon/LogoVM";
 
 const AppBarHeader = styled(AppBar)(({ theme }) => ({
   background: "#ffff",
@@ -224,15 +225,7 @@ const Header: FC = () => {
     <AppBarHeader position="static" elevation={0}>
       <StyledToolbar disableGutters>
         <MobileBox>
-          <IconButton color="inherit" onClick={() => requireLogin(() => handleMobileAvatarClick())}>
-            <Avatar
-              src={profile?.avatarUrl ?? "images/avatar-default.svg"}
-              sx={{
-                width: { xs: 48, sm: 48, md: 32 },
-                height: { xs: 48, sm: 48, md: 32 },
-              }}
-            />
-          </IconButton>
+          <LogoVM width={40} height={40}/>
         </MobileBox>
 
         {!shouldHideSearch && (
@@ -257,6 +250,18 @@ const Header: FC = () => {
           <StyledNotificationBox onClick={(e) => requireLogin(() => handleNotificationClick(e))}>
             <NotificationIcon active={false} badgeContent={unreadCount} sx={{ fontSize: "18px" }} />
           </StyledNotificationBox>
+
+          <MobileBox>
+            <IconButton color="inherit" onClick={() => requireLogin(() => handleMobileAvatarClick())} sx={{p:0}}>
+              <Avatar
+                src={profile?.avatarUrl ?? "images/avatar-default.svg"}
+                sx={{
+                  width: 40,
+                  height: 40,
+                }}
+              />
+            </IconButton>
+          </MobileBox>
 
           <DesktopBox>
             <IconButton color="inherit" sx={{ p: 0 }} onClick={(e) => requireLogin(() => handleAvatarClick(e))}>
