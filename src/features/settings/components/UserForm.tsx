@@ -195,7 +195,7 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData, onUploadAva
             />
           </BorderInput>
         </FormItem>
-        <FormItem
+        {/* <FormItem
           label={t("label.interests")}
           labelExtra={<EditInterestIcon onClick={handleOpenInterest} onClose={handleCloseInterest} />}
         >
@@ -206,7 +206,7 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData, onUploadAva
               </NxButton>
             ))}
           </StyledInterestListBox>
-        </FormItem>
+        </FormItem> */}
 
         <NxButton
           loading={loading}
