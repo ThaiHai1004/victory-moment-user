@@ -84,7 +84,7 @@ export const GetAwardDetailDocument = gql`
       customerName
       year
     }
-    posts {
+    posts(where: {userId: {_eq: $receiverId}}) {
       id
       requestModify
       award {
