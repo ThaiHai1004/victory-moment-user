@@ -59,6 +59,7 @@ import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import NxButton from "../common/NxButton";
 import DeleteCornerDialog from "@/features/corner/components/DeleteCornerDialog";
 import { useRemoveAwardFromCornerMutation } from "@/features/corner/hooks/model";
+import { PREVIOUS_PAGE } from "@/utils/constant";
 
 const NxEditor = dynamic(() => import("../common/NxEditor"), {
   ssr: false,
@@ -789,6 +790,17 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
       });
   };
 
+  const handleClose = () => {
+    BProgress.start();
+    const previousPage = sessionStorage.getItem(PREVIOUS_PAGE);
+    if (previousPage) {
+      sessionStorage.removeItem(PREVIOUS_PAGE);
+      router.back();
+    } else {
+      window.location.href = ROUTER_HOME;
+    }
+  };
+
   return (
     <MainContainer>
       <NxButton
@@ -819,15 +831,11 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
         }}
         onClick={() => {
           if (!profile) {
-            BProgress.start();
-            // router.push(ROUTER_HOME);
-            router.back();
+            handleClose();
           } else {
             BProgress.start();
             if (userId) {
-              // router.push(ROUTER_HOME);
-              router.back();
-              return;
+              handleClose();
             }
             router.push(ROUTER_MY_CORNER);
           }
