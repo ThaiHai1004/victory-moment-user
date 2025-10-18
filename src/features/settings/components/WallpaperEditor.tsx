@@ -191,8 +191,8 @@ export default function WallpaperEditor({ open, onClose, onConfirm, defaultWallp
       open={open}
       onClose={handleCancel}
       title={tChangeWallpaper("title")}
-      confirmText="Apply"
-      closeText="Cancel"
+      confirmText={tChangeWallpaper("apply")}
+      closeText={tChangeWallpaper("cancel")}
       loading={loading}
       onConfirm={handleConfirm}
       slotProps={{
@@ -250,7 +250,7 @@ export default function WallpaperEditor({ open, onClose, onConfirm, defaultWallp
             <UploadWallpaperBox htmlFor="upload-wallpaper">
               <GalleryRoundIcon sx={{ fontSize: 32, mb: 1 }} />
               <Typography variant="caption" color="text.secondary">
-                Upload photo
+                {tChangeWallpaper("upload_photo")}
               </Typography>
               <input
                 id="upload-wallpaper"

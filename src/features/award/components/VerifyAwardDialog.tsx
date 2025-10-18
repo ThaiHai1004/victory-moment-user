@@ -22,6 +22,7 @@ interface VerifyAwardProps {
 
 export default function VerifyAwardDialog({ open, onClose, onConfirm, profile }: VerifyAwardProps) {
   const t = useTranslations("AwardPage.dialog_verify");
+  const tError = useTranslations("AwardPage.dialog_verify.error");
 
   const [photos, setPhotos] = useState<File[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -35,13 +36,13 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm, profile }:
       phone: profile?.phoneNumber || "",
     },
     validationSchema: Yup.object({
-      firstName: Yup.string().required("First name is required"),
-      lastName: Yup.string().required("Last name is required"),
+      firstName: Yup.string().required(tError("first_name_required")),
+      lastName: Yup.string().required(tError("last_name_required")),
       phone: Yup.string()
-        .required("Phone is required")
+        .required(tError("phone_number_required"))
         .test(
           "valid-phone",
-          "Phone number must be 9 digits (not starting with 0) or 10 digits (starting with 0)",
+          tError("phone_number_invalid"),
           (value) => {
             if (!value || value.trim() === "") return false;
             return /^([1-9]\d{8}|0\d{9})$/.test(value);
@@ -203,7 +204,7 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm, profile }:
               </Button>
               {photos.length === 0 && photoTouched && (
                 <Typography color="error" variant="caption" sx={{ mt: 1 }}>
-                  {t("require_photo")}
+                  {tError("photo_required")}
                 </Typography>
               )}
               <Typography variant="subtitle2" className="text-muted" sx={{ pb: 2 }}>
