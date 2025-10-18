@@ -27,6 +27,7 @@ import { useEffect, useState } from "react";
 import SearchEditIcon from "../icon/SearchEditIcon";
 import { BProgress } from "@bprogress/core";
 import { removeVietnameseDiacritics } from "@/utils/formatter";
+import { useTranslations } from "next-intl";
 
 const SEARCH_WIDTH = "496px";
 const LOCAL_STORAGE_KEY = "searchHistory";
@@ -161,6 +162,7 @@ export default function SearchAppBar({
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [fullScreenOpen, setFullScreenOpen] = useState(false);
+  const t = useTranslations("common.search");
 
   useEffect(() => {
     if (showFullScreenSearch) {
@@ -332,7 +334,7 @@ export default function SearchAppBar({
                     <SearchEditIcon sx={{ color: "#878FA3", ml: 1, fontSize: "20px" }} />
                     <InputBase
                       autoFocus
-                      placeholder="Search awards by name, year or recipient"
+                      placeholder={t("placeholder")}
                       value={searchQuery}
                       onChange={handleSearch}
                       onKeyUp={handleKeyPress}
@@ -365,14 +367,14 @@ export default function SearchAppBar({
                 <>
                   <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", py: 1 }}>
                     <Typography variant="subtitle2" sx={{ fontWeight: 500 }}>
-                      Recent
+                      {t("recent")}
                     </Typography>
                     <Typography
                       variant="body2"
                       sx={{ cursor: "pointer", fontSize: "12px", color: "#DE2C00" }}
                       onClick={handleClearAllHistory}
                     >
-                      Clear all
+                      {t("clearall")}
                     </Typography>
                   </Box>
                   <List sx={{ width: "100%", bgcolor: "background.paper", padding: 0 }}>
@@ -441,12 +443,12 @@ export default function SearchAppBar({
                     <Typography color="text.secondary" style={{ fontWeight: "400", fontSize: "14px" }}>
                       {searchQuery ? (
                         <>
-                          No results. Try a different name, year,
+                          {t("no_result_above")}
                           <br />
-                          or recipient
+                          {t("no_result_below")}
                         </>
                       ) : (
-                        "No search history yet"
+                        t("no_history")
                       )}
                     </Typography>
                   </EmptyResults>
@@ -467,7 +469,7 @@ export default function SearchAppBar({
             <SearchEditIcon />
           </SearchIconWrapper>
           <StyledInputBase
-            placeholder="Search awards by name, year or recipient"
+            placeholder={t("placeholder")}
             inputProps={{ "aria-label": "search" }}
             value={searchQuery}
             onChange={handleSearch}
@@ -604,12 +606,12 @@ export default function SearchAppBar({
                   <Typography color="text.secondary" style={{ fontWeight: "400", fontSize: "14px" }}>
                     {searchQuery ? (
                       <>
-                        No results. Try a different name, year,
+                        {t("no_result_above")}
                         <br />
-                        or recipient
+                        {t("no_result_below")}
                       </>
                     ) : (
-                      "No search history yet"
+                      t("no_history")
                     )}
                   </Typography>
                 </EmptyResults>
