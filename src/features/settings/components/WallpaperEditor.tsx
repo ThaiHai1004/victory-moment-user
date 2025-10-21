@@ -1,8 +1,8 @@
-import { useEffect, useState, ChangeEvent } from "react";
+import { useEffect, useState, ChangeEvent, useCallback } from "react";
 import { Box, Typography, CircularProgress, Slider } from "@mui/material";
 import { useTranslations } from "next-intl";
 import { IAvatarData } from "@/types/models/user";
-import Cropper from "react-easy-crop";
+import Cropper, { Area } from "react-easy-crop";
 import NxDialog from "@/components/common/NxDialog";
 import GalleryRoundIcon from "@/components/icon/GalleryRoundIcon";
 import backgroundPersonal from "../../../../public/images/background-personal.jpg";
@@ -133,6 +133,55 @@ export default function WallpaperEditor({ open, onClose, onConfirm, defaultWallp
   const [scaleDialogImg, setScaleDialogImg] = useState(false);
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
+  const [croppedAreaPixels, setCroppedAreaPixels] = useState<Area | null>(null);
+
+  const onCropComplete = useCallback((croppedArea: Area, croppedAreaPixels: Area) => {
+    setCroppedAreaPixels(croppedAreaPixels);
+  }, []);
+
+  const createImage = (url: string): Promise<HTMLImageElement> =>
+    new Promise((resolve, reject) => {
+      const image = new Image();
+      image.addEventListener("load", () => resolve(image));
+      image.addEventListener("error", (error) => reject(error));
+      image.src = url;
+    });
+
+  const getCroppedImg = async (imageSrc: string, pixelCrop: Area): Promise<Blob> => {
+    const image = await createImage(imageSrc);
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+
+    if (!ctx) {
+      throw new Error("No 2d context");
+    }
+
+    canvas.width = pixelCrop.width;
+    canvas.height = pixelCrop.height;
+
+    ctx.drawImage(
+      image,
+      pixelCrop.x,
+      pixelCrop.y,
+      pixelCrop.width,
+      pixelCrop.height,
+      0,
+      0,
+      pixelCrop.width,
+      pixelCrop.height
+    );
+
+    return new Promise((resolve, reject) => {
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          reject(new Error("Canvas is empty"));
+          return;
+        }
+        resolve(blob);
+      }, "image/jpeg");
+    });
+  };
+
   const findWallpaperSelection = (targetUrl: string, urls: string[]) => {
   const foundIndex = urls.findIndex(url => url === targetUrl);
   return foundIndex !== -1 
@@ -179,6 +228,18 @@ export default function WallpaperEditor({ open, onClose, onConfirm, defaultWallp
     let dataToSend;
     if (selectedWallpaper.index === 1 || selectedWallpaper.index === 2) {
       dataToSend = { file: null, preview: selectedWallpaper.url };
+    } else if(scaleDialogImg && croppedAreaPixels && wallpaperData.preview) {
+      try {
+        const croppedBlob = await getCroppedImg(wallpaperData.preview, croppedAreaPixels);
+        const croppedFile = new File([croppedBlob], wallpaperData.file?.name || "wallpaper.jpg", {
+          type: "image/jpeg",
+        });
+        dataToSend = { file: croppedFile, preview: URL.createObjectURL(croppedBlob) };
+      } catch (error) {
+        console.error("Error cropping image:", error);
+        dataToSend = wallpaperData;
+      }
+
     } else {
       dataToSend = wallpaperData;
     }
@@ -275,6 +336,7 @@ export default function WallpaperEditor({ open, onClose, onConfirm, defaultWallp
               showGrid={false}
               onCropChange={setCrop}
               onZoomChange={setZoom}
+              onCropComplete={onCropComplete}
             />
           </CropperContainer>
           <SliderContainer>

@@ -137,6 +137,7 @@ export default function WriteAIDialog({ open, onClose, onApply }: WriteAIDialogP
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [aiText, setAiText] = useState<string>("");
   const [language, setLanguage] = useState<string>("en");
+  const [error, setError] = useState<string>("");
 
   
   
@@ -145,8 +146,11 @@ export default function WriteAIDialog({ open, onClose, onApply }: WriteAIDialogP
   };
   
   const handleApply = async () => {
-    if (!aiText.trim()) return;
-
+    if (!aiText.trim()){
+      setError(tAward("error_empty_prompt"));
+      return;
+    }
+    setError("");
     setIsLoading(true);
     try {
       await onApply(aiText, language);
@@ -260,8 +264,24 @@ export default function WriteAIDialog({ open, onClose, onApply }: WriteAIDialogP
           value={aiText}
           onChange={(e) => {
             setAiText(e.target.value);
+            if (error) setError("");
+          }}
+          style={{
+            borderColor: error ? "#d32f2f" : COLOR_BORDER, 
           }}
         />
+        {error && (
+          <Typography
+            sx={{
+              color: "#d32f2f",
+              fontSize: 12,
+              mt: 0.5,
+              alignSelf: "flex-start",
+            }}
+          >
+            {error}
+          </Typography>
+        )}
         <LanguageContainer>
           <Typography variant="body2" sx={{ color: "#141718", fontSize: 14, fontWeight: 400 }}>
             {tAward("output_language")}

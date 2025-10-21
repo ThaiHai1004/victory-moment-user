@@ -226,6 +226,7 @@
     "description": "Describe your award-winning moment or what made it special. Our AI will help turn it into a meaningful story.",
     "placeholder_description": "Example: “Won first place after months of hard work”",
     "AI_generation": "AI is generating your story",
+    "error_empty_prompt": "Please enter your feelings to generate content with AI",
     "button_generate": "Generate with AI",
     "output_language": "Output language",
     "title": "Congratulations",
