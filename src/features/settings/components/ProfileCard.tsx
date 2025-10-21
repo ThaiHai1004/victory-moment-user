@@ -72,6 +72,8 @@ interface ProfileCardProps {
   defaultValues?: IUserForm;
   onEditImage?: () => void;
   src?: string;
+  onAvatarClick?: () => void;
+  onWallpaperClick?: () => void;
 }
 const MobileHeader = styled("div")(({ theme }) => ({
   display: "flex",
@@ -80,14 +82,16 @@ const MobileHeader = styled("div")(({ theme }) => ({
   marginBottom: "24px",
 }));
 
-const ProfileCard = ({ onEdit, defaultValues, onEditImage, src }: ProfileCardProps) => {
+const ProfileCard = ({ onEdit, defaultValues, onEditImage, src, onAvatarClick, onWallpaperClick }: ProfileCardProps) => {
   const t = useTranslations("common.bar");
   const router = useRouter();
+
   return (
-    <BackgroundContainer src={src}>
+    <BackgroundContainer src={src} onClick={onWallpaperClick}>
       <MobileHeader>
         <EditImgButton
-          onClick={() => {
+          onClick={(e) => {
+            e.stopPropagation();
             BProgress.start();
             router.push("/");
           }}
@@ -99,14 +103,20 @@ const ProfileCard = ({ onEdit, defaultValues, onEditImage, src }: ProfileCardPro
           {t("personal")}
         </Typography>
         <EditImgButton
-          onClick={onEditImage}
+          onClick={(e)=>{
+            e.stopPropagation();
+            onEditImage?.();
+          }}
           sx={{ color: "white", width: 32, height: 32, backgroundColor: "#0000004D" }}
         >
           <EditImageIcon />
         </EditImgButton>
       </MobileHeader>
-      <ContainerProfileCard>
-        <ProfileAvatar src={defaultValues?.avatarUrl} alt={defaultValues?.displayName} />
+      <ContainerProfileCard onClick={e=>e.stopPropagation()}>
+        <ProfileAvatar src={defaultValues?.avatarUrl} alt={defaultValues?.displayName}
+          onClick={onAvatarClick}
+          sx={{cursor: onAvatarClick ? "pointer" : "default"}} 
+        />
         <EditButton onClick={onEdit}>
           <EditIcon fontSize="small" sx={{ color: "white" }} />
         </EditButton>

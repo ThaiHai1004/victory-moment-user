@@ -62,6 +62,9 @@ import { compressMainImage } from "@/hooks/useOptimizedUploadPage";
 import DeleteAccountIcon from "../icon/DeleteAccountIcon";
 import DeleteAccountDialog from "../common/DeleteAccountDialog";
 import Loading from "../common/Loading";
+import Lightbox from "yet-another-react-lightbox";
+import "yet-another-react-lightbox/styles.css";
+import { COLOR_BACKGROUND_LIGHT } from "@/utils/theme";
 
 interface ImageProps {
   src: string;
@@ -167,6 +170,8 @@ export default function PersonalSetting() {
   const [openEditDialog, setOpenEditDialog] = useState(false);
   const [openEditDialogImg, setOpenEditDialogImg] = useState(false);
   const [openDelete, setOpenDelete] = useState<boolean>(false);
+  const [openAvatarLightBox, setOpenAvatarLightBox] = useState<boolean>(false);
+  const [openWallpaperLightBox, setOpenWallpaperLightBox] = useState<boolean>(false);
 
   const [deleteMutation, { loading: deleteLoading }] = useDeleteMeMutation({
     onError: (err) => {
@@ -245,7 +250,7 @@ export default function PersonalSetting() {
     setLoading(true);
     try {
       const urlAvatar = await generateUrlAndUpload({ file, preview: "" });
-      
+
       if (!urlAvatar) {
         throw new Error("Failed to upload avatar");
       }
@@ -259,7 +264,7 @@ export default function PersonalSetting() {
       });
 
       toast.success(result.updateMe.message);
-      
+
       setAvatarData({ file: null, preview: urlAvatar });
       await setProfileCookieOnServer({
         ...profile,
@@ -325,7 +330,7 @@ export default function PersonalSetting() {
         ...omit(values, ["avatarUrl", "wallpaperUrl"]),
         phoneNumber: values.phoneNumber?.trim() || null,
       };
-      if(dataSend.phoneNumber === defaultValues?.phoneNumber){
+      if (dataSend.phoneNumber === defaultValues?.phoneNumber) {
         delete dataSend.phoneNumber;
       }
       if (dataSend.phoneNumber && dataSend.phoneNumber.length === 9 && !dataSend.phoneNumber.startsWith("0")) {
@@ -408,14 +413,18 @@ export default function PersonalSetting() {
     <Box sx={{ backgroundColor: "#fff", display: "flex", justifyContent: "center" }}>
       {loading && (
         <LoadingOverlay>
-          <Loading/>
+          <Loading />
         </LoadingOverlay>
       )}
       <PersonalSettingContainer>
         {/* Hiển thị cho màn hình desktop (md trở lên) */}
         <Box sx={{ display: { xs: "none", md: "block" }, marginTop: "2px" }}>
           <ImageContainer>
-            <Image src={wallpaperData.preview || defaultValues?.wallpaperUrl || backgroundPersonal.src} />
+            <Image
+              src={wallpaperData.preview || defaultValues?.wallpaperUrl || backgroundPersonal.src}
+              onClick={() => setOpenWallpaperLightBox(true)}
+              sx={{ cursor: "pointer" }}
+            />
             <EditImgButton onClick={handleEditImg} sx={{ color: "white" }}>
               <EditImageIcon />
             </EditImgButton>
@@ -425,6 +434,8 @@ export default function PersonalSetting() {
               height={112}
               className="avatar-img"
               alt="avatar-default"
+              onClick={() => setOpenAvatarLightBox(true)}
+              style={{ cursor: "pointer" }}
             />
           </ImageContainer>
 
@@ -446,6 +457,8 @@ export default function PersonalSetting() {
             defaultValues={defaultValues}
             onEditImage={handleEditImg}
             src={wallpaperData.preview || defaultValues?.wallpaperUrl || backgroundPersonal.src}
+            onAvatarClick={() => setOpenAvatarLightBox(true)}
+            onWallpaperClick={() => setOpenWallpaperLightBox(true)}
           />
           <Box
             sx={{
@@ -574,6 +587,8 @@ export default function PersonalSetting() {
                   <ProfileAvatar
                     src={avatarData.preview || defaultValues?.avatarUrl || avatarDefault.src}
                     alt="avatar"
+                    onClick={() => setOpenAvatarLightBox(true)}
+                    sx={{ cursor: "pointer" }}
                   />
                   <UserForm
                     defaultValues={defaultValues}
@@ -600,6 +615,40 @@ export default function PersonalSetting() {
           loading={loading}
         />
       </PersonalSettingContainer>
+
+      <Lightbox
+        open={openWallpaperLightBox}
+        close={() => setOpenWallpaperLightBox(false)}
+        slides={[{ src: wallpaperData.preview || defaultValues?.wallpaperUrl || backgroundPersonal.src }]}
+        styles={{
+          container: {
+            background: COLOR_BACKGROUND_LIGHT,
+          },
+        }}
+        carousel={{ finite: true }}
+        controller={{ closeOnBackdropClick: true }}
+        render={{
+          buttonPrev: () => null,
+          buttonNext: () => null,
+        }}
+      />
+
+      <Lightbox
+        open={openAvatarLightBox}
+        close={() => setOpenAvatarLightBox(false)}
+        slides={[{ src: avatarData.preview || defaultValues?.avatarUrl || avatarDefault.src }]}
+        styles={{
+          container: {
+            background: COLOR_BACKGROUND_LIGHT,
+          },
+        }}
+        carousel={{ finite: true }}
+        controller={{ closeOnBackdropClick: true }}
+        render={{
+          buttonPrev: () => null,
+          buttonNext: () => null,
+        }}
+      />
       <NxDialog
         open={isLogoutDialogOpen}
         onClose={() => setLogoutDialogOpen(false)}

@@ -324,9 +324,10 @@ const StatusBox = styled("div")(({ theme }: { theme: Theme }) => ({
 
 export const PostPreviewActions = styled("div")(({ theme }) => ({
   display: "flex",
-  justifyContent: "center",
+  justifyContent: "space-between",
   gap: 20,
   padding: "10px 14px",
+  backgroundColor: "#F4F5F6",
   [theme.breakpoints.down("sm")]: {
     display: "flex",
     justifyContent: "space-between",
@@ -334,6 +335,40 @@ export const PostPreviewActions = styled("div")(({ theme }) => ({
     padding: "10px 14px",
   },
 }));
+
+const AIButton = styled(Button)(({ theme }) => ({
+  background: "linear-gradient(90deg, #C2DBF3 0%, #F5F9FF 100%)",
+  border: "1px solid #F4F5F6",
+  borderRadius: "50px",
+  textTransform: "none",
+  height: "48px",
+  paddingLeft: "32px",
+  paddingRight: "32px",
+  fontWeight: 400,
+  color: COLOR_BLACK,
+  gap: "6px",
+  [theme.breakpoints.down("sm")]: {
+    height: "32px",
+    paddingLeft: "8px",
+    paddingRight: "12px",
+  },
+}));
+
+const PreviewButton = styled(Button)(({ theme }) => ({
+  borderRadius: "50px",
+  textTransform: "none",
+  height: "48px",
+  paddingLeft: "32px",
+  paddingRight: "32px",
+  fontWeight: 600,
+  backgroundColor: COLOR_PRIMARY,
+  [theme.breakpoints.down("sm")]: {
+    height: "32px",
+    paddingLeft: "16px",
+    paddingRight: "16px",
+  },
+}));
+
 
 const StatusText = styled(Typography)(({ theme }: { theme: Theme }) => ({
   color: "#141718",
@@ -945,10 +980,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
             )}
 
             {(claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim && isMe) || Boolean(dataPost?.length) ? (
-              <GlassCard
-                elevation={0}
-                sx={{ mt: 4, paddingBottom: "6px", backgroundColor: "rgba(255, 255, 255, 0.8)" }}
-              >
+              <GlassCard elevation={0} sx={{ mt: 4, backgroundColor: "rgba(255, 255, 255, 0.8)" }}>
                 {isPreview ? (
                   <Box
                     sx={{
@@ -1068,45 +1100,18 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
                   <></>
                 ) : (
                   <PostPreviewActions>
-                    <Button
+                    <AIButton
                       onClick={() => setIsNxDialogOpen(true)}
-                      variant="outlined"
-                      startIcon={<Image src="/images/AI_Chatbot.svg" alt="AI Chatbot" width={20} height={20} />}
-                      sx={{
-                        borderRadius: "50px",
-                        textTransform: "none",
-                        "@media (max-width:390px)": {
-                          paddingLeft: "24px !important",
-                          paddingRight: "24px !important",
-                        },
-                        "@media (max-width:600px)": {
-                          px: 5,
-                        },
-                        px: 10.5,
-                        fontWeight: 500,
-                      }}
+                      startIcon={<Image src="/images/AI_Chatbot.svg" alt="AI Chatbot" width={24} height={24} />}
                     >
                       {isFirstWrite ? t("write_with_AI") : t("rewrite_with_AI")}
-                    </Button>
-                    <Button
+                    </AIButton>
+                    <PreviewButton
                       variant="contained"
-                      sx={{
-                        borderRadius: "50px",
-                        textTransform: "none",
-                        "@media (max-width:390px)": {
-                          px: 1,
-                        },
-                        "@media (max-width:600px)": {
-                          px: 5,
-                        },
-                        px: 10.5,
-                        fontWeight: 600,
-                        backgroundColor: COLOR_PRIMARY,
-                      }}
                       onClick={handlePreview}
                     >
                       {t("preview")}
-                    </Button>
+                    </PreviewButton>
                   </PostPreviewActions>
                 )}
               </GlassCard>
