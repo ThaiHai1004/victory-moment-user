@@ -9970,7 +9970,7 @@ export type Uuid_Comparison_Exp = {
 };
 
 export type MeFragment = (
-  { id?: string | null | undefined, firstName?: string | null | undefined, lastName?: string | null | undefined, displayName?: string | null | undefined, phoneNumber?: string | null | undefined, email?: string | null | undefined, avatarUrl?: string | null | undefined, settings?: any | null | undefined, status?: string | null | undefined, createdAt?: string | null | undefined, createdBy?: string | null | undefined, updatedAt?: string | null | undefined, updatedBy?: string | null | undefined, facebookId?: string | null | undefined, linkedInId?: string | null | undefined, googleId?: string | null | undefined, handleConfirmwallpaperUrl?: string | null | undefined }
+  { id?: string | null | undefined, firstName?: string | null | undefined, lastName?: string | null | undefined, displayName?: string | null | undefined, phoneNumber?: string | null | undefined, email?: string | null | undefined, avatarUrl?: string | null | undefined, settings?: any | null | undefined, status?: string | null | undefined, createdAt?: string | null | undefined, createdBy?: string | null | undefined, updatedAt?: string | null | undefined, updatedBy?: string | null | undefined, facebookId?: string | null | undefined, linkedInId?: string | null | undefined, googleId?: string | null | undefined, wallpaperUrl?: string | null | undefined }
   & { __typename?: 'user_profile' }
 );
 
