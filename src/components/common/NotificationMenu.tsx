@@ -51,7 +51,6 @@ const NotificationMenu: FC<NotificationMenuProps> = ({
   const t = useTranslations("common.notification");
   const { markNotificationAsRead } = useMarkNotificationAsRead();
   const router = useRouter();
-
   const [readNotifications, setReadNotifications] = useState<Set<string>>(new Set());
   const [isLoadingMore, setIsLoadingMore] = useState(false);
 
