@@ -205,6 +205,7 @@
     "description": "Mô tả khoảnh khắc chiến thắng của bạn hoặc điều gì đã làm cho nó trở nên đặc biệt. AI của chúng tôi sẽ giúp biến nó thành một câu chuyện ý nghĩa.",
     "placeholder_description": "Ví dụ: “Đã giành giải nhất sau nhiều tháng làm việc chăm chỉ”",
     "AI_generation": "AI đang tạo câu chuyện của bạn",
+    "error_empty_prompt": "Vui lòng nhập cảm xúc của bạn để tạo nội dung với AI",
     "button_generate": "Tạo với AI",
     "output_language": "Ngôn ngữ đầu ra",
     "title": "Chúc mừng",

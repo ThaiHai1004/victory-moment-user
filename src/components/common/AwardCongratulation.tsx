@@ -252,6 +252,45 @@ const CongratulationOverlay = styled(Box)({
   justifyContent: "center",
 });
 
+const AIButton = styled(Button)(({ theme }: { theme: Theme }) => ({
+  background: "linear-gradient(90deg, #C2DBF3 0%, #F5F9FF 106.63%) !important",
+  borderRadius: "50px",
+  textTransform: "none",
+  paddingLeft: "16px",
+  paddingRight: "20px",
+  fontWeight: 400,
+  gap: "6px",
+  display: "flex",
+  alignItems: "center",
+  border: "1px solid #F4F5F6 !important",
+  color: COLOR_BLACK,
+  fontSize: "14px",
+  lineHeight: "24px",
+  height: "48px",
+  [theme.breakpoints.down("sm")]: {
+    height: "32px",
+    paddingLeft: "8px",
+    paddingRight: "12px",
+  },
+}));
+
+const PreviewButton = styled(Button)(({ theme }: { theme: Theme }) => ({
+  borderRadius: "50px",
+  textTransform: "none",
+  width: "120px",
+  height: "48px",
+  paddingLeft: "16px",
+  paddingRight: "16px",
+  fontWeight: 600,
+  backgroundColor: COLOR_PRIMARY,
+  fontSize: "14px",
+  lineHeight: "20px",
+  [theme.breakpoints.down("sm")]: {
+    height: "32px",
+    padding: "4px 10px",
+  },
+}));
+
 export default function AwardCongratulation() {
   const t = useTranslations("common");
   const tAward = useTranslations("AwardCongratulationsPage");
@@ -694,63 +733,19 @@ export default function AwardCongratulation() {
                     marginTop: 1,
                   }}
                 >
-                  <Button
+                  <AIButton
                     onClick={() => setIsNxDialogOpen(true)}
                     variant="outlined"
                     startIcon={<Image src="/images/AI_Chatbot.svg" alt="AI Chatbot" width={24} height={22} />}
-                    sx={{
-                      background: "linear-gradient(90deg, #C2DBF3 0%, #F5F9FF 106.63%) !important",
-                      borderRadius: "50px",
-                      textTransform: "none",
-                      // "@media (max-width:390px)": {
-                      //   paddingLeft: "24px !important",
-                      //   paddingRight: "24px !important",
-                      // },
-                      "@media (max-width:600px)": {
-                        px: 5,
-                      },
-                      // px: 10.5,
-                      py: 1.5,
-                      px: 2.5,
-                      fontWeight: 400,
-                      display: "flex",
-                      alignItems: "center",
-                      border: "1px solid #F4F5F6 !important",
-                      color: COLOR_BLACK,
-                      fontSize: "14px",
-                      lineHeight: "24px",
-                      [theme.breakpoints.down("sm")]: {
-                        padding: "4px 10px",
-                      },
-                    }}
                   >
                     {isFirstWrite ? t("write_with_AI") : t("rewrite_with_AI")}
-                  </Button>
-                  <Button
+                  </AIButton>
+                  <PreviewButton
                     variant="contained"
-                    sx={{
-                      borderRadius: "50px",
-                      textTransform: "none",
-                      // "@media (max-width:390px)": {
-                      //   px: 1,
-                      // },
-                      "@media (max-width:600px)": {
-                        px: 5,
-                      },
-                      // px: 10.5,
-                      p: "8px 24px",
-                      fontWeight: 600,
-                      backgroundColor: COLOR_PRIMARY,
-                      fontSize: "14px",
-                      lineHeight: "20px",
-                      [theme.breakpoints.down("sm")]: {
-                        padding: "4px 10px",
-                      },
-                    }}
                     onClick={handlePreview}
                   >
                     {t("preview")}
-                  </Button>
+                  </PreviewButton>
                 </Box>
               </GlassCard>
             )}

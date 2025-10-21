@@ -33,3 +33,4 @@ export const COLOR_WHITE = "#FFFFFF";
 export const COLOR_BLACK = "#141718";
 export const COLOR_PRIMARY_BG = "#f8e9ed";
 export const COLOR_BORDER = "#E0E2E5";
+export const COLOR_BACKGROUND_LIGHT = "#E0E2E5";
