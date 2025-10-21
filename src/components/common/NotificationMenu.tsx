@@ -23,6 +23,8 @@ import ReadNotificationIcon from "../icon/ReadNotificationIcon";
 import UnreadNotificationIcon from "../icon/UnreadNotificationIcon";
 import { timeAgo } from "@/utils/formatter";
 import { COLOR_BLACK, COLOR_ICON_LAYOUT } from "@/utils/theme";
+import { useRouter } from "next/navigation";
+import { BProgress } from "@bprogress/core";
 
 interface NotificationMenuProps {
   anchorEl: null | HTMLElement;
@@ -48,6 +50,7 @@ const NotificationMenu: FC<NotificationMenuProps> = ({
   const dispatch = useDispatch();
   const t = useTranslations("common.notification");
   const { markNotificationAsRead } = useMarkNotificationAsRead();
+  const router = useRouter();
 
   const [readNotifications, setReadNotifications] = useState<Set<string>>(new Set());
   const [isLoadingMore, setIsLoadingMore] = useState(false);
@@ -57,11 +60,16 @@ const NotificationMenu: FC<NotificationMenuProps> = ({
       await markNotificationAsRead(notification.id);
       dispatch(markAsRead(notification.id));
     }
+    if (notification.referenceTo === "personal_award" && notification.referenceId) {
+      const userId = notification.createdBy;
+      BProgress.start();
+      router.push(`/corner/${notification.referenceId}/${userId}`);
+    }
     onClose();
   };
 
   const handleMarkAllAsRead = async () => {
-    await markNotificationAsRead(); 
+    await markNotificationAsRead();
     notifications.forEach((n) => {
       if (!n.userReads[0].readAt) {
         dispatch(markAsRead(n.id));
