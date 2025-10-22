@@ -70,7 +70,19 @@
       "hours_ago": "hours ago",
       "days_ago": "days ago",
       "months_ago": "months ago",
-      "years_ago": "years ago"
+      "years_ago": "years ago",
+      "exception_popup": {
+        "award_corner_not_found": {
+          "title": "This award does not belong to this user"
+        },
+        "award_not_found": {
+          "title": "This award does not exist"
+        },
+        "reject_claim_request": {
+          "title": "This award does not belong to this user"
+        },
+        "button": "Got it"
+      }
     },
     "search": {
       "placeholder": "Search awards by name, year or recipient",
@@ -219,7 +231,13 @@
     "title_delete": "Delete award",
     "no_submit_verify": "Are you sure you want to delete this award?",
     "not_verify": "Your award is currently under verification. Do you still want to delete this award?",
-    "verified": "Do you want to delete this verified award? If you delete it, it will need to be verified again."
+    "verified": "Do you want to delete this verified award? If you delete it, it will need to be verified again.",
+    "popup_deleted": {
+      "title": "Award deleted",
+      "description_user_deleted": "This award is no longer owned by this user",
+      "description_admin_deleted": "This award does not exist or has been deleted",
+      "button": "Got it"
+    }
   },
   "AwardCongratulationsPage": {
     "share_your_feelings": "Share your feelings...✍️",

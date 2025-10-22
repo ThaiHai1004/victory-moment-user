@@ -325,6 +325,7 @@ export const GetNotificationUserDocument = gql`
     content
     referenceId
     referenceTo
+    exceptionType
     metadata
     userReads {
       userId
@@ -430,12 +431,12 @@ export const GetNewsFeedDocument = gql`
     `;
 export type GetNewsFeedQueryResult = Apollo.QueryResult<gqlTypes.GetNewsFeedQuery, gqlTypes.GetNewsFeedQueryVariables>;
 export const ParseAwardSlugDocument = gql`
-    query ParseAwardSlug($where: awards_bool_exp!) {
-  awards(where: $where) {
-    id
-    receivers(where: {firstClaim: {_eq: true}}) {
-      receiverId
-    }
+    query ParseAwardSlug($form: GetAwardFromSlugInput!) {
+  getAwardFromSlug(form: $form) {
+    awardId
+    receiverId
+    awardDeleted
+    receiverDeleted
   }
 }
     `;

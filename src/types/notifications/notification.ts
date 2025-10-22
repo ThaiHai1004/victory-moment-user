@@ -5,14 +5,26 @@ export type Notification = {
   createdBy: string;
   updatedBy?: string | null;
   status: string;
-  title: string;
-  subtitle: string;
-  content: string;
+  title?: {
+    en: string;
+    vi: string;
+  };
+  subtitle?: {
+    en: string;
+    vi: string;
+  };
+  content?: {
+    en: string;
+    vi: string;
+  };
   referenceId: string;
   referenceTo?: string | null;
+  exceptionType?: string | null;
   metadata?: any | null;
   userReads: Array<{
     userId?: string | null;
     readAt?: string | null;
+    __typename?: string;
   }>;
+  __typename?: string;
 };

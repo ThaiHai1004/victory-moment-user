@@ -33,6 +33,7 @@ export type IDataPost = {
   thumbnail: string;
   images: string[];
   updatedAt?: string;
+  sharingUrl: string;
   award: {
     id: string;
     imageUrl: string;
@@ -630,7 +631,8 @@ export default function PostItem({
           open={isShareModalOpen}
           onClose={() => setIsShareModalOpen(false)}
           title={`${data?.award?.name || "Victory Moment"}`}
-          url={`${process.env.NEXT_PUBLIC_BASE_URL}/corner/${data.award.id}/${data.userId}`}
+          // url={`${process.env.NEXT_PUBLIC_BASE_URL}/corner/${data.award.id}/${data.userId}`}
+          url={data.sharingUrl}
           thumbnail={data.thumbnail || data?.award?.imageUrl || ""}
         />
       )}

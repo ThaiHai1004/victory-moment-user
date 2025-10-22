@@ -35,6 +35,7 @@ export default function Posts({ data }: IProps) {
     return (data || []).map((it) => ({
       id: it.id,
       userId: it?.userId || "",
+      sharingUrl: it?.sharingUrl || "",
       name: it?.displayName || "--",
       avatarUrl: it?.avatarUrl || "",
       description: it?.caption,

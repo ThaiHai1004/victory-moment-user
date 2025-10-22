@@ -60,14 +60,15 @@ query GetNewsFeed($form: FilterNewFeed!) {
   }
 }
 
-query ParseAwardSlug($where: awards_bool_exp!) {
-  awards(where: $where) {
-    id
-    receivers(where: { firstClaim: { _eq: true } }) {
-      receiverId
-    }
+query ParseAwardSlug($form: GetAwardFromSlugInput!) {
+  getAwardFromSlug(form: $form) {
+    awardId
+    receiverId
+    awardDeleted
+    receiverDeleted
   }
 }
+
 
 mutation EditPost($form: EditPostInput!) {
   editPost(form: $form) {
