@@ -196,7 +196,7 @@ const NotificationMenu: FC<NotificationMenuProps> = ({
                   secondary={
                     <Box display="flex" flexDirection="column" gap={"2px"}>
                       <Typography color={COLOR_BLACK} sx={{ fontWeight: 400, fontSize: 14, lineHeight: "24px" }}>
-                        {language === "vi" ? notification.title?.vi || "" : notification.title?.en || ""}
+                        {language === "vi" ? notification?.title?.vi || "" : notification?.title?.en || ""}
                       </Typography>
                       <Typography
                         variant="caption"
