@@ -87,7 +87,7 @@ const NotificationMenu: FC<NotificationMenuProps> = ({
       await markNotificationAsRead(notification.id);
       dispatch(markAsRead(notification.id));
     }
-    if (notification.exceptionType) {
+    if (notification?.exceptionType) {
       setExceptionDialog({
         open: true,
         type: notification.exceptionType,
@@ -182,7 +182,7 @@ const NotificationMenu: FC<NotificationMenuProps> = ({
                 sx={{ gap: 1.5, display: "flex", alignItems: "flex-start" }}
               >
                 <ListItemAvatar>
-                  {notification.userReads[0].readAt || readNotifications.has(notification.id) ? (
+                  {notification?.userReads?.[0]?.readAt || readNotifications.has(notification.id) ? (
                     <ReadNotificationIcon width={48} height={48} />
                   ) : (
                     <UnreadNotificationIcon width={48} height={48} />
