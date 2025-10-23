@@ -58,6 +58,7 @@ export const GetAwardDetailDocument = gql`
     createdBy
     updatedBy
     fileName
+    slug
     createdUser {
       name
     }

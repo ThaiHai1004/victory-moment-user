@@ -10,6 +10,7 @@ query GetAwardDetail($id: uuid!, $receiverId: uuid!) {
     createdBy
     updatedBy
     fileName
+    slug
     createdUser {
       name
     }

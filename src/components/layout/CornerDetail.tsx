@@ -443,7 +443,7 @@ export default function CornerDetail({
   const [openDelete, setOpenDelete] = useState<boolean>(false);
   const [caseDelete, setCaseDelete] = useState<number>(0);
   const [openDeletedDialog, setOpenDeletedDialog] = useState<boolean>(false);
-  
+
   const [createPostMutation] = useCreatePostMutation();
   const [editPostMutation] = useEditPostMutation();
   const [deleteCornerMutation, { loading: loadingDelete }] = useRemoveAwardFromCornerMutation();
@@ -534,7 +534,7 @@ export default function CornerDetail({
   const isMe = useMemo(() => {
     return !Boolean(userId) || (Boolean(userId) && userId === profile?.id);
   }, []);
-  
+
   useEffect(() => {
     if (awardDeleted || receiverDeleted) {
       setOpenDeletedDialog(true);
@@ -557,6 +557,7 @@ export default function CornerDetail({
       (it) =>
         ({
           id: it?.id,
+          sharingUrl: `${process.env.NEXT_PUBLIC_BASE_URL}/c/${claimAwardData?.awards_by_pk?.slug}`,
           name: it?.user?.displayName || `${it?.user?.firstName ?? "-"} ${it?.user?.lastName ?? "-"}`,
           avatarUrl: it?.user?.avatarUrl || "",
           description: it?.caption || "",
