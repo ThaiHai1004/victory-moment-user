@@ -119,6 +119,7 @@ export default function PostPreview({
             thumbnail,
             images,
             award: { id: "", imageUrl: "", name: "" },
+            sharingUrl: "",
           }}
         />
       </PostPreviewContainer>
