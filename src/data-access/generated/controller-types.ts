@@ -149,6 +149,18 @@ export type GenerateAiStoryOutput = {
   content: Scalars['String']['output'];
 };
 
+export type GetAwardFromSlugInput = {
+  slug: Scalars['String']['input'];
+};
+
+export type GetAwardFromSlugResponse = {
+  __typename?: 'GetAwardFromSlugResponse';
+  awardDeleted: Scalars['Boolean']['output'];
+  awardId: Scalars['uuid']['output'];
+  receiverDeleted: Scalars['Boolean']['output'];
+  receiverId: Scalars['uuid']['output'];
+};
+
 export type ImportAwardManyInput = {
   awards: Array<InputMaybe<AwardInput>>;
   orderId: Scalars['uuid']['input'];
@@ -4016,9 +4028,10 @@ export type Notification_Users = {
   appOnesignalId?: Maybe<Scalars['String']['output']>;
   appOnesignalResponse?: Maybe<Scalars['jsonb']['output']>;
   appReceiverIds?: Maybe<Scalars['jsonb']['output']>;
-  content: Scalars['String']['output'];
+  content?: Maybe<Scalars['jsonb']['output']>;
   createdAt: Scalars['timestamptz']['output'];
   createdBy: Scalars['uuid']['output'];
+  exceptionType?: Maybe<Scalars['String']['output']>;
   icon?: Maybe<Scalars['String']['output']>;
   id: Scalars['uuid']['output'];
   image?: Maybe<Scalars['String']['output']>;
@@ -4031,9 +4044,9 @@ export type Notification_Users = {
   sendTime: Scalars['timestamptz']['output'];
   senderId?: Maybe<Scalars['uuid']['output']>;
   status: Scalars['String']['output'];
-  subtitle: Scalars['String']['output'];
+  subtitle?: Maybe<Scalars['jsonb']['output']>;
   target: Scalars['String']['output'];
-  title: Scalars['String']['output'];
+  title?: Maybe<Scalars['jsonb']['output']>;
   updatedAt: Scalars['timestamptz']['output'];
   updatedBy?: Maybe<Scalars['uuid']['output']>;
   /** An array relationship */
@@ -4059,6 +4072,12 @@ export type Notification_UsersAppReceiverIdsArgs = {
 
 
 /** columns and relationships of "notification_users" */
+export type Notification_UsersContentArgs = {
+  path?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+/** columns and relationships of "notification_users" */
 export type Notification_UsersMetadataArgs = {
   path?: InputMaybe<Scalars['String']['input']>;
 };
@@ -4066,6 +4085,18 @@ export type Notification_UsersMetadataArgs = {
 
 /** columns and relationships of "notification_users" */
 export type Notification_UsersReceiverIdsArgs = {
+  path?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+/** columns and relationships of "notification_users" */
+export type Notification_UsersSubtitleArgs = {
+  path?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+/** columns and relationships of "notification_users" */
+export type Notification_UsersTitleArgs = {
   path?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -4127,8 +4158,11 @@ export type Notification_Users_Aggregate_FieldsCountArgs = {
 export type Notification_Users_Append_Input = {
   appOnesignalResponse?: InputMaybe<Scalars['jsonb']['input']>;
   appReceiverIds?: InputMaybe<Scalars['jsonb']['input']>;
+  content?: InputMaybe<Scalars['jsonb']['input']>;
   metadata?: InputMaybe<Scalars['jsonb']['input']>;
   receiverIds?: InputMaybe<Scalars['jsonb']['input']>;
+  subtitle?: InputMaybe<Scalars['jsonb']['input']>;
+  title?: InputMaybe<Scalars['jsonb']['input']>;
   webOnesignalResponse?: InputMaybe<Scalars['jsonb']['input']>;
   webReceiverIds?: InputMaybe<Scalars['jsonb']['input']>;
 };
@@ -4141,9 +4175,10 @@ export type Notification_Users_Bool_Exp = {
   appOnesignalId?: InputMaybe<String_Comparison_Exp>;
   appOnesignalResponse?: InputMaybe<Jsonb_Comparison_Exp>;
   appReceiverIds?: InputMaybe<Jsonb_Comparison_Exp>;
-  content?: InputMaybe<String_Comparison_Exp>;
+  content?: InputMaybe<Jsonb_Comparison_Exp>;
   createdAt?: InputMaybe<Timestamptz_Comparison_Exp>;
   createdBy?: InputMaybe<Uuid_Comparison_Exp>;
+  exceptionType?: InputMaybe<String_Comparison_Exp>;
   icon?: InputMaybe<String_Comparison_Exp>;
   id?: InputMaybe<Uuid_Comparison_Exp>;
   image?: InputMaybe<String_Comparison_Exp>;
@@ -4156,9 +4191,9 @@ export type Notification_Users_Bool_Exp = {
   sendTime?: InputMaybe<Timestamptz_Comparison_Exp>;
   senderId?: InputMaybe<Uuid_Comparison_Exp>;
   status?: InputMaybe<String_Comparison_Exp>;
-  subtitle?: InputMaybe<String_Comparison_Exp>;
+  subtitle?: InputMaybe<Jsonb_Comparison_Exp>;
   target?: InputMaybe<String_Comparison_Exp>;
-  title?: InputMaybe<String_Comparison_Exp>;
+  title?: InputMaybe<Jsonb_Comparison_Exp>;
   updatedAt?: InputMaybe<Timestamptz_Comparison_Exp>;
   updatedBy?: InputMaybe<Uuid_Comparison_Exp>;
   userReads?: InputMaybe<Notification_User_Reads_Bool_Exp>;
@@ -4177,8 +4212,11 @@ export type Notification_Users_Constraint =
 export type Notification_Users_Delete_At_Path_Input = {
   appOnesignalResponse?: InputMaybe<Array<Scalars['String']['input']>>;
   appReceiverIds?: InputMaybe<Array<Scalars['String']['input']>>;
+  content?: InputMaybe<Array<Scalars['String']['input']>>;
   metadata?: InputMaybe<Array<Scalars['String']['input']>>;
   receiverIds?: InputMaybe<Array<Scalars['String']['input']>>;
+  subtitle?: InputMaybe<Array<Scalars['String']['input']>>;
+  title?: InputMaybe<Array<Scalars['String']['input']>>;
   webOnesignalResponse?: InputMaybe<Array<Scalars['String']['input']>>;
   webReceiverIds?: InputMaybe<Array<Scalars['String']['input']>>;
 };
@@ -4187,8 +4225,11 @@ export type Notification_Users_Delete_At_Path_Input = {
 export type Notification_Users_Delete_Elem_Input = {
   appOnesignalResponse?: InputMaybe<Scalars['Int']['input']>;
   appReceiverIds?: InputMaybe<Scalars['Int']['input']>;
+  content?: InputMaybe<Scalars['Int']['input']>;
   metadata?: InputMaybe<Scalars['Int']['input']>;
   receiverIds?: InputMaybe<Scalars['Int']['input']>;
+  subtitle?: InputMaybe<Scalars['Int']['input']>;
+  title?: InputMaybe<Scalars['Int']['input']>;
   webOnesignalResponse?: InputMaybe<Scalars['Int']['input']>;
   webReceiverIds?: InputMaybe<Scalars['Int']['input']>;
 };
@@ -4197,8 +4238,11 @@ export type Notification_Users_Delete_Elem_Input = {
 export type Notification_Users_Delete_Key_Input = {
   appOnesignalResponse?: InputMaybe<Scalars['String']['input']>;
   appReceiverIds?: InputMaybe<Scalars['String']['input']>;
+  content?: InputMaybe<Scalars['String']['input']>;
   metadata?: InputMaybe<Scalars['String']['input']>;
   receiverIds?: InputMaybe<Scalars['String']['input']>;
+  subtitle?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
   webOnesignalResponse?: InputMaybe<Scalars['String']['input']>;
   webReceiverIds?: InputMaybe<Scalars['String']['input']>;
 };
@@ -4208,9 +4252,10 @@ export type Notification_Users_Insert_Input = {
   appOnesignalId?: InputMaybe<Scalars['String']['input']>;
   appOnesignalResponse?: InputMaybe<Scalars['jsonb']['input']>;
   appReceiverIds?: InputMaybe<Scalars['jsonb']['input']>;
-  content?: InputMaybe<Scalars['String']['input']>;
+  content?: InputMaybe<Scalars['jsonb']['input']>;
   createdAt?: InputMaybe<Scalars['timestamptz']['input']>;
   createdBy?: InputMaybe<Scalars['uuid']['input']>;
+  exceptionType?: InputMaybe<Scalars['String']['input']>;
   icon?: InputMaybe<Scalars['String']['input']>;
   id?: InputMaybe<Scalars['uuid']['input']>;
   image?: InputMaybe<Scalars['String']['input']>;
@@ -4223,9 +4268,9 @@ export type Notification_Users_Insert_Input = {
   sendTime?: InputMaybe<Scalars['timestamptz']['input']>;
   senderId?: InputMaybe<Scalars['uuid']['input']>;
   status?: InputMaybe<Scalars['String']['input']>;
-  subtitle?: InputMaybe<Scalars['String']['input']>;
+  subtitle?: InputMaybe<Scalars['jsonb']['input']>;
   target?: InputMaybe<Scalars['String']['input']>;
-  title?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['jsonb']['input']>;
   updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
   updatedBy?: InputMaybe<Scalars['uuid']['input']>;
   userReads?: InputMaybe<Notification_User_Reads_Arr_Rel_Insert_Input>;
@@ -4238,9 +4283,9 @@ export type Notification_Users_Insert_Input = {
 export type Notification_Users_Max_Fields = {
   __typename?: 'notification_users_max_fields';
   appOnesignalId?: Maybe<Scalars['String']['output']>;
-  content?: Maybe<Scalars['String']['output']>;
   createdAt?: Maybe<Scalars['timestamptz']['output']>;
   createdBy?: Maybe<Scalars['uuid']['output']>;
+  exceptionType?: Maybe<Scalars['String']['output']>;
   icon?: Maybe<Scalars['String']['output']>;
   id?: Maybe<Scalars['uuid']['output']>;
   image?: Maybe<Scalars['String']['output']>;
@@ -4250,9 +4295,7 @@ export type Notification_Users_Max_Fields = {
   sendTime?: Maybe<Scalars['timestamptz']['output']>;
   senderId?: Maybe<Scalars['uuid']['output']>;
   status?: Maybe<Scalars['String']['output']>;
-  subtitle?: Maybe<Scalars['String']['output']>;
   target?: Maybe<Scalars['String']['output']>;
-  title?: Maybe<Scalars['String']['output']>;
   updatedAt?: Maybe<Scalars['timestamptz']['output']>;
   updatedBy?: Maybe<Scalars['uuid']['output']>;
   webOnesignalId?: Maybe<Scalars['String']['output']>;
@@ -4262,9 +4305,9 @@ export type Notification_Users_Max_Fields = {
 export type Notification_Users_Min_Fields = {
   __typename?: 'notification_users_min_fields';
   appOnesignalId?: Maybe<Scalars['String']['output']>;
-  content?: Maybe<Scalars['String']['output']>;
   createdAt?: Maybe<Scalars['timestamptz']['output']>;
   createdBy?: Maybe<Scalars['uuid']['output']>;
+  exceptionType?: Maybe<Scalars['String']['output']>;
   icon?: Maybe<Scalars['String']['output']>;
   id?: Maybe<Scalars['uuid']['output']>;
   image?: Maybe<Scalars['String']['output']>;
@@ -4274,9 +4317,7 @@ export type Notification_Users_Min_Fields = {
   sendTime?: Maybe<Scalars['timestamptz']['output']>;
   senderId?: Maybe<Scalars['uuid']['output']>;
   status?: Maybe<Scalars['String']['output']>;
-  subtitle?: Maybe<Scalars['String']['output']>;
   target?: Maybe<Scalars['String']['output']>;
-  title?: Maybe<Scalars['String']['output']>;
   updatedAt?: Maybe<Scalars['timestamptz']['output']>;
   updatedBy?: Maybe<Scalars['uuid']['output']>;
   webOnesignalId?: Maybe<Scalars['String']['output']>;
@@ -4313,6 +4354,7 @@ export type Notification_Users_Order_By = {
   content?: InputMaybe<Order_By>;
   createdAt?: InputMaybe<Order_By>;
   createdBy?: InputMaybe<Order_By>;
+  exceptionType?: InputMaybe<Order_By>;
   icon?: InputMaybe<Order_By>;
   id?: InputMaybe<Order_By>;
   image?: InputMaybe<Order_By>;
@@ -4345,8 +4387,11 @@ export type Notification_Users_Pk_Columns_Input = {
 export type Notification_Users_Prepend_Input = {
   appOnesignalResponse?: InputMaybe<Scalars['jsonb']['input']>;
   appReceiverIds?: InputMaybe<Scalars['jsonb']['input']>;
+  content?: InputMaybe<Scalars['jsonb']['input']>;
   metadata?: InputMaybe<Scalars['jsonb']['input']>;
   receiverIds?: InputMaybe<Scalars['jsonb']['input']>;
+  subtitle?: InputMaybe<Scalars['jsonb']['input']>;
+  title?: InputMaybe<Scalars['jsonb']['input']>;
   webOnesignalResponse?: InputMaybe<Scalars['jsonb']['input']>;
   webReceiverIds?: InputMaybe<Scalars['jsonb']['input']>;
 };
@@ -4365,6 +4410,8 @@ export type Notification_Users_Select_Column =
   | 'createdAt'
   /** column name */
   | 'createdBy'
+  /** column name */
+  | 'exceptionType'
   /** column name */
   | 'icon'
   /** column name */
@@ -4411,9 +4458,10 @@ export type Notification_Users_Set_Input = {
   appOnesignalId?: InputMaybe<Scalars['String']['input']>;
   appOnesignalResponse?: InputMaybe<Scalars['jsonb']['input']>;
   appReceiverIds?: InputMaybe<Scalars['jsonb']['input']>;
-  content?: InputMaybe<Scalars['String']['input']>;
+  content?: InputMaybe<Scalars['jsonb']['input']>;
   createdAt?: InputMaybe<Scalars['timestamptz']['input']>;
   createdBy?: InputMaybe<Scalars['uuid']['input']>;
+  exceptionType?: InputMaybe<Scalars['String']['input']>;
   icon?: InputMaybe<Scalars['String']['input']>;
   id?: InputMaybe<Scalars['uuid']['input']>;
   image?: InputMaybe<Scalars['String']['input']>;
@@ -4426,9 +4474,9 @@ export type Notification_Users_Set_Input = {
   sendTime?: InputMaybe<Scalars['timestamptz']['input']>;
   senderId?: InputMaybe<Scalars['uuid']['input']>;
   status?: InputMaybe<Scalars['String']['input']>;
-  subtitle?: InputMaybe<Scalars['String']['input']>;
+  subtitle?: InputMaybe<Scalars['jsonb']['input']>;
   target?: InputMaybe<Scalars['String']['input']>;
-  title?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['jsonb']['input']>;
   updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
   updatedBy?: InputMaybe<Scalars['uuid']['input']>;
   webOnesignalId?: InputMaybe<Scalars['String']['input']>;
@@ -4449,9 +4497,10 @@ export type Notification_Users_Stream_Cursor_Value_Input = {
   appOnesignalId?: InputMaybe<Scalars['String']['input']>;
   appOnesignalResponse?: InputMaybe<Scalars['jsonb']['input']>;
   appReceiverIds?: InputMaybe<Scalars['jsonb']['input']>;
-  content?: InputMaybe<Scalars['String']['input']>;
+  content?: InputMaybe<Scalars['jsonb']['input']>;
   createdAt?: InputMaybe<Scalars['timestamptz']['input']>;
   createdBy?: InputMaybe<Scalars['uuid']['input']>;
+  exceptionType?: InputMaybe<Scalars['String']['input']>;
   icon?: InputMaybe<Scalars['String']['input']>;
   id?: InputMaybe<Scalars['uuid']['input']>;
   image?: InputMaybe<Scalars['String']['input']>;
@@ -4464,9 +4513,9 @@ export type Notification_Users_Stream_Cursor_Value_Input = {
   sendTime?: InputMaybe<Scalars['timestamptz']['input']>;
   senderId?: InputMaybe<Scalars['uuid']['input']>;
   status?: InputMaybe<Scalars['String']['input']>;
-  subtitle?: InputMaybe<Scalars['String']['input']>;
+  subtitle?: InputMaybe<Scalars['jsonb']['input']>;
   target?: InputMaybe<Scalars['String']['input']>;
-  title?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['jsonb']['input']>;
   updatedAt?: InputMaybe<Scalars['timestamptz']['input']>;
   updatedBy?: InputMaybe<Scalars['uuid']['input']>;
   webOnesignalId?: InputMaybe<Scalars['String']['input']>;
@@ -4488,6 +4537,8 @@ export type Notification_Users_Update_Column =
   | 'createdAt'
   /** column name */
   | 'createdBy'
+  /** column name */
+  | 'exceptionType'
   /** column name */
   | 'icon'
   /** column name */
@@ -5615,6 +5666,7 @@ export type Query_Root = {
   configurations_aggregate: Configurations_Aggregate;
   /** fetch data from the table: "configurations" using primary key columns */
   configurations_by_pk?: Maybe<Configurations>;
+  getAwardFromSlug?: Maybe<GetAwardFromSlugResponse>;
   getNewsFeed?: Maybe<Array<Maybe<PostResponse>>>;
   /** fetch data from the table: "notification_user_reads" */
   notification_user_reads: Array<Notification_User_Reads>;
@@ -5840,6 +5892,11 @@ export type Query_RootConfigurations_AggregateArgs = {
 
 export type Query_RootConfigurations_By_PkArgs = {
   key: Scalars['String']['input'];
+};
+
+
+export type Query_RootGetAwardFromSlugArgs = {
+  form: GetAwardFromSlugInput;
 };
 
 
@@ -10229,7 +10286,7 @@ export type GetNotificationUserQueryVariables = Exact<{
 
 export type GetNotificationUserQuery = (
   { notification_users: Array<(
-    { id: string, createdAt: string, updatedAt: string, createdBy: string, updatedBy?: string | null | undefined, status: string, title: string, subtitle: string, content: string, referenceId: string, referenceTo?: string | null | undefined, metadata?: any | null | undefined, userReads: Array<(
+    { id: string, createdAt: string, updatedAt: string, createdBy: string, updatedBy?: string | null | undefined, status: string, title?: any | null | undefined, subtitle?: any | null | undefined, content?: any | null | undefined, referenceId: string, referenceTo?: string | null | undefined, exceptionType?: string | null | undefined, metadata?: any | null | undefined, userReads: Array<(
       { userId?: string | null | undefined, readAt?: string | null | undefined }
       & { __typename?: 'notification_user_reads' }
     )> }
@@ -10335,18 +10392,15 @@ export type GetNewsFeedQuery = (
 );
 
 export type ParseAwardSlugQueryVariables = Exact<{
-  where: Awards_Bool_Exp;
+  form: GetAwardFromSlugInput;
 }>;
 
 
 export type ParseAwardSlugQuery = (
-  { awards: Array<(
-    { id: string, receivers: Array<(
-      { receiverId: string }
-      & { __typename?: 'award_receivers' }
-    )> }
-    & { __typename?: 'awards' }
-  )> }
+  { getAwardFromSlug?: (
+    { awardId: string, receiverId: string, awardDeleted: boolean, receiverDeleted: boolean }
+    & { __typename?: 'GetAwardFromSlugResponse' }
+  ) | null | undefined }
   & { __typename?: 'query_root' }
 );
 

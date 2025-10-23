@@ -60,6 +60,7 @@ import NxButton from "../common/NxButton";
 import DeleteCornerDialog from "@/features/corner/components/DeleteCornerDialog";
 import { useRemoveAwardFromCornerMutation } from "@/features/corner/hooks/model";
 import { PREVIOUS_PAGE } from "@/utils/constant";
+import AwarDeletedDialog from "@/features/corner/components/AwarDeletedDialog";
 
 const NxEditor = dynamic(() => import("../common/NxEditor"), {
   ssr: false,
@@ -81,6 +82,8 @@ interface AwardDetailProps {
   rewardData?: RewardData;
   id?: string;
   userId?: string;
+  awardDeleted?: boolean;
+  receiverDeleted?: boolean;
 }
 
 // Styled Components
@@ -369,7 +372,6 @@ const PreviewButton = styled(Button)(({ theme }) => ({
   },
 }));
 
-
 const StatusText = styled(Typography)(({ theme }: { theme: Theme }) => ({
   color: "#141718",
   fontWeight: 600,
@@ -409,9 +411,15 @@ const NutTwo = styled("img")(({ theme }: { theme: Theme }) => ({
   "@media (max-width:390px)": {},
 }));
 
-export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps) {
+export default function CornerDetail({
+  id = "",
+  userId = "",
+  awardDeleted = false,
+  receiverDeleted = false,
+}: AwardDetailProps) {
   const t = useTranslations("common");
   const tMess = useTranslations("message");
+  const tException = useTranslations("common.notification.exception_popup");
   const currentLocale = useLocale();
   const router = useRouter();
   const theme = useTheme();
@@ -434,7 +442,8 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
   const [isEdit, setIsEdit] = useState<boolean>(false);
   const [openDelete, setOpenDelete] = useState<boolean>(false);
   const [caseDelete, setCaseDelete] = useState<number>(0);
-
+  const [openDeletedDialog, setOpenDeletedDialog] = useState<boolean>(false);
+  
   const [createPostMutation] = useCreatePostMutation();
   const [editPostMutation] = useEditPostMutation();
   const [deleteCornerMutation, { loading: loadingDelete }] = useRemoveAwardFromCornerMutation();
@@ -525,6 +534,12 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
   const isMe = useMemo(() => {
     return !Boolean(userId) || (Boolean(userId) && userId === profile?.id);
   }, []);
+  
+  useEffect(() => {
+    if (awardDeleted || receiverDeleted) {
+      setOpenDeletedDialog(true);
+    }
+  }, [awardDeleted, receiverDeleted]);
 
   useEffect(() => {
     if (isVerifyAward) {
@@ -1106,10 +1121,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
                     >
                       {isFirstWrite ? t("write_with_AI") : t("rewrite_with_AI")}
                     </AIButton>
-                    <PreviewButton
-                      variant="contained"
-                      onClick={handlePreview}
-                    >
+                    <PreviewButton variant="contained" onClick={handlePreview}>
                       {t("preview")}
                     </PreviewButton>
                   </PostPreviewActions>
@@ -1165,6 +1177,12 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
         />
 
         <WriteAIDialog open={isNxDialogOpen} onClose={() => setIsNxDialogOpen(false)} onApply={handleRewriteWithAI} />
+
+        <AwarDeletedDialog
+          open={openDeletedDialog}
+          isReceiverDeleted={receiverDeleted}
+          title={awardDeleted ? tException("award_not_found.title") : tException("award_corner_not_found.title")}
+        />
 
         <DeleteCornerDialog
           open={openDelete}

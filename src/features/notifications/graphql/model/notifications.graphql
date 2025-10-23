@@ -11,6 +11,7 @@ query GetNotificationUser($where: notification_users_bool_exp!, $orderBy: [notif
     content
     referenceId
     referenceTo
+    exceptionType
     metadata
     userReads {
       userId

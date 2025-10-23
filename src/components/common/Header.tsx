@@ -136,6 +136,7 @@ const Header: FC = () => {
   const [hasMore, setHasMore] = useState(true);
   const { data: notificationData, refetch: refetchNotifications } = useNotification({ offset, limit: PAGE_SIZE });
   const { unreadCount: unreadCountData } = useUnreadNotification();
+  
 
   const [isLogoutDialogOpen, setLogoutDialogOpen] = useState(false);
   const pathname = usePathname();
@@ -299,6 +300,7 @@ const Header: FC = () => {
           hasMore={hasMore}
           limit={5}
           offset={offset}
+          language={profile?.settings?.language}
         />
 
         <ProfileMenu

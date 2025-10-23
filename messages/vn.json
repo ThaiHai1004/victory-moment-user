@@ -70,7 +70,19 @@
       "hours_ago": "giờ trước",
       "days_ago": "ngày trước",
       "months_ago": "tháng trước",
-      "years_ago": "năm trước"
+      "years_ago": "năm trước",
+      "exception_popup": {
+        "award_corner_not_found": {
+          "title":"Giải thưởng không thuộc về người dùng"
+        },
+        "award_not_found": {
+          "title":"Giải thưởng không tồn tại"
+        },
+        "reject_claim_request": {
+          "title":"Giải thưởng không thuộc về người dùng"
+        },
+        "button":"Đã hiểu"
+      }
     },
     "search": {
       "placeholder": "Tìm kiếm giải thưởng theo tên, năm hoặc người nhận",
@@ -219,7 +231,13 @@
     "no_submit_verify": "Bạn có chắc muốn xóa giải thưởng này?",
     "title_delete": "Xóa giải thưởng",
     "not_verify": "Giải thưởng của bạn đang được xác thực. Bạn vẫn muốn xoá giải thưởng này chứ?",
-    "verified": "Bạn muốn xoá giải thưởng đã được này không? Nếu xoá sẽ bạn phải xác thực lại."
+    "verified": "Bạn muốn xoá giải thưởng đã được này không? Nếu xoá sẽ bạn phải xác thực lại.",
+    "popup_deleted": {
+      "title": "Giải thưởng đã bị xóa",
+      "description_user_deleted": "Giải thưởng này không còn thuộc sở hữu của người dùng này",
+      "description_admin_deleted": "Giải thưởng không tồn tại hoặc đã bị xóa",
+      "button": "Đã hiểu"
+    }
   },
   "AwardCongratulationsPage": {
     "share_your_feelings": "Hãy chia sẻ cảm xúc của bạn...✍️",
