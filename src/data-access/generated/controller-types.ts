@@ -155,10 +155,10 @@ export type GetAwardFromSlugInput = {
 
 export type GetAwardFromSlugResponse = {
   __typename?: 'GetAwardFromSlugResponse';
-  awardDeleted: Scalars['Boolean']['output'];
-  awardId: Scalars['uuid']['output'];
-  receiverDeleted: Scalars['Boolean']['output'];
-  receiverId: Scalars['uuid']['output'];
+  awardDeleted?: Maybe<Scalars['Boolean']['output']>;
+  awardId?: Maybe<Scalars['uuid']['output']>;
+  receiverDeleted?: Maybe<Scalars['Boolean']['output']>;
+  receiverId?: Maybe<Scalars['uuid']['output']>;
 };
 
 export type ImportAwardManyInput = {
@@ -10398,7 +10398,7 @@ export type ParseAwardSlugQueryVariables = Exact<{
 
 export type ParseAwardSlugQuery = (
   { getAwardFromSlug?: (
-    { awardId: string, receiverId: string, awardDeleted: boolean, receiverDeleted: boolean }
+    { awardId?: string | null | undefined, receiverId?: string | null | undefined, awardDeleted?: boolean | null | undefined, receiverDeleted?: boolean | null | undefined }
     & { __typename?: 'GetAwardFromSlugResponse' }
   ) | null | undefined }
   & { __typename?: 'query_root' }

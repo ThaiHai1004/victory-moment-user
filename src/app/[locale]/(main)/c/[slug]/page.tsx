@@ -109,5 +109,12 @@ export default async function CornerDetailPage({ params }: { params: Promise<{ s
   // const userId = parseSlug?.awards?.[0]?.receivers?.[0]?.receiverId;
   const { awardId: id, receiverId: userId, awardDeleted, receiverDeleted } = parseSlug?.getAwardFromSlug || {};
 
-  return <CornerDetail id={id} userId={userId} awardDeleted={awardDeleted} receiverDeleted={receiverDeleted} />;
+  return (
+    <CornerDetail
+      id={id || ""}
+      userId={userId || ""}
+      awardDeleted={Boolean(awardDeleted)}
+      receiverDeleted={Boolean(receiverDeleted)}
+    />
+  );
 }
