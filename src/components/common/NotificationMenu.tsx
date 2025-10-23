@@ -79,6 +79,10 @@ const NotificationMenu: FC<NotificationMenuProps> = ({
         return {
           title: tException("reject_claim_request.title"),
         };
+      default:
+        return {
+          title: "",
+        };
     }
   };
 
@@ -90,7 +94,7 @@ const NotificationMenu: FC<NotificationMenuProps> = ({
     if (notification?.exceptionType) {
       setExceptionDialog({
         open: true,
-        type: notification.exceptionType,
+        type: notification?.exceptionType || null,
       });
       return;
     }
