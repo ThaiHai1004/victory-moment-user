@@ -278,6 +278,15 @@
         "phone_number_required": "Vui lòng nhập số điện thoại",
         "phone_number_invalid": "Số điện thoại phải gồm 9 số (không bắt đầu bằng 0) hoặc 10 số (bắt đầu bằng 0)",
         "photo_required": "Vui lòng tải lên ít nhất một ảnh"
+      },
+      "tooltip_info": {
+        "title": "Chúc mừng bạn!",
+        "description": "Để hoàn tất việc nhận giải, vui lòng cung cấp thông tin và hình ảnh chứng minh (chụp cùng giải thưởng, email hoặc giấy tờ có liên quan).",
+        "after": "Sau đó:",
+        "description_steps": {
+          "step1": "1. Hệ thống sẽ kiểm tra và xác minh thông tin bạn đã cung cấp.",
+          "step2": "2. Gửi thông báo chính thức ngay khi quá trình xác thực hoàn tất."
+        }
       }
     }
   },
