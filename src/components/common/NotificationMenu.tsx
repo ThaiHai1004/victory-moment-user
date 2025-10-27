@@ -103,6 +103,10 @@ const NotificationMenu: FC<NotificationMenuProps> = ({
       BProgress.start();
       router.push(`/corner/${notification.referenceId}/${userId}`);
     }
+    if (notification.referenceTo === "others_corner" && notification.metadata?.userId) {
+      BProgress.start();
+      router.push(`/corner/${notification.referenceId}/${notification.metadata.userId}`);
+    }
     onClose();
   };
 

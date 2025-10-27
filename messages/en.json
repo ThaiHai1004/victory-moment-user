@@ -279,6 +279,15 @@
         "phone_number_required": "Phone number is required",
         "phone_number_invalid": "Phone number must be 9 digits (not starting with 0) or 10 digits (starting with 0)",
         "photo_required": "At least one photo is required"
+      },
+      "tooltip_info": {
+        "title": "Congratulations!",
+        "description": "To complete the award claiming process, please provide your personal information and proof (such as a photo with the award, or related email/documents).",
+        "after": "After that:",
+        "description_steps": {
+          "step1": "1. The system will review and verify the information you have provided.",
+          "step2": "2. You will receive an official notification once the verification is completed."
+        }
       }
     }
   },
