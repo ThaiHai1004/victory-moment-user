@@ -39,7 +39,8 @@ export default function Posts({ data }: IProps) {
       name: it?.displayName || "--",
       avatarUrl: it?.avatarUrl || "",
       description: it?.caption,
-      thumbnail: it.media && it.media.length && it.media[0] && it.media[0].url ? it.media[0].url : "",
+      thumbnail:
+        it.media && it.media.length && it.media[0] && it.media[0].url ? it.media[0].url : it.awardImageUrl || "",
       images: it.media && it.media.length ? it.media.map((e) => e.url || "") : [],
       updatedAt: it.createdAt,
       award: {
