@@ -26,7 +26,7 @@ interface PreviewAwardDialogProps {
   loading?: boolean;
   editorContent: string;
   images: string[];
-  claimedAward: GetAwardDetailQuery | null;
+  claimedAward: GetAwardDetailQuery | null | undefined;
   disabled?: boolean;
 }
 
