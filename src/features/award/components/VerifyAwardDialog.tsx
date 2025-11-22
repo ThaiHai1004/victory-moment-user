@@ -100,7 +100,7 @@ const TitleWithIcon = ({ t }: { t: any }) => {
               maxWidth: 350,
               p: 2,
               borderRadius: 2,
-              m:0
+              m: 0,
             },
           },
           arrow: {
@@ -230,7 +230,7 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm, profile }:
               disabled={isLoading || !formik.isValid || !formik.dirty || photos.length === 0}
               variant="primary"
               fullWidth
-              type="submit"
+              // type="submit"
               size="large"
               nxColor="#FFFFFF"
               nxBackgroundColor="#BB2649"
