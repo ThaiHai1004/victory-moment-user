@@ -20,6 +20,7 @@ const compressMainImage = (file: File, size?: number, quality?: number): Promise
           maxWidthOrHeight: 2048,
         }
       : {}),
+    maxWidthOrHeight: 2048,
     // useWebWorker: !isIOS(),
     useWebWorker: false,
     initialQuality: quality || 0.7,
