@@ -703,7 +703,16 @@ export default function AwardDetail({
         variables: {
           data: { objects: tempFileImages.map((file) => `award/${file?.name || "test_iamge"}`) },
         },
-      });
+      })
+        .then(() => {
+          //
+        })
+        .catch((err) => {
+          toast.error("no up");
+          toast.error(catchError(err));
+
+          return;
+        });
       toast.success("start 1");
 
       if (results.generateSignedUrl?.urls?.length) {
