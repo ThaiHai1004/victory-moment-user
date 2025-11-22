@@ -4,16 +4,16 @@ import { useSelector } from "react-redux";
 import { RootState } from "@/store/store";
 import { LOGIN_PATH } from "@/utils/constant";
 import { BProgress } from "@bprogress/core";
-import { getAccessToken } from "@/graphql/jwt/storage";
+import { getTokenCookieOnServer } from "@/app/actions";
 
 export function useGuestDialog() {
   const profile = useSelector((state: RootState) => state.authUser.current);
   const [isGuestDialogOpen, setGuestDialogOpen] = useState(false);
   const router = useRouter();
-  const tokenData = getAccessToken();
 
-  const requireLogin = (action: () => void) => {
-    if (!profile || !tokenData || !tokenData?.access_token) {
+  const requireLogin = async (action: () => void) => {
+    const cookie = await getTokenCookieOnServer();
+    if (!profile || !cookie?.access_token) {
       setGuestDialogOpen(true);
     } else {
       action();
