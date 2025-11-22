@@ -698,9 +698,10 @@ export default function AwardDetail({
     }[] = [];
     toast.success("start");
     if (tempFileImages.length !== 0) {
+      toast.success(`start 0`);
       const results = await withMutation(generatedSignedUrl)({
         variables: {
-          data: { objects: tempFileImages.map((file) => `award/${file.name}`) },
+          data: { objects: tempFileImages.map((file) => `award/${file?.name || "test_iamge"}`) },
         },
       });
       toast.success("start 1");
