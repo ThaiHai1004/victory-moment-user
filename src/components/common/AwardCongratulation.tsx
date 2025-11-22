@@ -558,7 +558,7 @@ export default function AwardCongratulation() {
         loading={loading}
         editorContent={editorContent}
         images={images.map((img) => (typeof img === "string" ? img : window.URL.createObjectURL(img)))}
-        claimedAward={claimedAward}
+        claimedAward={claimAwardData}
         disabled={!isHtmlContentValidRegex(editorContent) && images?.length === 0}
       />
       <WriteAIDialog open={isNxDialogOpen} onClose={() => setIsNxDialogOpen(false)} onApply={handleRewriteWithAI} />
@@ -740,10 +740,7 @@ export default function AwardCongratulation() {
                   >
                     {isFirstWrite ? t("write_with_AI") : t("rewrite_with_AI")}
                   </AIButton>
-                  <PreviewButton
-                    variant="contained"
-                    onClick={handlePreview}
-                  >
+                  <PreviewButton variant="contained" onClick={handlePreview}>
                     {t("preview")}
                   </PreviewButton>
                 </Box>
