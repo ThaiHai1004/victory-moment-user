@@ -696,14 +696,17 @@ export default function AwardDetail({
       name: string;
       url: string;
     }[] = [];
+    toast.success("start");
     if (tempFileImages.length !== 0) {
       const results = await withMutation(generatedSignedUrl)({
         variables: {
           data: { objects: tempFileImages.map((file) => `award/${file.name}`) },
         },
       });
+      toast.success("start 1");
 
       if (results.generateSignedUrl?.urls?.length) {
+        toast.success("start 2");
         const uploadPromises = results.generateSignedUrl.urls.map(async (urlObj, index) => {
           const download_url = urlObj?.download;
           const selectedImage = tempFileImages[index];
@@ -714,6 +717,7 @@ export default function AwardDetail({
             })
             .catch((err) => {
               setIsLoading(false);
+              router.push(`/test`);
               toast.error(catchError(err));
 
               return;
@@ -734,7 +738,16 @@ export default function AwardDetail({
                 photos: fileUploadImg,
               },
             },
-          });
+          })
+            .then(async (result) => {
+              toast.success("success");
+              setIsLoading(false);
+            })
+            .catch((err) => {
+              toast.error(getGraphQLErrorMessage(err));
+              setIsLoading(false);
+              router.push(`/testsubmit`);
+            });
           setIsLoading(false);
           // dispatch(awardSlice.actions.setAward(claimAwardData as GetAwardDetailQuery));
           BProgress.start();
