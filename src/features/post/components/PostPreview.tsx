@@ -116,7 +116,7 @@ export default function PostPreview({
             name: profile?.displayName || `${profile?.firstName || "-"} ${profile?.lastName || "-"}`,
             avatarUrl: profile?.avatarUrl || "",
             description,
-            thumbnail,
+            thumbnail: thumbnail || imgAward,
             images,
             award: { id: "", imageUrl: "", name: "" },
             sharingUrl: "",
