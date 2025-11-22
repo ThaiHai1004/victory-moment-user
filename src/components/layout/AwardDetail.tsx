@@ -709,10 +709,10 @@ export default function AwardDetail({
           },
         });
 
-        console.log("fff");
+        toast.error("up");
       } catch (err) {
         toast.error("no up");
-        toast.error(catchError(err));
+        toast.error(getGraphQLErrorMessage(err as any));
         return;
       }
 
