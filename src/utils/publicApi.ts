@@ -4,6 +4,7 @@ import {
   GetAwardByPkQueryVariables,
   GetPostPaginationQuery,
   GetPostPaginationQueryVariables,
+  ParseAwardSlugQuery,
   SearchAwardQuery,
 } from "@/data-access/generated/controller-types";
 
@@ -75,12 +76,12 @@ const GET_AWARD_BY_PK_FOR_SEO = `query GetAwardByPkForSeo($id: uuid!) {
 }
 `;
 
-const PARSE_AWARD_SLUG = `query ParseAwardSlug($where: awards_bool_exp!) {
-  awards(where: $where) {
-    id
-    receivers(where: {firstClaim: {_eq: true}}) {
-      receiverId
-    }
+const PARSE_AWARD_SLUG = `query ParseAwardSlug($form: GetAwardFromSlugInput!) {
+  getAwardFromSlug(form: $form) {
+    awardId
+    receiverId
+    awardDeleted
+    receiverDeleted
   }
 }
 `;
@@ -181,7 +182,7 @@ export async function getAwardByPkForSeo(
   return json.data;
 }
 
-export async function parseAwardSlug(variables: any, token?: string): Promise<SearchAwardQuery | null> {
+export async function parseAwardSlug(variables: any, token?: string): Promise<ParseAwardSlugQuery | null> {
   const res = await fetch(process.env.NEXT_PUBLIC_CONTROLLER_URL!, {
     method: "POST",
     headers: {
@@ -201,7 +202,7 @@ export async function parseAwardSlug(variables: any, token?: string): Promise<Se
     return null;
   }
 
-  const json = (await res.json()) as { data: SearchAwardQuery; errors?: any };
+  const json = (await res.json()) as { data: ParseAwardSlugQuery; errors?: any };
   if (json.errors) {
     console.log("GraphQL errors:", json.errors);
     return null;

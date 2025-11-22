@@ -19,7 +19,7 @@ export const useNotification = ({
 }: useNotificationProps) => {
   const profile = useSelector((state: RootState) => state.authUser.current);
   const skip = !profile?.id;
-  const { data, loading, error } = useGetNotificationQuery({
+  const { data, loading, error, refetch } = useGetNotificationQuery({
     variables: {
       limit,
       offset,
@@ -36,8 +36,10 @@ export const useNotification = ({
     // data: {
     //  notification_users: mockNotifications,
     // },
+    refetch,
     data,
     loading,
     error,
+    
   };
 };

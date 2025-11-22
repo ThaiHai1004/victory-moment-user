@@ -9,3 +9,4 @@ export const POLICY_PATH = "/settings/policies";
 export const LANGUAGE = "language";
 export const PAGE_SIZE = 6;
 export const OFFSET = 0;
+export const PREVIOUS_PAGE = "previousPage";

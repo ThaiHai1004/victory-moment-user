@@ -15,4 +15,5 @@ export type INewFeed = {
   awardImageUrl: Scalars["String"]["output"];
   createdAt: Scalars["timestamptz"]["output"];
   duration: Scalars["String"]["output"];
+  sharingUrl: Scalars["String"]["output"];
 };

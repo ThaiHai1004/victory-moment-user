@@ -17,6 +17,7 @@
       "title": "Change wallpaper",
       "description": "Select a wallpaper or upload from your photos",
       "description_scale": "You can move and scale the image inside the frame",
+      "upload_photo": "Upload photo",
       "cancel": "Cancel",
       "apply": "Apply"
     },
@@ -69,7 +70,27 @@
       "hours_ago": "hours ago",
       "days_ago": "days ago",
       "months_ago": "months ago",
-      "years_ago": "years ago"
+      "years_ago": "years ago",
+      "exception_popup": {
+        "award_corner_not_found": {
+          "title": "This award does not belong to this user"
+        },
+        "award_not_found": {
+          "title": "This award does not exist"
+        },
+        "reject_claim_request": {
+          "title": "This award does not belong to this user"
+        },
+        "button": "Got it"
+      }
+    },
+    "search": {
+      "placeholder": "Search awards by name, year or recipient",
+      "no_history": "No search history yet",
+      "no_result_above": "No results. Try a different name, year,",
+      "no_result_below": "or recipient",
+      "clearall": "Clear all",
+      "recent": "Recent"
     },
     "award_pending": "Award pending verification",
     "award_pending_label": "We're currently reviewing your verification request. Once it's approved, this award will appear in your corner and can be shared with others.",
@@ -162,6 +183,18 @@
       "email": "Enter email",
       "phoneNumber": "Enter phone number"
     },
+    "error": {
+      "firstName_required": "First name is required",
+      "lastName_required": "Last name is required",
+      "email_required": "Email is required",
+      "displayName_required": "Display name is required",
+      "firstName_invalid": "First name cannot contain only spaces",
+      "lastName_invalid": "Last name cannot contain only spaces",
+      "email_invalid": "Email is not in correct format ",
+      "displayName_invalid": "Display name cannot contain only spaces",
+      "displayName_min": "Display name must be at least 2 characters",
+      "phoneNumber_invalid": "Phone number must be 9 digits (not starting with 0) or 10 digits (starting with 0)"
+    },
     "button": {
       "save": "Save"
     },
@@ -198,13 +231,20 @@
     "title_delete": "Delete award",
     "no_submit_verify": "Are you sure you want to delete this award?",
     "not_verify": "Your award is currently under verification. Do you still want to delete this award?",
-    "verified": "Do you want to delete this verified award? If you delete it, it will need to be verified again."
+    "verified": "Do you want to delete this verified award? If you delete it, it will need to be verified again.",
+    "popup_deleted": {
+      "title": "Award deleted",
+      "description_user_deleted": "This award is no longer owned by this user",
+      "description_admin_deleted": "This award does not exist or has been deleted",
+      "button": "Got it"
+    }
   },
   "AwardCongratulationsPage": {
     "share_your_feelings": "Share your feelings...✍️",
     "description": "Describe your award-winning moment or what made it special. Our AI will help turn it into a meaningful story.",
     "placeholder_description": "Example: “Won first place after months of hard work”",
     "AI_generation": "AI is generating your story",
+    "error_empty_prompt": "Please enter your feelings to generate content with AI",
     "button_generate": "Generate with AI",
     "output_language": "Output language",
     "title": "Congratulations",
@@ -232,7 +272,23 @@
       "photos": "Photos",
       "description_photo": "Provide an image of the award you have received, a photo of you with the award, or a picture of the award certificate or congratulatory email to verify the achievement.",
       "confirm": "Confirm",
-      "require_photo": "At least one photo is required"
+      "require_photo": "At least one photo is required",
+      "error": {
+        "first_name_required": "First name is required",
+        "last_name_required": "Last name is required",
+        "phone_number_required": "Phone number is required",
+        "phone_number_invalid": "Phone number must be 9 digits (not starting with 0) or 10 digits (starting with 0)",
+        "photo_required": "At least one photo is required"
+      },
+      "tooltip_info": {
+        "title": "Congratulations!",
+        "description": "To complete the award claiming process, please provide your personal information and proof (such as a photo with the award, or related email/documents).",
+        "after": "After that:",
+        "description_steps": {
+          "step1": "1. The system will review and verify the information you have provided.",
+          "step2": "2. You will receive an official notification once the verification is completed."
+        }
+      }
     }
   },
   "message": {

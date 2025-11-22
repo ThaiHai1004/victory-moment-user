@@ -14,16 +14,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const accessToken = await getTokenInfo();
 
   const createParseSlugVariables = {
-    where: {
-      slug: {
-        _eq: slug,
-      },
+    form: {
+      slug: slug,
     },
   };
 
   const parseSlug = await parseAwardSlug(createParseSlugVariables, accessToken?.access_token);
-  const id = parseSlug?.awards?.[0]?.id;
-  const userId = parseSlug?.awards?.[0]?.receivers?.[0]?.receiverId;
+  // const id = parseSlug?.awards?.[0]?.id;
+  // const userId = parseSlug?.awards?.[0]?.receivers?.[0]?.receiverId;
+  const id = parseSlug?.getAwardFromSlug?.awardId;
+  const userId = parseSlug?.getAwardFromSlug?.receiverId;
 
   const createVariables = { id } as GetAwardByPkQueryVariables;
   const award = await getAwardByPkForSeo(createVariables, accessToken?.access_token);
@@ -100,16 +100,21 @@ export default async function CornerDetailPage({ params }: { params: Promise<{ s
   const accessToken = await getTokenInfo();
 
   const createParseSlugVariables = {
-    where: {
-      slug: {
-        _eq: slug,
-      },
+    form: {
+      slug: slug,
     },
   };
-
   const parseSlug = await parseAwardSlug(createParseSlugVariables, accessToken?.access_token);
-  const id = parseSlug?.awards?.[0]?.id;
-  const userId = parseSlug?.awards?.[0]?.receivers?.[0]?.receiverId;
+  // const id = parseSlug?.awards?.[0]?.id;
+  // const userId = parseSlug?.awards?.[0]?.receivers?.[0]?.receiverId;
+  const { awardId: id, receiverId: userId, awardDeleted, receiverDeleted } = parseSlug?.getAwardFromSlug || {};
 
-  return <CornerDetail id={id} userId={userId} />;
+  return (
+    <CornerDetail
+      id={id || ""}
+      userId={userId || ""}
+      awardDeleted={Boolean(awardDeleted)}
+      receiverDeleted={Boolean(receiverDeleted)}
+    />
+  );
 }

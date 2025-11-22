@@ -33,6 +33,7 @@ export type IDataPost = {
   thumbnail: string;
   images: string[];
   updatedAt?: string;
+  sharingUrl: string;
   award: {
     id: string;
     imageUrl: string;
@@ -467,6 +468,8 @@ export default function PostItem({
   const router = useRouter();
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
   const { requireLogin, GuestDialogProps, profile: guestProfile } = useGuestDialog();
+  const [openSingleImage, setOpenSingleImage] = useState(false);
+
   useEffect(() => {
     if (imgRef.current?.complete) {
       setLoaded(true);
@@ -528,6 +531,7 @@ export default function PostItem({
             // height={600}
             onLoad={() => setLoaded(true)}
             onError={() => setLoaded(true)}
+            onClick={() => setOpenSingleImage(true)}
             style={{
               display: data.images && data.images.length !== 1 && data.images.length !== 0 ? "none" : "block",
             }}
@@ -627,7 +631,8 @@ export default function PostItem({
           open={isShareModalOpen}
           onClose={() => setIsShareModalOpen(false)}
           title={`${data?.award?.name || "Victory Moment"}`}
-          url={`${process.env.NEXT_PUBLIC_BASE_URL}/corner/${data.award.id}/${data.userId}`}
+          // url={`${process.env.NEXT_PUBLIC_BASE_URL}/corner/${data.award.id}/${data.userId}`}
+          url={data.sharingUrl}
           thumbnail={data.thumbnail || data?.award?.imageUrl || ""}
         />
       )}
@@ -640,6 +645,22 @@ export default function PostItem({
       >
         <Typography>{tGuestLogin("description")}</Typography>
       </NxDialog>
+      
+      <Lightbox
+        open={openSingleImage}
+        close={() => setOpenSingleImage(false)}
+        slides={[{ src: data.thumbnail || postDefault.src }]}
+        styles={{
+          container: { background: "#E0E2E5" },
+        }}
+        carousel={{ finite: true }}
+        controller={{ closeOnBackdropClick: true }}
+        render={{
+          buttonPrev: () => null,
+          buttonNext: () => null,
+        }}
+      />
+      
     </PostContainer>
   );
 }

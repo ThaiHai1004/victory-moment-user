@@ -17,6 +17,7 @@
       "title": "Thay đổi hình nền",
       "description": "Chọn một hình nền hoặc tải lên từ ảnh của bạn",
       "description_scale": "Bạn có thể di chuyển và thay đổi kích thước hình ảnh bên trong khung",
+      "upload_photo": "Tải ảnh lên",
       "cancel": "Hủy",
       "apply": "Áp dụng"
     },
@@ -58,7 +59,7 @@
     "ready_to_claim": "Có vẻ như người khác đã đến đây trước bạn!",
     "unclaimed": "Không có người nhận",
     "claimed_by": "Được yêu cầu bởi",
-    "claim_reward": "Yêu cầu phần thưởng",
+    "claim_reward": "Nhận giải thưởng",
     "cancel": "Hủy",
     "verify_award": "Xác minh giải thưởng",
     "notification": {
@@ -69,7 +70,27 @@
       "hours_ago": "giờ trước",
       "days_ago": "ngày trước",
       "months_ago": "tháng trước",
-      "years_ago": "năm trước"
+      "years_ago": "năm trước",
+      "exception_popup": {
+        "award_corner_not_found": {
+          "title":"Giải thưởng không thuộc về người dùng"
+        },
+        "award_not_found": {
+          "title":"Giải thưởng không tồn tại"
+        },
+        "reject_claim_request": {
+          "title":"Giải thưởng không thuộc về người dùng"
+        },
+        "button":"Đã hiểu"
+      }
+    },
+    "search": {
+      "placeholder": "Tìm kiếm giải thưởng theo tên, năm hoặc người nhận",
+      "no_history": "Chưa có lịch sử tìm kiếm",
+      "no_result_above": "Không có kết quả. Hãy thử tên, năm",
+      "no_result_below": "hoặc người nhận khác",
+      "clearall": "Xóa tất cả",
+      "recent": "Gần đây"
     },
     "award_pending": "Giải thưởng đang chờ xác minh",
     "award_pending_label": "Chúng tôi hiện đang xem xét yêu cầu xác minh của bạn. Sau khi được chấp thuận, giải thưởng này sẽ xuất hiện ở góc của bạn và bạn có thể chia sẻ với người khác.",
@@ -77,7 +98,7 @@
     "share": {
       "title": "Chia sẻ bài viết",
       "copy_link": "Sao chép liên kết",
-      "share_facebook": "Post",
+      "share_facebook": "Bài viết",
       "share_twitter": "Twitter",
       "share_linkedin": "Honors & Awards",
       "share_zalo": "Zalo",
@@ -162,6 +183,18 @@
       "email": "Nhập email",
       "phoneNumber": "Nhập số điện thoại"
     },
+    "error": {
+      "firstName_required": "Vui lòng nhập tên",
+      "lastName_required": "Vui lòng nhập họ",
+      "email_required": "Vui lòng nhập email",
+      "displayName_required": "Vui lòng nhập tên hiển thị",
+      "firstName_invalid": "Tên không được chỉ chứa khoảng trắng",
+      "lastName_invalid": "Họ không được chỉ chứa khoảng trắng",
+      "email_invalid": "Email không đúng định dạng",
+      "displayName_invalid": "Tên hiển thị không được chỉ chứa khoảng trắng",
+      "displayName_min": "Tên hiển thị phải có ít nhất 2 ký tự",
+      "phoneNumber_invalid": "Số điện thoại phải gồm 9 số (không bắt đầu bằng 0) hoặc 10 số (bắt đầu bằng 0)"
+    },
     "button": {
       "save": "Lưu"
     },
@@ -198,13 +231,20 @@
     "no_submit_verify": "Bạn có chắc muốn xóa giải thưởng này?",
     "title_delete": "Xóa giải thưởng",
     "not_verify": "Giải thưởng của bạn đang được xác thực. Bạn vẫn muốn xoá giải thưởng này chứ?",
-    "verified": "Bạn muốn xoá giải thưởng đã được này không? Nếu xoá sẽ bạn phải xác thực lại."
+    "verified": "Bạn muốn xoá giải thưởng đã được này không? Nếu xoá sẽ bạn phải xác thực lại.",
+    "popup_deleted": {
+      "title": "Giải thưởng đã bị xóa",
+      "description_user_deleted": "Giải thưởng này không còn thuộc sở hữu của người dùng này",
+      "description_admin_deleted": "Giải thưởng không tồn tại hoặc đã bị xóa",
+      "button": "Đã hiểu"
+    }
   },
   "AwardCongratulationsPage": {
     "share_your_feelings": "Hãy chia sẻ cảm xúc của bạn...✍️",
     "description": "Mô tả khoảnh khắc chiến thắng của bạn hoặc điều gì đã làm cho nó trở nên đặc biệt. AI của chúng tôi sẽ giúp biến nó thành một câu chuyện ý nghĩa.",
     "placeholder_description": "Ví dụ: “Đã giành giải nhất sau nhiều tháng làm việc chăm chỉ”",
     "AI_generation": "AI đang tạo câu chuyện của bạn",
+    "error_empty_prompt": "Vui lòng nhập cảm xúc của bạn để tạo nội dung với AI",
     "button_generate": "Tạo với AI",
     "output_language": "Ngôn ngữ đầu ra",
     "title": "Chúc mừng",
@@ -232,7 +272,22 @@
       "photos": "Ảnh",
       "description_photo": "Cung cấp hình ảnh giải thưởng mà bạn đã nhận hoặc hình ảnh bạn cùng giải thưởng, hoặc ảnh chụp các quyết định khen thưởng, email khen thưởng để xác thực giải thưởng.",
       "confirm": "Xác nhận",
-      "require_photo": "Yêu cầu ít nhất một ảnh"
+      "error": {
+        "first_name_required": "Vui lòng nhập tên",
+        "last_name_required": "Vui lòng nhập họ",
+        "phone_number_required": "Vui lòng nhập số điện thoại",
+        "phone_number_invalid": "Số điện thoại phải gồm 9 số (không bắt đầu bằng 0) hoặc 10 số (bắt đầu bằng 0)",
+        "photo_required": "Vui lòng tải lên ít nhất một ảnh"
+      },
+      "tooltip_info": {
+        "title": "Chúc mừng bạn!",
+        "description": "Để hoàn tất việc nhận giải, vui lòng cung cấp thông tin và hình ảnh chứng minh (chụp cùng giải thưởng, email hoặc giấy tờ có liên quan).",
+        "after": "Sau đó:",
+        "description_steps": {
+          "step1": "1. Hệ thống sẽ kiểm tra và xác minh thông tin bạn đã cung cấp.",
+          "step2": "2. Gửi thông báo chính thức ngay khi quá trình xác thực hoàn tất."
+        }
+      }
     }
   },
   "message": {

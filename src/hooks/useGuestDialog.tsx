@@ -10,8 +10,11 @@ export function useGuestDialog() {
   const [isGuestDialogOpen, setGuestDialogOpen] = useState(false);
   const router = useRouter();
 
-  const requireLogin = (action: () => void) => {
-    if (!profile) {
+  const requireLogin = async (action: () => void) => {
+    const res = await fetch("/api/token/check");
+    const data = await res.json();
+
+    if (!profile || !data?.token?.access_token) {
       setGuestDialogOpen(true);
     } else {
       action();

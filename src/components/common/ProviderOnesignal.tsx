@@ -6,6 +6,7 @@ import OneSignal from "react-onesignal";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/store/store";
 import { fetchAndUpdateNotifications } from "@/features/notifications/notificationActions";
+import { setShouldReloadNotifications } from "@/features/notifications/notificationSlice";
 
 interface NotificationData {
   id: string;
@@ -220,7 +221,7 @@ const NotificationManager: React.FC = () => {
       // Add notification to UI state immediately
       addNotification(title, body, icon, url);
 
-      await fetchAndUpdateNotifications(dispatch)
+      dispatch(setShouldReloadNotifications(true));
 
       // Show browser notification if permission granted
       if (Notification.permission === "granted") {

@@ -39,6 +39,7 @@ const interestsList = [
 
 const UserForm = ({ defaultValues, onFinish, loading, setAvatarData, onUploadAvatar }: IUserForm) => {
   const t = useTranslations("PersonalSetting");
+  const tError = useTranslations("PersonalSetting.error");
   const [openInterest, setOpenInterest] = useState(false);
 
   const handleOpenInterest = () => {
@@ -52,44 +53,40 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData, onUploadAva
     onFinish(values);
   };
 
-
-  
-
   const validation = useFormik({
     initialValues: userFormDefaultValues(defaultValues),
     enableReinitialize: true,
     validationSchema: Yup.object({
       firstName: Yup.string()
-        .required("First name is required")
-        .test("not-only-spaces", "First name cannot contain only spaces", (value) => {
+        .required(tError("firstName_required"))
+        .test("not-only-spaces", tError("firstName_invalid"), (value) => {
           if (!value || value.trim().length === 0) return false;
           return validateNotOnlySpaces(value, true);
         }),
       lastName: Yup.string()
-        .required("Last name is required")
+        .required(tError("lastName_required"))
         .test("not-only-spaces", "Last name cannot contain only spaces", (value) => {
           if (!value || value.trim().length === 0) return false;
           return validateNotOnlySpaces(value, true);
         }),
       email: Yup.string()
-        .required("Email is required")
-        .test("not-empty", "Email is required", (value) => {
+        .required(tError("email_required"))
+        .test("not-empty", tError("email_required"), (value) => {
           return !!value && value.trim().length > 0;
         })
-        .test("valid-email", "Email is not in correct format", validateEmail),
-      displayName: Yup.string().test("not-only-spaces", "Display name cannot contain only spaces", (value) => {
-        return validateNotOnlySpaces(value);
-      }),
+        .test("valid-email", tError("email_invalid"), validateEmail),
+      displayName: Yup.string()
+        .required(tError("displayName_required"))
+        .min(2, tError("displayName_min"))
+        .test("not-only-spaces", tError("displayName_invalid"), (value) => {
+          return !!value && value.trim().length > 0 && validateNotOnlySpaces(value);
+        }),
       phoneNumber: Yup.string()
         .nullable()
-        .test(
-          "valid-phone",
-          "Phone number must be 9 digits (not starting with 0) or 10 digits (starting with 0)",
-          (value) => {
-            if (!value || value.trim() === "") return true;
-            return /^([1-9]\d{8}|0\d{9})$/.test(value);
-          },
-        ),
+        .test("valid-phone", tError("phoneNumber_invalid"), (value) => {
+          if (!value || value.trim() === "") return true;
+          return /^([1-9]\d{8}|0\d{9})$/.test(value);
+        }),
     }),
     onSubmit,
   });
@@ -195,7 +192,7 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData, onUploadAva
             />
           </BorderInput>
         </FormItem>
-        <FormItem
+        {/* <FormItem
           label={t("label.interests")}
           labelExtra={<EditInterestIcon onClick={handleOpenInterest} onClose={handleCloseInterest} />}
         >
@@ -206,7 +203,7 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData, onUploadAva
               </NxButton>
             ))}
           </StyledInterestListBox>
-        </FormItem>
+        </FormItem> */}
 
         <NxButton
           loading={loading}

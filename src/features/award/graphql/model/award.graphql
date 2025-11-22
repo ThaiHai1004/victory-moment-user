@@ -10,6 +10,7 @@ query GetAwardDetail($id: uuid!, $receiverId: uuid!) {
     createdBy
     updatedBy
     fileName
+    slug
     createdUser {
       name
     }
@@ -36,7 +37,7 @@ query GetAwardDetail($id: uuid!, $receiverId: uuid!) {
       customerName
       year # nam giai thuong
     }
-    posts {
+    posts(where: { userId: { _eq: $receiverId } }) {
       id
       requestModify
       award {

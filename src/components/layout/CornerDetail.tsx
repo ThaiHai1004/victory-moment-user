@@ -59,6 +59,8 @@ import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import NxButton from "../common/NxButton";
 import DeleteCornerDialog from "@/features/corner/components/DeleteCornerDialog";
 import { useRemoveAwardFromCornerMutation } from "@/features/corner/hooks/model";
+import { PREVIOUS_PAGE } from "@/utils/constant";
+import AwarDeletedDialog from "@/features/corner/components/AwarDeletedDialog";
 
 const NxEditor = dynamic(() => import("../common/NxEditor"), {
   ssr: false,
@@ -80,6 +82,8 @@ interface AwardDetailProps {
   rewardData?: RewardData;
   id?: string;
   userId?: string;
+  awardDeleted?: boolean;
+  receiverDeleted?: boolean;
 }
 
 // Styled Components
@@ -323,14 +327,48 @@ const StatusBox = styled("div")(({ theme }: { theme: Theme }) => ({
 
 export const PostPreviewActions = styled("div")(({ theme }) => ({
   display: "flex",
-  justifyContent: "center",
+  justifyContent: "space-between",
   gap: 20,
   padding: "10px 14px",
+  backgroundColor: "#F4F5F6",
   [theme.breakpoints.down("sm")]: {
     display: "flex",
     justifyContent: "space-between",
     gap: 2,
     padding: "10px 14px",
+  },
+}));
+
+const AIButton = styled(Button)(({ theme }) => ({
+  background: "linear-gradient(90deg, #C2DBF3 0%, #F5F9FF 100%)",
+  border: "1px solid #F4F5F6",
+  borderRadius: "50px",
+  textTransform: "none",
+  height: "48px",
+  paddingLeft: "32px",
+  paddingRight: "32px",
+  fontWeight: 400,
+  color: COLOR_BLACK,
+  gap: "6px",
+  [theme.breakpoints.down("sm")]: {
+    height: "32px",
+    paddingLeft: "8px",
+    paddingRight: "12px",
+  },
+}));
+
+const PreviewButton = styled(Button)(({ theme }) => ({
+  borderRadius: "50px",
+  textTransform: "none",
+  height: "48px",
+  paddingLeft: "32px",
+  paddingRight: "32px",
+  fontWeight: 600,
+  backgroundColor: COLOR_PRIMARY,
+  [theme.breakpoints.down("sm")]: {
+    height: "32px",
+    paddingLeft: "16px",
+    paddingRight: "16px",
   },
 }));
 
@@ -373,9 +411,15 @@ const NutTwo = styled("img")(({ theme }: { theme: Theme }) => ({
   "@media (max-width:390px)": {},
 }));
 
-export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps) {
+export default function CornerDetail({
+  id = "",
+  userId = "",
+  awardDeleted = false,
+  receiverDeleted = false,
+}: AwardDetailProps) {
   const t = useTranslations("common");
   const tMess = useTranslations("message");
+  const tException = useTranslations("common.notification.exception_popup");
   const currentLocale = useLocale();
   const router = useRouter();
   const theme = useTheme();
@@ -398,6 +442,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
   const [isEdit, setIsEdit] = useState<boolean>(false);
   const [openDelete, setOpenDelete] = useState<boolean>(false);
   const [caseDelete, setCaseDelete] = useState<number>(0);
+  const [openDeletedDialog, setOpenDeletedDialog] = useState<boolean>(false);
 
   const [createPostMutation] = useCreatePostMutation();
   const [editPostMutation] = useEditPostMutation();
@@ -491,6 +536,12 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
   }, []);
 
   useEffect(() => {
+    if (awardDeleted || receiverDeleted) {
+      setOpenDeletedDialog(true);
+    }
+  }, [awardDeleted, receiverDeleted]);
+
+  useEffect(() => {
     if (isVerifyAward) {
       toast.info(tMess("need_to_be_verified"), {
         toastId: "need-verify",
@@ -506,10 +557,14 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
       (it) =>
         ({
           id: it?.id,
+          sharingUrl: `${process.env.NEXT_PUBLIC_BASE_URL}/c/${claimAwardData?.awards_by_pk?.slug}`,
           name: it?.user?.displayName || `${it?.user?.firstName ?? "-"} ${it?.user?.lastName ?? "-"}`,
           avatarUrl: it?.user?.avatarUrl || "",
           description: it?.caption || "",
-          thumbnail: it?.media && it?.media?.length && it?.media?.[0] && it?.media?.[0]?.url ? it?.media?.[0]?.url : "",
+          thumbnail:
+            it?.media && it?.media?.length && it?.media?.[0] && it?.media?.[0]?.url
+              ? it?.media?.[0]?.url
+              : claimAwardData?.awards_by_pk?.imageUrl || "",
           images: it?.media && it?.media?.length ? it?.media.map((e) => e?.url || "") : [],
           updatedAt: it?.updatedAt || "",
           userId,
@@ -789,6 +844,17 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
       });
   };
 
+  const handleClose = () => {
+    BProgress.start();
+    const previousPage = sessionStorage.getItem(PREVIOUS_PAGE);
+    if (previousPage) {
+      sessionStorage.removeItem(PREVIOUS_PAGE);
+      router.back();
+    } else {
+      window.location.href = ROUTER_HOME;
+    }
+  };
+
   return (
     <MainContainer>
       <NxButton
@@ -819,15 +885,11 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
         }}
         onClick={() => {
           if (!profile) {
-            BProgress.start();
-            // router.push(ROUTER_HOME);
-            router.back();
+            handleClose();
           } else {
             BProgress.start();
             if (userId) {
-              // router.push(ROUTER_HOME);
-              router.back();
-              return;
+              handleClose();
             }
             router.push(ROUTER_MY_CORNER);
           }
@@ -937,10 +999,7 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
             )}
 
             {(claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim && isMe) || Boolean(dataPost?.length) ? (
-              <GlassCard
-                elevation={0}
-                sx={{ mt: 4, paddingBottom: "6px", backgroundColor: "rgba(255, 255, 255, 0.8)" }}
-              >
+              <GlassCard elevation={0} sx={{ mt: 4, backgroundColor: "rgba(255, 255, 255, 0.8)" }}>
                 {isPreview ? (
                   <Box
                     sx={{
@@ -1060,45 +1119,15 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
                   <></>
                 ) : (
                   <PostPreviewActions>
-                    <Button
+                    <AIButton
                       onClick={() => setIsNxDialogOpen(true)}
-                      variant="outlined"
-                      startIcon={<Image src="/images/AI_Chatbot.svg" alt="AI Chatbot" width={20} height={20} />}
-                      sx={{
-                        borderRadius: "50px",
-                        textTransform: "none",
-                        "@media (max-width:390px)": {
-                          paddingLeft: "24px !important",
-                          paddingRight: "24px !important",
-                        },
-                        "@media (max-width:600px)": {
-                          px: 5,
-                        },
-                        px: 10.5,
-                        fontWeight: 500,
-                      }}
+                      startIcon={<Image src="/images/AI_Chatbot.svg" alt="AI Chatbot" width={24} height={24} />}
                     >
                       {isFirstWrite ? t("write_with_AI") : t("rewrite_with_AI")}
-                    </Button>
-                    <Button
-                      variant="contained"
-                      sx={{
-                        borderRadius: "50px",
-                        textTransform: "none",
-                        "@media (max-width:390px)": {
-                          px: 1,
-                        },
-                        "@media (max-width:600px)": {
-                          px: 5,
-                        },
-                        px: 10.5,
-                        fontWeight: 600,
-                        backgroundColor: COLOR_PRIMARY,
-                      }}
-                      onClick={handlePreview}
-                    >
+                    </AIButton>
+                    <PreviewButton variant="contained" onClick={handlePreview}>
                       {t("preview")}
-                    </Button>
+                    </PreviewButton>
                   </PostPreviewActions>
                 )}
               </GlassCard>
@@ -1152,6 +1181,12 @@ export default function CornerDetail({ id = "", userId = "" }: AwardDetailProps)
         />
 
         <WriteAIDialog open={isNxDialogOpen} onClose={() => setIsNxDialogOpen(false)} onApply={handleRewriteWithAI} />
+
+        <AwarDeletedDialog
+          open={openDeletedDialog}
+          isReceiverDeleted={receiverDeleted}
+          title={awardDeleted ? tException("award_not_found.title") : tException("award_corner_not_found.title")}
+        />
 
         <DeleteCornerDialog
           open={openDelete}

@@ -657,12 +657,17 @@ export default function AwardDetail({
       processedFiles.forEach(({ name }) => {
         allFilesToUpload.push(`award/${name}`);
       });
-      const results = await withMutation(generatedSignedUrl)({
-        variables: {
-          // data: { objects: tempFileImages.map((file) => `award/${file.name}`) },
-          data: { objects: allFilesToUpload },
-        },
-      });
+      let results;
+      try {
+        results = await withMutation(generatedSignedUrl)({
+          variables: {
+            data: { objects: allFilesToUpload },
+          },
+        });
+      } catch (err) {
+        toast.error(getGraphQLErrorMessage(err as any));
+        return;
+      }
 
       if (results.generateSignedUrl?.urls?.length) {
         const uploadPromises = results.generateSignedUrl.urls.map(async (urlObj, index) => {
@@ -700,7 +705,7 @@ export default function AwardDetail({
             },
           });
           setIsLoading(false);
-          dispatch(awardSlice.actions.setAward(claimAwardData as GetAwardDetailQuery));
+          // dispatch(awardSlice.actions.setAward(claimAwardData as GetAwardDetailQuery));
           BProgress.start();
           router.push(`/award/${id}/award-congratulations`);
         } catch (err) {

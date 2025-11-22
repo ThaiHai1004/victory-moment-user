@@ -15,6 +15,7 @@ interface NxInputProps<T> {
   bold?: boolean;
   prefix?: string;
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  inputProps?: any
 }
 
 export default function NxInput<T>({
@@ -29,6 +30,7 @@ export default function NxInput<T>({
   bold = false,
   prefix,
   onChange,
+  inputProps
 }: NxInputProps<T>) {
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
@@ -67,6 +69,7 @@ export default function NxInput<T>({
             </Box>
           )
         }
+        inputProps={inputProps} 
         sx={{
           px: "20px",
           py: "12px",

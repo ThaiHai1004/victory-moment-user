@@ -26,7 +26,7 @@ interface PreviewAwardDialogProps {
   loading?: boolean;
   editorContent: string;
   images: string[];
-  claimedAward: GetAwardDetailQuery | null;
+  claimedAward: GetAwardDetailQuery | null | undefined;
   disabled?: boolean;
 }
 
@@ -89,7 +89,6 @@ export default function PreviewAwardDialog({
             bottom: "0",
             left: "0",
             right: "0",
-            // Thêm animation cho mobile slide từ dưới lên
             transition: "transform 0.5s ease-out !important",
             transform: open ? "translateY(0)" : "translateY(100%)",
           },
@@ -168,7 +167,7 @@ export default function PreviewAwardDialog({
               borderRadius: "50px",
               textTransform: "none",
               px: 4,
-              py: "12px",
+              py: "4px",
               fontSize: "16px",
               lineHeight: "24px",
               fontWeight: 600,
@@ -192,7 +191,7 @@ export default function PreviewAwardDialog({
               borderRadius: "50px",
               textTransform: "none",
               px: 4,
-              py: "12px",
+              py: "4px",
               fontWeight: 600,
               fontSize: "16px",
               lineHeight: "24px",

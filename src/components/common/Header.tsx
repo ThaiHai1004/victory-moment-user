@@ -24,7 +24,12 @@ import SearchEditIcon from "../icon/SearchEditIcon";
 import WarningIcon from "../icon/WarningIcon";
 import NxDialog from "./NxDialog";
 import { useUnreadNotification } from "@/features/notifications/hooks/useUnreadNotification";
-import { appendNotifications, setNotifications, setUnreadCount } from "@/features/notifications/notificationSlice";
+import {
+  appendNotifications,
+  setNotifications,
+  setShouldReloadNotifications,
+  setUnreadCount,
+} from "@/features/notifications/notificationSlice";
 import LogoVM from "../icon/LogoVM";
 
 const AppBarHeader = styled(AppBar)(({ theme }) => ({
@@ -117,8 +122,6 @@ const StyledNotificationBox = styled(Box)(({ theme }) => ({
   borderRadius: "50%",
 }));
 
-
-
 const Header: FC = () => {
   const tConfirmLogout = useTranslations("common.confirm_logout");
   const tGuestLogin = useTranslations("common.popup_login_guest");
@@ -129,13 +132,10 @@ const Header: FC = () => {
   const [offset, setOffset] = useState(OFFSET);
   const { notifications } = useSelector((state: RootState) => state.notification);
   const { unreadCount } = useSelector((state: RootState) => state.notification);
-  
+  const shouldReload = useSelector((state: RootState) => state.notification.shouldReload);
   const [hasMore, setHasMore] = useState(true);
-  const { data: notificationData } = useNotification({offset, limit: PAGE_SIZE});
-  const { unreadCount :unreadCountData } = useUnreadNotification();
-
-
-
+  const { data: notificationData, refetch: refetchNotifications } = useNotification({ offset, limit: PAGE_SIZE });
+  const { unreadCount: unreadCountData } = useUnreadNotification();
 
   const [isLogoutDialogOpen, setLogoutDialogOpen] = useState(false);
   const pathname = usePathname();
@@ -163,8 +163,18 @@ const Header: FC = () => {
     }
   }, [unreadCountData, dispatch]);
 
+  useEffect(() => {
+    if (shouldReload) {
+      setOffset(OFFSET);
+      if (refetchNotifications) {
+        refetchNotifications();
+      }
+      dispatch(setShouldReloadNotifications(false));
+    }
+  }, [shouldReload, dispatch, refetchNotifications]);
+
   const handleLoadMore = (newOffset: number) => {
-    if(hasMore){
+    if (hasMore) {
       setOffset(newOffset);
     }
   };
@@ -225,7 +235,7 @@ const Header: FC = () => {
     <AppBarHeader position="static" elevation={0}>
       <StyledToolbar disableGutters>
         <MobileBox>
-          <LogoVM width={40} height={40}/>
+          <LogoVM width={40} height={40} />
         </MobileBox>
 
         {!shouldHideSearch && (
@@ -247,12 +257,17 @@ const Header: FC = () => {
           <MobileSearchIconButton onClick={handleMobileSearchClick}>
             <SearchEditIcon sx={{ fontSize: "24px" }} />
           </MobileSearchIconButton>
-          <StyledNotificationBox onClick={(e) => requireLogin(() => handleNotificationClick(e))}>
+          <StyledNotificationBox
+            onClick={(e) => {
+              const event = { ...e };
+              requireLogin(() => handleNotificationClick(event));
+            }}
+          >
             <NotificationIcon active={false} badgeContent={unreadCount} sx={{ fontSize: "18px" }} />
           </StyledNotificationBox>
 
           <MobileBox>
-            <IconButton color="inherit" onClick={() => requireLogin(() => handleMobileAvatarClick())} sx={{p:0}}>
+            <IconButton color="inherit" onClick={() => requireLogin(() => handleMobileAvatarClick())} sx={{ p: 0 }}>
               <Avatar
                 src={profile?.avatarUrl ?? "images/avatar-default.svg"}
                 sx={{
@@ -264,7 +279,14 @@ const Header: FC = () => {
           </MobileBox>
 
           <DesktopBox>
-            <IconButton color="inherit" sx={{ p: 0 }} onClick={(e) => requireLogin(() => handleAvatarClick(e))}>
+            <IconButton
+              color="inherit"
+              sx={{ p: 0 }}
+              onClick={(e) => {
+                const event = { ...e };
+                requireLogin(() => handleAvatarClick(event));
+              }}
+            >
               {profile ? (
                 <Avatar src={profile.avatarUrl ?? "images/avatar-default.svg"} />
               ) : (
@@ -289,6 +311,7 @@ const Header: FC = () => {
           hasMore={hasMore}
           limit={5}
           offset={offset}
+          language={profile?.settings?.language}
         />
 
         <ProfileMenu

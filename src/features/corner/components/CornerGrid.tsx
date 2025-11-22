@@ -91,6 +91,7 @@ import ClaimedIcon from "@/components/icon/ClaimedIcon";
 import UnClaimedIcon from "@/components/icon/UnClaimedIcon";
 import { useLocale } from "next-intl";
 import { ClaimStatus } from "@/types/models/claim";
+import { PREVIOUS_PAGE } from "@/utils/constant";
 
 type IProps = {
   data: Awards[];
@@ -123,9 +124,11 @@ export default function CornerGrid({ data, idUser = "" }: IProps) {
   const handleDetail = (id: string) => {
     if (idUser) {
       BProgress.start();
+      sessionStorage.setItem(PREVIOUS_PAGE, window.location.pathname);
       router.push(`/corner/${id}/${idUser}`);
     } else {
       BProgress.start();
+      sessionStorage.setItem(PREVIOUS_PAGE, window.location.pathname);
       router.push(`/corner/${id}`);
     }
   };

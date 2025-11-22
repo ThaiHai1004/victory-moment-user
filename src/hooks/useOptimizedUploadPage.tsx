@@ -12,7 +12,6 @@ const createThumbnail = (file: File, size: number = 300): Promise<File> => {
 };
 
 const compressMainImage = (file: File, size?: number, quality?: number): Promise<File> => {
-  
   return imageCompression(file, {
     maxSizeMB: size || 1,
     // maxWidthOrHeight: 2048,

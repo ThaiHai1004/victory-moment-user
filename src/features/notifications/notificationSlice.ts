@@ -4,11 +4,13 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 type NotificationState = {
   notifications: Notification[];
   unreadCount: number;
+  shouldReload: boolean;
 };
 
 const initialState: NotificationState = {
   notifications: [],
   unreadCount: 0,
+  shouldReload: false,
 };
 
 export const notificationSlice = createSlice({
@@ -20,7 +22,7 @@ export const notificationSlice = createSlice({
     },
     appendNotifications: (state, action: PayloadAction<Notification[]>) => {
       const newNotifications = action.payload.filter(
-        newNoti => !state.notifications.find(existing => existing.id === newNoti.id)
+        (newNoti) => !state.notifications.find((existing) => existing.id === newNoti.id),
       );
       state.notifications = [...state.notifications, ...newNotifications];
     },
@@ -34,8 +36,12 @@ export const notificationSlice = createSlice({
         state.unreadCount = Math.max(0, state.unreadCount - 1);
       }
     },
+    setShouldReloadNotifications: (state, action) => {
+      state.shouldReload = action.payload;
+    },
   },
 });
 
-export const { setNotifications, appendNotifications, setUnreadCount, markAsRead } = notificationSlice.actions;
+export const { setNotifications, appendNotifications, setUnreadCount, markAsRead, setShouldReloadNotifications } =
+  notificationSlice.actions;
 export default notificationSlice.reducer;
