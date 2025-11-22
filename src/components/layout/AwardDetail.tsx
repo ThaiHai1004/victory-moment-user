@@ -630,11 +630,6 @@ export default function AwardDetail({
     phone: string;
     photos: File[];
   }) => {
-    if (isIOS()) {
-      router.push(`/award/${id}/award-congratulations`);
-
-      return;
-    }
     setIsLoading(true);
     const form: RequestClaimAwardInput = {
       awardId: id,
@@ -742,7 +737,7 @@ export default function AwardDetail({
             },
           });
           setIsLoading(false);
-          dispatch(awardSlice.actions.setAward(claimAwardData as GetAwardDetailQuery));
+          // dispatch(awardSlice.actions.setAward(claimAwardData as GetAwardDetailQuery));
           BProgress.start();
           router.push(`/award/${id}/award-congratulations`);
         } catch (err) {
