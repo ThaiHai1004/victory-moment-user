@@ -630,6 +630,11 @@ export default function AwardDetail({
     phone: string;
     photos: File[];
   }) => {
+    if (isIOS()) {
+      router.push(`/award/${id}/award-congratulations`);
+
+      return;
+    }
     setIsLoading(true);
     const form: RequestClaimAwardInput = {
       awardId: id,
