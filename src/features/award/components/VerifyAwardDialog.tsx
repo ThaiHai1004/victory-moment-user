@@ -230,7 +230,7 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm, profile }:
               disabled={isLoading || !formik.isValid || !formik.dirty || photos.length === 0}
               variant="primary"
               fullWidth
-              // type="submit"
+              type="submit"
               size="large"
               nxColor="#FFFFFF"
               nxBackgroundColor="#BB2649"
