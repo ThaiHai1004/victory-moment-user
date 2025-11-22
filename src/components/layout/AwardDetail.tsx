@@ -713,7 +713,7 @@ export default function AwardDetail({
               return result[0];
             })
             .catch((err) => {
-              setLoading(false);
+              setIsLoading(false);
               toast.error(catchError(err));
 
               return;
