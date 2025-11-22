@@ -55,6 +55,7 @@ import NoteIcon from "../icon/NoteIcon";
 import { compressMainImage } from "@/hooks/useOptimizedUploadPage";
 import AwardNotFoundDialog from "./AwardNotFoundDialog";
 import NxButton from "../common/NxButton";
+import { isIOS } from "@/utils/browser";
 
 // Define interface for rewardData prop
 interface RewardData {
@@ -775,7 +776,9 @@ export default function AwardDetail({
               <InfoCard>
                 <YearText variant="h6">{claimAwardData?.awards_by_pk?.order?.year || "--"}</YearText>
 
-                <TitleText variant="h6">{claimAwardData?.awards_by_pk?.name}</TitleText>
+                <TitleText variant="h6">
+                  {claimAwardData?.awards_by_pk?.name} {isIOS()}
+                </TitleText>
 
                 {Boolean(claimAwardData?.awards_by_pk?.receivers?.length) && (
                   <Typography
