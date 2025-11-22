@@ -561,7 +561,10 @@ export default function CornerDetail({
           name: it?.user?.displayName || `${it?.user?.firstName ?? "-"} ${it?.user?.lastName ?? "-"}`,
           avatarUrl: it?.user?.avatarUrl || "",
           description: it?.caption || "",
-          thumbnail: it?.media && it?.media?.length && it?.media?.[0] && it?.media?.[0]?.url ? it?.media?.[0]?.url : "",
+          thumbnail:
+            it?.media && it?.media?.length && it?.media?.[0] && it?.media?.[0]?.url
+              ? it?.media?.[0]?.url
+              : claimAwardData?.awards_by_pk?.imageUrl || "",
           images: it?.media && it?.media?.length ? it?.media.map((e) => e?.url || "") : [],
           updatedAt: it?.updatedAt || "",
           userId,
