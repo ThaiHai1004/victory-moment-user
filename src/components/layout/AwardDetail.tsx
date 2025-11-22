@@ -699,11 +699,23 @@ export default function AwardDetail({
     toast.success("start");
     if (tempFileImages.length !== 0) {
       toast.success(`start 0`);
-      const results = await withMutation(generatedSignedUrl)({
-        variables: {
-          data: { objects: tempFileImages.map((file) => `award/${file?.name || "test_iamge"}`) },
-        },
-      });
+      let results;
+      try {
+        results = await withMutation(generatedSignedUrl)({
+          variables: {
+            data: {
+              objects: tempFileImages.map((file) => `award/${file?.name || "test_image"}`),
+            },
+          },
+        });
+
+        toast.error("up");
+      } catch (err) {
+        toast.error("no up");
+        toast.error(getGraphQLErrorMessage(err as any));
+        return;
+      }
+
       toast.success("start 1");
 
       if (results.generateSignedUrl?.urls?.length) {
