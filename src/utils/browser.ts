@@ -1,4 +1,4 @@
-const alphaDigits = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const alphaDigits = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 export const getCurrentHost = (): string => window.location.host;
 
@@ -8,10 +8,10 @@ export function getSystemLanguages(): readonly string[] {
 
 export const getUserAgent = (): string => window.navigator.userAgent;
 
-export const queryCameraPermission = () => window.navigator.permissions.query({ name: 'camera' as PermissionName });
+export const queryCameraPermission = () => window.navigator.permissions.query({ name: "camera" as PermissionName });
 
 export const queryMicrophonePermission = () =>
-  window.navigator.permissions.query({ name: 'microphone' as PermissionName });
+  window.navigator.permissions.query({ name: "microphone" as PermissionName });
 
 export const getQueryParamValue = (value: string | string[]): string | undefined => {
   return Array.isArray(value) ? value[0] : value;
@@ -19,11 +19,11 @@ export const getQueryParamValue = (value: string | string[]): string | undefined
 
 export const generateRandomString = (len = 16, wishlist = alphaDigits): string =>
   Array(len)
-    .fill('')
+    .fill("")
     .map(
       () => wishlist[Math.floor((crypto.getRandomValues(new Uint32Array(1))[0] / (0xffffffff + 1)) * wishlist.length)],
     )
-    .join('');
+    .join("");
 
 export const generateUniqueId = (len = 6) => {
   const now = new Date();
@@ -42,7 +42,7 @@ export const encodeBase64 = (str: string): string => window.btoa(encodeURICompon
 
 export const decodeBase64 = (str: string): string => decodeURIComponent(window.atob(str));
 
-export const decodeBase64Unsafe = (str: string, defaultValue = ''): string => {
+export const decodeBase64Unsafe = (str: string, defaultValue = ""): string => {
   try {
     return decodeBase64(str);
   } catch {
@@ -51,11 +51,11 @@ export const decodeBase64Unsafe = (str: string, defaultValue = ''): string => {
 };
 
 export const getCurrentBaseUri = () => {
-  if (typeof window === 'object') {
+  if (typeof window === "object") {
     return `${window.location.protocol}//${window.location.host}`;
   }
 
-  return '';
+  return "";
 };
 
 // export const getNavigatorPlatform = (): string => navigator.platform || '';
@@ -86,3 +86,14 @@ export const getCurrentBaseUri = () => {
 
 //   return M.join(' ');
 // };
+
+export const isIOS = () => {
+  const ua = navigator.userAgent;
+
+  // iPhone / iPod
+  if (/iPhone|iPod/i.test(ua)) return true;
+
+  if (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1) return true;
+
+  return false;
+};

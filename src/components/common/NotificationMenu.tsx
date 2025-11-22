@@ -18,7 +18,7 @@ import React, { FC, useEffect, useState } from "react";
 import TickNotification from "../icon/TickNotification";
 import { useMarkNotificationAsRead } from "@/features/notifications/hooks/useMarkNotificationAsRead";
 import { markAsRead } from "@/features/notifications/notificationSlice";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import ReadNotificationIcon from "../icon/ReadNotificationIcon";
 import UnreadNotificationIcon from "../icon/UnreadNotificationIcon";
 import { timeAgo } from "@/utils/formatter";
@@ -26,6 +26,7 @@ import { COLOR_BLACK, COLOR_ICON_LAYOUT } from "@/utils/theme";
 import { useRouter } from "next/navigation";
 import { BProgress } from "@bprogress/core";
 import AwarDeletedDialog from "@/features/corner/components/AwarDeletedDialog";
+import { RootState } from "@/store/store";
 
 interface NotificationMenuProps {
   anchorEl: null | HTMLElement;
@@ -50,6 +51,7 @@ const NotificationMenu: FC<NotificationMenuProps> = ({
   offset,
   language,
 }) => {
+  const profile = useSelector((state: RootState) => state.authUser.current);
   const dispatch = useDispatch();
   const t = useTranslations("common.notification");
   const tException = useTranslations("common.notification.exception_popup");
@@ -99,7 +101,7 @@ const NotificationMenu: FC<NotificationMenuProps> = ({
       return;
     }
     if (notification.referenceTo === "personal_award" && notification.referenceId) {
-      const userId = notification.createdBy;
+      const userId = profile?.id;
       BProgress.start();
       router.push(`/corner/${notification.referenceId}/${userId}`);
     }
