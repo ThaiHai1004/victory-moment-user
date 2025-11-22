@@ -136,7 +136,6 @@ const Header: FC = () => {
   const [hasMore, setHasMore] = useState(true);
   const { data: notificationData, refetch: refetchNotifications } = useNotification({ offset, limit: PAGE_SIZE });
   const { unreadCount: unreadCountData } = useUnreadNotification();
-  
 
   const [isLogoutDialogOpen, setLogoutDialogOpen] = useState(false);
   const pathname = usePathname();
@@ -258,7 +257,12 @@ const Header: FC = () => {
           <MobileSearchIconButton onClick={handleMobileSearchClick}>
             <SearchEditIcon sx={{ fontSize: "24px" }} />
           </MobileSearchIconButton>
-          <StyledNotificationBox onClick={(e) => requireLogin(() => handleNotificationClick(e))}>
+          <StyledNotificationBox
+            onClick={(e) => {
+              const event = { ...e };
+              requireLogin(() => handleNotificationClick(event));
+            }}
+          >
             <NotificationIcon active={false} badgeContent={unreadCount} sx={{ fontSize: "18px" }} />
           </StyledNotificationBox>
 
@@ -275,7 +279,14 @@ const Header: FC = () => {
           </MobileBox>
 
           <DesktopBox>
-            <IconButton color="inherit" sx={{ p: 0 }} onClick={(e) => requireLogin(() => handleAvatarClick(e))}>
+            <IconButton
+              color="inherit"
+              sx={{ p: 0 }}
+              onClick={(e) => {
+                const event = { ...e };
+                requireLogin(() => handleAvatarClick(event));
+              }}
+            >
               {profile ? (
                 <Avatar src={profile.avatarUrl ?? "images/avatar-default.svg"} />
               ) : (
