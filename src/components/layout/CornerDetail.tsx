@@ -49,7 +49,7 @@ import ClaimedIcon from "../icon/ClaimedIcon";
 import UnClaimedIcon from "../icon/UnClaimedIcon";
 import VerifyAwardDialog from "@/features/award/components/VerifyAwardDialog";
 import { useRequestClaimAwardMutation } from "@/features/award/hooks/model";
-import { compressMainImage } from "@/hooks/useOptimizedUploadPage";
+import { compressMainImage, compressMainImageJS } from "@/hooks/useOptimizedUploadPage";
 import { isHtmlContentValidRegex } from "@/utils/validate";
 import PreviewAwardDialog from "@/features/award/components/PreviewAwardDialog";
 import WriteAIDialog from "@/features/award/components/WriteAIDialog";
@@ -621,7 +621,7 @@ export default function CornerDetail({
       const fileArray = Array.from(tempFileImages) as File[];
       const processedFiles = await Promise.all(
         fileArray.map(async (file) => {
-          const [fullSize] = await Promise.all([compressMainImage(file)]);
+          const [fullSize] = await Promise.all([compressMainImageJS(file)]);
           return { fullSize, name: file.name };
         }),
       );
