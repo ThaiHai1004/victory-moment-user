@@ -156,8 +156,6 @@ export default async function LocaleLayout({ children, params }: Props) {
     } catch {
       // Handle parse error silently
     }
-  } else {
-    cookieStore.delete(CookiesKey.AuthUser);
   }
 
   const preloadedState = {
