@@ -1,5 +1,6 @@
 "use client";
 import imageCompression from "browser-image-compression";
+import { encode } from "@jsquash/jpeg";
 
 const createThumbnail = (file: File, size: number = 300): Promise<File> => {
   return imageCompression(file, {
