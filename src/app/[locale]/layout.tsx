@@ -11,7 +11,7 @@ import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { ToastContainer } from "react-toastify";
 import { ProviderApollo } from "../../components/common/ProviderApollo";
-import { getTokenCookieOnServer } from "../actions";
+import { deleteProfileCookie, getTokenCookieOnServer } from "../actions";
 
 interface Props {
   children: React.ReactNode;
@@ -151,7 +151,10 @@ export default async function LocaleLayout({ children, params }: Props) {
   const token = await getTokenCookieOnServer();
   const isExpired = Date.now() > token?.expiry;
   let profile = null;
-  if (isExpired && rawValue) {
+
+  if (isExpired) {
+    deleteProfileCookie();
+  } else if (rawValue) {
     try {
       profile = JSON.parse(rawValue);
     } catch {
