@@ -149,7 +149,6 @@ export default async function LocaleLayout({ children, params }: Props) {
   const cookieStore = await cookies();
   const rawValue = cookieStore.get(CookiesKey.AuthUser)?.value;
   const token = await getTokenCookieOnServer();
-
   let profile = null;
   if (token?.access_token && rawValue) {
     try {
@@ -157,6 +156,8 @@ export default async function LocaleLayout({ children, params }: Props) {
     } catch {
       // Handle parse error silently
     }
+  } else {
+    cookieStore.delete(CookiesKey.AuthUser);
   }
 
   const preloadedState = {
