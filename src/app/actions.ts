@@ -63,7 +63,6 @@ export async function setCookieTokenOnServer(data: any) {
 export async function getTokenCookieOnServer() {
   const cookieStore = await cookies();
   const accessToken = cookieStore.get(CookiesKey.AccessToken)?.value || "";
-  console.log("accessToken ======ádhaskjhdjaks>", accessToken);
   return accessToken ? JSON.parse(accessToken) : null;
 }
 
