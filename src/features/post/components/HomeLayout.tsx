@@ -1,7 +1,6 @@
 "use client";
 
 import { DurationFilter, InputMaybe } from "@/data-access/generated/controller-types";
-import useError from "@/hooks/useError";
 import { RootState } from "@/store/store";
 import { INewFeed } from "@/types/models/post";
 import { textSliceLimit } from "@/utils/formatter";
@@ -11,7 +10,6 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useEffect } from "react";
 import { useSelector } from "react-redux";
-import { toast } from "react-toastify";
 import { useGetNewsFeedQuery } from "../hooks/model";
 import FilterSuggestionDate from "./FilterSuggestionDate";
 import GreetingByTime from "./GreetingByTime";
@@ -44,11 +42,10 @@ const WelcomeText = styled(Typography)(({ theme }) => ({
 export default function HomeLayout() {
   const t = useTranslations("HomePage");
   const profile = useSelector((state: RootState) => state.authUser.current);
-  const { getGraphQLErrorMessage } = useError();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
-  const { data, loading, error, refetch } = useGetNewsFeedQuery({
+  const { data, loading, refetch } = useGetNewsFeedQuery({
     variables: {
       form: {
         duration: "all",
@@ -68,10 +65,6 @@ export default function HomeLayout() {
       form: { duration: val as InputMaybe<DurationFilter>, limit: 100, offset: 0 },
     });
   };
-
-  if (error) {
-    toast.error(getGraphQLErrorMessage(error));
-  }
 
   return (
     <Box sx={{ backgroundColor: "#fff" }}>
