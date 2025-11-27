@@ -10,3 +10,16 @@ export enum CookiesKey {
 }
 
 export const cookieExpires = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
+
+export const AllPath = [
+  "/login",
+  "/",
+  "/scan",
+  "/corner",
+  "/settings/personal",
+  "/settings/language",
+  "/settings/policies",
+  "/settings/notification",
+];
+
+export const AllPathStart = ["/corner/", "/c/", "/award/"];
