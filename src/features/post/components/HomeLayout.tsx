@@ -8,7 +8,7 @@ import { Box, Skeleton, Typography, useMediaQuery } from "@mui/material";
 import { styled, useTheme } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useSelector } from "react-redux";
 import { useGetNewsFeedQuery } from "../hooks/model";
 import FilterSuggestionDate from "./FilterSuggestionDate";
@@ -45,7 +45,11 @@ export default function HomeLayout() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
-  const { data, loading, refetch } = useGetNewsFeedQuery({
+  const {
+    data: dataNews,
+    loading,
+    refetch,
+  } = useGetNewsFeedQuery({
     variables: {
       form: {
         duration: "all",
@@ -55,6 +59,10 @@ export default function HomeLayout() {
     },
     fetchPolicy: "cache-and-network",
   });
+
+  const data = useMemo(() => {
+    return dataNews;
+  }, [dataNews]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
