@@ -33,7 +33,7 @@ export default async function middleware(request: NextRequest) {
   const language = user?.settings?.language;
 
   if (isAccessToken && (pathname === `${language}/login` || pathname === "/login")) {
-    return NextResponse.redirect(new URL(`/${language}`, request.url));
+    return NextResponse.redirect(new URL(`/${language || "vn"}`, request.url));
   }
 
   if (!isAccessToken && !isPublicRoute) {
