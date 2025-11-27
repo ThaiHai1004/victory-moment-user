@@ -165,7 +165,6 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
           if (tokenFromLocal) {
             try {
               const currentToken = typeof tokenFromLocal === "string" ? JSON.parse(tokenFromLocal) : tokenFromLocal;
-
               const updatedToken = {
                 ...currentToken,
                 isNewUser: false,
@@ -175,6 +174,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
                 refresh_token: tokenFromLocal?.refreshToken || tokenFromLocal?.refresh_token,
                 expires_in: tokenFromLocal?.expiresIn || tokenFromLocal?.expires_in,
               });
+
               setCookieTokenOnServer(updatedToken);
             } catch (parseError) {
               console.error("Error parsing token:", parseError);

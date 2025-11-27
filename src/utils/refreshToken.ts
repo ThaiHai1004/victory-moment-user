@@ -15,8 +15,6 @@ export async function getValidAccessToken() {
     return null;
   }
 
-  console.log("token ======>", token);
-
   if (Date.now() > token.expiry) {
     console.log("Token expired, need refresh");
     return null;
