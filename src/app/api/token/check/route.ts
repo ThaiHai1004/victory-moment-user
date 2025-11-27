@@ -1,6 +1,6 @@
-import { getTokenCookieOnServer } from "@/app/actions";
+import { getTokenInfo } from "@/utils/refreshToken";
 
 export async function GET() {
-  const token = await getTokenCookieOnServer();
+  const token = await getTokenInfo();
   return Response.json({ token });
 }

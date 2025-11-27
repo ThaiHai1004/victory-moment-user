@@ -7,37 +7,36 @@ import { CookiesKey } from "./types/models";
 const PUBLIC_ROUTES = ["/login", "/"];
 const PUBLIC_START_ROUTES = ["/corner/", "/c/", "/award/"];
 
-export default async function middleware(request: NextRequest) {    
+export default async function middleware(request: NextRequest) {
   const cookieStore = await cookies();
 
   const { pathname } = request.nextUrl;
-
 
   const accessToken = request.cookies.get(CookiesKey.AccessToken);
   let isNewUser = accessToken?.value ? JSON.parse(accessToken?.value ?? "").isNewUser : "";
 
   const user = JSON.parse(request.cookies.get(CookiesKey.AuthUser)?.value || "{}");
   const isAuthenticated = Boolean(user?.id);
-
-  if (!isAuthenticated && pathname === "/create-new-user") {
+  const isAccessToken = Boolean(accessToken?.value ? JSON.parse(accessToken?.value ?? "").access_token : "");
+  if (!isAccessToken && pathname === "/create-new-user") {
     return NextResponse.redirect(new URL(`/login`, request.url));
   }
 
   if (isNewUser && pathname === "/login") {
     return NextResponse.redirect(new URL(`/create-new-user`, request.url));
   }
-  if (isAuthenticated && !isNewUser && pathname === "/create-new-user") {
+  if (isAccessToken && !isNewUser && pathname === "/create-new-user") {
     return NextResponse.redirect(new URL(`/`, request.url));
   }
 
   const isPublicRoute = PUBLIC_ROUTES.some((route) => pathname.startsWith(route));
   const language = user?.settings?.language;
 
-  if (isAuthenticated && (pathname === `${language}/login` || pathname === "/login")) {
+  if (isAccessToken && (pathname === `${language}/login` || pathname === "/login")) {
     return NextResponse.redirect(new URL(`/${language}`, request.url));
   }
 
-  if (!isAuthenticated && !isPublicRoute) {
+  if (!isAccessToken && !isPublicRoute) {
     return NextResponse.redirect(new URL(`/login`, request.url));
   }
 

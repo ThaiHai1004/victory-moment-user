@@ -52,7 +52,7 @@ import ClockIcon from "../icon/ClockIcon";
 import { useGuestDialog } from "@/hooks/useGuestDialog";
 import NxDialog from "../common/NxDialog";
 import NoteIcon from "../icon/NoteIcon";
-import { compressMainImage } from "@/hooks/useOptimizedUploadPage";
+import { compressMainImageJS } from "@/hooks/useOptimizedUploadPage";
 import AwardNotFoundDialog from "./AwardNotFoundDialog";
 import NxButton from "../common/NxButton";
 
@@ -650,7 +650,7 @@ export default function AwardDetail({
       const fileArray = Array.from(tempFileImages) as File[];
       const processedFiles = await Promise.all(
         fileArray.map(async (file) => {
-          const [fullSize] = await Promise.all([compressMainImage(file)]);
+          const [fullSize] = await Promise.all([compressMainImageJS(file)]);
           return { fullSize, name: file.name };
         }),
       );

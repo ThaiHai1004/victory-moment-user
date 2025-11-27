@@ -26,6 +26,12 @@ export function ClientProvider({ children }: AuthProviderProps) {
   const tokenData = getAccessToken();
 
   const reGetMe = async () => {
+    const res = await fetch("/api/token/check");
+    const data = await res.json();
+    if (!data?.token?.access_token) {
+      return;
+    }
+
     const profile = await authenticate();
     await setProfileCookieOnServer(profile);
   };

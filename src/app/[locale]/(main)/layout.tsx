@@ -165,6 +165,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const tokenData = getAccessToken();
+  const [isTokenValid, setIsTokenValid] = useState(false);
 
   const { requireLogin, GuestDialogProps } = useGuestDialog();
 
@@ -175,7 +176,16 @@ export default function MainLayout({ children }: { children: ReactNode }) {
       setAccessToken(cookie);
     }
   };
-  const config = useGetConfigurationQuery({ skip: !tokenData?.access_token });
+  useEffect(() => {
+    (async () => {
+      const res = await fetch("/api/token/check");
+      const data = await res.json();
+      if (data?.token?.access_token) {
+        setIsTokenValid(true);
+      }
+    })();
+  }, []);
+  const config = useGetConfigurationQuery({ skip: !tokenData?.access_token || !isTokenValid });
   useEffect(() => {
     if (config.data?.configurations) {
       localStorage.setItem("configurations", JSON.stringify(config.data.configurations));
@@ -264,11 +274,13 @@ export default function MainLayout({ children }: { children: ReactNode }) {
     ROUTER_SETTING_NOTIFICATION,
   ];
 
-  const shouldHideBottomBar = pathHideBottomBar.includes(pathname) ||
-    pathname.startsWith(ROUTER_MY_CORNER + "/");
+  const shouldHideBottomBar = pathHideBottomBar.includes(pathname) || pathname.startsWith(ROUTER_MY_CORNER + "/");
 
   return (
-    <Wrapper notAllowPadding={pathname.includes("/award/") || pathname.startsWith(ROUTER_MY_CORNER + "/")} notAllowMargin={pathname.includes("/corner/")}>
+    <Wrapper
+      notAllowPadding={pathname.includes("/award/") || pathname.startsWith(ROUTER_MY_CORNER + "/")}
+      notAllowMargin={pathname.includes("/corner/")}
+    >
       {/* <LayoutContainer>
         <Box sx={{ display: "flex" }}>
           <Sidebar open={open} onToggle={handleToggle} />
