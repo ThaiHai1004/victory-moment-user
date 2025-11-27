@@ -1,6 +1,6 @@
 "use server";
 
-import { getTokenCookieOnServer, refreshAccessToken } from "@/app/actions";
+import { getTokenCookieOnServer, refreshAccessToken, setCookieTokenOnServer } from "@/app/actions";
 
 export async function getValidAccessToken() {
   const accessToken = await getTokenCookieOnServer();
@@ -15,8 +15,6 @@ export async function getValidAccessToken() {
     return null;
   }
 
-  console.log("token ======>", token);
-
   if (Date.now() > token.expiry) {
     console.log("Token expired, need refresh");
     return null;
@@ -30,9 +28,15 @@ export async function getTokenInfo() {
   const isExpired = Date.now() > token?.expiry;
   if (isExpired) {
     const result = await refreshAccessToken(token?.refresh_token);
-    if (!Boolean) {
+    if (!Boolean(result)) {
       return { access_token: "", refresh_token: "", expires_in: "" };
     }
+    await setCookieTokenOnServer({
+      ...token,
+      accessToken: result?.accessToken,
+      refreshToken: result?.refreshToken,
+      expiresIn: result?.expiresIn,
+    });
     return {
       access_token: result?.accessToken,
       refresh_token: result?.refreshToken,

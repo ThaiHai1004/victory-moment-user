@@ -42,8 +42,8 @@ export async function setCookieTokenOnServer(data: any) {
     cookie.set({
       name: CookiesKey.AccessToken,
       value: JSON.stringify({
-        access_token: data.accessToken,
-        refresh_token: data.refreshToken,
+        access_token: data.accessToken || data.access_token,
+        refresh_token: data.refreshToken || data.refresh_token,
         expires_in: data.expiresIn,
         isNewUser: data.isNewUser,
         authMethod: data.authMethod,
@@ -137,7 +137,6 @@ export async function refreshAccessToken(refreshToken: string) {
 
   return res;
 }
-
 
 export async function setLocaleCookieOnServer(locale: string) {
   try {

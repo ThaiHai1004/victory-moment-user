@@ -125,7 +125,6 @@ const apolloJwtConfig: ApolloAuthConfig = {
                   }
                 })
                 .catch((err) => {
-                  toast.error(err.message);
                   observer.complete();
                   throw new Error(err);
                 });
