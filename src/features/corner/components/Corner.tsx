@@ -3,7 +3,6 @@
 import Loading from "@/components/common/Loading";
 import { Awards } from "@/data-access/generated/controller-types";
 import { useGetInfoUserByPkQuery } from "@/features/auth/hooks/model";
-import useError from "@/hooks/useError";
 import { RootState } from "@/store/store";
 import { Box, IconButton, Typography, useMediaQuery } from "@mui/material";
 import { styled, useTheme } from "@mui/material/styles";
@@ -12,7 +11,6 @@ import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import { useMemo } from "react";
 import { useSelector } from "react-redux";
-import { toast } from "react-toastify";
 import CupImage from "../../../../public/images/cup.png";
 import { useGetPersonalAwardQuery } from "../hooks/model";
 import CornerGrid from "./CornerGrid";
@@ -47,14 +45,13 @@ export default function Corner() {
   const { id } = useParams();
   const theme = useTheme();
   const currentLocale = useLocale();
-  const { getGraphQLErrorMessage } = useError();
   const profile = useSelector((state: RootState) => state.authUser.current);
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const router = useRouter();
 
   const idForCorner = useMemo<string>(() => (id ? (id as string) : profile?.id || ""), [id, profile]);
 
-  const { data, loading, error } = useGetPersonalAwardQuery({
+  const { data, loading } = useGetPersonalAwardQuery({
     variables: {
       where: {
         receivers: {
@@ -89,12 +86,8 @@ export default function Corner() {
 
   const handleBack = () => {
     BProgress.start();
-    router.push(HOME_PATH)
+    router.push(HOME_PATH);
   };
-
-  if (error) {
-    toast.error(getGraphQLErrorMessage(error));
-  }
 
   return (
     <Box sx={{ backgroundColor: "#fff", height: "100%" }}>
