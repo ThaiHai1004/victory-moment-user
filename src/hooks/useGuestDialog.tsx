@@ -1,3 +1,4 @@
+import { deleteProfileCookie } from "@/app/actions";
 import { RootState } from "@/store/store";
 import { LOGIN_PATH } from "@/utils/constant";
 import { BProgress } from "@bprogress/core";
@@ -16,6 +17,7 @@ export function useGuestDialog() {
     console.log("token =====>", data);
     if (!profile || !data?.token?.access_token) {
       setGuestDialogOpen(true);
+      await deleteProfileCookie();
     } else {
       action();
     }
