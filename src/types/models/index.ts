@@ -16,6 +16,7 @@ export const AllPath = [
   "/",
   "/scan",
   "/corner",
+  "/policies",
   "/settings/personal",
   "/settings/language",
   "/settings/policies",
