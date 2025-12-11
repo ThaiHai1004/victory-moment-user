@@ -139,11 +139,11 @@ export default function AuthRightPanel({
             </StyledTitle>
             <StyledSubTitle>{messages.LoginPage.subTitle}</StyledSubTitle>
           </Box>
-          {/* <PhoneLoginForm handleSetOtp={handleSetOtp} setLoading={setLoading} setPhone={setPhone} /> */}
+          <PhoneLoginForm handleSetOtp={handleSetOtp} setLoading={setLoading} setPhone={setPhone} />
 
-          {/* <Box width="100%">
+          <Box width="100%">
             <Divider sx={{ color: "#777E90" }}>or continue with</Divider>
-          </Box> */}
+          </Box>
 
           <SocialLoginButtons locale={locale || "en"} />
 
