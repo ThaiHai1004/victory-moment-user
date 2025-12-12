@@ -41,7 +41,7 @@
     "graphql-ws": "^5.14.1",
     "lottie-react": "^2.4.1",
     "moment": "^2.30.1",
-    "next": "^15.3.6",
+    "next": "15.3.8",
     "next-auth": "^4.24.11",
     "next-intl": "^4.3.4",
     "onesignal-website-sdk-types": "^0.1.0",
