@@ -7,26 +7,17 @@ import { setCookieTokenOnServer, setProfileCookieOnServer } from "@/app/actions"
 import { useAuthenticate } from "@/features/auth/hooks/useAuthentication";
 import { setAccessToken } from "@/graphql/jwt/storage";
 import { END_POINT_VERIFY_OTP } from "@/types/auth/api";
-import { ENV_PROD } from "@/types/auth/auth";
-import { CookiesKey } from "@/types/models";
-import { setCookie } from "cookies-next/client";
-import { useLocale } from "next-intl";
+import { LANGUAGE } from "@/utils/constant";
+import { BProgress } from "@bprogress/core";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
-import AuthLeftPanel from "../../features/auth/components/AuthLeftPanel";
-import { BProgress } from "@bprogress/core";
-import { useDispatch, useSelector } from "react-redux";
-import { AuthUser } from "@/store/types";
-import authSlice from "@/features/auth/authSlice";
-import NxButton from "../common/NxButton";
 import messagesEn from "../../../messages/en.json";
 import messagesVi from "../../../messages/vn.json";
+import AuthLeftPanel from "../../features/auth/components/AuthLeftPanel";
 import LanguageSwitcher from "../common/LanguageSwitcher";
-import { RootState } from "@/store/store";
-import { useUpdateMeMutation } from "@/features/settings/hooks/model";
-import useError from "@/hooks/useError";
-import { LANGUAGE } from "@/utils/constant";
+import NxButton from "../common/NxButton";
 
 const WrapperLogin = styled("div")(({ theme }) => {
   return {
@@ -50,7 +41,6 @@ export default function Login() {
   const [locale, setLocale] = useState("en");
   const [language, setLanguage] = useState(locale === "vi");
   const [langLoading, setLangLoading] = useState(false);
-
 
   const handleSetOtp = () => {
     setIsOtp((prev) => !prev);
@@ -132,17 +122,17 @@ export default function Login() {
 
         // Now you can safely parse the JSON
         // const result = await cookieResponse.json();
+        await setCookieTokenOnServer(data);
         if (data.isNewUser === false) {
-          await setCookieTokenOnServer(data);
           await setProfileCookieOnServer(profile);
         }
         localStorage.setItem("dataToken", JSON.stringify(data));
         setLoading(false);
         setTimeout(() => {
           BProgress.start();
-          if(data.isNewUser) {
+          if (data.isNewUser) {
             router.push(`/create-new-user`);
-          }else{
+          } else {
             localStorage.removeItem("language");
             router.push(`/`);
           }
@@ -159,7 +149,6 @@ export default function Login() {
     }
   };
 
-
   const messages = locale === "vi" ? messagesVi : messagesEn;
 
   const handleLanguageChange = (value: boolean) => {
@@ -167,7 +156,7 @@ export default function Login() {
     setLangLoading(true);
     const newLocale = value ? "vi" : "en";
     localStorage.setItem(LANGUAGE, newLocale);
-    setLocale(newLocale); 
+    setLocale(newLocale);
     setLangLoading(false);
   };
 
