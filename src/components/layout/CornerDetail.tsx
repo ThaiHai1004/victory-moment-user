@@ -1229,6 +1229,7 @@ export default function CornerDetail({
           images={images.map((img) => (typeof img === "string" ? img : window.URL.createObjectURL(img)))}
           claimedAward={claimAwardData as GetAwardDetailQuery}
           disabled={!isHtmlContentValidRegex(editorContent) && images?.length === 0}
+          tagList={tagList}
         />
 
         <WriteAIDialog open={isNxDialogOpen} onClose={() => setIsNxDialogOpen(false)} onApply={handleRewriteWithAI} />

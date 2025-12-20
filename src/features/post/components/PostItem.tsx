@@ -54,6 +54,7 @@ type IProps = {
   isRedirect?: boolean;
   data: IDataPost;
   idAuth?: string;
+  tagList?: { id: string; name: string }[];
 };
 
 const PostContainer = styled("div")(({}) => ({
@@ -465,6 +466,7 @@ export default function PostItem({
   hideShare = false,
   isRedirect = false,
   idAuth,
+  tagList,
 }: IProps) {
   const t = useTranslations("common");
   const tGuestLogin = useTranslations("common.popup_login_guest");
@@ -585,7 +587,7 @@ export default function PostItem({
             )}
             {/* <TagChips tags={data?.tagAwards?.map((tag) => ({ label: tag.name })) || []} maxVisible={8}></TagChips> */}
             <TagList
-              tags={data?.tagAwards?.map((tag) => ({ id: tag.tagId, name: tag.name })) || []}
+              tags={data?.tagAwards?.map((tag) => ({ id: tag.tagId, name: tag.name })) || tagList || []}
               align="left"
             ></TagList>
             <span
@@ -625,7 +627,7 @@ export default function PostItem({
               </span>
             )}
             <TagList
-              tags={data?.tagAwards?.map((tag) => ({ id: tag.tagId, name: tag.name })) || []}
+              tags={data?.tagAwards?.map((tag) => ({ id: tag.tagId, name: tag.name })) || tagList || []}
               align="left"
             ></TagList>
             {(data.description || defaultData.description).length > 200 && (

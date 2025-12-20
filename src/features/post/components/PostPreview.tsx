@@ -1,13 +1,13 @@
 "use client";
 
 import { RootState } from "@/store/store";
-import { Box, Dialog, Divider, Typography, useMediaQuery } from "@mui/material";
+import theme, { COLOR_BLACK } from "@/utils/theme";
+import { Box, Divider, Typography, useMediaQuery } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import { useSelector } from "react-redux";
 import Banner from "./Banner";
 import PostItem from "./PostItem";
-import theme, { COLOR_BLACK } from "@/utils/theme";
 
 type IProps = {
   isNotTitle?: boolean;
@@ -18,6 +18,7 @@ type IProps = {
   imgAward: string;
   awardName: string;
   isPreview?: boolean;
+  tagList?: { id: string; name: string }[];
 };
 
 const PostPreviewContainer = styled("div")(({ theme }) => ({
@@ -52,6 +53,7 @@ export default function PostPreview({
   images,
   isNotTitle = false,
   isPreview = false,
+  tagList = [],
 }: IProps) {
   const t = useTranslations("common");
   const profile = useSelector((state: RootState) => state.authUser.current);
@@ -121,6 +123,7 @@ export default function PostPreview({
             award: { id: "", imageUrl: "", name: "" },
             sharingUrl: "",
           }}
+          tagList={tagList}
         />
       </PostPreviewContainer>
     </Box>
