@@ -184,6 +184,7 @@ export const TagModal: React.FC<TagModalProps> = ({ open = false, onClose, label
   const [openDropdown, setOpenDropdown] = useState(false);
   const [loadingSubmitAddTag, setLoadingSubmitAddTag] = useState(false);
   const anchorRef = useRef<HTMLDivElement | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
   const [upsertAwardTagMutation] = useUpsertAwardTagMutation();
   const { catchError, getGraphQLErrorMessage } = useError();
 
@@ -234,10 +235,30 @@ export const TagModal: React.FC<TagModalProps> = ({ open = false, onClose, label
     if (event.key === "Enter") {
       event.preventDefault();
       addTag(inputValue);
+      inputRef.current?.blur();
     }
   };
 
+  const validateInputBeforeAction = (): boolean => {
+    const value = inputValue.trim();
+
+    if (!value) {
+      return true;
+    }
+
+    const exists = selectedTags.some((tag) => tag.name?.toLowerCase() === value.toLowerCase());
+
+    if (!exists) {
+      setInputError(tTagModal("error_not_added"));
+      return false;
+    }
+
+    return true;
+  };
+
   const handleSave = async () => {
+    if (!validateInputBeforeAction()) return;
+
     setLoadingSubmitAddTag(true);
 
     await withMutation(upsertAwardTagMutation)({
@@ -251,7 +272,7 @@ export const TagModal: React.FC<TagModalProps> = ({ open = false, onClose, label
       .then(async (result) => {
         setLoadingSubmitAddTag(false);
         onSave(selectedTags);
-        toast.success("Đã thêm tag thành công!");
+        toast.success(tTagModal("added"));
         onClose();
       })
       .catch((err) => {
@@ -264,14 +285,22 @@ export const TagModal: React.FC<TagModalProps> = ({ open = false, onClose, label
     setInputValue("");
     setHighlightTag(null);
     setOpenDropdown(false);
+    setInputError(null);
     onClose();
   };
 
+  const handleRequestClose = () => {
+    if (!validateInputBeforeAction()) return;
+    handleClose();
+  };
+
+  const [inputError, setInputError] = useState<string | null>(null);
+
   return (
-    <StyledDialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
+    <StyledDialog open={open} onClose={handleRequestClose} maxWidth="sm" fullWidth>
       <StyledDialogTitle>
         {label}
-        <CloseButton onClick={handleClose}>
+        <CloseButton onClick={handleRequestClose}>
           <CloseIcon />
         </CloseButton>
       </StyledDialogTitle>
@@ -283,13 +312,20 @@ export const TagModal: React.FC<TagModalProps> = ({ open = false, onClose, label
           <ClickAwayListener onClickAway={() => setOpenDropdown(false)}>
             <Box ref={anchorRef}>
               <StyledTextField
+                inputRef={inputRef}
                 fullWidth
                 placeholder={tTagModal("input_placeholder")}
                 value={inputValue}
-                onFocus={() => setOpenDropdown(true)}
+                onFocus={() => {
+                  setOpenDropdown(true);
+                  setInputError(null);
+                }}
+                error={!!inputError}
+                helperText={inputError}
                 onChange={(e) => {
                   setInputValue(e.target.value);
                   setOpenDropdown(true);
+                  setInputError(null);
                 }}
                 onKeyDown={handleKeyDown}
                 InputProps={{
@@ -358,7 +394,7 @@ export const TagModal: React.FC<TagModalProps> = ({ open = false, onClose, label
       </StyledDialogContent>
 
       <DialogActions sx={{ justifyContent: "space-between", padding: "16px 24px" }}>
-        <CancelButton onClick={handleClose}>{tButton("cancel")}</CancelButton>
+        <CancelButton onClick={handleRequestClose}>{tButton("cancel")}</CancelButton>
         <SaveButton onClick={handleSave} disabled={!selectedTags.length || loadingSubmitAddTag}>
           {loadingSubmitAddTag ? tButton("saving") : tButton("save")}
         </SaveButton>

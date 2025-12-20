@@ -15,7 +15,9 @@
       "description": "Vui lòng chọn hoặc nhập một tag trong trường bên dưới:",
       "input_placeholder": "Tìm kiếm hoặc thêm tag mới",
       "no_tags_found": "Không tìm thấy thẻ nào",
-      "max_tags_selected": "Bạn đã chọn tối đa số thẻ cho phép"
+      "max_tags_selected": "Bạn đã chọn tối đa số thẻ cho phép",
+      "error_not_added": "Bạn đã nhập tag nhưng chưa thêm. Nhấn Enter để thêm.",
+      "added": "Đã thêm tag thành công"
     },
     "bar": {
       "home": "Trang chủ",

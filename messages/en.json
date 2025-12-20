@@ -15,7 +15,9 @@
       "description": "Please select or enter a tag in the field below:",
       "input_placeholder": "Search or add a new tag",
       "no_tags_found": "No tags found",
-      "max_tags_selected": "You have selected the maximum number of tags allowed"
+      "max_tags_selected": "You have selected the maximum number of tags allowed",
+      "error_not_added": "You have entered a tag but not added it. Press Enter to add.",
+      "added": "Added tag successfully"
     },
     "bar": {
       "home": "Home",
