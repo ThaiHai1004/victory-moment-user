@@ -9,10 +9,12 @@ import { TagList } from "@/features/post/components/TagList";
 import { removeVietnameseDiacritics } from "@/utils/formatter";
 import { COLOR_PRIMARY } from "@/utils/theme";
 import { BProgress } from "@bprogress/core";
+import NavigateNextIcon from "@mui/icons-material/NavigateNext";
 import {
   Avatar,
   Box,
   Container,
+  IconButton,
   List,
   ListItem,
   ListItemAvatar,
@@ -305,10 +307,10 @@ const SearchTabResults = () => {
           <Box>
             {searchResults.length > 0 ? (
               <List sx={{ paddingTop: "20px" }}>
-                {searchResults.map((result) => (
+                {searchResults.map((result, index) => (
                   <React.Fragment key={result.id}>
                     <ListItem
-                      sx={{ cursor: "pointer", "&:hover": { bgcolor: "rgba(0, 0, 0, 0.04)", borderRadius: "8px" } }}
+                      sx={{ cursor: "pointer", "&:hover": { bgcolor: "rgba(0, 0, 0, 0.04)", borderRadius: "10px" } }}
                       onClick={() => {
                         BProgress.start();
                         router.push(`/award/${result.id}`);
@@ -337,8 +339,28 @@ const SearchTabResults = () => {
                           </Typography>
                         }
                       />
+                      <IconButton edge="end" disableRipple>
+                        <NavigateNextIcon
+                          fontSize="medium"
+                          sx={{
+                            color: "#999",
+                            transition: "color 0.2s",
+                            ".MuiListItem-root:hover &": {
+                              color: COLOR_PRIMARY,
+                            },
+                          }}
+                        />
+                      </IconButton>
                     </ListItem>
-                    {searchResults.length > 1 && <Box sx={{ height: "1px", bgcolor: "divider" }} />}
+                    {index < searchResults.length - 1 && (
+                      <Box
+                        sx={{
+                          height: "1px",
+                          bgcolor: "divider",
+                          mx: 0.5,
+                        }}
+                      />
+                    )}
                   </React.Fragment>
                 ))}
               </List>
