@@ -151,6 +151,7 @@ export default function PreviewAwardDialog({
             imgAward={claimedAward?.awards_by_pk?.imageUrl || ""}
             awardName={claimedAward?.awards_by_pk?.name || ""}
             images={images.map((it) => (typeof it === "string" ? it : window.URL.createObjectURL(it)))}
+            tagList={tagList}
           />
         </DialogContent>
 
