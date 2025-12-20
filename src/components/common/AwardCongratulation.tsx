@@ -699,6 +699,12 @@ export default function AwardCongratulation() {
                   height: "34px",
                   flexShrink: 0,
                   marginBottom: "8px",
+                  "&:hover": {
+                    color: "#E61D57",
+                    backgroundColor: "rgba(230, 29, 87, 0.1) !important",
+                    fontWeight: 600,
+                    border: "1px solid #E61D57 !important",
+                  },
                 }}
               />
             )}
