@@ -5,7 +5,6 @@ import { getTokenCookieOnServer, refreshAccessToken, setCookieTokenOnServer } fr
 export async function getValidAccessToken() {
   const accessToken = await getTokenCookieOnServer();
 
-  console.log("accessToken =====>", accessToken);
   if (!accessToken) return null;
 
   let token;

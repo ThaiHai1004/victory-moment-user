@@ -14,7 +14,6 @@ export function useGuestDialog() {
   const requireLogin = async (action: () => void) => {
     const res = await fetch("/api/token/check");
     const data = await res.json();
-    console.log("token =====>", data);
     if (!profile || !data?.token?.access_token) {
       setGuestDialogOpen(true);
       await deleteProfileCookie();

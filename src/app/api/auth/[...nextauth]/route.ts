@@ -37,22 +37,21 @@ const handleSocialLogin = async (provider: "linkedin" | "facebook" | "google", a
 
     const data = await result.json();
 
-    console.log("data =====>", data);
-
     const profile = await fetchMe(data.accessToken);
 
     const cookieStore = cookies();
     const localeCookie = (await cookieStore).get("locale")?.value;
-    
 
     if (typeof profile !== "number" && profile?.user_profile) {
-      const userProfile = { ...profile.user_profile[0], settings: { ...profile.user_profile[0].settings, language: localeCookie || "en" } };
+      const userProfile = {
+        ...profile.user_profile[0],
+        settings: { ...profile.user_profile[0].settings, language: localeCookie || "en" },
+      };
       await setProfileCookieOnServer(userProfile);
       await updateMe(data.accessToken, {
         settings: { ...profile.user_profile[0].settings, language: localeCookie || "en" },
       });
     }
-    
 
     await setCookieTokenOnServer(data);
 

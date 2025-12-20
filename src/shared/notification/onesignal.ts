@@ -44,7 +44,6 @@ export const useOneSignal = (): UseOneSignalReturn => {
 
   const setUserTags = async (userId: string) => {
     try {
-      console.log("enable", enable);
       await OneSignal.User.addTags({ user_id: userId });
       // alert("Tags đã được set!");
     } catch (error) {

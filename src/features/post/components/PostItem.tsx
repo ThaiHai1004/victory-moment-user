@@ -23,6 +23,7 @@ import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import avatarDefault from "../../../../public/images/avatar-default.svg";
 import postDefault from "../../../../public/images/post-default.png";
+import { TagList } from "./TagList";
 
 export type IDataPost = {
   id: string;
@@ -39,6 +40,11 @@ export type IDataPost = {
     imageUrl: string;
     name: string;
   };
+  tagAwards: {
+    id: string;
+    tagId: string;
+    name: string;
+  }[];
 };
 
 type IProps = {
@@ -469,7 +475,6 @@ export default function PostItem({
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
   const { requireLogin, GuestDialogProps, profile: guestProfile } = useGuestDialog();
   const [openSingleImage, setOpenSingleImage] = useState(false);
-
   useEffect(() => {
     if (imgRef.current?.complete) {
       setLoaded(true);
@@ -578,6 +583,11 @@ export default function PostItem({
             ) : (
               <span className="data--content data--inline">{data.description || defaultData.description}</span>
             )}
+            {/* <TagChips tags={data?.tagAwards?.map((tag) => ({ label: tag.name })) || []} maxVisible={8}></TagChips> */}
+            <TagList
+              tags={data?.tagAwards?.map((tag) => ({ id: tag.tagId, name: tag.name })) || []}
+              align="left"
+            ></TagList>
             <span
               onClick={() => setShow(false)}
               className="data--content data--inline pointer fw-600"
@@ -614,6 +624,10 @@ export default function PostItem({
                 {textSliceLimit(data.description || defaultData.description, 197, false)}
               </span>
             )}
+            <TagList
+              tags={data?.tagAwards?.map((tag) => ({ id: tag.tagId, name: tag.name })) || []}
+              align="left"
+            ></TagList>
             {(data.description || defaultData.description).length > 200 && (
               <span
                 onClick={() => setShow(true)}
@@ -645,7 +659,7 @@ export default function PostItem({
       >
         <Typography>{tGuestLogin("description")}</Typography>
       </NxDialog>
-      
+
       <Lightbox
         open={openSingleImage}
         close={() => setOpenSingleImage(false)}
@@ -660,7 +674,6 @@ export default function PostItem({
           buttonNext: () => null,
         }}
       />
-      
     </PostContainer>
   );
 }

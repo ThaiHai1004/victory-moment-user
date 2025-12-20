@@ -1,28 +1,43 @@
 "use client";
 
 import { GetAwardDetailQuery, ReferenceFile, RequestClaimAwardInput } from "@/data-access/generated/controller-types";
+import PreviewAwardDialog from "@/features/award/components/PreviewAwardDialog";
+import VerifyAwardDialog from "@/features/award/components/VerifyAwardDialog";
+import WriteAIDialog from "@/features/award/components/WriteAIDialog";
+import { useGenerateAIStoryMutation, useRequestClaimAwardMutation } from "@/features/award/hooks/model";
 import { useClaimAward } from "@/features/award/hooks/useClaimAward";
+import AwarDeletedDialog from "@/features/corner/components/AwarDeletedDialog";
 import AwardPendingDialog from "@/features/corner/components/AwardPendingDialog";
+import DeleteCornerDialog from "@/features/corner/components/DeleteCornerDialog";
+import { useRemoveAwardFromCornerMutation } from "@/features/corner/hooks/model";
 import PostItem, { IDataPost } from "@/features/post/components/PostItem";
 import PostPreview from "@/features/post/components/PostPreview";
+import { TagList } from "@/features/post/components/TagList";
+import { TagModal } from "@/features/post/components/TagModal";
 import { useCreatePostMutation, useEditPostMutation } from "@/features/post/hooks/model";
 import { useGeneratedSignedUrlMutation } from "@/features/settings/hooks/model";
 import { withMutation } from "@/graphql/graphql-utils";
 import useError from "@/hooks/useError";
+import { compressMainImage, compressMainImageJS } from "@/hooks/useOptimizedUploadPage";
 import useUploadMultipleFiles from "@/hooks/useUploadFiles";
 import { RootState } from "@/store/store";
 import { ClaimStatus } from "@/types/models/claim";
 import { ROUTER_HOME, ROUTER_MY_CORNER } from "@/types/models/path";
+import { PREVIOUS_PAGE } from "@/utils/constant";
+import { getFilename } from "@/utils/file-type";
 import { capitalizeWords } from "@/utils/formatter";
 import { COLOR_BLACK, COLOR_PRIMARY, COLOR_WHITE } from "@/utils/theme";
+import { isHtmlContentValidRegex } from "@/utils/validate";
 import { BProgress } from "@bprogress/core";
 import { Close as CloseIcon } from "@mui/icons-material";
-import EditIcon from "@mui/icons-material/Edit";
 import DeleteForeverIcon from "@mui/icons-material/DeleteForever";
+import EditIcon from "@mui/icons-material/Edit";
+import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import {
   alpha,
   Box,
   Button,
+  Chip,
   Container,
   IconButton,
   Paper,
@@ -37,30 +52,17 @@ import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { use, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import Loading from "../common/Loading";
+import NxButton from "../common/NxButton";
 import SkeletonNxEditor from "../common/SkeletonNxEditor";
 import UploadImages from "../common/UploadImages";
 import ClaimedIcon from "../icon/ClaimedIcon";
 import UnClaimedIcon from "../icon/UnClaimedIcon";
-import VerifyAwardDialog from "@/features/award/components/VerifyAwardDialog";
-import { useRequestClaimAwardMutation } from "@/features/award/hooks/model";
-import { compressMainImage, compressMainImageJS } from "@/hooks/useOptimizedUploadPage";
-import { isHtmlContentValidRegex } from "@/utils/validate";
-import PreviewAwardDialog from "@/features/award/components/PreviewAwardDialog";
-import WriteAIDialog from "@/features/award/components/WriteAIDialog";
-import { useGenerateAIStoryMutation } from "@/features/award/hooks/model";
-import { getFilename } from "@/utils/file-type";
-import HighlightOffIcon from "@mui/icons-material/HighlightOff";
-import NxButton from "../common/NxButton";
-import DeleteCornerDialog from "@/features/corner/components/DeleteCornerDialog";
-import { useRemoveAwardFromCornerMutation } from "@/features/corner/hooks/model";
-import { PREVIOUS_PAGE } from "@/utils/constant";
-import AwarDeletedDialog from "@/features/corner/components/AwarDeletedDialog";
 
 const NxEditor = dynamic(() => import("../common/NxEditor"), {
   ssr: false,
@@ -419,6 +421,7 @@ export default function CornerDetail({
 }: AwardDetailProps) {
   const t = useTranslations("common");
   const tMess = useTranslations("message");
+  const tTagModal = useTranslations("common.tagModal");
   const tException = useTranslations("common.notification.exception_popup");
   const currentLocale = useLocale();
   const router = useRouter();
@@ -443,6 +446,8 @@ export default function CornerDetail({
   const [openDelete, setOpenDelete] = useState<boolean>(false);
   const [caseDelete, setCaseDelete] = useState<number>(0);
   const [openDeletedDialog, setOpenDeletedDialog] = useState<boolean>(false);
+  const [tagList, setTagList] = useState<any[]>([]);
+  const [addTag, setAddTag] = useState<boolean>(false);
 
   const [createPostMutation] = useCreatePostMutation();
   const [editPostMutation] = useEditPostMutation();
@@ -540,6 +545,14 @@ export default function CornerDetail({
       setOpenDeletedDialog(true);
     }
   }, [awardDeleted, receiverDeleted]);
+
+  useEffect(() => {
+    setTagList(
+      claimAwardData?.awards_by_pk?.awardTags.map((tag) => {
+        return { tagId: tag.tagId, name: tag.name };
+      }) || [],
+    );
+  }, [claimAwardData?.awards_by_pk]);
 
   useEffect(() => {
     if (isVerifyAward) {
@@ -940,7 +953,45 @@ export default function CornerDetail({
                 <YearText variant="h6">{claimAwardData?.awards_by_pk?.order?.year || "--"}</YearText>
 
                 <TitleText variant="h3">{capitalizeWords(claimAwardData?.awards_by_pk?.name || "")}</TitleText>
-
+                {tagList.length ? (
+                  <Box
+                    sx={{ margin: "12px 0px", display: "flex", justifyContent: "center", alignItems: "center", gap: 1 }}
+                  >
+                    <TagList
+                      tags={tagList || []}
+                      userId={userId}
+                      setAddTag={setAddTag}
+                      firstClaim={claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim}
+                    ></TagList>
+                    {/* {allowEdit && (
+                      <PencilIcon
+                        sx={{ cursor: "pointer", marginLeft: "8px" }}
+                        onClick={() => {
+                          setAddTag(true);
+                        }}
+                      />
+                    )} */}
+                  </Box>
+                ) : (
+                  allowEdit && (
+                    <Chip
+                      label={tTagModal("add_tag")}
+                      className="font-primary"
+                      variant="outlined"
+                      onClick={() => {
+                        setAddTag(true);
+                      }}
+                      sx={{
+                        cursor: "pointer",
+                        borderRadius: "99px",
+                        fontSize: "14px",
+                        height: "34px",
+                        flexShrink: 0,
+                        marginBottom: "8px",
+                      }}
+                    />
+                  )
+                )}
                 <StatusBox>
                   <Image
                     src={`${
@@ -1197,6 +1248,20 @@ export default function CornerDetail({
           }}
           onConfirm={handleDeleteCorner}
         />
+
+        {addTag && (
+          <TagModal
+            label={tagList ? tTagModal("edit_tag") : tTagModal("add_tag")}
+            open={addTag}
+            onClose={() => setAddTag(false)}
+            tags={tagList || []}
+            receiversId={claimAwardData?.awards_by_pk?.receivers?.[0]?.id || ""}
+            // availableTags={data?.tags || []}
+            onSave={(value) => {
+              setTagList(value);
+            }}
+          />
+        )}
       </StyledContainer>
     </MainContainer>
   );

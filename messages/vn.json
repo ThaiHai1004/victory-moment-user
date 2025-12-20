@@ -1,5 +1,22 @@
 {
   "common": {
+    "button": {
+      "ok": "Đồng ý",
+      "cancel": "Hủy",
+      "close": "Đóng",
+      "confirm": "Xác nhận",
+      "save": "Lưu",
+      "saving": "Đang lưu...",
+      "delete": "Xóa"
+    },
+    "tagModal": {
+      "add_tag": "Thêm Tag",
+      "edit_tag": "Chỉnh sửa Tag",
+      "description": "Vui lòng chọn hoặc nhập một tag trong trường bên dưới:",
+      "input_placeholder": "Tìm kiếm hoặc thêm tag mới",
+      "no_tags_found": "Không tìm thấy thẻ nào",
+      "max_tags_selected": "Bạn đã chọn tối đa số thẻ cho phép"
+    },
     "bar": {
       "home": "Trang chủ",
       "scan_qr": "Quét mã QR",
@@ -73,15 +90,15 @@
       "years_ago": "năm trước",
       "exception_popup": {
         "award_corner_not_found": {
-          "title":"Giải thưởng không thuộc về người dùng"
+          "title": "Giải thưởng không thuộc về người dùng"
         },
         "award_not_found": {
-          "title":"Giải thưởng không tồn tại"
+          "title": "Giải thưởng không tồn tại"
         },
         "reject_claim_request": {
-          "title":"Giải thưởng không thuộc về người dùng"
+          "title": "Giải thưởng không thuộc về người dùng"
         },
-        "button":"Đã hiểu"
+        "button": "Đã hiểu"
       }
     },
     "search": {
@@ -90,7 +107,10 @@
       "no_result_above": "Không có kết quả. Hãy thử tên, năm",
       "no_result_below": "hoặc người nhận khác",
       "clearall": "Xóa tất cả",
-      "recent": "Gần đây"
+      "recent": "Gần đây",
+      "tab_all": "Tất cả",
+      "tab_name": "Tên",
+      "tab_tag": "Tag"
     },
     "award_pending": "Giải thưởng đang chờ xác minh",
     "award_pending_label": "Chúng tôi hiện đang xem xét yêu cầu xác minh của bạn. Sau khi được chấp thuận, giải thưởng này sẽ xuất hiện ở góc của bạn và bạn có thể chia sẻ với người khác.",
@@ -196,7 +216,8 @@
       "phoneNumber_invalid": "Số điện thoại phải gồm 9 số (không bắt đầu bằng 0) hoặc 10 số (bắt đầu bằng 0)"
     },
     "button": {
-      "save": "Lưu"
+      "save": "Lưu",
+      "saving": "Đang lưu..."
     },
     "interestsModal": {
       "title": "Sở thích",

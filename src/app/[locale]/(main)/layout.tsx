@@ -261,7 +261,8 @@ export default function MainLayout({ children }: { children: ReactNode }) {
     pathname.includes("/settings/personal") ||
     pathname.includes("/settings/language") ||
     pathname.includes("/settings/policies") ||
-    pathname.includes("/settings/notification");
+    pathname.includes("/settings/notification") ||
+    pathname.includes("/search-detail");
 
   const hideSidebarPaths = ["/settings/personal", "/settings/language", "/settings/policies", "/settings/notification"];
 
