@@ -40,7 +40,7 @@ export type IDataPost = {
     imageUrl: string;
     name: string;
   };
-  tagAwards: {
+  tagAwards?: {
     id: string;
     tagId: string;
     name: string;
