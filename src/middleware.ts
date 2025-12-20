@@ -2,7 +2,7 @@ import createMiddleware from "next-intl/middleware";
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 import { createDynamicRouting } from "./i18n/routing";
-import { AllPath, AllPathStart, CookiesKey } from "./types/models";
+import { CookiesKey } from "./types/models";
 
 const PUBLIC_ROUTES = ["/login", "/"];
 const PUBLIC_START_ROUTES = ["/corner/", "/c/", "/award/"];
@@ -11,10 +11,11 @@ export default async function middleware(request: NextRequest) {
   const cookieStore = await cookies();
 
   const { pathname } = request.nextUrl;
-  const isValid = AllPath.includes(pathname) || AllPathStart.some((e) => pathname.startsWith(e));
-  if (!isValid) {
-    return NextResponse.redirect(new URL("/", request.url));
-  }
+  // const isValid = AllPathStart.some((e) => pathname.startsWith(e)) || AllPath.includes(pathname);
+  // console.log("isValid:", isValid);
+  // if (!isValid) {
+  //   return NextResponse.redirect(new URL("/", request.url));
+  // }
 
   const accessToken = request.cookies.get(CookiesKey.AccessToken);
   let isNewUser = accessToken?.value ? JSON.parse(accessToken?.value ?? "").isNewUser : "";

@@ -1,5 +1,11 @@
 {
   "common": {
+    "page_not_found": {
+      "title": "Trang không tồn tại",
+      "description": "Rất tiếc, chúng tôi không tìm thấy trang bạn đang tìm kiếm.",
+      "suggestion": "Có thể trang đã bị xóa hoặc địa chỉ URL không chính xác.",
+      "backHome": "Về trang chủ"
+    },
     "button": {
       "ok": "Đồng ý",
       "cancel": "Hủy",
