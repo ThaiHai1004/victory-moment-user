@@ -268,7 +268,7 @@ const SearchTabResults = () => {
           <StyledTabs value={activeTab} onChange={handleTabChange}>
             <StyledTab label={t("tab_all")} sx={{ color: "#1B2A33", width: "33%" }} />
             <StyledTab label={t("tab_name")} sx={{ color: "#1B2A33", width: "33%" }} />
-            <StyledTab label={t("tab_tag")} sx={{ color: "#1B2A33", width: "33%" }} />
+            <StyledTab label={t("tab_tag")} sx={{ color: "#1B2A33", width: "33.9%" }} />
           </StyledTabs>
         </Container>
       </Box>
@@ -303,11 +303,11 @@ const SearchTabResults = () => {
         <Container>
           <Box>
             {searchResults.length > 0 ? (
-              <List sx={{ padding: 0 }}>
+              <List sx={{ paddingTop: "20px" }}>
                 {searchResults.map((result) => (
                   <React.Fragment key={result.id}>
                     <ListItem
-                      sx={{ cursor: "pointer", "&:hover": { bgcolor: "rgba(0, 0, 0, 0.04)" } }}
+                      sx={{ cursor: "pointer", "&:hover": { bgcolor: "rgba(0, 0, 0, 0.04)", borderRadius: "8px" } }}
                       onClick={() => {
                         BProgress.start();
                         router.push(`/award/${result.id}`);
