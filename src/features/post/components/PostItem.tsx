@@ -577,19 +577,31 @@ export default function PostItem({
             }}
           >
             {isHtml ? (
-              <div
-                className="data--inline w-fit"
-                dangerouslySetInnerHTML={{ __html: data.description || defaultData.description }}
-                style={{ display: "inline" }}
-              />
+              <>
+                <div
+                  className="data--inline w-fit"
+                  dangerouslySetInnerHTML={{ __html: data.description || defaultData.description }}
+                  style={{ display: "inline" }}
+                />
+                <TagList
+                  tags={data?.tagAwards?.map((tag) => ({ id: tag.tagId, name: tag.name })) || tagList || []}
+                  align="left"
+                ></TagList>
+              </>
             ) : (
-              <span className="data--content data--inline">{data.description || defaultData.description}</span>
+              <>
+                <span className="data--content data--inline">{data.description || defaultData.description}</span>
+                <TagList
+                  tags={data?.tagAwards?.map((tag) => ({ id: tag.tagId, name: tag.name })) || tagList || []}
+                  align="left"
+                ></TagList>
+              </>
             )}
             {/* <TagChips tags={data?.tagAwards?.map((tag) => ({ label: tag.name })) || []} maxVisible={8}></TagChips> */}
-            <TagList
+            {/* <TagList
               tags={data?.tagAwards?.map((tag) => ({ id: tag.tagId, name: tag.name })) || tagList || []}
               align="left"
-            ></TagList>
+            ></TagList> */}
             <span
               onClick={() => setShow(false)}
               className="data--content data--inline pointer fw-600"
@@ -626,11 +638,11 @@ export default function PostItem({
                 {textSliceLimit(data.description || defaultData.description, 197, false)}
               </span>
             )}
-            <TagList
+            {/* <TagList
               tags={data?.tagAwards?.map((tag) => ({ id: tag.tagId, name: tag.name })) || tagList || []}
               align="left"
-            ></TagList>
-            {(data.description || defaultData.description).length > 200 && (
+            ></TagList> */}
+            {(data.description || defaultData.description).length > 200 ? (
               <span
                 onClick={() => setShow(true)}
                 className="data--content data--inline pointer fw-600"
@@ -638,6 +650,11 @@ export default function PostItem({
               >
                 {t("see_more")}
               </span>
+            ) : (
+              <TagList
+                tags={data?.tagAwards?.map((tag) => ({ id: tag.tagId, name: tag.name })) || tagList || []}
+                align="left"
+              ></TagList>
             )}
           </Box>
         )}
