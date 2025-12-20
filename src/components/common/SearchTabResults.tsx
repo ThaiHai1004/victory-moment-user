@@ -7,6 +7,7 @@ import { SearchAwardQuery, SearchAwardQueryVariables } from "@/data-access/gener
 import { useSearchAwardQuery } from "@/features/award/hooks/model";
 import { TagList } from "@/features/post/components/TagList";
 import { removeVietnameseDiacritics } from "@/utils/formatter";
+import { COLOR_PRIMARY } from "@/utils/theme";
 import { BProgress } from "@bprogress/core";
 import {
   Avatar,
@@ -45,7 +46,7 @@ const StyledTab = styled(Tab)({
 const StyledTabs = styled(Tabs)({
   borderBottom: "1px solid #E0E2E5",
   "& .MuiTabs-indicator": {
-    backgroundColor: "#C43E5C",
+    backgroundColor: COLOR_PRIMARY,
     height: "3px",
   },
 });
