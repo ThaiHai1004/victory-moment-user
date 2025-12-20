@@ -31,7 +31,6 @@ import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import Lightbox, { CloseIcon } from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
-import PencilIcon from "../icon/Pencil";
 import Congratulation from "./Congratulation";
 
 const MainContainer = styled("div")(({ theme }: { theme: Theme }) => ({
@@ -677,13 +676,13 @@ export default function AwardCongratulation() {
             </TrophyContainer>
             {tagList.length ? (
               <Box sx={{ margin: "12px 0px", display: "flex", justifyContent: "center", alignItems: "center", gap: 1 }}>
-                <TagList tags={tagList || []}></TagList>
-                <PencilIcon
+                <TagList tags={tagList || []} firstClaim={isFirstClaim}></TagList>
+                {/* <PencilIcon
                   sx={{ cursor: "pointer", marginLeft: "8px" }}
                   onClick={() => {
                     setAddTag(true);
                   }}
-                />
+                /> */}
               </Box>
             ) : (
               <Chip
