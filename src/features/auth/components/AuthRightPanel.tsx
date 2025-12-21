@@ -2,10 +2,9 @@
 
 import Loading from "@/components/common/Loading";
 import theme from "@/utils/theme";
-import { Box, Divider, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import Image from "next/image";
-import PhoneLoginForm from "./PhoneLoginForm";
 import SocialLoginButtons from "./SocialLoginButtons";
 import VerificationCode from "./VerificationCode";
 
@@ -139,11 +138,11 @@ export default function AuthRightPanel({
             </StyledTitle>
             <StyledSubTitle>{messages.LoginPage.subTitle}</StyledSubTitle>
           </Box>
-          <PhoneLoginForm handleSetOtp={handleSetOtp} setLoading={setLoading} setPhone={setPhone} />
+          {/* <PhoneLoginForm handleSetOtp={handleSetOtp} setLoading={setLoading} setPhone={setPhone} /> */}
 
-          <Box width="100%">
+          {/* <Box width="100%">
             <Divider sx={{ color: "#777E90" }}>or continue with</Divider>
-          </Box>
+          </Box> */}
 
           <SocialLoginButtons locale={locale || "en"} />
 
