@@ -676,7 +676,7 @@ export default function AwardCongratulation() {
             </TrophyContainer>
             {tagList.length ? (
               <Box sx={{ margin: "12px 0px", display: "flex", justifyContent: "center", alignItems: "center", gap: 1 }}>
-                <TagList tags={tagList || []} firstClaim={isFirstClaim}></TagList>
+                <TagList tags={tagList || []} firstClaim={isFirstClaim} setAddTag={setAddTag}></TagList>
                 {/* <PencilIcon
                   sx={{ cursor: "pointer", marginLeft: "8px" }}
                   onClick={() => {
