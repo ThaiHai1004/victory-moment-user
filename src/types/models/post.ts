@@ -16,4 +16,12 @@ export type INewFeed = {
   createdAt: Scalars["timestamptz"]["output"];
   duration: Scalars["String"]["output"];
   sharingUrl: Scalars["String"]["output"];
+  award: {
+    id: Scalars["uuid"]["output"];
+    awardTags: Array<{
+      id: Scalars["uuid"]["output"];
+      tagId: Scalars["uuid"]["output"];
+      name: Scalars["String"]["output"];
+    }>;
+  };
 };

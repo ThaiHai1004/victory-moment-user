@@ -1,7 +1,12 @@
 import { SearchAwardQuery, SearchAwardQueryVariables } from "@/data-access/generated/controller-types";
 import { useSearchAwardQuery } from "@/features/award/hooks/model";
+import { TagList } from "@/features/post/components/TagList";
+import { removeVietnameseDiacritics } from "@/utils/formatter";
+import { COLOR_PRIMARY } from "@/utils/theme";
+import { BProgress } from "@bprogress/core";
 import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
 import CloseIcon from "@mui/icons-material/Close";
+import NavigateNextIcon from "@mui/icons-material/NavigateNext";
 import {
   AppBar,
   Avatar,
@@ -21,13 +26,11 @@ import {
 } from "@mui/material";
 import InputBase from "@mui/material/InputBase";
 import { alpha, styled, useTheme } from "@mui/material/styles";
-import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import * as React from "react";
 import { useEffect, useState } from "react";
 import SearchEditIcon from "../icon/SearchEditIcon";
-import { BProgress } from "@bprogress/core";
-import { removeVietnameseDiacritics } from "@/utils/formatter";
-import { useTranslations } from "next-intl";
 
 const SEARCH_WIDTH = "496px";
 const LOCAL_STORAGE_KEY = "searchHistory";
@@ -163,6 +166,14 @@ export default function SearchAppBar({
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [fullScreenOpen, setFullScreenOpen] = useState(false);
   const t = useTranslations("common.search");
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const keyword = searchParams.get("q") ?? "";
+
+  useEffect(() => {
+    setSearchQuery(keyword);
+  }, [keyword]);
 
   useEffect(() => {
     if (showFullScreenSearch) {
@@ -189,9 +200,20 @@ export default function SearchAppBar({
 
   const searchAwardVariables: SearchAwardQueryVariables = {
     where: {
-      searchKeywords: {
-        _ilike: `%${debouncedSearchQuery}%`,
-      },
+      _or: [
+        {
+          searchKeywords: {
+            _ilike: `%${debouncedSearchQuery}%`,
+          },
+        },
+        {
+          awardTags: {
+            keywords: {
+              _ilike: `%${debouncedSearchQuery}%`,
+            },
+          },
+        },
+      ],
     },
     orderBy: [
       {
@@ -252,12 +274,28 @@ export default function SearchAppBar({
   //   setSelectedYear('');
   // };
 
-  const handleSearchSubmit = () => {
-    if (searchQuery.trim() === "") return;
+  const updateSearchQueryToUrl = (value: string) => {
+    if (!pathname.startsWith("/search-detail")) return;
 
-    if (!searchHistory.includes(searchQuery)) {
-      const newHistory = [searchQuery, ...searchHistory.slice(0, MAX_HISTORY_ITEMS - 1)];
-      setSearchHistory(newHistory);
+    const params = new URLSearchParams(searchParams.toString());
+
+    if (value) {
+      params.set("q", value);
+    } else {
+      params.delete("q");
+    }
+
+    router.replace(`?${params.toString()}`, { scroll: false });
+  };
+
+  const handleSearchSubmit = () => {
+    const value = searchQuery.trim();
+    // if (!value) return;
+
+    updateSearchQueryToUrl(value);
+
+    if (!searchHistory.includes(value)) {
+      setSearchHistory([value, ...searchHistory.slice(0, MAX_HISTORY_ITEMS - 1)]);
     }
   };
 
@@ -378,7 +416,6 @@ export default function SearchAppBar({
                     </Typography>
                   </Box>
                   <List sx={{ width: "100%", bgcolor: "background.paper", padding: 0 }}>
-                    {/* History items */}
                     {searchHistory.map((item, index) => (
                       <ListItem
                         key={index}
@@ -476,6 +513,31 @@ export default function SearchAppBar({
             onKeyUp={handleKeyPress}
             onFocus={() => setShowResults(true)}
           />
+
+          {searchResults.length > 0 && !pathname.startsWith("/search-detail") && (
+            <Box
+              onClick={() => {
+                setShowResults(false);
+                BProgress.start();
+                router.push(`/search-detail/all?q=${encodeURIComponent(searchQuery)}`);
+              }}
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: 25,
+                height: 25,
+                borderRadius: "100%",
+                backgroundColor: COLOR_PRIMARY,
+                color: "#fff",
+                cursor: "pointer",
+                ml: 1,
+              }}
+            >
+              <NavigateNextIcon fontSize="small" />
+            </Box>
+          )}
+
           {/* Year Filter Chip */}
           {/* {selectedYear ? (
             <YearFilterChip
@@ -518,7 +580,7 @@ export default function SearchAppBar({
             ))}
           </Menu> */}
         </Search>
-        {showResults && (
+        {showResults && !pathname.startsWith("/search-detail") && (
           <SearchResults>
             {loading && searchQuery && (
               <Box sx={{ display: "flex", justifyContent: "center", p: 2 }}>
@@ -591,6 +653,9 @@ export default function SearchAppBar({
                         secondary={
                           <Typography variant="body2" color="text.secondary" component="span">
                             {result.receiverName} · {result.order?.year}
+                            <Box>
+                              <TagList tags={result.awardTags || []} align="left"></TagList>
+                            </Box>
                           </Typography>
                         }
                       />

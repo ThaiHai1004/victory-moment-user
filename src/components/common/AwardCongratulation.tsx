@@ -2,37 +2,27 @@
 
 import Loading from "@/components/common/Loading";
 import NxButton from "@/components/common/NxButton";
-import NxDialog from "@/components/common/NxDialog";
 import NxEditor from "@/components/common/NxEditor";
 import UploadImages from "@/components/common/UploadImages";
-import WarningIcon from "@/components/icon/WarningIcon";
 import { ReferenceFile } from "@/data-access/generated/controller-types";
 import PreviewAwardDialog from "@/features/award/components/PreviewAwardDialog";
 import WriteAIDialog from "@/features/award/components/WriteAIDialog";
-import { useGenerateAIStoryMutation, useGetAwardByPkQuery } from "@/features/award/hooks/model";
+import { useGenerateAIStoryMutation } from "@/features/award/hooks/model";
 import { useClaimAward } from "@/features/award/hooks/useClaimAward";
-import PostPreview, { PostPreviewActions } from "@/features/post/components/PostPreview";
+import { TagList } from "@/features/post/components/TagList";
+import { TagModal } from "@/features/post/components/TagModal";
 import { useCreatePostMutation } from "@/features/post/hooks/model";
 import { useGeneratedSignedUrlMutation } from "@/features/settings/hooks/model";
 import { withMutation } from "@/graphql/graphql-utils";
 import useError from "@/hooks/useError";
+import { compressMainImage } from "@/hooks/useOptimizedUploadPage";
 import useUploadMultipleFiles from "@/hooks/useUploadFiles";
 import { RootState } from "@/store/store";
 import { ROUTER_HOME } from "@/types/models/path";
-import theme, { COLOR_BLACK, COLOR_BORDER, COLOR_PRIMARY, COLOR_WHITE } from "@/utils/theme";
+import theme, { COLOR_BLACK, COLOR_PRIMARY, COLOR_WHITE } from "@/utils/theme";
+import { isHtmlContentValidRegex } from "@/utils/validate";
 import { BProgress } from "@bprogress/core";
-import {
-  alpha,
-  Box,
-  Button,
-  CircularProgress,
-  Container,
-  Paper,
-  styled,
-  Theme,
-  Typography,
-  useMediaQuery,
-} from "@mui/material";
+import { alpha, Box, Button, Chip, Container, Paper, styled, Theme, Typography, useMediaQuery } from "@mui/material";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
@@ -42,8 +32,6 @@ import { toast } from "react-toastify";
 import Lightbox, { CloseIcon } from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import Congratulation from "./Congratulation";
-import { isHtmlContentValidRegex } from "@/utils/validate";
-import { compressMainImage } from "@/hooks/useOptimizedUploadPage";
 
 const MainContainer = styled("div")(({ theme }: { theme: Theme }) => ({
   backgroundImage: `url(${"/images/Ribbon.svg"})`,
@@ -136,7 +124,7 @@ const TrophyContainer = styled("div")(({ theme }: { theme: Theme }) => ({
   position: "relative",
   display: "flex",
   justifyContent: "center",
-  marginBottom: theme.spacing(6),
+  marginBottom: theme.spacing(4),
   [theme.breakpoints.down("sm")]: {
     marginBottom: theme.spacing(1.5),
   },
@@ -293,6 +281,7 @@ const PreviewButton = styled(Button)(({ theme }: { theme: Theme }) => ({
 
 export default function AwardCongratulation() {
   const t = useTranslations("common");
+  const tTagModal = useTranslations("common.tagModal");
   const tAward = useTranslations("AwardCongratulationsPage");
   const { id } = useParams();
   const editorRef = useRef<any>(null);
@@ -313,7 +302,8 @@ export default function AwardCongratulation() {
   const [isNxDialogOpen, setIsNxDialogOpen] = useState(false);
   const [aiLoading, setAiLoading] = useState<boolean>(false);
   const [hasUsedAI, setHasUsedAI] = useState<boolean>(false);
-
+  const [addTag, setAddTag] = useState<boolean>(false);
+  const [tagList, setTagList] = useState<any[]>([]);
   const handleContentChange = (content: string) => {
     setEditorContent(content);
   };
@@ -340,6 +330,14 @@ export default function AwardCongratulation() {
     () => claimAwardData?.awards_by_pk?.receivers?.[0]?.firstClaim,
     [claimAwardData?.awards_by_pk],
   );
+
+  useEffect(() => {
+    setTagList(
+      claimAwardData?.awards_by_pk?.awardTags.map((tag) => {
+        return { tagId: tag.tagId, name: tag.name };
+      }) || [],
+    );
+  }, [claimAwardData?.awards_by_pk]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -560,6 +558,7 @@ export default function AwardCongratulation() {
         images={images.map((img) => (typeof img === "string" ? img : window.URL.createObjectURL(img)))}
         claimedAward={claimAwardData}
         disabled={!isHtmlContentValidRegex(editorContent) && images?.length === 0}
+        tagList={tagList}
       />
       <WriteAIDialog open={isNxDialogOpen} onClose={() => setIsNxDialogOpen(false)} onApply={handleRewriteWithAI} />
       <MainContainer>
@@ -675,6 +674,40 @@ export default function AwardCongratulation() {
                 </GoldenRing>
               )}
             </TrophyContainer>
+            {tagList.length ? (
+              <Box sx={{ margin: "12px 0px", display: "flex", justifyContent: "center", alignItems: "center", gap: 1 }}>
+                <TagList tags={tagList || []} firstClaim={isFirstClaim} setAddTag={setAddTag}></TagList>
+                {/* <PencilIcon
+                  sx={{ cursor: "pointer", marginLeft: "8px" }}
+                  onClick={() => {
+                    setAddTag(true);
+                  }}
+                /> */}
+              </Box>
+            ) : (
+              <Chip
+                label={tTagModal("add_tag")}
+                className="font-primary"
+                variant="outlined"
+                onClick={() => {
+                  setAddTag(true);
+                }}
+                sx={{
+                  cursor: "pointer",
+                  borderRadius: "99px",
+                  fontSize: "14px",
+                  height: "34px",
+                  flexShrink: 0,
+                  marginBottom: "8px",
+                  "&:hover": {
+                    color: "#E61D57",
+                    backgroundColor: "rgba(230, 29, 87, 0.1) !important",
+                    fontWeight: 600,
+                    border: "1px solid #E61D57 !important",
+                  },
+                }}
+              />
+            )}
 
             {/* Title */}
             <Typography
@@ -766,6 +799,18 @@ export default function AwardCongratulation() {
         <CongratulationOverlay>
           <Congratulation size={1000} />
         </CongratulationOverlay>
+      )}
+      {addTag && (
+        <TagModal
+          label={tagList ? tTagModal("edit_tag") : tTagModal("add_tag")}
+          open={addTag}
+          onClose={() => setAddTag(false)}
+          tags={tagList || []}
+          receiversId={claimAwardData?.awards_by_pk?.receivers?.[0]?.id || ""}
+          onSave={(value) => {
+            setTagList(value);
+          }}
+        />
       )}
     </>
   );

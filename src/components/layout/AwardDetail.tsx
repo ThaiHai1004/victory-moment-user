@@ -1,7 +1,6 @@
 "use client";
 
-import { GetAwardDetailQuery, RequestClaimAwardInput } from "@/data-access/generated/controller-types";
-import awardSlice from "@/features/award/awardSlice";
+import { RequestClaimAwardInput } from "@/data-access/generated/controller-types";
 import ProcessAwardDialog from "@/features/award/components/ProcessAwardDialog";
 import ReadyAwardDialog from "@/features/award/components/ReadyAwardDialog";
 import VerifyAwardDialog from "@/features/award/components/VerifyAwardDialog";
@@ -10,14 +9,19 @@ import {
   useGetAwardByPkQuery,
   useRequestClaimAwardMutation,
 } from "@/features/award/hooks/model";
+import AwardPendingDialog from "@/features/corner/components/AwardPendingDialog";
+import { TagList } from "@/features/post/components/TagList";
 import { useGeneratedSignedUrlMutation } from "@/features/settings/hooks/model";
 import { withMutation } from "@/graphql/graphql-utils";
 import useError from "@/hooks/useError";
+import { useGuestDialog } from "@/hooks/useGuestDialog";
+import { compressMainImageJS } from "@/hooks/useOptimizedUploadPage";
 import useUploadMultipleFiles from "@/hooks/useUploadFiles";
 import { RootState } from "@/store/store";
 import { ClaimStatus } from "@/types/models/claim";
-import { ROUTER_HOME, ROUTER_LOGIN, ROUTER_SCAN } from "@/types/models/path";
+import { ROUTER_SCAN } from "@/types/models/path";
 import { COLOR_BLACK, COLOR_WHITE } from "@/utils/theme";
+import { BProgress } from "@bprogress/core";
 import { Close as CloseIcon } from "@mui/icons-material";
 import {
   alpha,
@@ -41,20 +45,16 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
-import Loading from "../common/Loading";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
-import AwardPendingDialog from "@/features/corner/components/AwardPendingDialog";
-import { BProgress } from "@bprogress/core";
-import ClaimedIcon from "../icon/ClaimedIcon";
-import UnClaimedIcon from "../icon/UnClaimedIcon";
-import ClockIcon from "../icon/ClockIcon";
-import { useGuestDialog } from "@/hooks/useGuestDialog";
-import NxDialog from "../common/NxDialog";
-import NoteIcon from "../icon/NoteIcon";
-import { compressMainImageJS } from "@/hooks/useOptimizedUploadPage";
-import AwardNotFoundDialog from "./AwardNotFoundDialog";
+import Loading from "../common/Loading";
 import NxButton from "../common/NxButton";
+import NxDialog from "../common/NxDialog";
+import ClaimedIcon from "../icon/ClaimedIcon";
+import ClockIcon from "../icon/ClockIcon";
+import NoteIcon from "../icon/NoteIcon";
+import UnClaimedIcon from "../icon/UnClaimedIcon";
+import AwardNotFoundDialog from "./AwardNotFoundDialog";
 
 // Define interface for rewardData prop
 interface RewardData {
@@ -781,7 +781,9 @@ export default function AwardDetail({
                 <YearText variant="h6">{claimAwardData?.awards_by_pk?.order?.year || "--"}</YearText>
 
                 <TitleText variant="h6">{claimAwardData?.awards_by_pk?.name}</TitleText>
-
+                {claimAwardData?.awards_by_pk?.awardTags && (
+                  <TagList tags={claimAwardData?.awards_by_pk?.awardTags || []}></TagList>
+                )}
                 {Boolean(claimAwardData?.awards_by_pk?.receivers?.length) && (
                   <Typography
                     variant="subtitle2"

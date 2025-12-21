@@ -1,15 +1,15 @@
 "use client";
 
-import { Box } from "@mui/material";
-import { useMemo } from "react";
-import PostItem, { IDataPost } from "./PostItem";
-import Banner from "./Banner";
-import { INewFeed } from "@/types/models/post";
-import { useSelector } from "react-redux";
 import { RootState } from "@/store/store";
-import { useRouter } from "next/navigation";
-import { BProgress } from "@bprogress/core";
 import { ROUTER_MY_CORNER } from "@/types/models/path";
+import { INewFeed } from "@/types/models/post";
+import { BProgress } from "@bprogress/core";
+import { Box } from "@mui/material";
+import { useRouter } from "next/navigation";
+import { useMemo } from "react";
+import { useSelector } from "react-redux";
+import Banner from "./Banner";
+import PostItem, { IDataPost } from "./PostItem";
 
 type IProps = {
   data: INewFeed[];
@@ -48,6 +48,7 @@ export default function Posts({ data }: IProps) {
         imageUrl: it.awardImageUrl || "",
         name: it.awardName,
       },
+      tagAwards: it.award.awardTags || [],
     }));
   }, [data]);
 

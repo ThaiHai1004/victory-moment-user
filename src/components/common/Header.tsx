@@ -2,9 +2,8 @@
 
 import { useNotification } from "@/features/notifications/hooks/useNotification";
 import { RootState } from "@/store/store";
-import { Notification } from "@/types/notifications/notification";
-import { AppBar, Avatar, Box, IconButton, Toolbar, Typography, useMediaQuery } from "@mui/material";
-import { styled, useTheme } from "@mui/material/styles";
+import { AppBar, Avatar, Box, IconButton, Toolbar, Typography } from "@mui/material";
+import { styled } from "@mui/material/styles";
 import { usePathname, useRouter } from "next/navigation";
 import { FC, MouseEvent, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -13,16 +12,6 @@ import NotificationMenu from "./NotificationMenu";
 import ProfileMenu from "./ProfileMenu";
 import SearchAppBar from "./SearchAppBar";
 
-import { useGuestDialog } from "@/hooks/useGuestDialog";
-import { LANGUAGE_PATH, NOTIFICATION_PATH, OFFSET, PAGE_SIZE, POLICY_PATH, SETTINGS_PATH } from "@/utils/constant";
-import { handleLogout } from "@/utils/logout";
-import { BProgress } from "@bprogress/core";
-import { useTranslations } from "next-intl";
-import AvatarGuest from "../icon/AvatarGuest";
-import NoteIcon from "../icon/NoteIcon";
-import SearchEditIcon from "../icon/SearchEditIcon";
-import WarningIcon from "../icon/WarningIcon";
-import NxDialog from "./NxDialog";
 import { useUnreadNotification } from "@/features/notifications/hooks/useUnreadNotification";
 import {
   appendNotifications,
@@ -30,7 +19,17 @@ import {
   setShouldReloadNotifications,
   setUnreadCount,
 } from "@/features/notifications/notificationSlice";
+import { useGuestDialog } from "@/hooks/useGuestDialog";
+import { LANGUAGE_PATH, NOTIFICATION_PATH, OFFSET, PAGE_SIZE, POLICY_PATH, SETTINGS_PATH } from "@/utils/constant";
+import { handleLogout } from "@/utils/logout";
+import { BProgress } from "@bprogress/core";
+import { useTranslations } from "next-intl";
+import AvatarGuest from "../icon/AvatarGuest";
 import LogoVM from "../icon/LogoVM";
+import NoteIcon from "../icon/NoteIcon";
+import SearchEditIcon from "../icon/SearchEditIcon";
+import WarningIcon from "../icon/WarningIcon";
+import NxDialog from "./NxDialog";
 
 const AppBarHeader = styled(AppBar)(({ theme }) => ({
   background: "#ffff",

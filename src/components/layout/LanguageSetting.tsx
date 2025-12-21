@@ -97,7 +97,7 @@ export default function LanguageSetting() {
           {/* Hiển thị nút back ở mobile */}
           <Box sx={{ display: { xs: "block", sm: "none" }, mr: 1 }}>
             <IconButton onClick={() => router.back()} sx={{ color: "#141718" }}>
-              <ArrowBackIcon sx={{ color: "#141718" }} width={24} height={24}/>
+              <ArrowBackIcon sx={{ color: "#141718" }} width={24} height={24} />
             </IconButton>
           </Box>
           <StyledTitle variant="h5" sx={{ flexGrow: 1 }}>

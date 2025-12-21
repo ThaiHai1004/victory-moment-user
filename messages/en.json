@@ -1,5 +1,30 @@
 {
   "common": {
+    "page_not_found": {
+      "title": "Page Not Found",
+      "description": "Sorry, we couldn't find the page you're looking for.",
+      "suggestion": "The page might have been removed or the URL is incorrect.",
+      "backHome": "Back to Home"
+    },
+    "button": {
+      "ok": "OK",
+      "cancel": "Cancel",
+      "close": "Close",
+      "confirm": "Confirm",
+      "save": "Save",
+      "saving": "Saving...",
+      "delete": "Delete"
+    },
+    "tagModal": {
+      "add_tag": "Add Tag",
+      "edit_tag": "Edit Tag",
+      "description": "Please select or enter a tag in the field below:",
+      "input_placeholder": "Search or add a new tag",
+      "no_tags_found": "No tags found",
+      "max_tags_selected": "You have selected the maximum number of tags allowed",
+      "error_not_added": "You have entered a tag but not added it. Press Enter to add.",
+      "added": "Added tag successfully"
+    },
     "bar": {
       "home": "Home",
       "scan_qr": "Scan QR",
@@ -90,7 +115,10 @@
       "no_result_above": "No results. Try a different name, year,",
       "no_result_below": "or recipient",
       "clearall": "Clear all",
-      "recent": "Recent"
+      "recent": "Recent",
+      "tab_all": "All",
+      "tab_name": "Name",
+      "tab_tag": "Tag"
     },
     "award_pending": "Award pending verification",
     "award_pending_label": "We're currently reviewing your verification request. Once it's approved, this award will appear in your corner and can be shared with others.",
@@ -196,7 +224,8 @@
       "phoneNumber_invalid": "Phone number must be 9 digits (not starting with 0) or 10 digits (starting with 0)"
     },
     "button": {
-      "save": "Save"
+      "save": "Save",
+      "saving": "Saving..."
     },
     "interestsModal": {
       "title": "Interests",

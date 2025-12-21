@@ -65,7 +65,13 @@ export const GetAwardDetailDocument = gql`
     updatedUser {
       name
     }
+    awardTags {
+      id
+      name
+      tagId
+    }
     receivers(where: {receiverId: {_eq: $receiverId}}) {
+      id
       createdAt
       firstClaim
       claimStatusId
@@ -131,7 +137,13 @@ export const GetAwardByPkDocument = gql`
     updatedUser {
       name
     }
+    awardTags {
+      id
+      name
+      awardId
+    }
     receivers {
+      id
       createdAt
       firstClaim
       claimStatusId
@@ -240,6 +252,11 @@ export const SearchAwardDocument = gql`
       code
       customerName
       year
+    }
+    awardTags {
+      id
+      name
+      awardId
     }
   }
 }
@@ -427,6 +444,14 @@ export const GetNewsFeedDocument = gql`
     createdAt
     duration
     sharingUrl
+    award {
+      id
+      awardTags {
+        id
+        tagId
+        name
+      }
+    }
   }
 }
     `;
@@ -452,6 +477,25 @@ export const EditPostDocument = gql`
 export type EditPostMutationFn = Apollo.MutationFunction<gqlTypes.EditPostMutation, gqlTypes.EditPostMutationVariables>;
 export type EditPostMutationResult = Apollo.MutationResult<gqlTypes.EditPostMutation>;
 export type EditPostMutationOptions = Apollo.BaseMutationOptions<gqlTypes.EditPostMutation, gqlTypes.EditPostMutationVariables>;
+export const GetTagListDocument = gql`
+    query GetTagList($order_by: [tags_order_by!]!) {
+  tags(order_by: $order_by) {
+    id
+    name
+  }
+}
+    `;
+export type GetTagListQueryResult = Apollo.QueryResult<gqlTypes.GetTagListQuery, gqlTypes.GetTagListQueryVariables>;
+export const UpsertAwardTagDocument = gql`
+    mutation upsertAwardTag($form: UpsertUserAwardTagInput!) {
+  upsertUserAwardTag(form: $form) {
+    message
+  }
+}
+    `;
+export type UpsertAwardTagMutationFn = Apollo.MutationFunction<gqlTypes.UpsertAwardTagMutation, gqlTypes.UpsertAwardTagMutationVariables>;
+export type UpsertAwardTagMutationResult = Apollo.MutationResult<gqlTypes.UpsertAwardTagMutation>;
+export type UpsertAwardTagMutationOptions = Apollo.BaseMutationOptions<gqlTypes.UpsertAwardTagMutation, gqlTypes.UpsertAwardTagMutationVariables>;
 export const GetConfigurationDocument = gql`
     query GetConfiguration {
   configurations {

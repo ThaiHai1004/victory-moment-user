@@ -23,6 +23,7 @@ import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import avatarDefault from "../../../../public/images/avatar-default.svg";
 import postDefault from "../../../../public/images/post-default.png";
+import { TagList } from "./TagList";
 
 export type IDataPost = {
   id: string;
@@ -39,6 +40,11 @@ export type IDataPost = {
     imageUrl: string;
     name: string;
   };
+  tagAwards?: {
+    id: string;
+    tagId: string;
+    name: string;
+  }[];
 };
 
 type IProps = {
@@ -48,6 +54,7 @@ type IProps = {
   isRedirect?: boolean;
   data: IDataPost;
   idAuth?: string;
+  tagList?: { id: string; name: string }[];
 };
 
 const PostContainer = styled("div")(({}) => ({
@@ -459,6 +466,7 @@ export default function PostItem({
   hideShare = false,
   isRedirect = false,
   idAuth,
+  tagList,
 }: IProps) {
   const t = useTranslations("common");
   const tGuestLogin = useTranslations("common.popup_login_guest");
@@ -469,7 +477,6 @@ export default function PostItem({
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
   const { requireLogin, GuestDialogProps, profile: guestProfile } = useGuestDialog();
   const [openSingleImage, setOpenSingleImage] = useState(false);
-
   useEffect(() => {
     if (imgRef.current?.complete) {
       setLoaded(true);
@@ -570,14 +577,31 @@ export default function PostItem({
             }}
           >
             {isHtml ? (
-              <div
-                className="data--inline w-fit"
-                dangerouslySetInnerHTML={{ __html: data.description || defaultData.description }}
-                style={{ display: "inline" }}
-              />
+              <>
+                <div
+                  className="data--inline w-fit"
+                  dangerouslySetInnerHTML={{ __html: data.description || defaultData.description }}
+                  style={{ display: "inline" }}
+                />
+                <TagList
+                  tags={data?.tagAwards?.map((tag) => ({ id: tag.tagId, name: tag.name })) || tagList || []}
+                  align="left"
+                ></TagList>
+              </>
             ) : (
-              <span className="data--content data--inline">{data.description || defaultData.description}</span>
+              <>
+                <span className="data--content data--inline">{data.description || defaultData.description}</span>
+                <TagList
+                  tags={data?.tagAwards?.map((tag) => ({ id: tag.tagId, name: tag.name })) || tagList || []}
+                  align="left"
+                ></TagList>
+              </>
             )}
+            {/* <TagChips tags={data?.tagAwards?.map((tag) => ({ label: tag.name })) || []} maxVisible={8}></TagChips> */}
+            {/* <TagList
+              tags={data?.tagAwards?.map((tag) => ({ id: tag.tagId, name: tag.name })) || tagList || []}
+              align="left"
+            ></TagList> */}
             <span
               onClick={() => setShow(false)}
               className="data--content data--inline pointer fw-600"
@@ -614,7 +638,11 @@ export default function PostItem({
                 {textSliceLimit(data.description || defaultData.description, 197, false)}
               </span>
             )}
-            {(data.description || defaultData.description).length > 200 && (
+            {/* <TagList
+              tags={data?.tagAwards?.map((tag) => ({ id: tag.tagId, name: tag.name })) || tagList || []}
+              align="left"
+            ></TagList> */}
+            {(data.description || defaultData.description).length > 200 ? (
               <span
                 onClick={() => setShow(true)}
                 className="data--content data--inline pointer fw-600"
@@ -622,6 +650,11 @@ export default function PostItem({
               >
                 {t("see_more")}
               </span>
+            ) : (
+              <TagList
+                tags={data?.tagAwards?.map((tag) => ({ id: tag.tagId, name: tag.name })) || tagList || []}
+                align="left"
+              ></TagList>
             )}
           </Box>
         )}
@@ -645,7 +678,7 @@ export default function PostItem({
       >
         <Typography>{tGuestLogin("description")}</Typography>
       </NxDialog>
-      
+
       <Lightbox
         open={openSingleImage}
         close={() => setOpenSingleImage(false)}
@@ -660,7 +693,6 @@ export default function PostItem({
           buttonNext: () => null,
         }}
       />
-      
     </PostContainer>
   );
 }

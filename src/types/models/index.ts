@@ -21,6 +21,10 @@ export const AllPath = [
   "/settings/language",
   "/settings/policies",
   "/settings/notification",
+  "/create-new-user",
+  "/search-detail/all",
+  "/search-detail/name",
+  "/search-detail/tag",
 ];
 
 export const AllPathStart = ["/corner/", "/c/", "/award/"];

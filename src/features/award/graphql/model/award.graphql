@@ -17,7 +17,13 @@ query GetAwardDetail($id: uuid!, $receiverId: uuid!) {
     updatedUser {
       name
     }
+    awardTags {
+      id
+      name
+      tagId
+    }
     receivers(where: { receiverId: { _eq: $receiverId } }) {
+      id
       createdAt # ngay claim
       firstClaim
       claimStatusId
@@ -81,7 +87,13 @@ query GetAwardByPk($id: uuid!) {
     updatedUser {
       name
     }
+    awardTags {
+      id
+      name
+      awardId
+    }
     receivers {
+      id
       createdAt # ngay claim
       firstClaim
       claimStatusId
@@ -178,6 +190,11 @@ query SearchAward($where: awards_bool_exp!, $orderBy: [awards_order_by!], $limit
       code
       customerName
       year # nam giai thuong
+    }
+    awardTags {
+      id
+      name
+      awardId
     }
   }
 }

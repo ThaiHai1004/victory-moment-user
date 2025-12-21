@@ -93,7 +93,7 @@ const ProfileManage: React.FC = () => {
   };
 
   const handleSubmit = (values: typeof initialValues) => {
-    console.log("Form values:", values);
+    //todo
   };
 
   return (

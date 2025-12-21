@@ -28,6 +28,7 @@ interface PreviewAwardDialogProps {
   images: string[];
   claimedAward: GetAwardDetailQuery | null | undefined;
   disabled?: boolean;
+  tagList?: { id: string; name: string }[];
 }
 
 export default function PreviewAwardDialog({
@@ -40,6 +41,7 @@ export default function PreviewAwardDialog({
   images,
   claimedAward,
   disabled,
+  tagList,
 }: PreviewAwardDialogProps) {
   const t = useTranslations("common");
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -149,6 +151,7 @@ export default function PreviewAwardDialog({
             imgAward={claimedAward?.awards_by_pk?.imageUrl || ""}
             awardName={claimedAward?.awards_by_pk?.name || ""}
             images={images.map((it) => (typeof it === "string" ? it : window.URL.createObjectURL(it)))}
+            tagList={tagList}
           />
         </DialogContent>
 
@@ -290,6 +293,7 @@ export default function PreviewAwardDialog({
           imgAward={claimedAward?.awards_by_pk?.imageUrl || ""}
           awardName={claimedAward?.awards_by_pk?.name || ""}
           images={images.map((it) => (typeof it === "string" ? it : window.URL.createObjectURL(it)))}
+          tagList={tagList}
         />
       </Box>
     </NxModal>

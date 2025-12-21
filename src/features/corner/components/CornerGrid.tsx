@@ -75,23 +75,21 @@
 "use client";
 
 import { Awards } from "@/data-access/generated/controller-types";
+import { ClaimStatus } from "@/types/models/claim";
+import { PREVIOUS_PAGE } from "@/utils/constant";
 import { capitalizeWords, FormatDateTime, textSliceLimit } from "@/utils/formatter";
 import { COLOR_BLACK } from "@/utils/theme";
+import { BProgress } from "@bprogress/core";
 import Masonry from "@mui/lab/Masonry";
 import { Tooltip, useMediaQuery } from "@mui/material";
 import Box from "@mui/material/Box";
 import { styled, useTheme } from "@mui/material/styles";
+import { useLocale } from "next-intl";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
 import CalenderIcon from "../../../../public/icons/calender_corner.svg";
-import { BProgress } from "@bprogress/core";
-import ClaimedIcon from "@/components/icon/ClaimedIcon";
-import UnClaimedIcon from "@/components/icon/UnClaimedIcon";
-import { useLocale } from "next-intl";
-import { ClaimStatus } from "@/types/models/claim";
-import { PREVIOUS_PAGE } from "@/utils/constant";
 
 type IProps = {
   data: Awards[];
@@ -115,6 +113,7 @@ const CornerGridBox = styled("div")(({ theme }) => ({
 }));
 
 export default function CornerGrid({ data, idUser = "" }: IProps) {
+  console.log("CornerGrid idUser:", idUser);
   const router = useRouter();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));

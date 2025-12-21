@@ -3,6 +3,8 @@ import {
   EditPostDocument,
   GetNewsFeedDocument,
   GetPostPaginationDocument,
+  GetTagListDocument,
+  UpsertAwardTagDocument,
 } from "@/data-access/generated/controller-model-operations";
 import {
   CreatePostMutation,
@@ -13,6 +15,10 @@ import {
   GetNewsFeedQueryVariables,
   GetPostPaginationQuery,
   GetPostPaginationQueryVariables,
+  GetTagListQuery,
+  GetTagListQueryVariables,
+  UpsertAwardTagMutation,
+  UpsertAwardTagMutationVariables,
 } from "@/data-access/generated/controller-types";
 import { ApolloHookCustomOptions } from "@/graphql/graphql-utils";
 import * as Apollo from "@apollo/client";
@@ -43,6 +49,21 @@ export function useEditPostMutation(
   const { disableWriteCache, update, ...baseOptions } = options;
 
   return Apollo.useMutation<EditPostMutation, EditPostMutationVariables>(EditPostDocument, {
+    ...baseOptions,
+  });
+}
+
+export function useGetTagListQuery(options: Apollo.QueryHookOptions<GetTagListQuery, GetTagListQueryVariables>) {
+  return Apollo.useQuery<GetTagListQuery, GetTagListQueryVariables>(GetTagListDocument, options);
+}
+
+export function useUpsertAwardTagMutation(
+  options: Apollo.MutationHookOptions<UpsertAwardTagMutation, UpsertAwardTagMutationVariables> &
+    ApolloHookCustomOptions = {},
+) {
+  const { disableWriteCache, update, ...baseOptions } = options;
+
+  return Apollo.useMutation<UpsertAwardTagMutation, UpsertAwardTagMutationVariables>(UpsertAwardTagDocument, {
     ...baseOptions,
   });
 }
