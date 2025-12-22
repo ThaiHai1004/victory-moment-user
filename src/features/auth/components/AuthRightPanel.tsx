@@ -2,7 +2,7 @@
 
 import Loading from "@/components/common/Loading";
 import theme from "@/utils/theme";
-import { Box, Typography } from "@mui/material";
+import { Box, Divider, Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import Image from "next/image";
 import SocialLoginButtons from "./SocialLoginButtons";
@@ -140,9 +140,9 @@ export default function AuthRightPanel({
           </Box>
           {/* <PhoneLoginForm handleSetOtp={handleSetOtp} setLoading={setLoading} setPhone={setPhone} /> */}
 
-          {/* <Box width="100%">
+          <Box width="100%">
             <Divider sx={{ color: "#777E90" }}>or continue with</Divider>
-          </Box> */}
+          </Box>
 
           <SocialLoginButtons locale={locale || "en"} />
 
