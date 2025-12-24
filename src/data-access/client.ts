@@ -1,4 +1,3 @@
-import { omitNullFields } from "@/utils/data";
 import {
   ApolloClient,
   ApolloError,
@@ -17,7 +16,7 @@ import { Kind, OperationTypeNode } from "graphql";
 import { createClient } from "graphql-ws";
 
 export type ApolloAuthConfig = {
-  getAuthHeaders: () => Promise<Record<string, string>>;
+  getAuthHeaders?: () => Promise<Record<string, string>>;
   createErrorLink: (client: ApolloClient<NormalizedCacheObject>) => ApolloLink;
 };
 
@@ -38,30 +37,31 @@ export const createGraphQLClient = (clientOptions: GraphQLClientOptions) => {
     createClient({
       url: subscriptionURL,
       lazy: true,
-      connectionParams: () =>
-        clientOptions.getAuthHeaders().then((headers) => ({
-          headers: {
-            ...clientOptions.headers,
-            ...headers,
-          },
-        })),
+      // connectionParams: () =>
+      //   clientOptions.getAuthHeaders().then((headers) => ({
+      //     headers: {
+      //       ...clientOptions.headers,
+      //       ...headers,
+      //     },
+      //   })),
     }),
   );
 
   const httpLink = new HttpLink({
-    uri: clientOptions.url,
-    fetch: async (uri, options) => {
-      const authHeader = await clientOptions.getAuthHeaders();
+    uri: "/api/graphql",
+    credentials: "include",
+    // fetch: async (uri, options) => {
+    //   const authHeader = await clientOptions.getAuthHeaders();
 
-      return fetch(uri, {
-        ...options,
-        headers: omitNullFields({
-          ...clientOptions.headers,
-          ...authHeader,
-          ...options?.headers,
-        }),
-      });
-    },
+    //   return fetch(uri, {
+    //     ...options,
+    //     headers: omitNullFields({
+    //       ...clientOptions.headers,
+    //       ...authHeader,
+    //       ...options?.headers,
+    //     }),
+    //   });
+    // },
   });
 
   // The split function takes three parameters:

@@ -9,7 +9,7 @@ import {
 import { UpdateMeInput } from "@/data-access/generated/controller-types";
 import authSlice from "@/features/auth/authSlice";
 import { userFormDefaultValues } from "@/features/settings/utils";
-import { AccessToken, AppAccessToken, setAccessToken } from "@/graphql/jwt/storage";
+import { AccessToken, AppAccessToken } from "@/graphql/jwt/storage";
 import useError from "@/hooks/useError";
 import { RootState } from "@/store/store";
 import { AuthUser } from "@/store/types";
@@ -171,11 +171,11 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
                 ...currentToken,
                 isNewUser: false,
               };
-              setAccessToken({
-                access_token: tokenFromLocal?.accessToken || tokenFromLocal?.access_token,
-                refresh_token: tokenFromLocal?.refreshToken || tokenFromLocal?.refresh_token,
-                expires_in: tokenFromLocal?.expiresIn || tokenFromLocal?.expires_in,
-              });
+              // setAccessToken({
+              //   access_token: tokenFromLocal?.accessToken || tokenFromLocal?.access_token,
+              //   refresh_token: tokenFromLocal?.refreshToken || tokenFromLocal?.refresh_token,
+              //   expires_in: tokenFromLocal?.expiresIn || tokenFromLocal?.expires_in,
+              // });
 
               setCookieTokenOnServer(updatedToken);
             } catch (parseError) {
