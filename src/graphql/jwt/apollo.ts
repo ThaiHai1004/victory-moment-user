@@ -2,11 +2,8 @@
 
 import { ApolloAuthConfig } from "@/data-access/client";
 import { END_POINT_REFRESH_TOKEN } from "@/types/auth/api";
-import { ENV_PROD } from "@/types/auth/auth";
-import { CookiesKey } from "@/types/models";
 import { ApolloClient, NormalizedCacheObject, Observable } from "@apollo/client";
 import { onError } from "@apollo/client/link/error";
-import { setCookie } from "cookies-next/client";
 import { toast } from "react-toastify";
 import { deleteAccessToken, getAccessToken, setAccessToken } from "./storage";
 
@@ -84,23 +81,23 @@ const apolloJwtConfig: ApolloAuthConfig = {
                         },
                       });
                       // save the new tokens in storage for next restart
-                      setCookie(
-                        CookiesKey.AccessToken,
-                        {
-                          access_token: data.accessToken,
-                          refresh_token: data.refreshToken,
-                          expires_in: data.expiresIn,
-                        },
-                        {
-                          ...(process.env.NEXT_PUBLIC_ENV === ENV_PROD
-                            ? {
-                                httpOnly: true,
-                                sameSite: "lax",
-                              }
-                            : {}),
-                          expires: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
-                        },
-                      );
+                      // setCookie(
+                      //   CookiesKey.AccessToken,
+                      //   {
+                      //     access_token: data.accessToken,
+                      //     refresh_token: data.refreshToken,
+                      //     expires_in: data.expiresIn,
+                      //   },
+                      //   {
+                      //     ...(process.env.NEXT_PUBLIC_ENV === ENV_PROD
+                      //       ? {
+                      //           httpOnly: true,
+                      //           sameSite: "lax",
+                      //         }
+                      //       : {}),
+                      //     expires: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
+                      //   },
+                      // );
 
                       await setAccessToken({
                         access_token: data.accessToken,
