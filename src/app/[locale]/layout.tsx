@@ -4,7 +4,6 @@ import { AuthProvider } from "@/components/common/Provider";
 import { ProviderStore } from "@/components/common/ProviderStore";
 import { createDynamicRouting } from "@/i18n/routing";
 import { CookiesKey } from "@/types/models";
-import { getTokenInfo } from "@/utils/refreshToken";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 import { Viewport } from "next";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
@@ -12,6 +11,7 @@ import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { ToastContainer } from "react-toastify";
 import { ProviderApollo } from "../../components/common/ProviderApollo";
+import { getTokenCookieOnServer } from "../actions";
 
 interface Props {
   children: React.ReactNode;
@@ -148,7 +148,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   // Get user profile from cookies
   const cookieStore = await cookies();
   const rawValue = cookieStore.get(CookiesKey.AuthUser)?.value;
-  const token = await getTokenInfo();
+  const token = await getTokenCookieOnServer();
   let profile = null;
   if (token?.access_token && rawValue) {
     try {
