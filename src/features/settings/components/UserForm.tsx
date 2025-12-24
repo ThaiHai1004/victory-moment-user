@@ -70,11 +70,16 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData, onUploadAva
           return validateNotOnlySpaces(value, true);
         }),
       email: Yup.string()
-        .required(tError("email_required"))
-        .test("not-empty", tError("email_required"), (value) => {
-          return !!value && value.trim().length > 0;
-        })
-        .test("valid-email", tError("email_invalid"), validateEmail),
+        // .required(tError("email_required"))
+        // .test("not-empty", tError("email_required"), (value) => {
+        //   return !!value && value.trim().length > 0;
+        // })
+        // .test("valid-email", tError("email_invalid"), validateEmail),
+        .nullable()
+        .test("valid-email", tError("email_invalid"), (value) => {
+          if (!value || value.trim() === "") return true;
+          return validateEmail(value);
+        }),
       displayName: Yup.string()
         .required(tError("displayName_required"))
         .min(2, tError("displayName_min"))
@@ -156,7 +161,7 @@ const UserForm = ({ defaultValues, onFinish, loading, setAvatarData, onUploadAva
 
         <FormItem
           label={t("label.email")}
-          required
+          // required
           errorMessage={validation.touched.email ? validation.errors.email : ""}
         >
           <BorderInput>
