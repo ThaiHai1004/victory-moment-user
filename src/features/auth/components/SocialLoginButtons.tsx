@@ -1,10 +1,9 @@
 "use client";
 
-import { setLocaleCookieOnServer } from "@/app/actions";
 import { Stack } from "@mui/material";
 import { signIn, useSession } from "next-auth/react";
-import { useSearchParams } from "next/navigation";
 import NxButton from "../../../components/common/NxButton";
+import { setLocaleCookieOnServer } from "@/app/actions";
 
 interface SocialLoginButtonsProps {
   locale?: string;
@@ -12,14 +11,10 @@ interface SocialLoginButtonsProps {
 
 export default function SocialLoginButtons({ locale = "en" }: SocialLoginButtonsProps) {
   const { data: session } = useSession();
-  const searchParams = useSearchParams();
 
   const handleSocialLogin = async (provider: string) => {
     await setLocaleCookieOnServer(locale);
-    const callbackUrl = searchParams.get("callbackUrl") || "/";
-    signIn(provider, {
-      callbackUrl,
-    });
+    signIn(provider);
   };
 
   return (

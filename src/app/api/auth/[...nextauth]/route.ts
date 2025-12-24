@@ -148,10 +148,7 @@ const authOptions: NextAuthOptions = {
   // },
   callbacks: {
     async redirect({ url, baseUrl }) {
-      if (url.startsWith("/")) return `${baseUrl}${url}`;
-      if (new URL(url).origin === baseUrl) return url;
-
-      return baseUrl;
+      return url.startsWith(baseUrl) ? url : baseUrl;
     },
     async session({ session, token }) {
       session.authMethod = token.authMethod;

@@ -13,7 +13,7 @@ import PolicyIcon from "@/components/icon/PolicyIcon";
 import ProfileIcon from "@/components/icon/ProfileIcon";
 import TranslateIcon from "@/components/icon/TranslateIcon";
 import { useGetConfigurationQuery } from "@/features/settings/hooks/model";
-import { AppAccessToken, getAccessToken } from "@/graphql/jwt/storage";
+import { AppAccessToken, getAccessToken, setAccessToken } from "@/graphql/jwt/storage";
 import { useGuestDialog } from "@/hooks/useGuestDialog";
 import {
   ROUTER_MY_CORNER,
@@ -172,9 +172,9 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   const getCookieOnServer = async () => {
     const cookie = await getTokenCookieOnServer();
     const hasToken = !!localStorage.getItem(AppAccessToken);
-    // if (cookie?.access_token && !hasToken) {
-    //   setAccessToken(cookie);
-    // }
+    if (cookie?.access_token && !hasToken) {
+      setAccessToken(cookie);
+    }
   };
   useEffect(() => {
     (async () => {
