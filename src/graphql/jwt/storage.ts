@@ -35,7 +35,6 @@ export const getAccessToken = (): AccessToken | null => {
 export const accessTokenSubject = makeSubject<AccessToken | null>();
 
 export const setAccessToken = (token: Omit<AccessToken, "expiry">): void => {
-  console.log("Setting access token...", token);
   if (!isServer()) {
     return;
   }
