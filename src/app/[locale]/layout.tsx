@@ -185,7 +185,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       <body className="antialiased bg-gray-50 dark:bg-gray-900">
         <AppRouterCacheProvider>
           <NextIntlClientProvider locale={locale}>
-            <ProviderStore preloadedState={preloadedState} token={token}>
+            <ProviderStore preloadedState={preloadedState}>
               <ProviderApollo>
                 <ToastContainer />
                 <AuthProvider>

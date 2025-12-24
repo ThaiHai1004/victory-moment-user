@@ -5,7 +5,6 @@ import { Box, styled } from "@mui/material";
 
 import { setCookieTokenOnServer, setProfileCookieOnServer } from "@/app/actions";
 import { useAuthenticate } from "@/features/auth/hooks/useAuthentication";
-import { setAccessToken } from "@/graphql/jwt/storage";
 import { END_POINT_VERIFY_OTP } from "@/types/auth/api";
 import { LANGUAGE } from "@/utils/constant";
 import { BProgress } from "@bprogress/core";
@@ -92,11 +91,11 @@ export default function Login() {
         // if (!cookieResponse.ok) {
         //   throw new Error('Failed to set authentication cookie');
         // }
-        await setAccessToken({
-          access_token: data.accessToken,
-          refresh_token: data.refreshToken,
-          expires_in: data.expiresIn,
-        });
+        // await setAccessToken({
+        //   access_token: data.accessToken,
+        //   refresh_token: data.refreshToken,
+        //   expires_in: data.expiresIn,
+        // });
         const profile = await authenticate();
         // dispatch(authSlice.actions.setProfile(profile as AuthUser));
         // const cookieResponse = await fetch('api/set-cookies', {
