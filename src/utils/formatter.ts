@@ -140,11 +140,3 @@ export function getGreetingByTime(displayName?: string): string {
 
   return displayName ? `${greeting}, ${displayName}` : greeting;
 }
-
-export const convertPhoneNumber = (phone: string): string => {
-  let p = phone.replace(/\s+/g, '');
-  if (p.startsWith('+84')) return '0' + p.slice(3);
-  if (p.startsWith('84')) return '0' + p.slice(2);
-  if (/^\d{9}$/.test(p)) return '0' + p;
-  return p;
-};
