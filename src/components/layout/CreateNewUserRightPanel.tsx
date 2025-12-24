@@ -58,22 +58,6 @@ const ContentWrapper = styled("div")(({ theme }) => ({
   },
 }));
 
-const validationSchema = Yup.object({
-  firstName: Yup.string().required("First name is required"),
-  lastName: Yup.string().required("Last name is required"),
-  email: Yup.string().email("Invalid email address").required("Email is required"),
-  phoneNumber: Yup.string()
-    .nullable()
-    .test(
-      "valid-phone",
-      "Phone number must be 9 digits (not starting with 0) or 10 digits (starting with 0)",
-      (value) => {
-        if (!value || value.trim() === "") return true;
-        return /^([1-9]\d{8}|0\d{9})$/.test(value);
-      },
-    ),
-});
-
 const StyledCreateAccountTitle = styled(Typography)(() => ({
   fontWeight: 600,
   fontSize: "24px",
@@ -91,6 +75,25 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
   const [isCancelDialogOpen, setCancelDialogOpen] = useState(false);
   const profile = useSelector((state: RootState) => state.authUser.current);
   const [language, setLanguage] = useState("en");
+  const isSocialLogin = profile?.phoneNumber ? false : true;
+
+  const validationSchema = Yup.object({
+    firstName: Yup.string().required("First name is required"),
+    lastName: Yup.string().required("Last name is required"),
+    email: isSocialLogin
+      ? Yup.string().email("Invalid email address").required("Email is required")
+      : Yup.string().email("Invalid email address").nullable(),
+    phoneNumber: Yup.string()
+      .nullable()
+      .test(
+        "valid-phone",
+        "Phone number must be 9 digits (not starting with 0) or 10 digits (starting with 0)",
+        (value) => {
+          if (!value || value.trim() === "") return true;
+          return /^([1-9]\d{8}|0\d{9})$/.test(value);
+        },
+      ),
+  });
 
   useEffect(() => {
     const lang = localStorage.getItem(LANGUAGE) || "en";
@@ -124,15 +127,14 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
     };
   }, []);
 
-  const isSocialLogin = profile?.phoneNumber ? false : true;
-
   const formik = useFormik<UpdateMeInput>({
     initialValues: userFormDefaultValues(profile as IUserFormSubmit),
     validationSchema: validationSchema,
     onSubmit: async (values) => {
-      const { phoneNumber, ...restValues } = values;
+      const { phoneNumber, email, ...restValues } = values;
       const form: UpdateMeInput = {
         ...restValues,
+        ...(email && email.trim() !== "" ? { email } : {}),
         displayName: `${values.firstName} ${values.lastName}`,
         firstLoginAt: new Date().toISOString(),
         ...(isSocialLogin && phoneNumber && phoneNumber.trim() != "" ? { phoneNumber: values.phoneNumber } : {}),
@@ -286,7 +288,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
                 placeholder={messages.CreateNewUserPage.placeholder.email}
                 labelColor="#777E90"
                 bold
-                required
+                required={isSocialLogin}
               />
               <NxInput
                 formik={formik}
