@@ -56,7 +56,6 @@ const apolloJwtConfig: ApolloAuthConfig = {
           // if your refresh logic is in graphQL, you must use this mutate function to call it
           // if your refresh logic is a separate RESTful endpoint, use fetch or similar
           if ((tokenData?.expiry ?? 0) - new Date().getTime() < 60 * 1000) {
-            console.log("Refreshing token...", tokenData);
             return new Observable((observer) => {
               void fetch(END_POINT_REFRESH_TOKEN, {
                 method: "POST",
@@ -68,7 +67,6 @@ const apolloJwtConfig: ApolloAuthConfig = {
               })
                 .then(async (result) => {
                   const data = await result.json();
-                  console.log("Refresh token response", data);
                   if (data.accessToken) {
                     if (result.status !== 200) {
                       throw data.message;
