@@ -6,14 +6,14 @@ import useJWTAuth from "./jwt/useJwtAuth";
 
 export { useJWTAuth as useAuthService };
 
-export const getAuthHeaders = () =>
-  apolloJwtConfig.getAuthHeaders().then((headers): Record<string, string> => {
-    return headers;
-  });
+// export const getAuthHeaders = () =>
+//   apolloJwtConfig.getAuthHeaders().then((headers): Record<string, string> => {
+//     return headers;
+//   });
 
 export const apolloAuthConfig = {
   ...apolloJwtConfig,
-  getAuthHeaders,
+  // getAuthHeaders,
 };
 
 const graphqlClient = createGraphQLClient({
