@@ -96,7 +96,6 @@ export default function Login() {
         //   refresh_token: data.refreshToken,
         //   expires_in: data.expiresIn,
         // });
-        const profile = await authenticate();
         // dispatch(authSlice.actions.setProfile(profile as AuthUser));
         // const cookieResponse = await fetch('api/set-cookies', {
         //   method: 'POST',
@@ -122,6 +121,8 @@ export default function Login() {
         // Now you can safely parse the JSON
         // const result = await cookieResponse.json();
         await setCookieTokenOnServer(data);
+        const profile = await authenticate();
+
         if (data.isNewUser === false) {
           await setProfileCookieOnServer(profile);
         }
