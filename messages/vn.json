@@ -85,6 +85,7 @@
     "unclaimed": "Không có người nhận",
     "claimed_by": "Được yêu cầu bởi",
     "claim_reward": "Nhận giải thưởng",
+    "claim_award": "Nhận giải thưởng",
     "cancel": "Hủy",
     "verify_award": "Xác minh giải thưởng",
     "notification": {
@@ -163,7 +164,8 @@
       "first_name": "Tên",
       "last_name": "Họ",
       "email": "Email",
-      "phone_number": "Số điện thoại"
+      "phone_number": "Số điện thoại",
+      "create_account_successfully": "Tạo tài khoản thành công"
     },
     "placeholder": {
       "first_name": "Nhập tên",

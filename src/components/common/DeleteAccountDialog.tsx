@@ -41,7 +41,7 @@ export default function DeleteAccountDialog({ open, loading, onCancel, onConfirm
       childrenAction={
         <DialogActions sx={{ justifyContent: "center", gap: 2, pt: 2 }}>
           <Button
-            loading={loading}
+            // loading={loading}
             variant="outlined"
             sx={{
               height: 48,
