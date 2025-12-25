@@ -20,7 +20,7 @@ import { BProgress } from "@bprogress/core";
 import { Box, Stack, styled, Typography } from "@mui/material";
 import { useFormik } from "formik";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
@@ -76,6 +76,8 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
   const profile = useSelector((state: RootState) => state.authUser.current);
   const [language, setLanguage] = useState("en");
   const isSocialLogin = profile?.phoneNumber ? false : true;
+  const searchParams = useSearchParams();
+  const callbackUrl = searchParams.get("callbackUrl");
 
   const validationSchema = Yup.object({
     firstName: Yup.string().required("First name is required"),
@@ -113,17 +115,18 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
   }, []);
 
   useEffect(() => {
-    const handleUnload = async () => {
+    const handleTabClose = () => {
       localStorage.removeItem(AppAccessToken);
-      await deleteProfileCookie();
+      localStorage.removeItem(DATA_TOKEN);
+      localStorage.removeItem(LANGUAGE);
+
+      navigator.sendBeacon("/api/token/logout");
     };
 
-    window.addEventListener("pagehide", handleUnload);
-    window.addEventListener("beforeunload", handleUnload);
+    window.addEventListener("pagehide", handleTabClose);
 
     return () => {
-      window.removeEventListener("pagehide", handleUnload);
-      window.removeEventListener("beforeunload", handleUnload);
+      window.removeEventListener("pagehide", handleTabClose);
     };
   }, []);
 
@@ -171,13 +174,8 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
                 ...currentToken,
                 isNewUser: false,
               };
-              // setAccessToken({
-              //   access_token: tokenFromLocal?.accessToken || tokenFromLocal?.access_token,
-              //   refresh_token: tokenFromLocal?.refreshToken || tokenFromLocal?.refresh_token,
-              //   expires_in: tokenFromLocal?.expiresIn || tokenFromLocal?.expires_in,
-              // });
 
-              setCookieTokenOnServer(updatedToken);
+              await setCookieTokenOnServer(updatedToken);
             } catch (parseError) {
               console.error("Error parsing token:", parseError);
             }
@@ -188,7 +186,12 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
 
           setTimeout(() => {
             BProgress.start();
-            router.push(HOME_PATH);
+
+            if (callbackUrl) {
+              router.push(callbackUrl);
+            } else {
+              router.push(HOME_PATH);
+            }
           }, 300);
         }
       } catch (error) {

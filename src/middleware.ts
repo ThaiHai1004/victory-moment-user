@@ -1,5 +1,4 @@
 import createMiddleware from "next-intl/middleware";
-import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 import { createDynamicRouting } from "./i18n/routing";
 import { CookiesKey } from "./types/models";
@@ -8,44 +7,53 @@ const PUBLIC_ROUTES = ["/login", "/"];
 const PUBLIC_START_ROUTES = ["/corner/", "/c/", "/award/"];
 
 export default async function middleware(request: NextRequest) {
-  const cookieStore = await cookies();
-
-  const { pathname } = request.nextUrl;
-  // const isValid = AllPathStart.some((e) => pathname.startsWith(e)) || AllPath.includes(pathname);
-  // console.log("isValid:", isValid);
-  // if (!isValid) {
-  //   return NextResponse.redirect(new URL("/", request.url));
-  // }
+  const { pathname, searchParams } = request.nextUrl;
+  const callbackUrl = searchParams.get("callbackUrl");
 
   const accessToken = request.cookies.get(CookiesKey.AccessToken);
-  let isNewUser = accessToken?.value ? JSON.parse(accessToken?.value ?? "").isNewUser : "";
+  const accessTokenData = accessToken?.value ? JSON.parse(accessToken.value) : null;
+  const isNewUser = accessTokenData?.isNewUser || false;
+  const hasAccessToken = Boolean(accessTokenData?.access_token);
 
   const user = JSON.parse(request.cookies.get(CookiesKey.AuthUser)?.value || "{}");
-  const isAuthenticated = Boolean(user?.id);
-  const isAccessToken = Boolean(accessToken?.value ? JSON.parse(accessToken?.value ?? "").access_token : "");
-  if (!isAccessToken && pathname === "/create-new-user") {
-    return NextResponse.redirect(new URL(`/login`, request.url));
-  }
-
-  if (isNewUser && pathname === "/login") {
-    return NextResponse.redirect(new URL(`/create-new-user`, request.url));
-  }
-  if (isAccessToken && !isNewUser && pathname === "/create-new-user") {
-    return NextResponse.redirect(new URL(`/`, request.url));
-  }
-
-  const isPublicRoute = PUBLIC_ROUTES.some((route) => pathname.startsWith(route));
   const language = user?.settings?.language || "vi";
-  if (isAccessToken && (pathname === `${language}/login` || pathname === "/login")) {
+
+  if (!hasAccessToken && pathname === "/create-new-user") {
+    const loginUrl = new URL(`/login`, request.url);
+    loginUrl.searchParams.set("callbackUrl", "/create-new-user");
+    return NextResponse.redirect(loginUrl);
+  }
+
+  if (isNewUser && pathname !== "/create-new-user") {
+    const createUserUrl = new URL(`/create-new-user`, request.url);
+    if (callbackUrl) {
+      createUserUrl.searchParams.set("callbackUrl", callbackUrl);
+    } else if (pathname !== "/login" && pathname !== "/") {
+      createUserUrl.searchParams.set("callbackUrl", pathname);
+    }
+    return NextResponse.redirect(createUserUrl);
+  }
+
+  if (hasAccessToken && !isNewUser && pathname === "/create-new-user") {
+    const redirectUrl = callbackUrl ? new URL(callbackUrl, request.url) : new URL(`/${language}`, request.url);
+    return NextResponse.redirect(redirectUrl);
+  }
+
+  if (hasAccessToken && (pathname === `/${language}/login` || pathname === "/login")) {
     return NextResponse.redirect(new URL(`/${language}`, request.url));
   }
 
-  if (!isAccessToken && !isPublicRoute) {
-    return NextResponse.redirect(new URL(`/login`, request.url));
+  const isPublicRoute =
+    PUBLIC_ROUTES.some((route) => pathname === route || pathname.startsWith(route)) ||
+    PUBLIC_START_ROUTES.some((route) => pathname.startsWith(route));
+
+  if (!hasAccessToken && !isPublicRoute) {
+    const loginUrl = new URL(`/login`, request.url);
+    loginUrl.searchParams.set("callbackUrl", pathname);
+    return NextResponse.redirect(loginUrl);
   }
 
-  const intlMiddleware = createMiddleware(createDynamicRouting(language || "vi"));
-
+  const intlMiddleware = createMiddleware(createDynamicRouting(language));
   return intlMiddleware(request);
 }
 
