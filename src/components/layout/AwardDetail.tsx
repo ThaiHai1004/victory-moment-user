@@ -19,7 +19,7 @@ import { compressMainImageJS } from "@/hooks/useOptimizedUploadPage";
 import useUploadMultipleFiles from "@/hooks/useUploadFiles";
 import { RootState } from "@/store/store";
 import { ClaimStatus } from "@/types/models/claim";
-import { ROUTER_SCAN } from "@/types/models/path";
+import { ROUTER_HOME, ROUTER_SCAN } from "@/types/models/path";
 import { COLOR_BLACK, COLOR_WHITE } from "@/utils/theme";
 import { BProgress } from "@bprogress/core";
 import { Close as CloseIcon } from "@mui/icons-material";
@@ -595,8 +595,14 @@ export default function AwardDetail({
 
   const handleClose = () => {
     BProgress.start();
-    // router.push(ROUTER_HOME);
-    router.back();
+    const callbackUrl = sessionStorage.getItem("callbackUrl");
+
+    if (callbackUrl) {
+      sessionStorage.removeItem("callbackUrl");
+      router.push(ROUTER_HOME);
+    } else {
+      router.back();
+    }
   };
 
   const handleOpenImage = () => {
