@@ -16,10 +16,8 @@ export default function SocialLoginButtons({ locale = "en" }: SocialLoginButtons
 
   const handleSocialLogin = async (provider: string) => {
     await setLocaleCookieOnServer(locale);
-    const callbackUrl = searchParams.get("callbackUrl") || "/";
-    signIn(provider, {
-      callbackUrl,
-    });
+    const callbackUrl = searchParams.get("callbackUrl");
+    callbackUrl ? await signIn(provider, { callbackUrl }) : await signIn(provider);
   };
 
   return (
