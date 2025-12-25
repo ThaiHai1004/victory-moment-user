@@ -154,7 +154,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
         }
 
         if (result?.message) {
-          toast.success(result.message);
+          toast.success(messages.CreateNewUserPage.label.create_account_successfully);
           await setProfileCookieOnServer({ ...profile, ...form });
 
           dispatch(

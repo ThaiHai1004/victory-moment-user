@@ -851,7 +851,7 @@ export default function AwardDetail({
                 {isLoading || claimAwardMutationLoading ? (
                   <CircularProgress size={28} sx={{ color: "white" }} />
                 ) : (
-                  t("claim_reward")
+                  t("claim_award")
                 )}
               </ClaimButton>
             </ContentBox>
