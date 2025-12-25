@@ -6,9 +6,9 @@ import { Box, styled } from "@mui/material";
 import { setCookieTokenOnServer, setProfileCookieOnServer } from "@/app/actions";
 import { useAuthenticate } from "@/features/auth/hooks/useAuthentication";
 import { END_POINT_VERIFY_OTP } from "@/types/auth/api";
-import { LANGUAGE } from "@/utils/constant";
+import { HOME_PATH, LANGUAGE } from "@/utils/constant";
 import { BProgress } from "@bprogress/core";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
@@ -40,6 +40,7 @@ export default function Login() {
   const [locale, setLocale] = useState("en");
   const [language, setLanguage] = useState(locale === "vi");
   const [langLoading, setLangLoading] = useState(false);
+  const searchParams = useSearchParams();
 
   const handleSetOtp = () => {
     setIsOtp((prev) => !prev);
@@ -134,7 +135,8 @@ export default function Login() {
             router.push(`/create-new-user`);
           } else {
             localStorage.removeItem("language");
-            router.push(`/`);
+            const callbackUrl = searchParams.get("callbackUrl");
+            router.push(callbackUrl || HOME_PATH);
           }
         }, 300);
 
