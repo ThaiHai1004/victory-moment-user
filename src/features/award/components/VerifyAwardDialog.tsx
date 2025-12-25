@@ -23,6 +23,7 @@ import { ChangeEvent, useState } from "react";
 import * as Yup from "yup";
 import NxButton from "@/components/common/NxButton";
 import Image from "next/image";
+import { convertPhoneNumber } from "@/utils/formatter";
 
 const TitleWithIcon = ({ t }: { t: any }) => {
   const theme = useTheme();
@@ -152,7 +153,7 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm, profile }:
     initialValues: {
       firstName: profile?.firstName || "",
       lastName: profile?.lastName || "",
-      phone: profile?.phoneNumber || "",
+      phone: convertPhoneNumber(profile?.phoneNumber || ""),
     },
     validationSchema: Yup.object({
       firstName: Yup.string().required(tError("first_name_required")),
@@ -168,7 +169,8 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm, profile }:
       setPhotoTouched(true);
       try {
         setIsLoading(true);
-        await onConfirm?.({ ...values, photos });
+        const phone = convertPhoneNumber(values.phone);
+        await onConfirm?.({ ...values, phone, photos });
       } finally {
         setSubmitting(false); // reset lại
         setIsLoading(false);
@@ -227,7 +229,7 @@ export default function VerifyAwardDialog({ open, onClose, onConfirm, profile }:
           </Button> */}
             <NxButton
               loading={isLoading}
-              disabled={isLoading || !formik.isValid || !formik.dirty || photos.length === 0}
+              disabled={isLoading || !formik.isValid || photos.length === 0}
               variant="primary"
               fullWidth
               type="submit"
