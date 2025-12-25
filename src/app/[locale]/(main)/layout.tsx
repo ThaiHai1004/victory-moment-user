@@ -13,7 +13,7 @@ import PolicyIcon from "@/components/icon/PolicyIcon";
 import ProfileIcon from "@/components/icon/ProfileIcon";
 import TranslateIcon from "@/components/icon/TranslateIcon";
 import { useGetConfigurationQuery } from "@/features/settings/hooks/model";
-import { AppAccessToken, getAccessToken, setAccessToken } from "@/graphql/jwt/storage";
+import { AppAccessToken, getAccessToken } from "@/graphql/jwt/storage";
 import { useGuestDialog } from "@/hooks/useGuestDialog";
 import {
   ROUTER_MY_CORNER,
@@ -172,9 +172,9 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   const getCookieOnServer = async () => {
     const cookie = await getTokenCookieOnServer();
     const hasToken = !!localStorage.getItem(AppAccessToken);
-    if (cookie?.access_token && !hasToken) {
-      setAccessToken(cookie);
-    }
+    // if (cookie?.access_token && !hasToken) {
+    //   setAccessToken(cookie);
+    // }
   };
   useEffect(() => {
     (async () => {
@@ -256,6 +256,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
 
   const hideHeaderPaths = ["/scan", "/corner/", "/c/"];
   const shouldHideHeader = hideHeaderPaths.some((path) => pathname.includes(path));
+  const shouldHidenScanButton = pathname.includes("/corner/") && pathname !== "/corner";
 
   const isSettingsPageOnMobile =
     pathname.includes("/settings/personal") ||
@@ -370,9 +371,11 @@ export default function MainLayout({ children }: { children: ReactNode }) {
           <Box>{shouldHideBottomBar ? <></> : <BottomBar />}</Box>
         </MainContent>
       </LayoutContainer>
-      <ButtonScan variant="contained" onClick={redirectScan}>
-        <Image src="/icons/scan.svg" alt="AI Chatbot" width={28} height={28} />
-      </ButtonScan>
+      {!shouldHidenScanButton && (
+        <ButtonScan variant="contained" onClick={redirectScan}>
+          <Image src="/icons/scan.svg" alt="AI Chatbot" width={28} height={28} />
+        </ButtonScan>
+      )}
       <NxDialog
         {...GuestDialogProps}
         icon={<NoteIcon active={false} width={50} height={50} />}

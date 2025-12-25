@@ -9,7 +9,7 @@ import {
 import { UpdateMeInput } from "@/data-access/generated/controller-types";
 import authSlice from "@/features/auth/authSlice";
 import { userFormDefaultValues } from "@/features/settings/utils";
-import { AccessToken, AppAccessToken, setAccessToken } from "@/graphql/jwt/storage";
+import { AccessToken, AppAccessToken } from "@/graphql/jwt/storage";
 import useError from "@/hooks/useError";
 import { RootState } from "@/store/store";
 import { AuthUser } from "@/store/types";
@@ -20,7 +20,7 @@ import { BProgress } from "@bprogress/core";
 import { Box, Stack, styled, Typography } from "@mui/material";
 import { useFormik } from "formik";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
@@ -58,22 +58,6 @@ const ContentWrapper = styled("div")(({ theme }) => ({
   },
 }));
 
-const validationSchema = Yup.object({
-  firstName: Yup.string().required("First name is required"),
-  lastName: Yup.string().required("Last name is required"),
-  email: Yup.string().email("Invalid email address").required("Email is required"),
-  phoneNumber: Yup.string()
-    .nullable()
-    .test(
-      "valid-phone",
-      "Phone number must be 9 digits (not starting with 0) or 10 digits (starting with 0)",
-      (value) => {
-        if (!value || value.trim() === "") return true;
-        return /^([1-9]\d{8}|0\d{9})$/.test(value);
-      },
-    ),
-});
-
 const StyledCreateAccountTitle = styled(Typography)(() => ({
   fontWeight: 600,
   fontSize: "24px",
@@ -91,6 +75,27 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
   const [isCancelDialogOpen, setCancelDialogOpen] = useState(false);
   const profile = useSelector((state: RootState) => state.authUser.current);
   const [language, setLanguage] = useState("en");
+  const isSocialLogin = profile?.phoneNumber ? false : true;
+  const searchParams = useSearchParams();
+  const callbackUrl = searchParams.get("callbackUrl");
+
+  const validationSchema = Yup.object({
+    firstName: Yup.string().required("First name is required"),
+    lastName: Yup.string().required("Last name is required"),
+    email: isSocialLogin
+      ? Yup.string().email("Invalid email address").required("Email is required")
+      : Yup.string().email("Invalid email address").nullable(),
+    phoneNumber: Yup.string()
+      .nullable()
+      .test(
+        "valid-phone",
+        "Phone number must be 9 digits (not starting with 0) or 10 digits (starting with 0)",
+        (value) => {
+          if (!value || value.trim() === "") return true;
+          return /^([1-9]\d{8}|0\d{9})$/.test(value);
+        },
+      ),
+  });
 
   useEffect(() => {
     const lang = localStorage.getItem(LANGUAGE) || "en";
@@ -110,29 +115,29 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
   }, []);
 
   useEffect(() => {
-    const handleUnload = async () => {
+    const handleTabClose = () => {
       localStorage.removeItem(AppAccessToken);
-      await deleteProfileCookie();
+      localStorage.removeItem(DATA_TOKEN);
+      localStorage.removeItem(LANGUAGE);
+
+      navigator.sendBeacon("/api/token/logout");
     };
 
-    window.addEventListener("pagehide", handleUnload);
-    window.addEventListener("beforeunload", handleUnload);
+    window.addEventListener("pagehide", handleTabClose);
 
     return () => {
-      window.removeEventListener("pagehide", handleUnload);
-      window.removeEventListener("beforeunload", handleUnload);
+      window.removeEventListener("pagehide", handleTabClose);
     };
   }, []);
-
-  const isSocialLogin = profile?.phoneNumber ? false : true;
 
   const formik = useFormik<UpdateMeInput>({
     initialValues: userFormDefaultValues(profile as IUserFormSubmit),
     validationSchema: validationSchema,
     onSubmit: async (values) => {
-      const { phoneNumber, ...restValues } = values;
+      const { phoneNumber, email, ...restValues } = values;
       const form: UpdateMeInput = {
         ...restValues,
+        ...(email && email.trim() !== "" ? { email } : {}),
         displayName: `${values.firstName} ${values.lastName}`,
         firstLoginAt: new Date().toISOString(),
         ...(isSocialLogin && phoneNumber && phoneNumber.trim() != "" ? { phoneNumber: values.phoneNumber } : {}),
@@ -152,7 +157,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
         }
 
         if (result?.message) {
-          toast.success(result.message);
+          toast.success(messages.CreateNewUserPage.label.create_account_successfully);
           await setProfileCookieOnServer({ ...profile, ...form });
 
           dispatch(
@@ -169,13 +174,8 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
                 ...currentToken,
                 isNewUser: false,
               };
-              setAccessToken({
-                access_token: tokenFromLocal?.accessToken || tokenFromLocal?.access_token,
-                refresh_token: tokenFromLocal?.refreshToken || tokenFromLocal?.refresh_token,
-                expires_in: tokenFromLocal?.expiresIn || tokenFromLocal?.expires_in,
-              });
 
-              setCookieTokenOnServer(updatedToken);
+              await setCookieTokenOnServer(updatedToken);
             } catch (parseError) {
               console.error("Error parsing token:", parseError);
             }
@@ -186,7 +186,12 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
 
           setTimeout(() => {
             BProgress.start();
-            router.push(HOME_PATH);
+
+            if (callbackUrl) {
+              router.push(callbackUrl);
+            } else {
+              router.push(HOME_PATH);
+            }
           }, 300);
         }
       } catch (error) {
@@ -286,7 +291,7 @@ export default function CreateNewUserRightPanel({ accessToken }: { accessToken?:
                 placeholder={messages.CreateNewUserPage.placeholder.email}
                 labelColor="#777E90"
                 bold
-                required
+                required={isSocialLogin}
               />
               <NxInput
                 formik={formik}

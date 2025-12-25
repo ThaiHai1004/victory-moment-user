@@ -395,7 +395,7 @@ export const TagModal: React.FC<TagModalProps> = ({ open = false, onClose, label
 
       <DialogActions sx={{ justifyContent: "space-between", padding: "16px 24px" }}>
         <CancelButton onClick={handleRequestClose}>{tButton("cancel")}</CancelButton>
-        <SaveButton onClick={handleSave} disabled={!selectedTags.length || loadingSubmitAddTag}>
+        <SaveButton onClick={handleSave} disabled={loadingSubmitAddTag}>
           {loadingSubmitAddTag ? tButton("saving") : tButton("save")}
         </SaveButton>
       </DialogActions>

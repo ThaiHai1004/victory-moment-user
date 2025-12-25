@@ -85,6 +85,7 @@
     "unclaimed": "Unclaimed",
     "claimed_by": "Claimed by",
     "claim_reward": "Claim reward",
+    "claim_award": "Claim Award",
     "cancel": "Cancel",
     "verify_award": "Verify award",
     "notification": {
@@ -163,7 +164,8 @@
       "first_name": "First name",
       "last_name": "Last name",
       "email": "Email",
-      "phone_number": "Phone number"
+      "phone_number": "Phone number",
+      "create_account_successfully": "Create account successfully"
     },
     "placeholder": {
       "first_name": "Enter first name",
