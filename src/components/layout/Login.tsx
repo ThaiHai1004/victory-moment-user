@@ -132,7 +132,10 @@ export default function Login() {
         setTimeout(() => {
           BProgress.start();
           if (data.isNewUser) {
-            router.push(`/create-new-user`);
+            const callbackUrl = searchParams.get("callbackUrl");
+            callbackUrl
+              ? router.push(`/create-new-user?callbackUrl=${encodeURIComponent(callbackUrl)}`)
+              : router.push(`/create-new-user`);
           } else {
             localStorage.removeItem("language");
             const callbackUrl = searchParams.get("callbackUrl");
